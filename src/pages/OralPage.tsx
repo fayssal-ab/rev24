@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { LivePrompter } from './oral/LivePrompter';
 import { useT } from '../hooks/useT';
-import { CHECKLIST, FACTS, LEXICON, QA, QUIZ, SLIDES, TECH, TRANSITIONS, WARMUP, type Slide } from '../content/oral/rmrf';
+import type { Slide } from '../content/oral/rmrf';
+import { TALKS, type Talk } from '../content/oral/talks';
 import { listVoices, setPreferredVoice, speak as tts, stopSpeak } from '../lib/tts';
 import { countFillers, maskWords, norm, scoreSpeech, words, wpm } from '../lib/oral';
 
 /* ───────── speech helpers ───────── */
-let voicePref: 'en-US' | 'en-GB' = 'en-US';
+let voicePref = 'en-US';
+/** talk currently shown (set by OralPage before its children render; children are keyed by talk id) */
+let TK: Talk = TALKS[0];
 function speak(text: string, rate = 1, onWord?: (charIndex: number) => void, onEnd?: () => void) {
   // same length replacements keep charIndex aligned with the displayed text
   void tts(text.replace(/rm -rf/g, 'R M dash R F').replace(/rm -i/g, 'R M dash I').replace(/\bGB\b/g, 'gigabytes').replace(/\bpwd\b/g, 'P W D').replace(/\bls\b/g, 'L S'), { lang: voicePref, rate, onWord, onEnd });
@@ -19,7 +22,7 @@ const SR: any = typeof window !== 'undefined' ? (window as any).SpeechRecognitio
 function listen(onText: (t: string, final: boolean) => void, continuous = false) {
   if (!SR) return null;
   const r = new SR();
-  r.lang = 'en-US';
+  r.lang = voicePref;
   r.interimResults = true;
   r.continuous = continuous;
   let acc = '';
@@ -38,22 +41,22 @@ function listen(onText: (t: string, final: boolean) => void, continuous = false)
 }
 
 /* ───────── progress (localStorage) ───────── */
-const KEY = 'rev24-oral-rmrf';
+const keyOf = (id: string) => (id === 'rmrf' ? 'rev24-oral-rmrf' : `rev24-oral-${id}`);
 type Prog = { best: Record<string, number>; level: Record<number, number>; times: Record<number, number>; qa: number[] };
-function loadProg(): Prog {
+function loadProg(id: string): Prog {
   try {
-    return { best: {}, level: {}, times: {}, qa: [], ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    return { best: {}, level: {}, times: {}, qa: [], ...JSON.parse(localStorage.getItem(keyOf(id)) || '{}') };
   } catch {
     return { best: {}, level: {}, times: {}, qa: [] };
   }
 }
-function useProg() {
-  const [p, setP] = useState<Prog>(loadProg);
+function useProg(id: string) {
+  const [p, setP] = useState<Prog>(() => loadProg(id));
   const save = (f: (p: Prog) => Prog) =>
     setP((old) => {
       const n = f(old);
       try {
-        localStorage.setItem(KEY, JSON.stringify(n));
+        localStorage.setItem(keyOf(id), JSON.stringify(n));
       } catch {
         /* ignore */
       }
@@ -71,44 +74,83 @@ type Tab = (typeof TABS)[number];
 const TAB_LABEL: Record<Tab, [string, string]> = { live: ['Live', 'mic'], slides: ['Slides', 'image'], lexique: ['Lexique', 'book'], repet: ['Répétition', 'reset'], jury: ['Jury', 'chat'], quiz: ['Quiz', 'quiz'], jourj: ['Jour J', 'flag'] };
 
 export default function OralPage() {
+  const [talkId, setTalkId] = useState(() => {
+    try {
+      return localStorage.getItem('rev24-oral-talk') ?? TALKS[0].id;
+    } catch {
+      return TALKS[0].id;
+    }
+  });
+  const talk = TALKS.find((t) => t.id === talkId) ?? TALKS[0];
+  TK = talk;
+  const pickTalk = (id: string) => {
+    stopSpeak();
+    setTalkId(id);
+    try {
+      localStorage.setItem('rev24-oral-talk', id);
+    } catch {
+      /* ignore */
+    }
+  };
+  return (
+    <div className="pb-6">
+      {TALKS.length > 1 && (
+        <div className="mb-4 flex flex-wrap gap-1.5" role="tablist" aria-label="talk">
+          {TALKS.map((t) => (
+            <button key={t.id} role="tab" aria-selected={t.id === talk.id} onClick={() => pickTalk(t.id)} className={`chip ${t.id === talk.id ? 'border-accent text-accent' : ''}`}>
+              <Icon name="mic" size={13} /> {t.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <TalkCoach key={talk.id} talk={talk} />
+    </div>
+  );
+}
+
+function TalkCoach({ talk }: { talk: Talk }) {
   const { lang } = useT();
   const l = lang as Lang3;
   const [tab, setTab] = useState<Tab>('live');
   const [prudent, setPrudent] = useState(false);
-  const [voice, setVoice] = useState<'en-US' | 'en-GB'>('en-US');
-  const [prog, save] = useProg();
+  const [voice, setVoice] = useState(talk.voices[0][0]);
+  const [prog, save] = useProg(talk.id);
   voicePref = voice;
   useEffect(() => () => stopSpeak(), []);
-  const slides = useMemo(() => SLIDES.map((s) => ({ ...s, sentences: s.sentences.map((x) => ({ ...x, en: prudent && x.safe ? x.safe : x.en })) })), [prudent]);
+  const slides = useMemo(() => talk.slides.map((s) => ({ ...s, sentences: s.sentences.map((x) => ({ ...x, en: prudent && x.safe ? x.safe : x.en })) })), [prudent, talk]);
+  const tabs = TABS.filter((t) => t !== 'lexique' || talk.lexicon.length > 0);
 
   return (
-    <div className="pb-6">
+    <div>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="eyebrow mb-1">{tr(l, 'Présentation', 'Présentation', 'Presentation')}</div>
-          <h2 className="text-xl font-bold sm:text-2xl">Coach oral · rm -rf /</h2>
-          <p className="text-sm text-muted">{tr(l, 'Slides 9 → 12 · environ 4 minutes · en anglais', 'Slides 9 → 12 · ta9riban 4 d9aye9 · b l anglais', 'Slides 9 → 12 · about 4 minutes · in English')}</p>
+          <h2 className="text-xl font-bold sm:text-2xl">{talk.title}</h2>
+          <p className="text-sm text-muted">{tr(l, ...talk.sub)}</p>
         </div>
       </div>
       {!SR && <p className="mb-3 flex items-start gap-2 rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm"><Icon name="alert" size={16} className="mt-0.5 shrink-0 text-warn" />{tr(l, 'Sur ce navigateur, utilise Chrome (Android ou ordinateur) pour la correction automatique.', 'F had navigateur, khdem b Chrome (Android wla PC) bach ykoun correction automatique.', 'Use Chrome (Android or desktop) for automatic speech correction.')}</p>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-        <label className="chip cursor-pointer">
-          <input type="checkbox" checked={prudent} onChange={(e) => setPrudent(e.target.checked)} /> {tr(l, 'Version prudente', 'Version prudente', 'Cautious version')}
-        </label>
-        <select value={voice} onChange={(e) => setVoice(e.target.value as 'en-US')} className="chip bg-surface">
-          <option value="en-US">English (US)</option>
-          <option value="en-GB">English (UK)</option>
+        {talk.hasPrudent && (
+          <label className="chip cursor-pointer">
+            <input type="checkbox" checked={prudent} onChange={(e) => setPrudent(e.target.checked)} /> {tr(l, 'Version prudente', 'Version prudente', 'Cautious version')}
+          </label>
+        )}
+        <select value={voice} onChange={(e) => setVoice(e.target.value)} className="chip bg-surface">
+          {talk.voices.map(([v, label]) => (
+            <option key={v} value={v}>{label}</option>
+          ))}
         </select>
         <VoicePicker lang={voice} />
       </div>
       <div className="sticky top-[72px] lg:top-[88px] z-20 mb-4 flex gap-1 overflow-x-auto rounded-xl border border-line bg-surface/95 p-1 backdrop-blur">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button key={t} onClick={() => setTab(t)} className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition ${tab === t ? 'bg-accent text-white shadow-sm dark:text-bg' : 'text-muted hover:bg-surface2 hover:text-fg'}`}>
             <Icon name={TAB_LABEL[t][1]} size={15} /> {TAB_LABEL[t][0]}
           </button>
         ))}
       </div>
-      {tab === 'live' && <LivePrompter slides={slides} l={l} />}
+      {tab === 'live' && <LivePrompter slides={slides} l={l} speech={voice} targetMs={talk.targetMs} />}
       {tab === 'slides' && <SlidesTab slides={slides} l={l} prog={prog} save={save} />}
       {tab === 'lexique' && <LexiconTab l={l} />}
       {tab === 'repet' && <RehearsalTab slides={slides} l={l} prog={prog} save={save} />}
@@ -130,7 +172,8 @@ function SlidePreview({ n }: { n: number }) {
       {t}
     </code>
   );
-  const s = SLIDES.find((x) => x.n === n)!;
+  const s = TK.slides.find((x) => x.n === n)!;
+  if (TK.image) return <img src={TK.image(n)} alt={s.title.slice(3)} loading="lazy" className="aspect-video w-full rounded-2xl border border-line object-cover" />;
   return (
     <div className="aspect-video w-full overflow-hidden rounded-2xl p-4 sm:p-6" style={{ background: C.bg, color: C.ink, fontFamily: 'Poppins, system-ui, sans-serif' }}>
       <div className="text-[10px] font-bold tracking-widest" style={{ color: C.red }}>
@@ -213,7 +256,7 @@ function Words({ text, bad, onWord, hi }: { text: string; bad?: boolean[]; onWor
 
 function wordInfo(w: string) {
   const k = norm(w);
-  return LEXICON.find((x) => norm(x[0]) === k);
+  return TK.lexicon.find((x) => norm(x[0]) === k);
 }
 
 /* ───────── tab: slides + script ───────── */
@@ -234,7 +277,7 @@ function SlidesTab({ slides, l, prog, save }: TabProps) {
     }}>
       <div className="mb-2 flex items-center justify-between">
         <button className="btn-ghost" onClick={() => go(-1)} disabled={i === 0} aria-label="previous"><Icon name="left" size={16} /></button>
-        <span className="font-semibold">Slide {s.n} / 12</span>
+        <span className="font-semibold">Slide {s.n} / {TK.total}</span>
         <button className="btn-ghost" onClick={() => go(1)} disabled={i === slides.length - 1} aria-label="next"><Icon name="right" size={16} /></button>
       </div>
       <SlidePreview n={s.n} />
@@ -265,21 +308,21 @@ function SlidesTab({ slides, l, prog, save }: TabProps) {
           <SentenceRow key={j} id={`${s.n}-${j}`} x={x} l={l} rate={rate} onWord={setWord} best={prog.best[`${s.n}-${j}`]} onScore={(sc) => save((p) => ({ ...p, best: { ...p.best, [`${s.n}-${j}`]: Math.max(sc, p.best[`${s.n}-${j}`] ?? 0) } }))} />
         ))}
       </ol>
-      {s.n === 9 && (
+      {s.n === TK.slides[0].n && TK.facts.length > 0 && (
         <details className="card mt-4 p-3 text-sm">
           <summary className="flex cursor-pointer items-center gap-2 font-semibold"><Icon name="book" size={15} /> Sources & précisions</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5">{FACTS.map((f) => <li key={f}>{f}</li>)}</ul>
+          <ul className="mt-2 list-disc space-y-1 pl-5">{TK.facts.map((f) => <li key={f}>{f}</li>)}</ul>
         </details>
       )}
       <details className="card mt-3 p-3 text-sm">
         <summary className="flex cursor-pointer items-center gap-2 font-semibold"><Icon name="tool" size={15} /> {tr(l, 'Explications techniques', 'Charh technique', 'Technical notes')}</summary>
-        {TECH.map(([t, dar, fr, en]) => (
+        {TK.tech.map(([t, dar, fr, en]) => (
           <div key={t} className="mt-2">
             <code className="font-mono font-bold text-accent">{t}</code>
             <p>{tr(l, fr, dar, en)}</p>
           </div>
         ))}
-        <SteamAnim />
+        {TK.id === 'rmrf' && <SteamAnim />}
       </details>
     </div>
   );
@@ -336,7 +379,7 @@ function SentenceRow({ x, l, rate, onWord, best, onScore }: { id: string; x: Sli
       {open && (
         <div className="mt-2 space-y-1 border-l-2 border-accent pl-3 text-sm">
           <p><b className="text-xs text-muted">DAR</b> {x.dar}</p>
-          <p><b className="text-xs text-muted">FR</b> {x.fr}</p>
+          {x.fr !== x.en && <p><b className="text-xs text-muted">{TK.glossLabel}</b> {x.fr}</p>}
           {x.idea && <p className="text-muted">{tr(l, 'Idée', 'Lfikra', 'Idea')} : {x.idea}</p>}
         </div>
       )}
@@ -348,8 +391,8 @@ function SentenceRow({ x, l, rate, onWord, best, onScore }: { id: string; x: Sli
 function LexiconTab({ l }: { l: Lang3 }) {
   const [hard, setHard] = useState(true);
   const all = useMemo(() => {
-    const known = new Set(LEXICON.map((x) => norm(x[0])));
-    const extra = [...new Set(SLIDES.flatMap((s) => s.sentences.flatMap((x) => words(x.en))))].filter((w) => !known.has(w) && !/^\d/.test(w)).sort();
+    const known = new Set(TK.lexicon.map((x) => norm(x[0])));
+    const extra = [...new Set(TK.slides.flatMap((s) => s.sentences.flatMap((x) => words(x.en))))].filter((w) => !known.has(w) && !/^\d/.test(w)).sort();
     return extra;
   }, []);
   return (
@@ -363,7 +406,7 @@ function LexiconTab({ l }: { l: Lang3 }) {
             <tr><th className="p-1">Mot</th><th className="p-1">IPA</th><th className="p-1">Kifach tgoulha</th><th className="p-1">{tr(l, 'Erreur fréquente', 'Ghalat', 'Common mistake')}</th></tr>
           </thead>
           <tbody>
-            {LEXICON.map(([w, ipa, k, err]) => (
+            {TK.lexicon.map(([w, ipa, k, err]) => (
               <tr key={w} className="border-t border-line">
                 <td className="p-1"><button className="font-semibold text-accent" onClick={() => speak(w, 0.8)}><Icon name="volume" size={13} className="mr-1 inline" />{w}</button></td>
                 <td className="p-1 font-mono">{ipa}</td>
@@ -416,14 +459,14 @@ function RehearsalTab({ slides, l, prog, save }: TabProps) {
       {mode === 4 && <Blind slides={[s]} l={l} onTime={(ms) => save((p) => ({ ...p, times: { ...p.times, [s.n]: Math.min(ms, p.times[s.n] ?? Infinity) } }))} />}
       {mode === 5 && (
         <ol className="space-y-2">
-          {TRANSITIONS.map((t, k) => (
+          {TK.transitions.map(([lab, t]) => (
             <li key={t} className="card flex items-center gap-2 p-3">
-              <span className="text-xs text-muted">{['8→9', '9→10', '10→11', '11→12', 'fin'][k]}</span>
+              <span className="text-xs text-muted">{lab}</span>
               <span className="flex-1 font-semibold">{t}</span>
               <button className="chip" onClick={() => speak(t)} aria-label="listen"><Icon name="volume" size={14} /></button>
             </li>
           ))}
-          <li className="text-sm text-muted">→ $ questions --welcome</li>
+          {TK.id === 'rmrf' && <li className="text-sm text-muted">→ $ questions --welcome</li>}
         </ol>
       )}
       {mode === 6 && <Blind slides={slides} l={l} full />}
@@ -546,18 +589,19 @@ function Blind({ slides, l, full, onTime }: { slides: Slide[]; l: Lang3; full?: 
     if (!full) onTime?.(t - st);
   };
   const el = start ? now - start : 0;
-  const target = full ? 240000 : 60000;
+  const [lo, hi] = TK.perSlide;
+  const target = full ? TK.targetMs : hi * 1000;
   const all = slides.flatMap((s) => s.sentences.map((x) => x.en)).join(' ');
   return (
     <div>
       {start === null ? (
-        <button className="btn-primary mb-3" onClick={begin}><Icon name="play" size={15} /> {full ? tr(l, 'Répétition générale (4 slides)', 'Répétition générale (4 slides)', 'Full run (4 slides)') : tr(l, 'Commencer à l’aveugle', 'Bda bla script', 'Start blind')}</button>
+        <button className="btn-primary mb-3" onClick={begin}><Icon name="play" size={15} /> {full ? tr(l, `Répétition générale (${slides.length} slides)`, `Répétition générale (${slides.length} slides)`, `Full run (${slides.length} slides)`) : tr(l, 'Commencer à l’aveugle', 'Bda bla script', 'Start blind')}</button>
       ) : (
         <div className="mb-3 flex items-center gap-3">
-          <span className={`font-mono text-3xl font-bold ${el > (full ? 300000 : 60000) ? 'text-rose-400' : el > (full ? 240000 : 45000) ? 'text-amber-400' : 'text-ok'}`}>
+          <span className={`font-mono text-3xl font-bold ${el > (full ? TK.targetMs * 1.25 : hi * 1000) ? 'text-rose-400' : el > (full ? TK.targetMs : lo * 1000) ? 'text-amber-400' : 'text-ok'}`}>
             {Math.floor(el / 60000)}:{String(Math.floor(el / 1000) % 60).padStart(2, '0')}
           </span>
-          <span className="text-sm text-muted">/ {target / 60000}:00</span>
+          <span className="text-sm text-muted">/ {Math.floor(target / 60000)}:{String(Math.round(target / 1000) % 60).padStart(2, '0')}</span>
           <button className="btn-primary ml-auto" onClick={next}>{k < slides.length - 1 ? <>Slide suivante <Icon name="right" size={15} /></> : <><Icon name="stop" size={15} /> Fin</>}</button>
         </div>
       )}
@@ -567,9 +611,9 @@ function Blind({ slides, l, full, onTime }: { slides: Slide[]; l: Lang3; full?: 
         <div className="card mt-3 space-y-1 p-4 text-sm">
           <b className="flex items-center gap-2"><Icon name="chart" size={15} /> Rapport</b>
           {report.per.map((ms, j) => (
-            <div key={j} className={ms >= 45000 && ms <= 60000 ? 'text-ok' : 'text-amber-400'}>Slide {slides[j].n} : {Math.round(ms / 1000)} s {ms >= 45000 && ms <= 60000 ? 'OK' : '(cible 45–60 s)'}</div>
+            <div key={j} className={ms >= lo * 1000 && ms <= hi * 1000 ? 'text-ok' : 'text-amber-400'}>Slide {slides[j].n} : {Math.round(ms / 1000)} s {ms >= lo * 1000 && ms <= hi * 1000 ? 'OK' : `(cible ${lo}–${hi} s)`}</div>
           ))}
-          <div>Total : {Math.round(report.ms / 1000)} s {full && (report.ms > 300000 ? '— plus de 5 min' : '')}</div>
+          <div>Total : {Math.round(report.ms / 1000)} s {full && (report.ms > TK.targetMs * 1.25 ? '— trop long' : '')}</div>
           {report.said ? (
             <>
               <div>Débit : {wpm(words(report.said).length, report.ms)} mots/min (cible 120–140)</div>
@@ -599,6 +643,7 @@ function JuryTab({ l, prog, save }: { l: Lang3; prog: Prog; save: (f: (p: Prog) 
   const [show, setShow] = useState(false);
   const [ans, setAns] = useState('');
   const [rec, setRec] = useState<{ stop: () => void } | null>(null);
+  const QA = TK.qa;
   const [q, model, dar, kw] = QA[k];
   const go = (d: number) => {
     setK((k + d + QA.length) % QA.length);
@@ -614,7 +659,7 @@ function JuryTab({ l, prog, save }: { l: Lang3; prog: Prog; save: (f: (p: Prog) 
     <div>
       <div className="mb-2 flex items-center justify-between text-sm">
         <button className="btn-ghost" onClick={() => go(-1)} aria-label="previous"><Icon name="left" size={16} /></button>
-        <span>{k + 1} / {QA.length} · {prog.qa.length} {tr(l, 'répondues', 'jawbti', 'answered')} {prog.qa.length >= 15 && <span className="chip text-ok"><Icon name="award" size={13} /> Jury proof</span>}</span>
+        <span>{k + 1} / {QA.length} · {prog.qa.length} {tr(l, 'répondues', 'jawbti', 'answered')} {prog.qa.length >= QA.length && <span className="chip text-ok"><Icon name="award" size={13} /> Jury proof</span>}</span>
         <button className="btn-ghost" onClick={() => go(1)} aria-label="next"><Icon name="right" size={16} /></button>
       </div>
       <div className="card p-4">
@@ -632,7 +677,7 @@ function JuryTab({ l, prog, save }: { l: Lang3; prog: Prog; save: (f: (p: Prog) 
         {ans && <p className="mt-2 text-sm italic text-muted">« {ans} »</p>}
         {show && (
           <div className="mt-3 space-y-2 border-l-2 border-accent pl-3 text-sm">
-            <p><b>EN :</b> {model} <button onClick={() => speak(model)} aria-label="listen"><Icon name="volume" size={13} className="inline" /></button></p>
+            <p><b>{TK.voices[0][0].slice(0, 2).toUpperCase()} :</b> {model} <button onClick={() => speak(model)} aria-label="listen"><Icon name="volume" size={13} className="inline" /></button></p>
             <p><b className="text-xs text-muted">DAR</b> {dar}</p>
             {ans && <p>{kw.map((w) => <span key={w} className={`mr-2 inline-flex items-center gap-1 ${sp.has(norm(w)) ? 'text-ok' : 'text-bad'}`}><Icon name={sp.has(norm(w)) ? 'check' : 'x'} size={12} /> {w}</span>)}</p>}
           </div>
@@ -644,6 +689,7 @@ function JuryTab({ l, prog, save }: { l: Lang3; prog: Prog; save: (f: (p: Prog) 
 
 /* ───────── tab: quiz ───────── */
 function QuizTab() {
+  const QUIZ = TK.quiz;
   const [k, setK] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -679,8 +725,9 @@ function QuizTab() {
 /* ───────── tab: Jour J ───────── */
 function DayTab({ l }: { l: Lang3 }) {
   const [done, setDone] = useState<boolean[]>([]);
-  const first = SLIDES[0].sentences[0].en;
-  const last = SLIDES[3].sentences.slice(-2).map((x) => x.en).join(' ');
+  const first = TK.slides[0].sentences[0].en;
+  const last = TK.slides[TK.slides.length - 1].sentences.slice(-2).map((x) => x.en).join(' ');
+  const { CHECKLIST, WARMUP } = { CHECKLIST: TK.checklist, WARMUP: TK.warmup };
   return (
     <div className="space-y-4">
       <div className="card p-4">
@@ -732,7 +779,7 @@ function VoicePicker({ lang }: { lang: string }) {
         onChange={(e) => {
           setCur(e.target.value);
           setPreferredVoice(lang, e.target.value);
-          speak('Linux does exactly what you tell it.', 1);
+          speak(TK.voiceTest, 1);
         }}
         className="chip max-w-[220px] bg-surface"
         aria-label="voice"
@@ -744,7 +791,7 @@ function VoicePicker({ lang }: { lang: string }) {
           </option>
         ))}
       </select>
-      <button className="chip" onClick={() => speak('Linux does exactly what you tell it.', 1)}><Icon name="play" size={13} /> test</button>
+      <button className="chip" onClick={() => speak(TK.voiceTest, 1)}><Icon name="play" size={13} /> test</button>
     </>
   );
 }

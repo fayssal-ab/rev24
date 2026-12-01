@@ -1,0 +1,327 @@
+[
+ {
+  "id": "mq-10",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Modèle : Salaire = 6 000 × Expérience + 30 000. Salaire prédit (DHS) pour **4,5 ans** ?",
+   "dar": "Salaire = 6000X + 30000. X = 4,5 ?",
+   "en": "Salary = 6000X + 30000. X = 4.5?"
+  },
+  "answer": 57000,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "6 000 × 4,5 + 30 000 = 27 000 + 30 000 = **57 000 DHS**. (Pour 10 ans : 90 000.)",
+   "dar": "27 000 + 30 000.",
+   "en": "27,000 + 30,000."
+  },
+  "wrongExplanations": {
+   "27000": {
+    "fr": "Tu as oublié b = 30 000.",
+    "dar": "Nsiti b.",
+    "en": "You forgot b."
+   }
+  },
+  "tags": [
+   "lecture"
+  ]
+ },
+ {
+  "id": "mq-11",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans ŷ = aX + b, **b** représente…",
+   "dar": "F ŷ = aX + b, **b** howa…",
+   "en": "In ŷ = aX + b, **b** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la valeur de ŷ quand X = 0 (salaire d'embauche) : translation verticale",
+     "dar": "ŷ mli X = 0",
+     "en": "ŷ when X = 0"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "l'augmentation par année",
+     "dar": "zyada f l3am",
+     "en": "yearly increase"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'erreur du modèle",
+     "dar": "erreur",
+     "en": "the error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**b** (ordonnée à l'origine) monte/descend la droite sans changer son inclinaison. **a** (pente) : + quand X augmente d'une unité ; a > 0 monte, a < 0 descend, a = 0 horizontale.",
+   "dar": "b = X=0 ; a = pente.",
+   "en": "b = intercept; a = slope."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est a.",
+    "dar": "Hadi a.",
+    "en": "That is a."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "parametres"
+  ]
+ },
+ {
+  "id": "mq-12",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi ne peut-on pas simplement **additionner les résidus** ?",
+   "dar": "3lach ma njem3och résidus ?",
+   "en": "Why not just **sum the residuals**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Les erreurs positives et négatives s'annulent",
+     "dar": "Moujab w saleb kayt7ayydo",
+     "en": "Positive and negative errors cancel"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "C'est trop long à calculer",
+     "dar": "Twil",
+     "en": "Too slow"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Les résidus sont toujours nuls",
+     "dar": "Dima 0",
+     "en": "Always zero"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "D'où le **MSE** : on met chaque résidu yᵢ − ŷᵢ **au carré** puis on fait la moyenne ; les grandes erreurs sont fortement pénalisées.",
+   "dar": "Carré → MSE.",
+   "en": "Square → MSE."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "mse"
+  ]
+ },
+ {
+  "id": "mq-13",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Points (1 ; 2), (2 ; 2), (3 ; 5) et modèle ŷ = 2X − 1. Calcule le **MSE** (2 décimales).",
+   "dar": "3 points, ŷ = 2X − 1. MSE ?",
+   "en": "Three points, ŷ = 2X − 1. MSE?"
+  },
+  "answer": 0.67,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "ŷ = 1, 3, 5 ; résidus 1, −1, 0 (somme 0 alors que le modèle se trompe !) ; carrés 1 + 1 + 0 = 2 ; MSE = 2/3 ≈ **0,67**. Et J(2, −1) = 2/(2×3) ≈ 0,33 = MSE / 2.",
+   "dar": "Carrés = 2 ; 2/3.",
+   "en": "Squares = 2; 2/3."
+  },
+  "wrongExplanations": {
+   "0": {
+    "fr": "La somme des résidus est 0, pas le MSE.",
+    "dar": "Somme machi MSE.",
+    "en": "Sum ≠ MSE."
+   },
+   "2": {
+    "fr": "Divise par n = 3.",
+    "dar": "9ssem 3la 3.",
+    "en": "Divide by n."
+   },
+   "0.33": {
+    "fr": "Ça, c'est J = MSE/2.",
+    "dar": "Hadi J.",
+    "en": "That is J."
+   }
+  },
+  "tags": [
+   "mse"
+  ]
+ },
+ {
+  "id": "mq-14",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 3,
+  "kind": "order",
+  "prompt": {
+   "fr": "Mêmes 3 points. Classe du **meilleur** au moins bon : M₁ : ŷ = 2X − 1 ; M₂ : ŷ = 1,5X ; M₃ : ŷ = 3X − 2.",
+   "dar": "Rtteb M1, M2, M3 :",
+   "en": "Rank M1, M2, M3:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "M₂ (J = 0,25)",
+     "dar": "M₂",
+     "en": "M₂"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "M₁ (J ≈ 0,33)",
+     "dar": "M₁",
+     "en": "M₁"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "M₃ (J = 1,5)",
+     "dar": "M₃",
+     "en": "M₃"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "M₂ : résidus 0,5 ; −1 ; 0,5 → Σ² = 1,5 → J = 1,5/6 = 0,25. M₃ : résidus 1 ; −2 ; −2 → Σ² = 9 → J = 1,5 (les grosses erreurs pèsent lourd).",
+   "dar": "J = 0,25 ; 0,33 ; 1,5.",
+   "en": "J = 0.25; 0.33; 1.5."
+  },
+  "tags": [
+   "cout"
+  ]
+ },
+ {
+  "id": "mq-15",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Descente de gradient : A₀ = 2, ∂J/∂A = −4, α = 0,1. Calcule **A₁**.",
+   "dar": "A₀ = 2, ∂J/∂A = −4, α = 0,1. A₁ ?",
+   "en": "A₀ = 2, dJ/dA = −4, α = 0.1. A₁?"
+  },
+  "answer": 2.4,
+  "tolerance": 0.001,
+  "explanation": {
+   "fr": "A₁ = A₀ − α · ∂J/∂A = 2 − 0,1 × (−4) = **2,4** (dérivée négative → A augmente). Avec ∂J/∂B = 3 : B₁ = 1 − 0,3 = 0,7.",
+   "dar": "2 + 0,4.",
+   "en": "2 + 0.4."
+  },
+  "wrongExplanations": {
+   "1.6": {
+    "fr": "Signe : on retranche α × (−4), donc on ajoute.",
+    "dar": "Signe.",
+    "en": "Sign error."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
+ },
+ {
+  "id": "mq-16",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "J(A) = (A − 5)², A₀ = 1, **α = 1**. Que se passe-t-il ?",
+   "dar": "J = (A−5)², α = 1 :",
+   "en": "J = (A−5)², α = 1:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "A oscille entre 1 et 9 sans converger : α trop grand",
+     "dar": "kaytrdded bin 1 w 9",
+     "en": "oscillates between 1 and 9"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Converge en une itération",
+     "dar": "Converge",
+     "en": "Converges at once"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "A reste à 1",
+     "dar": "Kayb9a 1",
+     "en": "Stays at 1"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "∂J/∂A = 2(A − 5). α = 1 : A₁ = 1 − 1×(−8) = 9, A₂ = 9 − 8 = 1… on **dépasse** le minimum. Avec α = 0,25 : 1 → 3 → 4 → 4,5 (pas de plus en plus petits). Trop petit α = convergence lente.",
+   "dar": "α kbir = dépasse.",
+   "en": "Large α overshoots."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
+ }
+]

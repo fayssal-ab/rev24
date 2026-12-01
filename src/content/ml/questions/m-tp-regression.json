@@ -1,0 +1,268 @@
+[
+ {
+  "id": "mq-30",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "`employes_ml_demo.csv` a 80 lignes, dont 3 incomplètes. Combien de lignes après `dropna()` ?",
+   "dar": "80 ligne, 3 na9sin. Ch7al ba9i ?",
+   "en": "80 rows, 3 incomplete. After dropna()?"
+  },
+  "answer": 77,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "80 − 3 = **77**. On nettoie **avant** `fit()` : scikit-learn refuse les valeurs manquantes (NaN).",
+   "dar": "80 − 3.",
+   "en": "80 − 3."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "nettoyage"
+  ]
+ },
+ {
+  "id": "mq-31",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`train_test_split(X, y, test_size=0.20, random_state=42)` :",
+   "dar": "Had l fonction katdir…",
+   "en": "This call…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "réserve 20 % des données au test, de façon reproductible",
+     "dar": "20 % test, reproductible",
+     "en": "20 % test, reproducible"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "entraîne le modèle",
+     "dar": "katentraîni",
+     "en": "trains the model"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "supprime 20 % des données",
+     "dar": "katms7 20 %",
+     "en": "deletes 20 %"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Renvoie X_train, X_test, y_train, y_test ; `random_state` fixe le tirage pour retrouver les mêmes résultats.",
+   "dar": "Split reproductible.",
+   "en": "Reproducible split."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "split"
+  ]
+ },
+ {
+  "id": "mq-32",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Avec `StandardScaler`, la bonne pratique est…",
+   "dar": "StandardScaler : chno s7i7 ?",
+   "en": "With StandardScaler you should…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "fit_transform sur train, transform sur test",
+     "dar": "fit_transform train, transform test",
+     "en": "fit_transform train, transform test"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "fit_transform sur test aussi",
+     "dar": "fit_transform test",
+     "en": "fit_transform test too"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "standardiser avant de séparer",
+     "dar": "9bel split",
+     "en": "scale before splitting"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Moyennes et écarts-types calculés **sur train seulement** ; sinon le test « fuite » dans la préparation (**fuite de données**). Standardiser ne garantit pas un meilleur R² en régression ordinaire.",
+   "dar": "Fit sur train seulement.",
+   "en": "Fit on train only."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Fuite de données.",
+    "dar": "Fuite.",
+    "en": "Data leakage."
+   },
+   "c": {
+    "fr": "Fuite de données aussi.",
+    "dar": "Fuite.",
+    "en": "Leakage too."
+   }
+  },
+  "tags": [
+   "preparation"
+  ]
+ },
+ {
+  "id": "mq-33",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Après `model = LinearRegression().fit(X_train, y_train)` :",
+   "dar": "Mor fit :",
+   "en": "After fit:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "model.coef_ donne la (ou les) pente(s)",
+     "dar": "coef_ = a",
+     "en": "coef_ = slopes"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "model.intercept_ donne b",
+     "dar": "intercept_ = b",
+     "en": "intercept_ = b"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "model.predict(X_test) prédit sans réentraîner",
+     "dar": "predict",
+     "en": "predict"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "model.score_ donne le BIC",
+     "dar": "BIC",
+     "en": "BIC"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "`coef_`, `intercept_`, `predict()`. Les métriques viennent de `sklearn.metrics` : `mean_squared_error`, `r2_score` ; RMSE = √MSE (en DHS).",
+   "dar": "coef_, intercept_, predict.",
+   "en": "coef_, intercept_, predict."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Le BIC se calcule à la main (np.log).",
+    "dar": "BIC b yed.",
+    "en": "BIC by hand."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ },
+ {
+  "id": "mq-34",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pour prédire 8,5 ans d'expérience, on écrit…",
+   "dar": "Bach nprédiw 8,5 :",
+   "en": "To predict 8.5 years:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "model.predict(pd.DataFrame({\"YearsExperience\": [8.5]}))",
+     "dar": "DataFrame b nefs colonne",
+     "en": "DataFrame with the same column"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "model.predict(8.5)",
+     "dar": "predict(8.5)",
+     "en": "predict(8.5)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "model.fit(8.5)",
+     "dar": "fit(8.5)",
+     "en": "fit(8.5)"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`predict` attend un tableau 2D avec **les mêmes colonnes** que X_train ; on ne réentraîne pas.",
+   "dar": "2D + nefs colonne.",
+   "en": "2D, same columns."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Un scalaire n'est pas un tableau 2D.",
+    "dar": "Machi 2D.",
+    "en": "Not 2D."
+   },
+   "c": {
+    "fr": "fit réentraînerait.",
+    "dar": "fit = entraînement.",
+    "en": "fit retrains."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "mq-20",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "X = 1, 2, 3, 4 ; Y = 20, 40, 50, 90 ; modèle ŷ = 20X. Calcule le **R²** en % (1 décimale).",
+   "dar": "Y = 20, 40, 50, 90 ; ŷ = 20X. R² (%) ?",
+   "en": "Y = 20, 40, 50, 90; ŷ = 20X. R² (%)?"
+  },
+  "answer": 92.3,
+  "tolerance": 0.1,
+  "explanation": {
+   "fr": "ȳ = 50 ; SStot = 900 + 100 + 0 + 1 600 = 2 600 ; ŷ = 20, 40, 60, 80 → SSres = 0 + 0 + 100 + 100 = 200 ; R² = 1 − 200/2 600 ≈ **92,3 %** de la variation expliquée.",
+   "dar": "1 − 200/2600.",
+   "en": "1 − 200/2600."
+  },
+  "wrongExplanations": {
+   "7.7": {
+    "fr": "Ça, c'est SSres/SStot : R² = 1 − cela.",
+    "dar": "1 − hadak.",
+    "en": "R² is 1 minus that."
+   }
+  },
+  "tags": [
+   "r2"
+  ]
+ },
+ {
+  "id": "mq-21",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "R² = 0 signifie…",
+   "dar": "R² = 0 ma3nah…",
+   "en": "R² = 0 means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le modèle n'explique rien de plus que la moyenne",
+     "dar": "ma kayfsser walou",
+     "en": "no better than the mean"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le modèle est parfait",
+     "dar": "parfait",
+     "en": "perfect"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le MSE est nul",
+     "dar": "MSE = 0",
+     "en": "MSE is zero"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**R² = 1 − SSres / SStot** : 1 = toute la variation expliquée ; 0 = pas mieux que prédire ȳ pour tout le monde.",
+   "dar": "R² = 1 − SSres/SStot.",
+   "en": "R² = 1 − SSres/SStot."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "R² = 1.",
+    "dar": "R² = 1.",
+    "en": "R² = 1."
+   },
+   "c": {
+    "fr": "Ce serait R² = 1.",
+    "dar": "R² = 1.",
+    "en": "That gives R² = 1."
+   }
+  },
+  "tags": [
+   "r2"
+  ]
+ },
+ {
+  "id": "mq-22",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "ŷ = 50 000 + 2 000 × Expérience − 1 000 × Âge + 3 000 × Niveau. Ingénieur : X = [4, 26, 2]. ŷ (DHS) ?",
+   "dar": "X = [4, 26, 2]. ŷ ?",
+   "en": "X = [4, 26, 2]. ŷ?"
+  },
+  "answer": 38000,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "50 000 + 8 000 − 26 000 + 6 000 = **38 000 DHS**. C'est Xᵀ·A + b avec A = [2 000, −1 000, 3 000] ; 4 paramètres à apprendre.",
+   "dar": "50k + 8k − 26k + 6k.",
+   "en": "50k + 8k − 26k + 6k."
+  },
+  "wrongExplanations": {
+   "90000": {
+    "fr": "Âge : coefficient −1 000, il faut soustraire.",
+    "dar": "−1000.",
+    "en": "Subtract the age term."
+   }
+  },
+  "tags": [
+   "multiple"
+  ]
+ },
+ {
+  "id": "mq-23",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans le modèle multiple, a₂ = −1 000 (Âge) signifie…",
+   "dar": "a₂ = −1000 ma3nah…",
+   "en": "a₂ = −1000 means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "+1 an d'âge, **toutes les autres variables constantes**, → −1 000 DHS prédits",
+     "dar": "+1 3am → −1000, lba9i tabit",
+     "en": "+1 year → −1000, others fixed"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "l'âge cause une baisse de salaire",
+     "dar": "âge kaysabbeb",
+     "en": "age causes it"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'âge n'a aucun effet",
+     "dar": "Bla effet",
+     "en": "No effect"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On interprète « **toutes choses égales par ailleurs** ». Le signe d'un coefficient ne prouve **pas** une causalité (TP2).",
+   "dar": "Toutes choses égales ; pas causalité.",
+   "en": "Other things equal; not causal."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "multiple"
+  ]
+ },
+ {
+  "id": "mq-24",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "La régression polynomiale de degré 2 sur l'expérience utilise…",
+   "dar": "Polynomiale degré 2 katsta3mel…",
+   "en": "Degree-2 polynomial regression uses…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "plus de puissances de la même variable (X et X²)",
+     "dar": "X w X²",
+     "en": "X and X²"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "plus de variables différentes",
+     "dar": "variables khrin",
+     "en": "more different features"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "moins de paramètres que la simple",
+     "dar": "9el",
+     "en": "fewer parameters"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ŷ = b + a₁X + a₂X² : c'est encore une régression **linéaire en ses paramètres**, sur les colonnes X et X² (`PolynomialFeatures`).",
+   "dar": "X, X².",
+   "en": "X, X²."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est la multiple.",
+    "dar": "Multiple.",
+    "en": "That is multiple."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "polynomiale"
+  ]
+ },
+ {
+  "id": "mq-25",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 3,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "BIC = n ln(MSE) + K ln(n). Avec n = 10, MSE = 4 et K = 2, calcule le BIC (2 décimales).",
+   "dar": "n = 10, MSE = 4, K = 2. BIC ?",
+   "en": "n = 10, MSE = 4, K = 2. BIC?"
+  },
+  "answer": 18.47,
+  "tolerance": 0.02,
+  "explanation": {
+   "fr": "10 × ln 4 = 13,86 ; 2 × ln 10 = 4,61 ; BIC ≈ **18,47**. Le terme K ln(n) **pénalise la complexité** : on choisit le degré qui **minimise** le BIC (calculé sur train, jamais sur test ; TP2 : K = d + 1).",
+   "dar": "13,86 + 4,61.",
+   "en": "13.86 + 4.61."
+  },
+  "wrongExplanations": {
+   "13.86": {
+    "fr": "Il manque la pénalité K ln(n).",
+    "dar": "Nsiti K ln n.",
+    "en": "Missing K ln n."
+   }
+  },
+  "tags": [
+   "bic"
+  ]
+ }
+]

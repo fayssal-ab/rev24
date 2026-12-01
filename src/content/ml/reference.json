@@ -1,0 +1,32 @@
+[
+ {
+  "id": "r-mq-1",
+  "chapter": "m-simple",
+  "syntax": "MSE = (1/n) Σ (yᵢ − ŷᵢ)² · J = MSE/2 · A ← A − α ∂J/∂A",
+  "desc": {
+   "fr": "Coût et gradient",
+   "dar": "Coût, gradient",
+   "en": "Cost and gradient"
+  }
+ },
+ {
+  "id": "r-mq-2",
+  "chapter": "m-r2-bic",
+  "syntax": "R² = 1 − SSres/SStot · BIC = n ln(MSE) + K ln(n)",
+  "desc": {
+   "fr": "R² et BIC",
+   "dar": "R², BIC",
+   "en": "R² and BIC"
+  }
+ },
+ {
+  "id": "r-mq-3",
+  "chapter": "m-tp-regression",
+  "syntax": "train_test_split(X, y, test_size=0.2, random_state=42) · LinearRegression().fit(X_train, y_train)",
+  "desc": {
+   "fr": "scikit-learn",
+   "dar": "sklearn",
+   "en": "scikit-learn"
+  }
+ }
+]

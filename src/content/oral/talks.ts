@@ -1,6 +1,7 @@
 /** Talks available in the oral coach (profile → Présentation orale, only for accounts with the `oral` feature). */
 import * as rmrf from './rmrf';
 import * as entretien from './entretien';
+import * as simulation from './simulation';
 import type { Slide } from './rmrf';
 
 type T3 = [string, string, string];
@@ -78,5 +79,27 @@ export const TALKS: Talk[] = [
     image: (n) => `/oral/entretien/slide${n}.png`,
     hasPrudent: false,
     voiceTest: 'La communication est la clé d’un entretien réussi.'
+  },
+  {
+    id: 'simulation',
+    label: 'Simulation (recruteur)',
+    title: 'Coach oral · Simulation d’entretien',
+    sub: ['Jeu de rôle · tu es le recruteur : seulement tes questions, les 2 candidats répondent · ≈ 2 minutes · en français', 'Jeu de rôle · nta recruteur : ghir les questions dyalek, 2 candidats kayjawbo · ≈ 2 d9aye9', 'Role-play · you are the recruiter: only your questions, 2 candidates answer · ≈ 2 min · in French'],
+    voices: [['fr-FR', 'Français (France)'], ['fr-CA', 'Français (Canada)']],
+    glossLabel: 'EN',
+    slides: simulation.SLIDES,
+    total: 3,
+    targetMs: 120000,
+    perSlide: [15, 60],
+    transitions: simulation.TRANSITIONS,
+    tech: [],
+    facts: [],
+    lexicon: [],
+    qa: [],
+    quiz: [],
+    checklist: simulation.CHECKLIST,
+    warmup: simulation.WARMUP,
+    hasPrudent: false,
+    voiceTest: 'Bonjour, installez-vous. Pouvez-vous vous présenter ?'
   }
 ];

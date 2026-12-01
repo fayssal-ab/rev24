@@ -1,0 +1,237 @@
+{
+ "id": "n-mongodb",
+ "module": "nosql",
+ "order": 2,
+ "title": {
+  "fr": "Base documentaire : MongoDB",
+  "dar": "Base documentaire : MongoDB",
+  "en": "Document store: MongoDB"
+ },
+ "summary": {
+  "fr": "Documents JSON/BSON, collections, cas d'usage, modélisation (embedding vs referencing), opérations CRUD (insert, find, update, delete), projections, tri, opérateurs et agrégation — TP1.",
+  "dar": "Documents, embedding/referencing, CRUD, agrégation.",
+  "en": "Documents, embedding/referencing, CRUD, aggregation."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "MongoDB : **base → collections → documents BSON**. Schéma flexible : deux documents d'une même collection peuvent avoir des champs différents.\nModéliser selon les **accès** : **embedding** (petit N, lu ensemble) ou **referencing** (N→N, gros volumes).",
+    "dar": "Base → collection → document.",
+    "en": "DB → collection → document."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "use etudiant                         // crée/choisit la base\ndb.test.insertOne({ nom: \"Anas\", filiere: \"Informatique\", age: 23, note: 17.5 })\ndb.test.insertMany([ {...}, {...} ])\ndb.test.find()                       // tout\ndb.test.find({ filiere: \"Informatique\" })\ndb.test.find().sort({ note: -1 })    // décroissant\ndb.test.find({}, { nom: 1, note: 1, _id: 0 })\ndb.test.countDocuments()",
+   "caption": {
+    "fr": "Create / Read (TP1, ex. 4 et 6)",
+    "dar": "Create / Read",
+    "en": "Create / Read"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "db.test.updateOne({ nom: \"Etudiant 1\" }, { $set: { note: 15.0 } })\ndb.test.updateMany({ filiere: \"Informatique\" }, { $inc: { note: 0.5 } })\ndb.test.replaceOne({ nom: \"X\" }, { nom: \"X\", note: 12 })\ndb.test.deleteOne({ nom: \"Etudiant 2\" })\ndb.test.deleteMany({ note: { $lt: 10 } })\ndb.test.drop()",
+   "caption": {
+    "fr": "Update / Delete",
+    "dar": "Update / Delete",
+    "en": "Update / Delete"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Opérateur",
+     "dar": "Opérateur",
+     "en": "Operator"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     "$gt / $gte",
+     "> / ≥"
+    ],
+    [
+     "$lt / $lte",
+     "< / ≤"
+    ],
+    [
+     "$ne / $in",
+     {
+      "fr": "≠ / dans une liste",
+      "dar": "≠ / f liste",
+      "en": "≠ / in list"
+     }
+    ],
+    [
+     "$set",
+     {
+      "fr": "donner une valeur",
+      "dar": "3ti valeur",
+      "en": "set a value"
+     }
+    ],
+    [
+     "$inc",
+     {
+      "fr": "ajouter à un nombre",
+      "dar": "zid",
+      "en": "increment"
+     }
+    ],
+    [
+     "$push / $pull",
+     {
+      "fr": "ajouter / retirer d'un tableau",
+      "dar": "zid / 7ayed f tableau",
+      "en": "add / remove in array"
+     }
+    ],
+    [
+     "$unset",
+     {
+      "fr": "supprimer un champ",
+      "dar": "7ayed champ",
+      "en": "remove a field"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Embedding vs referencing (TP1, ex. 8 : réseau social)",
+    "dar": "Embedding vs referencing",
+    "en": "Embedding vs referencing"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Embedding",
+     "dar": "Embedding",
+     "en": "Embedding"
+    },
+    {
+     "fr": "Referencing",
+     "dar": "Referencing",
+     "en": "Referencing"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Stockage",
+      "dar": "Stockage",
+      "en": "Storage"
+     },
+     {
+      "fr": "likes/commentaires dans la publication",
+      "dar": "f publication",
+      "en": "inside the post"
+     },
+     {
+      "fr": "collection `interactions` avec `post_id`",
+      "dar": "collection séparée",
+      "en": "separate collection"
+     }
+    ],
+    [
+     {
+      "fr": "Lecture",
+      "dar": "Lecture",
+      "en": "Read"
+     },
+     {
+      "fr": "un seul document",
+      "dar": "document wa7ed",
+      "en": "one document"
+     },
+     {
+      "fr": "plusieurs requêtes ou `$lookup`",
+      "dar": "$lookup",
+      "en": "$lookup"
+     }
+    ],
+    [
+     {
+      "fr": "Fort trafic",
+      "dar": "Trafic kbir",
+      "en": "Heavy traffic"
+     },
+     {
+      "fr": "document qui grossit sans fin (limite 16 Mo), conflits",
+      "dar": "kaykber bzaf",
+      "en": "unbounded growth"
+     },
+     {
+      "fr": "**adapté** : écritures indépendantes, millions d'événements",
+      "dar": "a7san",
+      "en": "better fit"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Pour une appli très fréquentée : **referencing** pour les interactions (+ compteurs dénormalisés `likes` dans la publication avec `$inc`).",
+    "dar": "Referencing + compteur.",
+    "en": "Referencing + counter."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "nq-10",
+    "nq-11",
+    "nq-12",
+    "nq-13",
+    "nq-14",
+    "nq-15",
+    "nq-16",
+    "nq-17"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Base → collection → document (BSON) → champ.",
+   "dar": "Hiérarchie.",
+   "en": "Hierarchy."
+  },
+  {
+   "fr": "CRUD : insertOne/Many, find, updateOne/Many, deleteOne/Many, drop.",
+   "dar": "CRUD.",
+   "en": "CRUD."
+  },
+  {
+   "fr": "Projection : 1 afficher, 0 masquer ; sort 1 / -1.",
+   "dar": "Projection.",
+   "en": "Projection."
+  },
+  {
+   "fr": "Embedding (petit N) vs referencing (gros volumes, N→N).",
+   "dar": "Embedding / referencing.",
+   "en": "Embedding / referencing."
+  }
+ ]
+}

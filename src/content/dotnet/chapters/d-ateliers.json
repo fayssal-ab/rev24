@@ -1,0 +1,186 @@
+{
+ "id": "d-ateliers",
+ "module": "dotnet",
+ "order": 3,
+ "title": {
+  "fr": "Ateliers ASP.NET MVC : contrôleurs, vues et CRUD",
+  "dar": "Ateliers : contrôleurs, vues, CRUD",
+  "en": "Workshops: controllers, views, CRUD"
+ },
+ "summary": {
+  "fr": "Atelier 1 : installation (charges de travail), projet .NET Framework 4.8, TestController, paramètres d'URL et tableau de routage. Atelier 2 : modèle Student, StudentController, vues Razor (List, Edit), Edit GET/POST et CRUD complet.",
+  "dar": "Atelier 1 w 2.",
+  "en": "Workshops 1 and 2."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Projet « Application Web ASP.NET (.NET Framework) » → MVC. Contrôleur : clic droit **Controllers → Ajouter → Contrôleur MVC 5 – Vide**. Vue : clic droit sur l'action → **Ajouter une vue** (template + classe de modèle). Edit = **GET** (formulaire) + **[HttpPost]** (enregistrer).",
+    "dar": "Contrôleur, vue, GET/POST.",
+    "en": "Controller, view, GET/POST."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Atelier 1",
+    "dar": "Atelier 1",
+    "en": "Workshop 1"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Installation",
+      "dar": "Installation",
+      "en": "Setup"
+     },
+     "body": {
+      "fr": "Visual Studio Installer : « Développement web et ASP.NET » + « Développement .NET Desktop » ; composants : ASP.NET MVC 4, fonctionnalités ASP.NET avancées, modèles .NET Framework, outils .NET Framework 3.5.",
+      "dar": "Charges de travail.",
+      "en": "Workloads."
+     }
+    },
+    {
+     "title": {
+      "fr": "Projet",
+      "dar": "Projet",
+      "en": "Project"
+     },
+     "body": {
+      "fr": "Fichier → Nouveau → Projet → « ASP.NET Web Application (.NET Framework) », nom TP1_Groupe, .NET Framework 4.8, modèle MVC.",
+      "dar": "Projet MVC 4.8.",
+      "en": "MVC 4.8 project."
+     }
+    },
+    {
+     "title": {
+      "fr": "TestController",
+      "dar": "TestController",
+      "en": "TestController"
+     },
+     "body": {
+      "fr": "Actions qui renvoient une `string` ; F5 lance le navigateur sur `https://localhost:port/`.",
+      "dar": "string + F5.",
+      "en": "string + F5."
+     },
+     "code": "public class TestController : Controller\n{\n    public string Index() => \"Hello World !\";\n    public string Bonjour(string nom, string prenom, int n = 1)\n    {\n        if (n <= 0) n = 1;\n        return string.Concat(Enumerable.Repeat($\"Hello {nom} {prenom}<br>\", n));\n    }\n}"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "URL",
+     "dar": "URL",
+     "en": "URL"
+    },
+    {
+     "fr": "Contrôleur",
+     "dar": "Contrôleur",
+     "en": "Controller"
+    },
+    {
+     "fr": "Action",
+     "dar": "Action",
+     "en": "Action"
+    },
+    {
+     "fr": "id",
+     "dar": "id",
+     "en": "id"
+    }
+   ],
+   "rows": [
+    [
+     "/home",
+     "Home",
+     "Index",
+     "—"
+    ],
+    [
+     "/HOME",
+     {
+      "fr": "Home (casse ignorée)",
+      "dar": "Home",
+      "en": "Home (case-insensitive)"
+     },
+     "Index",
+     "—"
+    ],
+    [
+     "/home/index",
+     "Home",
+     "Index",
+     "—"
+    ],
+    [
+     "/home/bonjour?nom=Sara",
+     "Home",
+     "Bonjour",
+     {
+      "fr": "— (nom passé en query string)",
+      "dar": "— (nom f query)",
+      "en": "— (nom in query)"
+     }
+    ],
+    [
+     "/Student/Edit/5",
+     "Student",
+     "Edit",
+     "5"
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "xml",
+   "code": "@model List<Atelier2.Models.Student>\n<h2>Liste des étudiants</h2>\n<table>\n  <tr><th>Nom</th><th>Age</th><th></th></tr>\n  @foreach (var e in Model)\n  {\n    <tr>\n      <td>@e.StudentName</td>\n      <td>@e.Age</td>\n      <td>@Html.ActionLink(\"Modifier\", \"Edit\", new { id = e.StudentId })</td>\n    </tr>\n  }\n</table>",
+   "caption": {
+    "fr": "Vue Razor Index.cshtml",
+    "dar": "Vue Razor",
+    "en": "Razor view"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Une action qui renvoie `string` affiche du texte brut ; une action qui renvoie `ActionResult` avec `View(...)` passe par une vue Razor.",
+    "dar": "string vs View().",
+    "en": "string vs View()."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dq-20",
+    "dq-21",
+    "dq-22",
+    "dq-23",
+    "dq-24",
+    "dq-25"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Contrôleur nommé …Controller, hérite de Controller.",
+   "dar": "…Controller.",
+   "en": "…Controller."
+  },
+  {
+   "fr": "@model = type, @Model = données ; templates List/Create/Edit/Details/Delete.",
+   "dar": "Razor.",
+   "en": "Razor."
+  },
+  {
+   "fr": "Edit GET + [HttpPost] puis RedirectToAction(\"Index\").",
+   "dar": "GET/POST.",
+   "en": "GET/POST."
+  }
+ ]
+}

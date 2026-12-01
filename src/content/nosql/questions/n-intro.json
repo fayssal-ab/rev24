@@ -1,0 +1,507 @@
+[
+ {
+  "id": "nq-01",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que signifie **NoSQL** ?",
+   "dar": "Chno ma3na **NoSQL** ?",
+   "en": "What does **NoSQL** stand for?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Not Only SQL",
+     "dar": "Not Only SQL",
+     "en": "Not Only SQL"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "No SQL at all",
+     "dar": "Bla SQL nihā2iyan",
+     "en": "No SQL at all"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "New Object SQL",
+     "dar": "New Object SQL",
+     "en": "New Object SQL"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Not Only SQL** : des SGBD qui ne reposent pas sur le modèle relationnel, avec un schéma flexible et une scalabilité horizontale.",
+   "dar": "Not Only SQL.",
+   "en": "Not Only SQL."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "NoSQL ne rejette pas SQL : on combine souvent les deux (polyglot persistence).",
+    "dar": "Kanjem3o binathom.",
+    "en": "They are often combined."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "definition"
+  ]
+ },
+ {
+  "id": "nq-02",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "La **scalabilité horizontale** consiste à…",
+   "dar": "**Scalabilité horizontale** hiya…",
+   "en": "**Horizontal scaling** means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ajouter des serveurs (nœuds) et répartir la charge",
+     "dar": "tzid serveurs w tferre9 charge",
+     "en": "adding nodes and spreading the load"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "renforcer une seule machine (CPU, RAM)",
+     "dar": "tkebbar machine wa7da",
+     "en": "upgrading one machine"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "passer à un schéma fixe",
+     "dar": "schéma fixe",
+     "en": "moving to a fixed schema"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Horizontale = **plus de machines** (modèle NoSQL). Verticale = **une machine plus grosse** (limitée et chère).",
+   "dar": "Horizontale = machines kter ; verticale = machine kbira.",
+   "en": "Horizontal = more machines; vertical = bigger machine."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est la scalabilité **verticale**.",
+    "dar": "Hadi verticale.",
+    "en": "That is **vertical** scaling."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "scalabilite"
+  ]
+ },
+ {
+  "id": "nq-03",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Les **4 familles** NoSQL :",
+   "dar": "**4 familles** dyal NoSQL :",
+   "en": "The **4 NoSQL families**:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Clé-valeur",
+     "dar": "Clé-valeur",
+     "en": "Key-value"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Documentaire",
+     "dar": "Documentaire",
+     "en": "Document"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Orientée colonnes",
+     "dar": "Colonnes",
+     "en": "Column-family"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Orientée graphes",
+     "dar": "Graphes",
+     "en": "Graph"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Relationnelle",
+     "dar": "Relationnelle",
+     "en": "Relational"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Clé-valeur (Redis), documentaire (MongoDB), colonnes (Cassandra, HBase), graphes (Neo4j).",
+   "dar": "Redis, MongoDB, Cassandra/HBase, Neo4j.",
+   "en": "Redis, MongoDB, Cassandra/HBase, Neo4j."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Le relationnel, c'est justement SQL.",
+    "dar": "Relationnel = SQL.",
+    "en": "Relational is SQL."
+   }
+  },
+  "tags": [
+   "familles"
+  ]
+ },
+ {
+  "id": "nq-04",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Théorème **CAP** : en cas de partition réseau, un système distribué doit choisir entre…",
+   "dar": "**CAP** : f partition, khass tkhtar bin…",
+   "en": "**CAP**: during a partition you must choose between…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Cohérence (C) et Disponibilité (A)",
+     "dar": "C w A",
+     "en": "Consistency and Availability"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Cohérence et Partition",
+     "dar": "C w P",
+     "en": "C and P"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Disponibilité et Performance",
+     "dar": "A w performance",
+     "en": "A and performance"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Les partitions arrivent dans le monde réel : tout système sérieux accepte **P**. Pendant une partition on choisit **C** (CP : HBase, ZooKeeper) ou **A** (AP : Cassandra, Dynamo, Riak). Formulé par **Eric Brewer**.",
+   "dar": "P daroori, donc C wla A.",
+   "en": "P is unavoidable, so C or A."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "P n'est pas un choix : on le subit.",
+    "dar": "P ma katkhtarouch.",
+    "en": "P is not optional."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "cap"
+  ]
+ },
+ {
+  "id": "nq-05",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Cassandra est classée…",
+   "dar": "Cassandra hiya…",
+   "en": "Cassandra is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "AP (cohérence ajustable par quorums)",
+     "dar": "AP (cohérence réglable)",
+     "en": "AP (tunable consistency)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "CP",
+     "dar": "CP",
+     "en": "CP"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "CA",
+     "dar": "CA",
+     "en": "CA"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Cassandra = AP**, mais « tunable » : on peut augmenter la cohérence avec des quorums, au prix de la latence. **HBase = CP**. MongoDB dépend de la configuration (write/read concern).",
+   "dar": "Cassandra AP, HBase CP.",
+   "en": "Cassandra AP, HBase CP."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "HBase est CP.",
+    "dar": "HBase CP.",
+    "en": "HBase is CP."
+   },
+   "c": {
+    "fr": "CA n'existe pas dès qu'on est distribué.",
+    "dar": "CA ma kaynach f distribué.",
+    "en": "No CA when distributed."
+   }
+  },
+  "tags": [
+   "cap"
+  ]
+ },
+ {
+  "id": "nq-06",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Après une écriture sur le nœud A, un client lit l'**ancienne** valeur sur la réplique B. C'est…",
+   "dar": "Ktbna f A, w client 9ra l9dima f B. Hadi…",
+   "en": "After writing on A, a client reads the **old** value on B. This is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la cohérence éventuelle",
+     "dar": "cohérence éventuelle",
+     "en": "eventual consistency"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une transaction ACID",
+     "dar": "ACID",
+     "en": "an ACID transaction"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une jointure",
+     "dar": "jointure",
+     "en": "a join"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Cohérence éventuelle** : les répliques convergent avec le temps. Avantage : disponibilité, faible latence. Inconvénient : lectures obsolètes, conflits. Exemple hors BD : la propagation **DNS** (TTL).",
+   "dar": "Répliques kayt3adlo m3a l wa9t.",
+   "en": "Replicas converge over time."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "coherence"
+  ]
+ },
+ {
+  "id": "nq-07",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Mécanismes de la scalabilité NoSQL :",
+   "dar": "Mécanismes dyal scalabilité :",
+   "en": "NoSQL scaling mechanisms:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Réplication (copies sur plusieurs nœuds)",
+     "dar": "Réplication",
+     "en": "Replication"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Sharding (partition par clé)",
+     "dar": "Sharding",
+     "en": "Sharding"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Rebalancing quand on ajoute/retire des nœuds",
+     "dar": "Rebalancing",
+     "en": "Rebalancing"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Normalisation en 3FN",
+     "dar": "3FN",
+     "en": "3NF normalisation"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Réplication (HA), **sharding** par clé (ex. user_id, souvent hachage cohérent), **rebalancing**, et éviter les **hotspots** (bien choisir la clé).",
+   "dar": "Réplication, sharding, rebalancing.",
+   "en": "Replication, sharding, rebalancing."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "La normalisation est un concept relationnel.",
+    "dar": "Normalisation = SQL.",
+    "en": "Normalisation is relational."
+   }
+  },
+  "tags": [
+   "scalabilite"
+  ]
+ },
+ {
+  "id": "nq-08",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Historique du NoSQL :",
+   "dar": "Tarikh NoSQL :",
+   "en": "NoSQL history:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "1998 : Carlo Strozzi utilise le terme « NoSQL »",
+     "dar": "1998 : Strozzi",
+     "en": "1998: Strozzi"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "2004 : Google Bigtable",
+     "dar": "2004 : Bigtable",
+     "en": "2004: Bigtable"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "2008 : CouchDB et Cassandra (Facebook) en open source",
+     "dar": "2008 : CouchDB, Cassandra",
+     "en": "2008: CouchDB, Cassandra"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "2009 : meetup « NoSQL » (Johan Oskarsson), MongoDB et Redis",
+     "dar": "2009 : MongoDB, Redis",
+     "en": "2009: MongoDB, Redis"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "2015+ : maturité et polyglot persistence",
+     "dar": "2015+ : polyglot",
+     "en": "2015+: polyglot persistence"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Strozzi → Bigtable → CouchDB/Cassandra → MongoDB/Redis → polyglot persistence (SQL + NoSQL selon le besoin).",
+   "dar": "Dates clés.",
+   "en": "Key dates."
+  },
+  "tags": [
+   "historique"
+  ]
+ }
+]

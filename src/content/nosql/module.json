@@ -1,0 +1,32 @@
+{
+ "id": "nosql",
+ "title": {
+  "fr": "NoSQL",
+  "dar": "NoSQL",
+  "en": "NoSQL"
+ },
+ "subtitle": {
+  "fr": "SQL vs NoSQL, CAP · MongoDB, Neo4j, Cassandra et HBase, Redis (TP1 → TP4)",
+  "dar": "SQL vs NoSQL, CAP · MongoDB, Neo4j, Cassandra/HBase, Redis",
+  "en": "SQL vs NoSQL, CAP · MongoDB, Neo4j, Cassandra/HBase, Redis"
+ },
+ "color": "#2f7d4f",
+ "icon": "database",
+ "theme": "terminal",
+ "chapters": [
+  "n-intro",
+  "n-mongodb",
+  "n-neo4j",
+  "n-colonnes",
+  "n-redis"
+ ],
+ "upcoming": [],
+ "annales": [],
+ "weights": {
+  "n-intro": 5,
+  "n-mongodb": 5,
+  "n-neo4j": 4,
+  "n-colonnes": 4,
+  "n-redis": 4
+ }
+}

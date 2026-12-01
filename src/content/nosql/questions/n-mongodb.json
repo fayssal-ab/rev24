@@ -1,0 +1,457 @@
+[
+ {
+  "id": "nq-10",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Hiérarchie MongoDB, du plus grand au plus petit :",
+   "dar": "Tartib MongoDB :",
+   "en": "MongoDB hierarchy:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Base de données",
+     "dar": "Base",
+     "en": "Database"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Collection",
+     "dar": "Collection",
+     "en": "Collection"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Document",
+     "dar": "Document",
+     "en": "Document"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Paire clé-valeur (champ)",
+     "dar": "Champ",
+     "en": "Field"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Base → collections → documents (format **BSON**) → champs clé-valeur. Le **document** est l'équivalent d'une ligne SQL.",
+   "dar": "Base → collection → document → champ.",
+   "en": "DB → collection → document → field."
+  },
+  "tags": [
+   "modele"
+  ]
+ },
+ {
+  "id": "nq-11",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Format de stockage interne de MongoDB :",
+   "dar": "Format dyal stockage f MongoDB :",
+   "en": "MongoDB internal format:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "BSON (Binary JSON)",
+     "dar": "BSON",
+     "en": "BSON"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "XML",
+     "dar": "XML",
+     "en": "XML"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "CSV",
+     "dar": "CSV",
+     "en": "CSV"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "MongoDB stocke en **BSON**, une version binaire de JSON.",
+   "dar": "BSON.",
+   "en": "BSON."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "modele"
+  ]
+ },
+ {
+  "id": "nq-12",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "On préfère **l'imbrication (embedding)** quand…",
+   "dar": "**Embedding** mli…",
+   "en": "Prefer **embedding** when…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la relation est 1→N avec un petit N, lue très souvent ensemble",
+     "dar": "1→N sghir, kayt9ra m3a ba3d",
+     "en": "1→few, read together"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "les données sont partagées N→N en très grand volume",
+     "dar": "N→N kbir",
+     "en": "large shared N→N"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "on veut des jointures SQL",
+     "dar": "jointures",
+     "en": "SQL joins"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Embedding** : une lecture = un document (profil + adresses, commande + lignes). **Referencing** : collections séparées reliées par identifiants, `$lookup` (N→N, gros volumes, likes massifs).",
+   "dar": "Embedding petit N ; referencing gros volumes.",
+   "en": "Embed small N; reference large volumes."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est le cas du **referencing**.",
+    "dar": "Hadak referencing.",
+    "en": "That is referencing."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "modelisation"
+  ]
+ },
+ {
+  "id": "nq-13",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Afficher les étudiants de la collection `test` dont la `filiere` vaut `\"Informatique\"` :",
+   "dar": "Affichi étudiants dyal Informatique f `test` :",
+   "en": "Find students of `test` whose filiere is \"Informatique\":"
+  },
+  "answer": [
+   "db.test.find({ filiere: \"Informatique\" })",
+   "db.test.find({filiere: \"Informatique\"})",
+   "db.test.find({ \"filiere\": \"Informatique\" })",
+   "db.test.find({\"filiere\": \"Informatique\"})",
+   "db.test.find({ filiere: 'Informatique' })"
+  ],
+  "explanation": {
+   "fr": "`find(filtre, projection)` : le filtre est un document JSON.",
+   "dar": "find(filtre).",
+   "en": "`find(filter)`."
+  },
+  "wrongExplanations": {
+   "db.test.find()": {
+    "fr": "Sans filtre, tu affiches tout.",
+    "dar": "Bla filtre = kolchi.",
+    "en": "No filter = everything."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ },
+ {
+  "id": "nq-14",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que fait `db.etudiants.find({ note: { $gte: 15 } }).sort({ note: -1 })` ?",
+   "dar": "Chno katdir had requête ?",
+   "en": "What does this query do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Étudiants avec note ≥ 15, triés par note décroissante",
+     "dar": "note ≥ 15, tri décroissant",
+     "en": "note ≥ 15, descending"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Note > 15, tri croissant",
+     "dar": "> 15, croissant",
+     "en": "> 15, ascending"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Supprime les notes < 15",
+     "dar": "Kayms7",
+     "en": "Deletes"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`$gte` = **≥** ; `sort({note: -1})` = **décroissant** (1 = croissant).",
+   "dar": "$gte = ≥ ; -1 = décroissant.",
+   "en": "$gte = ≥; -1 = desc."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "$gt serait strict ; -1 est décroissant.",
+    "dar": "$gt strict.",
+    "en": "$gt is strict."
+   },
+   "c": {
+    "fr": "find ne supprime rien.",
+    "dar": "find ma kayms7ch.",
+    "en": "find deletes nothing."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ },
+ {
+  "id": "nq-15",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Incrémenter de 0,5 la note de **tous** les étudiants en Informatique :",
+   "dar": "Zid 0.5 l ga3 Informatique :",
+   "en": "Add 0.5 to **all** Informatique students:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "db.test.updateMany({ filiere: \"Informatique\" }, { $inc: { note: 0.5 } })",
+     "dar": "updateMany + $inc",
+     "en": "updateMany + $inc"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "db.test.updateOne({ filiere: \"Informatique\" }, { $set: { note: 0.5 } })",
+     "dar": "updateOne + $set",
+     "en": "updateOne + $set"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "db.test.replaceOne({ filiere: \"Informatique\" }, { note: 0.5 })",
+     "dar": "replaceOne",
+     "en": "replaceOne"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`updateMany` (tous) + `$inc` (ajoute). `$set` remplace la valeur ; `replaceOne` remplace **tout le document**.",
+   "dar": "updateMany + $inc.",
+   "en": "updateMany + $inc."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "updateOne ne touche que le premier, et $set écrase la note.",
+    "dar": "updateOne = wa7ed.",
+    "en": "updateOne = first only."
+   },
+   "c": {
+    "fr": "replaceOne efface les autres champs.",
+    "dar": "replaceOne kayms7 champs.",
+    "en": "replaceOne drops fields."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ },
+ {
+  "id": "nq-16",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Commandes de **suppression** MongoDB :",
+   "dar": "Commandes dyal **suppression** :",
+   "en": "MongoDB **delete** commands:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "deleteOne(filtre)",
+     "dar": "deleteOne",
+     "en": "deleteOne"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "deleteMany(filtre)",
+     "dar": "deleteMany",
+     "en": "deleteMany"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "drop() (collection entière)",
+     "dar": "drop()",
+     "en": "drop()"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "removeAll()",
+     "dar": "removeAll",
+     "en": "removeAll"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "`deleteOne`, `deleteMany`, et `drop()` pour supprimer toute la collection.",
+   "dar": "deleteOne, deleteMany, drop.",
+   "en": "deleteOne, deleteMany, drop."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "N'existe pas.",
+    "dar": "Ma kaynach.",
+    "en": "Does not exist."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ },
+ {
+  "id": "nq-17",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Afficher seulement `nom` et `note`, **sans** `_id` :",
+   "dar": "Ghir nom w note bla _id :",
+   "en": "Only nom and note, **without** _id:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "db.test.find({}, { nom: 1, note: 1, _id: 0 })",
+     "dar": "projection _id: 0",
+     "en": "projection _id: 0"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "db.test.find({ nom: 1, note: 1 })",
+     "dar": "filtre",
+     "en": "as filter"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "db.test.select(nom, note)",
+     "dar": "select",
+     "en": "select"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le 2ᵉ argument de `find` est la **projection** : 1 = afficher, 0 = masquer ; `_id` est affiché par défaut.",
+   "dar": "Projection.",
+   "en": "Projection."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Là, c'est un filtre (nom = 1 ?).",
+    "dar": "Hada filtre.",
+    "en": "That is a filter."
+   },
+   "c": {
+    "fr": "`select` n'existe pas en MongoDB.",
+    "dar": "Ma kaynach.",
+    "en": "No select."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ }
+]

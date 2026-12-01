@@ -1,0 +1,42 @@
+[
+ {
+  "id": "r-dq-1",
+  "chapter": "d-poo",
+  "syntax": "class Fille : Mere { public override string ToString() => base.ToString() + …; }",
+  "desc": {
+   "fr": "Héritage et redéfinition",
+   "dar": "Héritage",
+   "en": "Inheritance"
+  }
+ },
+ {
+  "id": "r-dq-2",
+  "chapter": "d-poo",
+  "syntax": "public int Age { get; set; }",
+  "desc": {
+   "fr": "Propriété auto-implémentée",
+   "dar": "Propriété",
+   "en": "Auto-property"
+  }
+ },
+ {
+  "id": "r-dq-3",
+  "chapter": "d-mvc",
+  "syntax": "{controller=Home}/{action=Index}/{id?}",
+  "desc": {
+   "fr": "Route par défaut",
+   "dar": "Route",
+   "en": "Default route"
+  }
+ },
+ {
+  "id": "r-dq-4",
+  "chapter": "d-ateliers",
+  "syntax": "[HttpPost] public ActionResult Edit(Student s) { …; return RedirectToAction(\"Index\"); }",
+  "desc": {
+   "fr": "Action POST",
+   "dar": "POST",
+   "en": "POST action"
+  }
+ }
+]

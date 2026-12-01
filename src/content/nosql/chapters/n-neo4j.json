@@ -1,0 +1,143 @@
+{
+ "id": "n-neo4j",
+ "module": "nosql",
+ "order": 3,
+ "title": {
+  "fr": "Base orientée graphe : Neo4j et Cypher",
+  "dar": "Graphe : Neo4j w Cypher",
+  "en": "Graph database: Neo4j and Cypher"
+ },
+ "summary": {
+  "fr": "Nœuds, relations, propriétés, intérêt (réseaux sociaux, recommandation, fraude), Neo4j et Cypher : CREATE, MATCH, WHERE, SET, DELETE, parcours à profondeur variable, shortestPath, modélisation — TP2.",
+  "dar": "Nœuds, relations, Cypher, parcours, shortestPath.",
+  "en": "Nodes, edges, Cypher, traversals, shortestPath."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Graphe = **nœuds** (labels) + **relations** orientées typées + **propriétés**. Neo4j : natif, ACID, langage **Cypher** : `(nœud)-[:RELATION]->(nœud)`.",
+    "dar": "Nœuds + relations + propriétés ; Cypher.",
+    "en": "Nodes + edges + properties; Cypher."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "CREATE (a:Personne {nom: 'Youssef', age: 25})\nCREATE (f:Film {titre: 'Inception', annee: 2010})\nCREATE (a)-[:A_REGARDE {date: date('2025-10-29')}]->(f)\n\nMATCH (p:Personne {nom:'Youssef'})-[:A_REGARDE]->(f:Film) RETURN f.titre\nMATCH (f:Film) WHERE f.annee >= 2010 RETURN f.titre ORDER BY f.annee DESC\nMATCH (:Personne {nom:'Youssef'})-[:A_REGARDE]->(f) RETURN count(f) AS nb_films\n\nMATCH (p:Personne {nom:'Ghita'}) SET p.ville = 'Rabat'\nMATCH (a)-[r:EST_AMI_AVEC]->(b) WHERE a.nom='Youssef' AND b.nom='Ghita' DELETE r\nMATCH (n) DETACH DELETE n          // vider tout le graphe",
+   "caption": {
+    "fr": "Cypher : créer, lire, filtrer, modifier, supprimer",
+    "dar": "Cypher",
+    "en": "Cypher"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "// amis de mes amis\nMATCH (a:Personne {nom:'Youssef'})-[:EST_AMI_AVEC]->(:Personne)-[:EST_AMI_AVEC]->(autres)\nRETURN DISTINCT autres.nom\n// collaborateurs directs ET indirects\nMATCH (:Personne {nom:\"Youssef\"})-[:TRAVAILLE_AVEC*1..2]->(c) RETURN DISTINCT c.nom\n// plus court chemin\nMATCH p = shortestPath((a:Personne {nom:'Youssef'})-[:EST_AMI_AVEC*]-(b:Personne {nom:'Maryam'})) RETURN p",
+   "caption": {
+    "fr": "Parcours (TP2, ex. 4)",
+    "dar": "Parcours",
+    "en": "Traversals"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Modéliser un graphe",
+    "dar": "Modéliser",
+    "en": "Modelling"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "1",
+      "dar": "1",
+      "en": "1"
+     },
+     "body": {
+      "fr": "Entités principales → **nœuds**.",
+      "dar": "Entités → nœuds.",
+      "en": "Entities → nodes."
+     }
+    },
+    {
+     "title": {
+      "fr": "2",
+      "dar": "2",
+      "en": "2"
+     },
+     "body": {
+      "fr": "Liens logiques → **relations** (verbes en majuscules : A_JOUE_DANS).",
+      "dar": "Liens → relations.",
+      "en": "Links → relationships."
+     }
+    },
+    {
+     "title": {
+      "fr": "3",
+      "dar": "3",
+      "en": "3"
+     },
+     "body": {
+      "fr": "**Propriétés** pertinentes des nœuds et relations.",
+      "dar": "Propriétés.",
+      "en": "Properties."
+     }
+    },
+    {
+     "title": {
+      "fr": "4–5",
+      "dar": "4–5",
+      "en": "4–5"
+     },
+     "body": {
+      "fr": "Indexer les propriétés les plus utilisées ; **labels** pour distinguer les types.",
+      "dar": "Index, labels.",
+      "en": "Indexes, labels."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Neo4j stocke chaque relation **avec un sens**, mais on peut l'interroger sans sens avec `--` ; pour une relation réciproque, pas besoin de créer deux arêtes.",
+    "dar": "-- bla sens.",
+    "en": "Query with -- to ignore direction."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "nq-20",
+    "nq-21",
+    "nq-22",
+    "nq-23",
+    "nq-24",
+    "nq-25",
+    "nq-26"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Nœuds + relations orientées + propriétés.",
+   "dar": "Graphe.",
+   "en": "Graph."
+  },
+  {
+   "fr": "Cypher : CREATE, MATCH … RETURN, WHERE, SET, DELETE / DETACH DELETE.",
+   "dar": "Cypher.",
+   "en": "Cypher."
+  },
+  {
+   "fr": "*2 exact, *..2 jusqu'à 2 ; DISTINCT ; shortestPath.",
+   "dar": "Parcours.",
+   "en": "Traversals."
+  }
+ ]
+}

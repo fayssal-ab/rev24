@@ -1,0 +1,168 @@
+{
+ "id": "n-redis",
+ "module": "nosql",
+ "order": 5,
+ "title": {
+  "fr": "Base clé-valeur : Redis",
+  "dar": "Clé-valeur : Redis",
+  "en": "Key-value store: Redis"
+ },
+ "summary": {
+  "fr": "Principe clé → valeur (table de hachage), Redis en mémoire, persistance, structures (String, Hash, List, Set, Sorted Set), commandes fondamentales, sessions, compteurs, classements — TP4 et mini-projet.",
+  "dar": "Redis, structures, commandes, sessions, compteurs.",
+  "en": "Redis, structures, commands, sessions, counters."
+ },
+ "estimatedMinutes": 25,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Clé-valeur = le modèle **le plus simple** : clé unique → valeur, comme une **table de hachage** → accès très rapide. Redis : **en mémoire**, structures riches, cache, sessions, compteurs, pub/sub.",
+    "dar": "Clé → valeur ; Redis en mémoire.",
+    "en": "Key → value; Redis in memory."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Structure",
+     "dar": "Structure",
+     "en": "Structure"
+    },
+    {
+     "fr": "Commandes",
+     "dar": "Commandes",
+     "en": "Commands"
+    },
+    {
+     "fr": "Usage",
+     "dar": "Isti3mal",
+     "en": "Use"
+    }
+   ],
+   "rows": [
+    [
+     "String",
+     {
+      "fr": "`SET`, `GET`, `DEL`, `INCR`, `EXPIRE`",
+      "dar": "`SET`, `GET`, `DEL`, `INCR`, `EXPIRE`",
+      "en": "`SET`, `GET`, `DEL`, `INCR`, `EXPIRE`"
+     },
+     {
+      "fr": "valeur simple, compteur, cache",
+      "dar": "valeur, compteur",
+      "en": "value, counter"
+     }
+    ],
+    [
+     "Hash",
+     {
+      "fr": "`HSET`, `HGET`, `HGETALL`, `HDEL`",
+      "dar": "`HSET`, `HGET`, `HGETALL`, `HDEL`",
+      "en": "`HSET`, `HGET`, `HGETALL`, `HDEL`"
+     },
+     {
+      "fr": "objet à champs (session, profil)",
+      "dar": "session",
+      "en": "session, profile"
+     }
+    ],
+    [
+     "List",
+     {
+      "fr": "`LPUSH`, `RPUSH`, `LPOP`, `LRANGE`",
+      "dar": "`LPUSH`, `RPUSH`, `LPOP`, `LRANGE`",
+      "en": "`LPUSH`, `RPUSH`, `LPOP`, `LRANGE`"
+     },
+     {
+      "fr": "file d'attente, historique",
+      "dar": "queue",
+      "en": "queue, history"
+     }
+    ],
+    [
+     "Set",
+     {
+      "fr": "`SADD`, `SMEMBERS`, `SISMEMBER`",
+      "dar": "`SADD`, `SMEMBERS`, `SISMEMBER`",
+      "en": "`SADD`, `SMEMBERS`, `SISMEMBER`"
+     },
+     {
+      "fr": "ensemble sans doublon (tags)",
+      "dar": "tags",
+      "en": "unique tags"
+     }
+    ],
+    [
+     "Sorted Set",
+     {
+      "fr": "`ZADD`, `ZRANGE`, `ZREVRANGE`",
+      "dar": "`ZADD`, `ZRANGE`, `ZREVRANGE`",
+      "en": "`ZADD`, `ZRANGE`, `ZREVRANGE`"
+     },
+     {
+      "fr": "classement par score",
+      "dar": "classement",
+      "en": "leaderboard"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Redis vs cache classique (Memcached) : Redis offre des **structures**, la **persistance** et la réplication, pas seulement des chaînes en mémoire.",
+    "dar": "Redis > cache simple.",
+    "en": "Redis > plain cache."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Mini-projet (binôme, présentation et rapport en anglais)",
+    "dar": "Mini-projet",
+    "en": "Mini-project"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Mettre en place une base NoSQL pour un cas au choix (e-commerce, e-learning, gestion des utilisateurs…) : suivre la démarche des TP, **justifier NoSQL vs SQL**, **justifier la famille** choisie, faire une **démonstration** avec des cas de test précis. Évaluation : examen individuel (QCM + TP + résumé de séance) + mini-projet.",
+    "dar": "Justifier NoSQL w famille, démo.",
+    "en": "Justify NoSQL and family, demo."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "nq-40",
+    "nq-41",
+    "nq-42",
+    "nq-43",
+    "nq-44",
+    "nq-45",
+    "nq-46"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Clé unique → valeur ; Redis en mémoire, persistance RDB/AOF.",
+   "dar": "Redis.",
+   "en": "Redis."
+  },
+  {
+   "fr": "String, Hash, List, Set, Sorted Set.",
+   "dar": "Structures.",
+   "en": "Structures."
+  },
+  {
+   "fr": "Sessions en Hash, compteurs avec INCR, classements avec ZADD/ZREVRANGE.",
+   "dar": "Usages.",
+   "en": "Uses."
+  }
+ ]
+}

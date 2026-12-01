@@ -1,0 +1,96 @@
+[
+ {
+  "id": "nx-2",
+  "module": "nosql",
+  "chapter": "n-mongodb",
+  "difficulty": 2,
+  "title": {
+   "fr": "Modules et moyenne par filière",
+   "dar": "Modules w moyenne",
+   "en": "Modules and average"
+  },
+  "statement": {
+   "fr": "TP1, exercice 7 : a) ajouter à Youssef un tableau `modules` [{nom: \"Python\", note: 16}, {nom: \"IA\", note: 18}] ; b) afficher les étudiants ayant un module IA ; c) retirer le module Big Data d'Etudiant 10 ; d) moyenne des notes par filière.",
+   "dar": "Modules, IA, pull, moyenne.",
+   "en": "Modules, IA, pull, average."
+  },
+  "hints": [
+   {
+    "fr": "$push / $pull pour les tableaux ; $group pour l'agrégation.",
+    "dar": "$push, $pull, $group.",
+    "en": "$push, $pull, $group."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "a) Ajouter",
+     "dar": "a) Zid",
+     "en": "a) Add"
+    },
+    "body": {
+     "fr": "Un `$set` (ou `$push` avec `$each`) sur le document de Youssef.",
+     "dar": "$set modules.",
+     "en": "$set modules."
+    },
+    "code": "db.test.updateOne({ nom: \"Youssef\" },\n  { $set: { modules: [ { nom: \"Python\", note: 16 }, { nom: \"IA\", note: 18 } ] } })"
+   },
+   {
+    "title": {
+     "fr": "b) Filtrer",
+     "dar": "b) Filtrer",
+     "en": "b) Filter"
+    },
+    "body": {
+     "fr": "Notation pointée dans un tableau de sous-documents.",
+     "dar": "modules.nom.",
+     "en": "Dot notation."
+    },
+    "code": "db.test.find({ \"modules.nom\": \"IA\" })"
+   },
+   {
+    "title": {
+     "fr": "c) Retirer",
+     "dar": "c) 7ayed",
+     "en": "c) Remove"
+    },
+    "body": {
+     "fr": "`$pull` retire les éléments qui correspondent.",
+     "dar": "$pull.",
+     "en": "$pull."
+    },
+    "code": "db.test.updateOne({ nom: \"Etudiant 10\" }, { $pull: { modules: { nom: \"Big Data\" } } })"
+   },
+   {
+    "title": {
+     "fr": "d) Agrégation",
+     "dar": "d) Agrégation",
+     "en": "d) Aggregation"
+    },
+    "body": {
+     "fr": "Grouper par filière et calculer la moyenne.",
+     "dar": "$group + $avg.",
+     "en": "$group + $avg."
+    },
+    "code": "db.test.aggregate([ { $group: { _id: \"$filiere\", moyenne: { $avg: \"$note\" } } } ])"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "$set / \"modules.nom\" / $pull / $group + $avg.",
+   "dar": "$set, $pull, $avg.",
+   "en": "$set, $pull, $avg."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier les guillemets autour de \"modules.nom\".",
+    "dar": "Guillemets.",
+    "en": "Missing quotes."
+   },
+   {
+    "fr": "Écrire `$filiere` sans le `$` dans $group.",
+    "dar": "$ f $filiere.",
+    "en": "Missing $ in field path."
+   }
+  ]
+ }
+]

@@ -1,0 +1,75 @@
+[
+ {
+  "id": "nx-1",
+  "module": "nosql",
+  "chapter": "n-intro",
+  "difficulty": 2,
+  "title": {
+   "fr": "Banque et cohérence éventuelle",
+   "dar": "Banque w cohérence éventuelle",
+   "en": "Bank and eventual consistency"
+  },
+  "statement": {
+   "fr": "TP1, exercice 2 : nœud A (primaire) et B (réplique). Un client incrémente un solde sur A ; avant la fin de la réplication, un autre lit sur B. a) Qu'observe-t-on ? b) Nom du phénomène ? c) Une banque doit-elle l'accepter ?",
+   "dar": "A primaire, B réplique. Chno kaybane ? Smiyto ? Banque t9bel ?",
+   "en": "Primary A, replica B. What is observed? Name? Should a bank accept it?"
+  },
+  "hints": [
+   {
+    "fr": "Pense CAP : C ou A ?",
+    "dar": "C wla A ?",
+    "en": "C or A?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "a) Observation",
+     "dar": "a) Chno kaybane",
+     "en": "a) Observation"
+    },
+    "body": {
+     "fr": "Le second client lit l'**ancien solde** : les deux nœuds ne sont pas encore identiques.",
+     "dar": "Kay9ra solde l9dim.",
+     "en": "He reads the old balance."
+    }
+   },
+   {
+    "title": {
+     "fr": "b) Phénomène",
+     "dar": "b) Smiya",
+     "en": "b) Name"
+    },
+    "body": {
+     "fr": "**Cohérence éventuelle** : les répliques finiront par converger.",
+     "dar": "Cohérence éventuelle.",
+     "en": "Eventual consistency."
+    }
+   },
+   {
+    "title": {
+     "fr": "c) Banque ?",
+     "dar": "c) Banque ?",
+     "en": "c) Bank?"
+    },
+    "body": {
+     "fr": "Non pour les **soldes** : il faut une cohérence forte (CP, lecture sur le primaire, write concern « majority »). Acceptable pour des likes, vues, recommandations, sessions.",
+     "dar": "La l soldes ; ah l likes w vues.",
+     "en": "No for balances; fine for likes/views."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Lecture obsolète = cohérence éventuelle ; une banque veut C (CP) pour les soldes.",
+   "dar": "Banque = C.",
+   "en": "Bank = C."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Dire que la donnée est perdue : elle arrivera sur B.",
+    "dar": "Data ma da3tch.",
+    "en": "The data is not lost."
+   }
+  ]
+ }
+]

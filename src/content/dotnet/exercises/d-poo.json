@@ -1,0 +1,115 @@
+[
+ {
+  "id": "dx-1",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "title": {
+   "fr": "Personne avec âge contrôlé",
+   "dar": "Personne b âge contrôlé",
+   "en": "Person with a checked age"
+  },
+  "statement": {
+   "fr": "Cours, exercice 1 : classe `Personne` avec `Nom`, `Prenom`, `Age` ; l'âge doit être strictement entre 0 et 100.",
+   "dar": "Age bin 0 w 100.",
+   "en": "Age between 0 and 100."
+  },
+  "hints": [
+   {
+    "fr": "Une propriété avec un champ privé et un `set` qui vérifie `value`.",
+    "dar": "set kaychouf value.",
+    "en": "Validate in the setter."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Propriété avec contrôle",
+     "dar": "Contrôle",
+     "en": "Validation"
+    },
+    "body": {
+     "fr": "Champ privé + `set` qui refuse les valeurs hors bornes.",
+     "dar": "Champ privé + set.",
+     "en": "Private field + setter."
+    },
+    "code": "public class Personne\n{\n    public string Nom { get; set; }\n    public string Prenom { get; set; }\n    private int age;\n    public int Age\n    {\n        get => age;\n        set\n        {\n            if (value <= 0 || value >= 100)\n                throw new ArgumentOutOfRangeException(nameof(value), \"0 < Age < 100\");\n            age = value;\n        }\n    }\n    public override string ToString() => $\"{Prenom} {Nom}, {Age} ans\";\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Le setter vérifie `value` avant d'écrire dans le champ privé.",
+   "dar": "Setter kaychouf value.",
+   "en": "The setter validates value."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Mettre le contrôle dans Main au lieu de la classe.",
+    "dar": "Contrôle f Main.",
+    "en": "Checking in Main instead."
+   }
+  ]
+ },
+ {
+  "id": "dx-2",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "title": {
+   "fr": "Employé, temps plein et consultant",
+   "dar": "Employé w consultant",
+   "en": "Employee hierarchy"
+  },
+  "statement": {
+   "fr": "TP2, exercice 4 : `Employe` (Nom, Numero), `EmployeATempsPlein` (SalaireMensuel), `Consultant` (TauxHoraire, HeuresTravaillees) ; afficher les détails de chacun.",
+   "dar": "Héritage Employé.",
+   "en": "Employee inheritance."
+  },
+  "hints": [
+   {
+    "fr": "ToString virtuel dans la mère, override dans les filles.",
+    "dar": "override ToString.",
+    "en": "override ToString."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Classes",
+     "dar": "Classes",
+     "en": "Classes"
+    },
+    "body": {
+     "fr": "La mère porte le commun ; chaque fille ajoute ses propriétés et appelle `base(...)`.",
+     "dar": "Mère commun, fille zyada.",
+     "en": "Parent common, child extra."
+    },
+    "code": "class Employe\n{\n    public string Nom { get; set; }\n    public int Numero { get; set; }\n    public Employe(string nom, int numero) { Nom = nom; Numero = numero; }\n    public override string ToString() => $\"#{Numero} {Nom}\";\n}\nclass EmployeATempsPlein : Employe\n{\n    public double SalaireMensuel { get; set; }\n    public EmployeATempsPlein(string nom, int num, double salaire) : base(nom, num) { SalaireMensuel = salaire; }\n    public override string ToString() => base.ToString() + $\" — temps plein, {SalaireMensuel} DH/mois\";\n}\nclass Consultant : Employe\n{\n    public double TauxHoraire { get; set; }\n    public int HeuresTravaillees { get; set; }\n    public Consultant(string nom, int num, double taux, int heures) : base(nom, num) { TauxHoraire = taux; HeuresTravaillees = heures; }\n    public override string ToString() => base.ToString() + $\" — consultant, {TauxHoraire * HeuresTravaillees} DH\";\n}"
+   },
+   {
+    "title": {
+     "fr": "Test",
+     "dar": "Test",
+     "en": "Test"
+    },
+    "body": {
+     "fr": "Une liste de `Employe` contient les deux types (polymorphisme).",
+     "dar": "List<Employe>.",
+     "en": "List<Employe>."
+    },
+    "code": "var employes = new List<Employe> {\n    new EmployeATempsPlein(\"Sara\", 1, 12000),\n    new Consultant(\"Omar\", 2, 300, 40)\n};\nforeach (var e in employes) Console.WriteLine(e);"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Héritage avec `: base(...)` et `override ToString()` ; liste polymorphe.",
+   "dar": "base + override.",
+   "en": "base + override."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Recopier Nom et Numero dans chaque fille.",
+    "dar": "T3awd Nom f kol fille.",
+    "en": "Duplicating common fields."
+   }
+  ]
+ }
+]

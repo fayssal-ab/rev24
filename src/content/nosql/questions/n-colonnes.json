@@ -1,0 +1,370 @@
+[
+ {
+  "id": "nq-30",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans Cassandra, l'équivalent d'une **base de données** est…",
+   "dar": "F Cassandra, équivalent dyal **base** :",
+   "en": "In Cassandra a **database** is a…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un keyspace",
+     "dar": "keyspace",
+     "en": "keyspace"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une column family",
+     "dar": "column family",
+     "en": "column family"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une row key",
+     "dar": "row key",
+     "en": "row key"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Trois niveaux : **keyspace** (base) → **column family / table** → **row** identifiée par une clé.",
+   "dar": "Keyspace → table → row.",
+   "en": "Keyspace → table → row."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "modele"
+  ]
+ },
+ {
+  "id": "nq-31",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi une base orientée colonnes est-elle efficace pour l'analytique ?",
+   "dar": "3lach colonnes mzyana l analytique ?",
+   "en": "Why are column stores good for analytics?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "On lit seulement les colonnes utiles, stockées de façon contiguë et bien compressées",
+     "dar": "Kan9raw ghir colonnes li khassin",
+     "en": "Only the needed columns are read"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Parce qu'elles font des jointures rapides",
+     "dar": "Jointures",
+     "en": "Fast joins"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Parce qu'elles n'ont pas de clé",
+     "dar": "Bla clé",
+     "en": "No key"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Stockage **par colonne** : lecture ciblée, agrégations et compression. Les **jointures** sont déconseillées : on modélise par requête (dénormalisation).",
+   "dar": "Lecture ciblée ; bla jointures.",
+   "en": "Targeted reads; no joins."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Les jointures sont justement déconseillées.",
+    "dar": "Jointures la.",
+    "en": "Joins are discouraged."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "principe"
+  ]
+ },
+ {
+  "id": "nq-32",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Chemin d'une **écriture** dans Cassandra/HBase :",
+   "dar": "Triq dyal **écriture** :",
+   "en": "Write path:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Écriture en mémoire (MemTable)",
+     "dar": "MemTable",
+     "en": "MemTable"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Flush vers des fichiers immuables (SSTables)",
+     "dar": "SSTables",
+     "en": "SSTables"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Lecture : fusion MemTable + SSTables pour la vue la plus récente",
+     "dar": "Fusion",
+     "en": "Merge on read"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Écriture en **MemTable** puis **SSTables** immuables ; la lecture combine les deux.",
+   "dar": "MemTable → SSTables.",
+   "en": "MemTable → SSTables."
+  },
+  "tags": [
+   "principe"
+  ]
+ },
+ {
+  "id": "nq-33",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 3,
+  "kind": "command",
+  "prompt": {
+   "fr": "Créer le keyspace `smartcity` (SimpleStrategy, réplication 1) :",
+   "dar": "Créer keyspace smartcity :",
+   "en": "Create keyspace smartcity:"
+  },
+  "answer": [
+   "CREATE KEYSPACE smartcity WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};",
+   "CREATE KEYSPACE smartcity WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}",
+   "CREATE KEYSPACE smartcity WITH replication = {'class':'SimpleStrategy','replication_factor':1};",
+   "create keyspace smartcity with replication = {'class': 'SimpleStrategy', 'replication_factor': 1};"
+  ],
+  "explanation": {
+   "fr": "CQL ressemble à SQL mais le keyspace porte la **stratégie de réplication**.",
+   "dar": "Keyspace + réplication.",
+   "en": "Keyspace + replication."
+  },
+  "wrongExplanations": {
+   "CREATE DATABASE smartcity;": {
+    "fr": "Pas de DATABASE en CQL : KEYSPACE.",
+    "dar": "KEYSPACE machi DATABASE.",
+    "en": "Use KEYSPACE."
+   }
+  },
+  "tags": [
+   "cql"
+  ]
+ },
+ {
+  "id": "nq-34",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Table `capteurs` avec `PRIMARY KEY (id_capteur, date_mesure)` : `id_capteur` est…",
+   "dar": "`id_capteur` howa…",
+   "en": "`id_capteur` is the…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la clé de partition ; date_mesure est la clé de clustering (tri dans la partition)",
+     "dar": "partition ; date_mesure = clustering",
+     "en": "partition key; date_mesure = clustering"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une colonne ordinaire",
+     "dar": "colonne 3adiya",
+     "en": "a normal column"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'index secondaire",
+     "dar": "index",
+     "en": "a secondary index"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Clé **composite** : le 1ᵉʳ élément choisit le **nœud** (partition), les suivants **trient** les lignes. Requête efficace : `WHERE id_capteur = ...`. Filtrer sur une colonne hors clé est refusé (sauf `ALLOW FILTERING`).",
+   "dar": "Partition + clustering.",
+   "en": "Partition + clustering."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "cql"
+  ]
+ },
+ {
+  "id": "nq-35",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Modèle de données **HBase** :",
+   "dar": "Modèle **HBase** :",
+   "en": "**HBase** data model:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Row key (identifiant unique, partitionne les données)",
+     "dar": "Row key",
+     "en": "Row key"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Column family (déclarée à la création)",
+     "dar": "Column family",
+     "en": "Column family"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Qualifier (colonne dans une famille, ajoutée librement)",
+     "dar": "Qualifier",
+     "en": "Qualifier"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Timestamp (versions)",
+     "dar": "Timestamp",
+     "en": "Timestamp"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Clé étrangère",
+     "dar": "Clé étrangère",
+     "en": "Foreign key"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Row key, **familles** déclarées d'avance, **qualifiers** ajoutés sans changer le schéma, **timestamp** pour le multiversioning. HBase : écosystème **Hadoop**, souvent sur **HDFS**, modèle Bigtable, **CP**.",
+   "dar": "Row key, family, qualifier, timestamp.",
+   "en": "Row key, family, qualifier, timestamp."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Pas de clé étrangère en NoSQL colonnes.",
+    "dar": "Bla FK.",
+    "en": "No foreign keys."
+   }
+  },
+  "tags": [
+   "hbase"
+  ]
+ },
+ {
+  "id": "nq-36",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "HBase shell : créer la table `capteurs` avec les familles `info` et `mesures` :",
+   "dar": "Créer capteurs b info w mesures :",
+   "en": "Create capteurs with families info and mesures:"
+  },
+  "answer": [
+   "create 'capteurs', 'info', 'mesures'",
+   "create \"capteurs\", \"info\", \"mesures\"",
+   "create 'capteurs','info','mesures'"
+  ],
+  "explanation": {
+   "fr": "`create 'table', 'famille1', 'famille2'` ; puis `put 'capteurs', 'c1', 'mesures:temperature', '22'`.",
+   "dar": "create + familles.",
+   "en": "create + families."
+  },
+  "wrongExplanations": {
+   "create table capteurs": {
+    "fr": "Syntaxe HBase : noms entre quotes, séparés par des virgules.",
+    "dar": "Quotes w virgules.",
+    "en": "Quoted, comma-separated."
+   }
+  },
+  "tags": [
+   "hbase"
+  ]
+ }
+]

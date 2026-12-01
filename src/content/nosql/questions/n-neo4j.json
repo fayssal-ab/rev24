@@ -1,0 +1,367 @@
+[
+ {
+  "id": "nq-20",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Composants d'un graphe Neo4j (property graph) :",
+   "dar": "Mkawinat graphe Neo4j :",
+   "en": "Neo4j property graph components:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Nœuds",
+     "dar": "Nœuds",
+     "en": "Nodes"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Relations (arêtes)",
+     "dar": "Relations",
+     "en": "Relationships"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Propriétés",
+     "dar": "Propriétés",
+     "en": "Properties"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Tables",
+     "dar": "Tables",
+     "en": "Tables"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "**Nœuds** (entités, avec labels), **relations** orientées et typées, **propriétés** clé-valeur sur les deux. Neo4j : moteur natif, Java, **Cypher**, transactions **ACID**.",
+   "dar": "Nœuds, relations, propriétés.",
+   "en": "Nodes, relationships, properties."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Pas de tables dans un graphe.",
+    "dar": "Bla tables.",
+    "en": "No tables."
+   }
+  },
+  "tags": [
+   "graphe"
+  ]
+ },
+ {
+  "id": "nq-21",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Langage de requête de Neo4j :",
+   "dar": "Langage dyal Neo4j :",
+   "en": "Neo4j query language:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Cypher",
+     "dar": "Cypher",
+     "en": "Cypher"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "CQL",
+     "dar": "CQL",
+     "en": "CQL"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "MQL",
+     "dar": "MQL",
+     "en": "MQL"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Cypher** (déclaratif, visuel). CQL = Cassandra, MQL = MongoDB.",
+   "dar": "Cypher.",
+   "en": "Cypher."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "CQL = Cassandra.",
+    "dar": "Cassandra.",
+    "en": "Cassandra."
+   },
+   "c": {
+    "fr": "MQL = MongoDB.",
+    "dar": "MongoDB.",
+    "en": "MongoDB."
+   }
+  },
+  "tags": [
+   "cypher"
+  ]
+ },
+ {
+  "id": "nq-22",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Retourner **tous les nœuds** de label `Personne` :",
+   "dar": "Ga3 nœuds `Personne` :",
+   "en": "Return all `Personne` nodes:"
+  },
+  "answer": [
+   "MATCH (p:Personne) RETURN p",
+   "match (p:Personne) return p",
+   "MATCH (n:Personne) RETURN n"
+  ],
+  "explanation": {
+   "fr": "`MATCH` = motif à chercher, `RETURN` = ce qu'on renvoie.",
+   "dar": "MATCH … RETURN.",
+   "en": "MATCH … RETURN."
+  },
+  "wrongExplanations": {
+   "SELECT * FROM Personne": {
+    "fr": "Ça, c'est du SQL.",
+    "dar": "Hadi SQL.",
+    "en": "That is SQL."
+   }
+  },
+  "tags": [
+   "cypher"
+  ]
+ },
+ {
+  "id": "nq-23",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi `MATCH` avant `CREATE` pour créer une relation entre deux nœuds existants ?",
+   "dar": "3lach MATCH 9bel CREATE ?",
+   "en": "Why MATCH before CREATE?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Pour retrouver les nœuds existants au lieu d'en créer des doublons",
+     "dar": "Bach nl9aw nœuds li kaynin",
+     "en": "To find existing nodes instead of duplicating"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Parce que CREATE est interdit seul",
+     "dar": "CREATE mamnou3",
+     "en": "CREATE alone is forbidden"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Pour supprimer les anciens nœuds",
+     "dar": "Bach nms7o",
+     "en": "To delete old ones"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Sans `MATCH`, `CREATE (a:Acteur {nom:\"…\"})` crée un **nouveau** nœud à chaque exécution → doublons. `MERGE` crée seulement s'il n'existe pas.",
+   "dar": "MATCH = l9a ; MERGE = bla doublons.",
+   "en": "MATCH finds; MERGE avoids duplicates."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "cypher"
+  ]
+ },
+ {
+  "id": "nq-24",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans `[:TRAVAILLE_AVEC*2]`, `*2` signifie…",
+   "dar": "`*2` ma3nah…",
+   "en": "`*2` means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "exactement 2 relations (collègue du collègue)",
+     "dar": "jouj relations bdebt",
+     "en": "exactly 2 hops"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "jusqu'à 2 relations",
+     "dar": "ḥtta 2",
+     "en": "up to 2"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "2 nœuds au maximum",
+     "dar": "2 nœuds",
+     "en": "2 nodes max"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`*2` = **exactement** 2 sauts ; `*..2` (ou `*1..2`) = **jusqu'à** 2 → directs + indirects. On limite la profondeur pour la performance (et les boucles). `DISTINCT` évite les doublons.",
+   "dar": "*2 bdebt ; *..2 ḥtta.",
+   "en": "*2 exact; *..2 up to."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est `*..2`.",
+    "dar": "Hadi *..2.",
+    "en": "That is *..2."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "parcours"
+  ]
+ },
+ {
+  "id": "nq-25",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Chemin le plus court entre Youssef et Anas :",
+   "dar": "A9sar triq bin Youssef w Anas :",
+   "en": "Shortest path between Youssef and Anas:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "MATCH p = shortestPath((a:Personne {nom:\"Youssef\"})-[:TRAVAILLE_AVEC*]-(b:Personne {nom:\"Anas\"})) RETURN p",
+     "dar": "shortestPath",
+     "en": "shortestPath"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "MATCH (a)-[*]->(b) ORDER BY length LIMIT 1",
+     "dar": "ORDER BY",
+     "en": "ORDER BY"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "SHORTEST (Youssef, Anas)",
+     "dar": "SHORTEST",
+     "en": "SHORTEST"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`shortestPath()` renvoie **un** plus court chemin ; `allShortestPaths()` les renvoie **tous** (même longueur).",
+   "dar": "shortestPath vs allShortestPaths.",
+   "en": "shortestPath vs allShortestPaths."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "N'existe pas.",
+    "dar": "Ma kaynach.",
+    "en": "Does not exist."
+   }
+  },
+  "tags": [
+   "parcours"
+  ]
+ },
+ {
+  "id": "nq-26",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 3,
+  "kind": "command",
+  "prompt": {
+   "fr": "Supprimer **tout** le graphe (nœuds et relations) :",
+   "dar": "Ms7 graphe kaml :",
+   "en": "Delete the whole graph:"
+  },
+  "answer": [
+   "MATCH (n) DETACH DELETE n",
+   "match (n) detach delete n"
+  ],
+  "explanation": {
+   "fr": "`DETACH DELETE` supprime le nœud **et** ses relations ; `DELETE` seul échoue si le nœud a encore des relations.",
+   "dar": "DETACH DELETE.",
+   "en": "DETACH DELETE."
+  },
+  "wrongExplanations": {
+   "MATCH (n) DELETE n": {
+    "fr": "Échoue s'il reste des relations : ajoute DETACH.",
+    "dar": "Khass DETACH.",
+    "en": "Needs DETACH."
+   }
+  },
+  "tags": [
+   "cypher"
+  ]
+ }
+]

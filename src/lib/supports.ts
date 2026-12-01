@@ -64,8 +64,6 @@ export const SUPPORTS: Support[] = [...Object.entries(files).map(([p, u]) => par
 export const EXTRA_SUBJECTS: { id: string; icon: string; color: string; title: { fr: string; dar: string; en: string } }[] = [
   { id: 'ml', icon: 'sparkles', color: '#1f6f5c', title: { fr: 'Machine Learning', dar: 'Machine Learning', en: 'Machine learning' } },
   { id: 'ia', icon: 'scale', color: '#6b4c9a', title: { fr: 'Introduction et éthique de l\'IA', dar: 'Introduction w éthique dyal IA', en: 'Introduction to AI and ethics' } },
-  { id: 'nosql', icon: 'database', color: '#2f7d4f', title: { fr: 'NoSQL', dar: 'NoSQL', en: 'NoSQL' } },
-  { id: 'dotnet', icon: 'code', color: '#5c3d99', title: { fr: '.NET (C# et ASP.NET MVC)', dar: '.NET (C# w ASP.NET MVC)', en: '.NET (C# and ASP.NET MVC)' } },
   { id: 'progav', icon: 'bolt', color: '#8a5a1c', title: { fr: 'Programmation avancée', dar: 'Programmation avancée', en: 'Advanced programming' } },
   { id: 'compro', icon: 'chat', color: '#a0483c', title: { fr: 'Communication professionnelle 3', dar: 'Communication professionnelle 3', en: 'Professional communication 3' } },
   { id: 'english', icon: 'globe', color: '#4a5d7a', title: { fr: 'Advanced English 1', dar: 'Advanced English 1', en: 'Advanced English 1' } }

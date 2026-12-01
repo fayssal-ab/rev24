@@ -1,0 +1,182 @@
+{
+ "id": "n-colonnes",
+ "module": "nosql",
+ "order": 4,
+ "title": {
+  "fr": "Bases orientées colonnes : Cassandra et HBase",
+  "dar": "Colonnes : Cassandra w HBase",
+  "en": "Column stores: Cassandra and HBase"
+ },
+ "summary": {
+  "fr": "Stockage par colonnes, keyspace / column family / row, MemTable et SSTables, Cassandra (CQL, clé de partition et de clustering, AP) et HBase (Hadoop/HDFS, row key, familles, qualifiers, timestamp, CP) — TP3 capteurs IoT.",
+  "dar": "Colonnes, CQL, HBase shell, IoT.",
+  "en": "Columns, CQL, HBase shell, IoT."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Stockage **par colonnes**, regroupées en **familles**. Cassandra : keyspace → table, **CQL**, AP, haute disponibilité. HBase : Hadoop/HDFS, row key + familles déclarées + qualifiers + timestamp, CP. Toujours interroger **par clé**.",
+    "dar": "Colonnes, Cassandra AP, HBase CP.",
+    "en": "Columns, Cassandra AP, HBase CP."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Cassandra",
+     "dar": "Cassandra",
+     "en": "Cassandra"
+    },
+    {
+     "fr": "HBase",
+     "dar": "HBase",
+     "en": "HBase"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Origine",
+      "dar": "Asl",
+      "en": "Origin"
+     },
+     {
+      "fr": "Facebook (Dynamo + Bigtable), open source 2008",
+      "dar": "Facebook",
+      "en": "Facebook"
+     },
+     {
+      "fr": "Apache Hadoop, inspiré de Bigtable",
+      "dar": "Hadoop",
+      "en": "Hadoop"
+     }
+    ],
+    [
+     {
+      "fr": "Architecture",
+      "dar": "Architecture",
+      "en": "Architecture"
+     },
+     {
+      "fr": "pair-à-pair, pas de point de défaillance unique",
+      "dar": "peer-to-peer",
+      "en": "peer-to-peer"
+     },
+     {
+      "fr": "maître (HMaster) + RegionServers, sur HDFS",
+      "dar": "HMaster + RegionServers",
+      "en": "HMaster + RegionServers"
+     }
+    ],
+    [
+     {
+      "fr": "CAP",
+      "dar": "CAP",
+      "en": "CAP"
+     },
+     {
+      "fr": "AP (cohérence réglable)",
+      "dar": "AP",
+      "en": "AP"
+     },
+     {
+      "fr": "CP (cohérence forte)",
+      "dar": "CP",
+      "en": "CP"
+     }
+    ],
+    [
+     {
+      "fr": "Langage",
+      "dar": "Langage",
+      "en": "Language"
+     },
+     {
+      "fr": "CQL (proche de SQL)",
+      "dar": "CQL",
+      "en": "CQL"
+     },
+     {
+      "fr": "HBase shell, API Java/Python",
+      "dar": "shell, API",
+      "en": "shell, API"
+     }
+    ],
+    [
+     {
+      "fr": "Accès",
+      "dar": "Accès",
+      "en": "Access"
+     },
+     {
+      "fr": "`cqlsh`",
+      "dar": "`cqlsh`",
+      "en": "`cqlsh`"
+     },
+     {
+      "fr": "`hbase shell`",
+      "dar": "`hbase shell`",
+      "en": "`hbase shell`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "# TP3 : lancer via Docker Desktop puis\ndocker exec -it cassandra cqlsh\ndocker exec -it hbase hbase shell\n\n# HBase shell\nlist                       # tables\ndescribe 'capteurs'\nscan 'capteurs'\ndelete 'capteurs', 'C1', 'mesures:humidite'\ndisable 'capteurs'; drop 'capteurs'"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "En CQL, pas de jointures ni de `WHERE` libre : on conçoit **une table par requête** et on filtre sur la **clé de partition**.",
+    "dar": "Table l kol requête.",
+    "en": "One table per query."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "nq-30",
+    "nq-31",
+    "nq-32",
+    "nq-33",
+    "nq-34",
+    "nq-35",
+    "nq-36"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Keyspace → table / column family → row (clé).",
+   "dar": "Keyspace.",
+   "en": "Keyspace."
+  },
+  {
+   "fr": "Écriture : MemTable → SSTables immuables.",
+   "dar": "MemTable.",
+   "en": "MemTable."
+  },
+  {
+   "fr": "Cassandra AP + CQL ; HBase CP + Hadoop.",
+   "dar": "Cassandra / HBase.",
+   "en": "Cassandra / HBase."
+  },
+  {
+   "fr": "Clé composite : partition + clustering ; requêtes par clé.",
+   "dar": "Clé composite.",
+   "en": "Composite key."
+  }
+ ]
+}

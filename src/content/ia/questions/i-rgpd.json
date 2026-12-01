@@ -1,0 +1,438 @@
+[
+ {
+  "id": "iq-20",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le RGPD est entré en application le…",
+   "dar": "RGPD tbda b…",
+   "en": "GDPR applies since…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "25 mai 2018",
+     "dar": "25 mai 2018",
+     "en": "25 May 2018"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "27 avril 2016",
+     "dar": "27 avril 2016",
+     "en": "27 April 2016"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "1ᵉʳ août 2024",
+     "dar": "1ᵉʳ août 2024",
+     "en": "1 Aug 2024"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Règlement (UE) 2016/679, **adopté le 27 avril 2016**, **appliqué le 25 mai 2018**. C'est un **règlement** : applicable directement dans les 27 États (la directive 95/46 devait être transposée). 1ᵉʳ août 2024 = AI Act.",
+   "dar": "2016 adopté, 2018 appliqué.",
+   "en": "Adopted 2016, applied 2018."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Date d'adoption.",
+    "dar": "Adoption.",
+    "en": "Adoption date."
+   },
+   "c": {
+    "fr": "AI Act.",
+    "dar": "AI Act.",
+    "en": "AI Act."
+   }
+  },
+  "tags": [
+   "cadre"
+  ]
+ },
+ {
+  "id": "iq-21",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Une start-up de Casablanca vend en ligne et livre des clientes à Paris. Le RGPD s'applique-t-il ?",
+   "dar": "Start-up f Casa katlivri Paris :",
+   "en": "Casablanca start-up shipping to Paris:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Oui, par le critère de ciblage (art. 3.2) ; la loi 09-08 s'applique aussi",
+     "dar": "Ah, ciblage + 09-08",
+     "en": "Yes, targeting + Law 09-08"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Non, elle est au Maroc",
+     "dar": "La",
+     "en": "No"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Seulement si ses serveurs sont en Europe",
+     "dar": "Ghir serveurs",
+     "en": "Only if servers in EU"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Ce qui compte : où se trouve **la personne**, pas la nationalité. Art. 3.1 : établissement dans l'UE ; art. 3.2 : **ciblage** de personnes dans l'UE.",
+   "dar": "Ciblage.",
+   "en": "Targeting."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "champ"
+  ]
+ },
+ {
+  "id": "iq-22",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Données **sensibles** au sens de l'article 9 :",
+   "dar": "Données **sensibles** :",
+   "en": "**Special-category** data:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Groupe sanguin",
+     "dar": "Groupe sanguin",
+     "en": "Blood type"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Empreinte digitale utilisée pour badger",
+     "dar": "Empreinte",
+     "en": "Fingerprint for ID"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Opinions politiques",
+     "dar": "Opinions politiques",
+     "en": "Political opinions"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Adresse IP",
+     "dar": "IP",
+     "en": "IP address"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Salaire",
+     "dar": "Salaire",
+     "en": "Salary"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Art. 9 : santé, biométrie (si elle identifie), génétique, origine, religion, opinions politiques, syndicat, vie sexuelle → **interdit par principe**, sauf exceptions (consentement explicite, soins…). IP et salaire : personnelles, pas sensibles.",
+   "dar": "Santé, biométrie, opinions.",
+   "en": "Health, biometrics, opinions."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Personnelle, pas sensible.",
+    "dar": "Personnelle.",
+    "en": "Personal, not special."
+   },
+   "e": {
+    "fr": "Personnelle, pas sensible.",
+    "dar": "Personnelle.",
+    "en": "Personal, not special."
+   }
+  },
+  "tags": [
+   "donnees"
+  ]
+ },
+ {
+  "id": "iq-23",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Des données où le nom est remplacé par un code (table de correspondance conservée) sont…",
+   "dar": "Smiya tbeddlat b code :",
+   "en": "Name replaced by a code (lookup kept):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "pseudonymisées : toujours des données personnelles",
+     "dar": "pseudonymisées : personnelles",
+     "en": "pseudonymised: still personal"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "anonymes : hors RGPD",
+     "dar": "anonymes",
+     "en": "anonymous"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "sensibles",
+     "dar": "sensibles",
+     "en": "special"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Pseudonymiser ≠ anonymiser. Seules des statistiques agrégées sans retour possible à une personne sortent du RGPD. Code postal + date de naissance + sexe identifient 87 % des Américains (Sweeney, 2000).",
+   "dar": "Pseudo ≠ anonyme.",
+   "en": "Pseudo ≠ anonymous."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le retour à la personne reste possible.",
+    "dar": "Ymken traje3.",
+    "en": "Re-identification possible."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "donnees"
+  ]
+ },
+ {
+  "id": "iq-24",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Les 7 principes de l'article 5 :",
+   "dar": "7 principes :",
+   "en": "The 7 principles:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Licéité, loyauté, transparence",
+     "dar": "Transparence",
+     "en": "Lawfulness, transparency"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Limitation des finalités",
+     "dar": "Finalités",
+     "en": "Purpose limitation"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Minimisation",
+     "dar": "Minimisation",
+     "en": "Minimisation"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Exactitude",
+     "dar": "Exactitude",
+     "en": "Accuracy"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Limitation de la conservation",
+     "dar": "Conservation",
+     "en": "Storage limitation"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Intégrité et confidentialité",
+     "dar": "Sécurité",
+     "en": "Integrity, confidentiality"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "Responsabilité (accountability)",
+     "dar": "Responsabilité",
+     "en": "Accountability"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6"
+  ],
+  "explanation": {
+   "fr": "Exemple YallaFood : l'adresse sert à livrer (finalité), pas à un score de solvabilité ; pas de date de naissance ni de religion (minimisation) ; registre à jour (responsabilité).",
+   "dar": "YallaFood.",
+   "en": "YallaFood."
+  },
+  "tags": [
+   "principes"
+  ]
+ },
+ {
+  "id": "iq-25",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Délai (en heures) pour notifier une violation de données à l'autorité :",
+   "dar": "Délai notification (sa3at) :",
+   "en": "Breach notification deadline (hours):"
+  },
+  "answer": 72,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "**72 h** (RGPD). La loi 09-08 ne fixe pas de délai. Amendes RGPD : jusqu'à **20 M€ ou 4 % du CA mondial** ; loi 09-08 : 10 000 à 300 000 DH (doublées pour une personne morale).",
+   "dar": "72 h.",
+   "en": "72 h."
+  },
+  "wrongExplanations": {
+   "24": {
+    "fr": "C'est 72 h.",
+    "dar": "72.",
+    "en": "72."
+   },
+   "48": {
+    "fr": "C'est 72 h.",
+    "dar": "72.",
+    "en": "72."
+   }
+  },
+  "tags": [
+   "responsabilite"
+  ]
+ },
+ {
+  "id": "iq-26",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Au Maroc, l'autorité de protection des données est…",
+   "dar": "F Maghrib, l autorité hiya…",
+   "en": "In Morocco, the data authority is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la CNDP (loi 09-08 de 2009)",
+     "dar": "CNDP",
+     "en": "CNDP"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la CNIL",
+     "dar": "CNIL",
+     "en": "CNIL"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'ANRT",
+     "dar": "ANRT",
+     "en": "ANRT"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Loi 09-08** (18 février 2009) et **CNDP** ; formalités préalables (déclaration/autorisation), pas de DPO prévu. La CNIL est l'autorité française.",
+   "dar": "CNDP.",
+   "en": "CNDP."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "France.",
+    "dar": "Fransa.",
+    "en": "France."
+   },
+   "c": {
+    "fr": "Télécoms.",
+    "dar": "Télécoms.",
+    "en": "Telecoms."
+   }
+  },
+  "tags": [
+   "maroc"
+  ]
+ }
+]

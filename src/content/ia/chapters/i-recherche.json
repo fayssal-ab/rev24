@@ -1,0 +1,289 @@
+{
+ "id": "i-recherche",
+ "module": "ia",
+ "order": 2,
+ "title": {
+  "fr": "Chap 2 — Fondements : recherche, heuristiques et métaheuristiques",
+  "dar": "Fasl 2 — Recherche w heuristiques",
+  "en": "Ch. 2 — Search, heuristics, metaheuristics"
+ },
+ "summary": {
+  "fr": "Espace d'états (Arad → Bucarest), OPEN/CLOSED, BFS, DFS, coût uniforme, heuristiques (Manhattan, euclidienne), GBFS, A* (f = g + h, admissibilité, consistance), TSP et explosion combinatoire, algorithme génétique, ML et Deep Learning — TD 1 et 2.",
+  "dar": "BFS, DFS, A*, TSP, AG.",
+  "en": "BFS, DFS, A*, TSP, GA."
+ },
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Modéliser = **états**, **actions** (avec coût), **état initial**, **but**. Tous les algorithmes suivent le même processus ; seule change la **stratégie de choix dans OPEN** : FIFO (BFS), LIFO (DFS), plus petit g (coût uniforme), plus petit h (GBFS), plus petit **f = g + h** (A*).",
+    "dar": "États, OPEN, stratégie.",
+    "en": "States, OPEN, strategy."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Processus général de recherche",
+    "dar": "Processus",
+    "en": "General search loop"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Initialiser",
+      "dar": "Initialiser",
+      "en": "Init"
+     },
+     "body": {
+      "fr": "OPEN = {état initial}, CLOSED = ∅, parent = ∅.",
+      "dar": "OPEN, CLOSED.",
+      "en": "OPEN, CLOSED."
+     }
+    },
+    {
+     "title": {
+      "fr": "1. Choisir",
+      "dar": "1. Khtar",
+      "en": "1. Choose"
+     },
+     "body": {
+      "fr": "un nœud n dans OPEN selon la stratégie.",
+      "dar": "stratégie.",
+      "en": "by strategy."
+     }
+    },
+    {
+     "title": {
+      "fr": "2. Tester",
+      "dar": "2. Test",
+      "en": "2. Test"
+     },
+     "body": {
+      "fr": "si n est le but → reconstruire le chemin via parent.",
+      "dar": "but ?",
+      "en": "goal?"
+     }
+    },
+    {
+     "title": {
+      "fr": "3–4. Développer, enregistrer",
+      "dar": "3–4. Développer",
+      "en": "3–4. Expand"
+     },
+     "body": {
+      "fr": "générer les successeurs ; pour chaque nouveau v : parent[v] = n, ajouter à OPEN.",
+      "dar": "successeurs.",
+      "en": "successors."
+     }
+    },
+    {
+     "title": {
+      "fr": "5. Déplacer",
+      "dar": "5. Déplacer",
+      "en": "5. Move"
+     },
+     "body": {
+      "fr": "n de OPEN vers CLOSED, puis recommencer.",
+      "dar": "CLOSED.",
+      "en": "CLOSED."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Algorithme",
+     "dar": "Algorithme",
+     "en": "Algorithm"
+    },
+    {
+     "fr": "OPEN",
+     "dar": "OPEN",
+     "en": "OPEN"
+    },
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Optimal ?",
+     "dar": "Optimal ?",
+     "en": "Optimal?"
+    }
+   ],
+   "rows": [
+    [
+     "BFS",
+     {
+      "fr": "file FIFO",
+      "dar": "FIFO",
+      "en": "FIFO"
+     },
+     {
+      "fr": "niveau par niveau",
+      "dar": "niveau",
+      "en": "level"
+     },
+     {
+      "fr": "oui (en nombre d'actions)",
+      "dar": "ah (actions)",
+      "en": "yes (steps)"
+     }
+    ],
+    [
+     "DFS",
+     {
+      "fr": "pile LIFO",
+      "dar": "LIFO",
+      "en": "LIFO"
+     },
+     {
+      "fr": "branche par branche",
+      "dar": "branche",
+      "en": "branch"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "Coût uniforme",
+      "dar": "Coût uniforme",
+      "en": "Uniform cost"
+     },
+     {
+      "fr": "file de priorité",
+      "dar": "priorité",
+      "en": "priority"
+     },
+     {
+      "fr": "plus petit g(n)",
+      "dar": "g",
+      "en": "g"
+     },
+     {
+      "fr": "oui (≈ Dijkstra)",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     "GBFS",
+     {
+      "fr": "file de priorité",
+      "dar": "priorité",
+      "en": "priority"
+     },
+     {
+      "fr": "plus petit h(n)",
+      "dar": "h",
+      "en": "h"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     "A*",
+     {
+      "fr": "file de priorité",
+      "dar": "priorité",
+      "en": "priority"
+     },
+     {
+      "fr": "plus petit f = g + h",
+      "dar": "g + h",
+      "en": "g + h"
+     },
+     {
+      "fr": "oui si h admissible",
+      "dar": "ah ila admissible",
+      "en": "yes if admissible"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "from collections import deque\ndef bfs(graph, start):\n    queue, visited = deque([start]), {start}\n    while queue:\n        node = queue.popleft()          # FIFO\n        print(\"Visite :\", node)\n        for v in graph[node]:\n            if v not in visited:\n                visited.add(v); queue.append(v)\n\ndef dfs(graph, start, visited=None):\n    visited = visited or set()\n    visited.add(start); print(\"Visite :\", start)\n    for v in graph[start]:\n        if v not in visited:\n            dfs(graph, v, visited)      # récursion = pile",
+   "caption": {
+    "fr": "BFS et DFS",
+    "dar": "BFS w DFS",
+    "en": "BFS and DFS"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "BFS en entreprise : « vous êtes à 2 connexions de X » (LinkedIn). DFS : robot dans un labyrinthe avec backtracking.",
+    "dar": "LinkedIn = BFS.",
+    "en": "LinkedIn = BFS."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "A* est optimal **seulement** si h est admissible. Si h surestime (ex. h(A) = 10 alors que le vrai coût est 7), A* peut rater le meilleur chemin.",
+    "dar": "h admissible.",
+    "en": "Admissible h."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Métaheuristique** : stratégie générale pour trouver des solutions **approchées** de problèmes trop vastes (tournées, plannings, ordonnancement). **ML** : supervisé / non supervisé ; **Deep Learning** : neurone artificiel, perceptron, réseaux à plusieurs couches.",
+    "dar": "Métaheuristiques ; ML/DL.",
+    "en": "Metaheuristics; ML/DL."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-10",
+    "iq-11",
+    "iq-12",
+    "iq-13",
+    "iq-14",
+    "iq-15",
+    "iq-16",
+    "iq-17"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "OPEN/CLOSED ; la stratégie de choix fait l'algorithme.",
+   "dar": "OPEN/CLOSED.",
+   "en": "OPEN/CLOSED."
+  },
+  {
+   "fr": "BFS FIFO optimal en actions ; DFS LIFO économe.",
+   "dar": "BFS/DFS.",
+   "en": "BFS/DFS."
+  },
+  {
+   "fr": "A* : f = g + h, optimal si h admissible (418 km vs 450 pour GBFS).",
+   "dar": "A*.",
+   "en": "A*."
+  },
+  {
+   "fr": "TSP : (n−1)!/2 circuits → algorithme génétique.",
+   "dar": "TSP, AG.",
+   "en": "TSP, GA."
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+[
+ {
+  "id": "ix-1",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 2,
+  "title": {
+   "fr": "TD : est-ce de l'IA ?",
+   "dar": "TD : IA wla la ?",
+   "en": "TD: is it AI?"
+  },
+  "statement": {
+   "fr": "Classe : a) anti-spam qui apprend des signalements ; b) feu tricolore toutes les 60 s ; c) ChatGPT qui rédige un courriel ; d) tableur qui calcule une moyenne ; e) score de risque de crédit appris des dossiers passés ; f) navigation selon le trafic en temps réel.",
+   "dar": "6 systèmes.",
+   "en": "6 systems."
+  },
+  "hints": [
+   {
+    "fr": "Deux « oui » au test : autonomie + apprentissage à partir de données.",
+    "dar": "Test 2 questions.",
+    "en": "2-question test."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "IA",
+     "dar": "IA",
+     "en": "AI"
+    },
+    "body": {
+     "fr": "a (classification apprise), c (contenu généré), e (prédiction apprise), f (prédiction / recommandation à partir de données de trafic).",
+     "dar": "a, c, e, f.",
+     "en": "a, c, e, f."
+    }
+   },
+   {
+    "title": {
+     "fr": "Pas IA",
+     "dar": "Machi IA",
+     "en": "Not AI"
+    },
+    "body": {
+     "fr": "b (minuterie fixe) et d (formule fixe). Pour devenir de l'IA, le feu pourrait **apprendre** la durée optimale à partir des flux mesurés par des capteurs.",
+     "dar": "b, d.",
+     "en": "b, d."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "IA : a, c, e, f ; pas IA : b, d.",
+   "dar": "a c e f.",
+   "en": "a c e f."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Classer d) en IA parce que c'est un logiciel.",
+    "dar": "Logiciel ≠ IA.",
+    "en": "Software ≠ AI."
+   }
+  ]
+ },
+ {
+  "id": "ix-2",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 3,
+  "title": {
+   "fr": "TD : le débat Medi-Bot",
+   "dar": "TD : Medi-Bot",
+   "en": "TD: the Medi-Bot debate"
+  },
+  "statement": {
+   "fr": "Medi-Bot trie les patients en télémédecine ; il relègue des personnes âgées malades chroniques (80 % des ressources, faible taux de guérison). Un patient décède. Analyse selon les trois factions, propose une version hybride, la responsabilité et le niveau AI Act.",
+   "dar": "Medi-Bot : 3 théories + AI Act.",
+   "en": "Medi-Bot: 3 theories + AI Act."
+  },
+  "hints": [
+   {
+    "fr": "Chaque théorie juge une chose différente : résultats, règles, caractère.",
+    "dar": "Résultats, règles, caractère.",
+    "en": "Results, rules, character."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "KANT_BOT (devoirs)",
+     "dar": "KANT_BOT",
+     "en": "KANT_BOT"
+    },
+    "body": {
+     "fr": "Inacceptable : traiter des patients comme des moyens et discriminer par l'âge. Règle : SI urgence vitale ALORS rendez-vous immédiat, quel que soit l'âge.",
+     "dar": "Dignité, égalité.",
+     "en": "Dignity, equality."
+    }
+   },
+   {
+    "title": {
+     "fr": "BENTHAM_OPTIMIZER (conséquences)",
+     "dar": "BENTHAM",
+     "en": "BENTHAM"
+    },
+    "body": {
+     "fr": "Le calcul est incomplet : un décès et la perte de confiance coûtent plus que l'économie. Règle : SI risque de décès > seuil ALORS priorité maximale. Faiblesse : peut encore sacrifier une minorité.",
+     "dar": "Calcul kaml.",
+     "en": "Full accounting."
+    }
+   },
+   {
+    "title": {
+     "fr": "ARIST_CORE (vertus)",
+     "dar": "ARIST",
+     "en": "ARIST"
+    },
+    "body": {
+     "fr": "Que ferait un médecin prudent et bienveillant ? Toujours un regard humain sur les cas graves.",
+     "dar": "Médecin vertueux.",
+     "en": "Virtuous doctor."
+    }
+   },
+   {
+    "title": {
+     "fr": "Synthèse",
+     "dar": "Synthèse",
+     "en": "Synthesis"
+    },
+    "body": {
+     "fr": "Hybride : règles non négociables (urgence vitale, pas de critère d'âge), optimisation à l'intérieur, validation humaine. Responsabilité : la plateforme et les ingénieurs (l'IA n'est pas une personne juridique). AI Act : **haut risque** (santé) → gestion des risques, contrôle humain, documentation, données de qualité.",
+     "dar": "Hybride, haut risque.",
+     "en": "Hybrid, high-risk."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Hybride : règles + optimisation + humain ; plateforme responsable ; haut risque.",
+   "dar": "Hybride.",
+   "en": "Hybrid."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Dire « c'est l'algorithme le responsable ».",
+    "dar": "Algorithme machi responsable.",
+    "en": "The algorithm is not liable."
+   }
+  ]
+ }
+]

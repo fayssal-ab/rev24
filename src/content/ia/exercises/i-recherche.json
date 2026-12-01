@@ -1,0 +1,75 @@
+[
+ {
+  "id": "ix-3",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "title": {
+   "fr": "TD1 : carrefours A → E",
+   "dar": "TD1 : A → E",
+   "en": "TD1: A → E"
+  },
+  "statement": {
+   "fr": "Routes A–B, A–C, B–D, C–D, C–E ; voisins par ordre alphabétique. Simule BFS et DFS de A à E.",
+   "dar": "BFS w DFS mn A l E.",
+   "en": "BFS and DFS from A to E."
+  },
+  "hints": [
+   {
+    "fr": "BFS : file ; DFS : on descend dans le premier voisin.",
+    "dar": "File / pile.",
+    "en": "Queue / stack."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "BFS",
+     "dar": "BFS",
+     "en": "BFS"
+    },
+    "body": {
+     "fr": "OPEN : [A] → [B, C] → [C, D] → [D, E] → E atteint. Visite : A, B, C, D, E. Chemin A → C → E (2 routes, minimal).",
+     "dar": "A B C D E.",
+     "en": "A B C D E."
+    }
+   },
+   {
+    "title": {
+     "fr": "DFS",
+     "dar": "DFS",
+     "en": "DFS"
+    },
+    "body": {
+     "fr": "A → B → D → C → E. Chemin trouvé A–B–D–C–E (4 routes) : plus long.",
+     "dar": "A B D C E.",
+     "en": "A B D C E."
+    }
+   },
+   {
+    "title": {
+     "fr": "Analyse",
+     "dar": "Analyse",
+     "en": "Analysis"
+    },
+    "body": {
+     "fr": "Un GPS veut le plus court : BFS (ou ses variantes pondérées, coût uniforme / A*). Le DFS sert à explorer tout le réseau avec peu de mémoire (ex. détecter des cycles).",
+     "dar": "GPS = BFS/A*.",
+     "en": "GPS = BFS/A*."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "BFS : A–C–E (2) ; DFS : A–B–D–C–E (4).",
+   "dar": "BFS a9sar.",
+   "en": "BFS is shorter."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier l'ordre alphabétique imposé.",
+    "dar": "Ordre alphabétique.",
+    "en": "Alphabetical order."
+   }
+  ]
+ }
+]

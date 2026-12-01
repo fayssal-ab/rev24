@@ -1,0 +1,162 @@
+{
+ "id": "i-ethique",
+ "module": "ia",
+ "order": 4,
+ "title": {
+  "fr": "Chap 4 — Éthique de l'IA",
+  "dar": "Fasl 4 — Éthique dyal IA",
+  "en": "Ch. 4 — AI ethics"
+ },
+ "summary": {
+  "fr": "IA éthique vs légale, cadres (UE, OCDE, UNESCO, ISO 42001, AI Act), gouvernance et responsabilité (Uber Tempe 2018, Air Canada), bulles épistémiques et chambres d'écho, explicabilité (SHAP, LIME), désinformation et deepfakes, autonomie et contrôle humain.",
+  "dar": "Gouvernance, bulles, explicabilité, deepfakes, autonomie.",
+  "en": "Governance, bubbles, XAI, deepfakes, autonomy."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Éthique de l'IA : des systèmes **justes**, **fiables**, **respectueux**. **Légal ≠ éthique**. La responsabilité retombe toujours sur des **humains et organisations**. Bulle (filtrage) ≠ chambre d'écho (groupe). Expliquer une décision : **SHAP**, **LIME**.",
+    "dar": "Éthique : responsabilité, bulles, XAI.",
+    "en": "Ethics: liability, bubbles, XAI."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Étape",
+     "dar": "Marhala",
+     "en": "Stage"
+    },
+    {
+     "fr": "Contrôle",
+     "dar": "Contrôle",
+     "en": "Control"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Conception",
+      "dar": "Conception",
+      "en": "Design"
+     },
+     {
+      "fr": "analyse de risques et d'impact (AIPD)",
+      "dar": "AIPD",
+      "en": "impact assessment"
+     }
+    ],
+    [
+     {
+      "fr": "Données",
+      "dar": "Données",
+      "en": "Data"
+     },
+     {
+      "fr": "qualité, représentativité, biais",
+      "dar": "biais",
+      "en": "bias checks"
+     }
+    ],
+    [
+     {
+      "fr": "Entraînement et tests",
+      "dar": "Tests",
+      "en": "Testing"
+     },
+     {
+      "fr": "robustesse, équité",
+      "dar": "robustesse",
+      "en": "robustness, fairness"
+     }
+    ],
+    [
+     {
+      "fr": "Déploiement",
+      "dar": "Déploiement",
+      "en": "Deployment"
+     },
+     {
+      "fr": "validation par un comité, information des utilisateurs",
+      "dar": "comité",
+      "en": "committee"
+     }
+    ],
+    [
+     {
+      "fr": "Surveillance",
+      "dar": "Surveillance",
+      "en": "Monitoring"
+     },
+     {
+      "fr": "dérives, incidents, audits",
+      "dar": "audits",
+      "en": "audits"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Uber, Tempe (2018)** : piétonne détectée ~6 s avant le choc mais mal classée (logiciel), freinage d'urgence désactivé (conception), conductrice distraite (humain). Seule la conductrice a été condamnée : la responsabilité est retombée sur **le dernier humain de la chaîne**. Droit UE : AI Act (obligations du fournisseur et du déployeur), directive 2024/2853 (le logiciel devient un « produit », réparation sans prouver de faute à partir du 9 décembre 2026).",
+    "dar": "Uber Tempe ; droit UE.",
+    "en": "Uber Tempe; EU law."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "« C'est l'algorithme qui a décidé » n'est pas une réponse acceptable pour une décision à fort impact (prêt, diagnostic, recrutement) : il faut pouvoir **l'expliquer**.",
+    "dar": "Khass tfesser.",
+    "en": "Must be explainable."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Lien avec le chapitre 1 : interdire la notation sociale (déontologique), mesurer le bien-être plutôt que le temps d'écran (vertus), comparer les dégâts de la désinformation (conséquentialiste).",
+    "dar": "Lien m3a 3 théories.",
+    "en": "Links to the 3 theories."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-30",
+    "iq-31",
+    "iq-32",
+    "iq-33",
+    "iq-34"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Légal ≠ éthique ; 7 exigences d'une IA digne de confiance.",
+   "dar": "Éthique.",
+   "en": "Ethics."
+  },
+  {
+   "fr": "Responsabilité : fournisseur, déployeur, humains — jamais l'IA.",
+   "dar": "Responsabilité.",
+   "en": "Liability."
+  },
+  {
+   "fr": "Bulle (filtrage) vs chambre d'écho (groupe).",
+   "dar": "Bulles.",
+   "en": "Bubbles."
+  },
+  {
+   "fr": "Explicabilité : SHAP, LIME, model cards.",
+   "dar": "XAI.",
+   "en": "XAI."
+  }
+ ]
+}

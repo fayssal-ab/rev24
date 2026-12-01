@@ -1,0 +1,509 @@
+[
+ {
+  "id": "iq-01",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Lesquels utilisent de l'IA ?",
+   "dar": "Chkoun fihom IA ?",
+   "en": "Which use AI?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Recommandations Netflix",
+     "dar": "Netflix",
+     "en": "Netflix recommendations"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Déverrouillage par le visage",
+     "dar": "Face unlock",
+     "en": "Face unlock"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Filtre anti-spam qui apprend",
+     "dar": "Anti-spam",
+     "en": "Learning spam filter"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Une calculatrice",
+     "dar": "Calculatrice",
+     "en": "A calculator"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Un thermostat « si T < 19 °C alors chauffer »",
+     "dar": "Thermostat règle fixe",
+     "en": "Fixed-rule thermostat"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Test en 2 questions : produit-il seul ses résultats sans règle écrite pour chaque cas ? Ses résultats viennent-ils de ce qu'il a appris des données ? Calculatrice et thermostat programmable appliquent des **règles fixes**.",
+   "dar": "Règles fixes = machi IA.",
+   "en": "Fixed rules are not AI."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Opérations définies à l'avance.",
+    "dar": "Règles fixes.",
+    "en": "Fixed operations."
+   },
+   "e": {
+    "fr": "Règle écrite à la main.",
+    "dar": "Règle b yed.",
+    "en": "Hand-written rule."
+   }
+  },
+  "tags": [
+   "definition"
+  ]
+ },
+ {
+  "id": "iq-02",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Critère **central** de la définition légale d'un système d'IA (AI Act, art. 3) :",
+   "dar": "Critère **central** f AI Act :",
+   "en": "Central criterion of the AI Act definition:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il **déduit**, à partir des données d'entrée, la manière de générer des résultats",
+     "dar": "kaydéduit mn data",
+     "en": "it infers how to generate outputs"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il obéit à des règles programmées",
+     "dar": "kayobéi l règles",
+     "en": "it obeys programmed rules"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il comprend le langage humain",
+     "dar": "kayfhem",
+     "en": "it understands language"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Système automatisé, **niveaux d'autonomie**, **capacité d'adaptation** possible après déploiement, et qui **déduit** comment produire prédictions, contenus, recommandations ou décisions.",
+   "dar": "Autonomie, adaptation, déduit.",
+   "en": "Autonomy, adaptiveness, infers."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "« Programmation » et « obéissance » sont les pièges.",
+    "dar": "Pièges.",
+    "en": "Traps."
+   },
+   "c": {
+    "fr": "L'IA ne comprend pas au sens humain.",
+    "dar": "Ma kat fhemch.",
+    "en": "It does not understand."
+   }
+  },
+  "tags": [
+   "aiact"
+  ]
+ },
+ {
+  "id": "iq-03",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "« ChatGPT est une IA forte (AGI). »",
+   "dar": "« ChatGPT = IA forte. »",
+   "en": "\"ChatGPT is strong AI (AGI).\""
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Faux : c'est une IA faible, spécialisée dans la prédiction de tokens",
+     "dar": "Ghalat : IA faible",
+     "en": "False: narrow AI"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Vrai",
+     "dar": "S7i7",
+     "en": "True"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Toute l'IA actuelle est **faible** (étroite) — « faible » ≠ peu performante (AlphaGo bat les champions de go). **IA forte/AGI** : hypothétique. **Superintelligence** : spéculative (Bostrom, 2014).",
+   "dar": "IA faible.",
+   "en": "Narrow AI."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "iq-04",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Approche **connexionniste** :",
+   "dar": "Approche **connexionniste** :",
+   "en": "**Connectionist** approach:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "connaissance apprise depuis les données et répartie dans les poids d'un réseau de neurones",
+     "dar": "apprise f poids",
+     "en": "learned, stored in weights"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "règles logiques « si… alors… » écrites par des experts",
+     "dar": "règles experts",
+     "en": "expert rules"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "IA forte",
+     "dar": "IA forte",
+     "en": "strong AI"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Symbolique** : symboles et règles (systèmes experts, MYCIN) → explicable mais rigide. **Connexionniste** : deep learning, LLM → robuste mais « boîte noire ». **Hybride** (neuro-symbolique) : AlphaGo, LLM + moteur de règles.",
+   "dar": "Symbolique vs connexionniste.",
+   "en": "Symbolic vs connectionist."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est symbolique.",
+    "dar": "Symbolique.",
+    "en": "Symbolic."
+   },
+   "c": {
+    "fr": "Ambition ≠ approche.",
+    "dar": "Machi nefs l mi7wer.",
+    "en": "Different axis."
+   }
+  },
+  "tags": [
+   "approches"
+  ]
+ },
+ {
+  "id": "iq-05",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Remets ces jalons dans l'ordre :",
+   "dar": "Rtteb :",
+   "en": "Order these milestones:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "1950 Test de Turing",
+     "dar": "1950 Turing",
+     "en": "1950 Turing"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "1956 Dartmouth (naissance du terme « IA »)",
+     "dar": "1956 Dartmouth",
+     "en": "1956 Dartmouth"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "1986 Rétropropagation",
+     "dar": "1986 Rétropropagation",
+     "en": "1986 Backprop"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "1997 Deep Blue bat Kasparov",
+     "dar": "1997 Deep Blue",
+     "en": "1997 Deep Blue"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "2012 AlexNet",
+     "dar": "2012 AlexNet",
+     "en": "2012 AlexNet"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "2017 Transformers",
+     "dar": "2017 Transformers",
+     "en": "2017 Transformers"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "2022 ChatGPT",
+     "dar": "2022 ChatGPT",
+     "en": "2022 ChatGPT"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6"
+  ],
+  "explanation": {
+   "fr": "Avec deux **hivers** : ≈ 1974–1980 (limites du perceptron, rapport Lighthill) et ≈ 1987–1993 (fin des machines LISP, systèmes experts trop rigides).",
+   "dar": "Jalons + hivers.",
+   "en": "Milestones + winters."
+  },
+  "tags": [
+   "histoire"
+  ]
+ },
+ {
+  "id": "iq-06",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Selon l'AI Act, un outil d'IA de **recrutement** est…",
+   "dar": "F AI Act, IA dyal **recrutement** :",
+   "en": "Under the AI Act, a **hiring** AI is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "à haut risque : obligations strictes",
+     "dar": "haut risque",
+     "en": "high-risk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "à risque minimal",
+     "dar": "minimal",
+     "en": "minimal risk"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "interdit",
+     "dar": "mamnou3",
+     "en": "banned"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "4 niveaux : **inacceptable** (interdit : notation sociale, manipulation), **haut risque** (recrutement, crédit, santé), **limité** (transparence : chatbots, contenus générés), **minimal** (anti-spam, jeux).",
+   "dar": "4 niveaux.",
+   "en": "4 levels."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Interdit = notation sociale, manipulation.",
+    "dar": "Mamnou3 = notation sociale.",
+    "en": "Banned = social scoring."
+   }
+  },
+  "tags": [
+   "aiact"
+  ]
+ },
+ {
+  "id": "iq-07",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "« Minimiser le nombre total de victimes » relève du…",
+   "dar": "« Na9sso victimes » :",
+   "en": "\"Minimise total victims\" is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "conséquentialisme (Bentham, Mill)",
+     "dar": "conséquentialisme",
+     "en": "consequentialism"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "déontologisme (Kant)",
+     "dar": "déontologisme",
+     "en": "deontology"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "éthique des vertus (Aristote)",
+     "dar": "vertus",
+     "en": "virtue ethics"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On reconnaît la théorie au **type de raison** : « bonne PARCE QUE ses effets… » (conséquences), « … une règle, un droit » (devoirs), « … une personne vertueuse le ferait » (caractère).",
+   "dar": "Résultats = conséquentialisme.",
+   "en": "Results = consequentialism."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "« Jamais sans consentement » = règle.",
+    "dar": "Règle.",
+    "en": "Rule."
+   },
+   "c": {
+    "fr": "Caractère.",
+    "dar": "Caractère.",
+    "en": "Character."
+   }
+  },
+  "tags": [
+   "morale"
+  ]
+ },
+ {
+  "id": "iq-08",
+  "module": "ia",
+  "chapter": "i-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Une **hallucination** d'un LLM, c'est…",
+   "dar": "**Hallucination** hiya…",
+   "en": "An LLM **hallucination** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "une réponse plausible et assurée mais fausse ou non sourcée",
+     "dar": "jawab m9ni3 walakin ghalat",
+     "en": "a confident but false answer"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un bug d'affichage",
+     "dar": "bug",
+     "en": "a display bug"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "un refus de répondre",
+     "dar": "refus",
+     "en": "a refusal"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le LLM prédit la suite **la plus probable** sans vérifier les faits. Parades : **vérifier les sources**, **RAG** (ancrer sur des documents fiables), **humain dans la boucle**.",
+   "dar": "Vérifier, RAG, humain.",
+   "en": "Verify, RAG, human."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "tendances"
+  ]
+ }
+]

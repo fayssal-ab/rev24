@@ -62,7 +62,6 @@ export const SUPPORTS: Support[] = [...Object.entries(files).map(([p, u]) => par
  * Every module of the 4IIR 22 S1 timetable is listed, even without files: the admin can add links to them.
  */
 export const EXTRA_SUBJECTS: { id: string; icon: string; color: string; title: { fr: string; dar: string; en: string } }[] = [
-  { id: 'ia', icon: 'scale', color: '#6b4c9a', title: { fr: 'Introduction et éthique de l\'IA', dar: 'Introduction w éthique dyal IA', en: 'Introduction to AI and ethics' } },
   { id: 'progav', icon: 'bolt', color: '#8a5a1c', title: { fr: 'Programmation avancée', dar: 'Programmation avancée', en: 'Advanced programming' } },
   { id: 'compro', icon: 'chat', color: '#a0483c', title: { fr: 'Communication professionnelle 3', dar: 'Communication professionnelle 3', en: 'Professional communication 3' } },
   { id: 'english', icon: 'globe', color: '#4a5d7a', title: { fr: 'Advanced English 1', dar: 'Advanced English 1', en: 'Advanced English 1' } }

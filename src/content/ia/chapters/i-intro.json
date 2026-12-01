@@ -1,0 +1,305 @@
+{
+ "id": "i-intro",
+ "module": "ia",
+ "order": 1,
+ "title": {
+  "fr": "Chap 1 — Introduction à l'intelligence artificielle",
+  "dar": "Fasl 1 — Mo9addima l IA",
+  "en": "Ch. 1 — Introduction to AI"
+ },
+ "summary": {
+  "fr": "Intelligence, définitions (McCarthy, Minsky, AI Act), idées reçues, branches, Russell & Norvig, agent rationnel, test de Turing, IA faible/forte, symbolique/connexionniste, IA ⊃ ML ⊃ DL, Mitchell (T, E, P), histoire et hivers, LLM et hallucinations, AI Act, trois théories morales — et le TD.",
+  "dar": "Définitions, histoire, tendances, AI Act, morale.",
+  "en": "Definitions, history, trends, AI Act, ethics."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Système d'IA** (AI Act) : système automatisé, autonome, éventuellement adaptatif, qui **déduit** des données comment produire des résultats. IA **faible** aujourd'hui. **IA ⊃ ML ⊃ DL**. AI Act : 4 niveaux de risque. Morale : **conséquences**, **devoirs**, **vertus**.",
+    "dar": "Définition, IA faible, AI Act, 3 théories.",
+    "en": "Definition, narrow AI, AI Act, 3 theories."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Intelligence** (Legg & Hutter, 2007) : capacité d'un agent à atteindre des objectifs dans une grande variété d'environnements.\n**McCarthy (1955)** / **Minsky (1968)** : définitions comparatives, trop larges (une calculatrice serait de l'IA ?).\n**Apprendre** (Mitchell, 1997) : la performance P sur la tâche T s'améliore avec l'expérience E.",
+    "dar": "Legg & Hutter, McCarthy, Mitchell.",
+    "en": "Legg & Hutter, McCarthy, Mitchell."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Idée reçue",
+     "dar": "Idée reçue",
+     "en": "Myth"
+    },
+    {
+     "fr": "Réalité",
+     "dar": "L7a9i9a",
+     "en": "Reality"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "« L'IA comprend »",
+      "dar": "« IA katfhem »",
+      "en": "\"AI understands\""
+     },
+     {
+      "fr": "elle calcule l'issue la plus probable → hallucinations",
+      "dar": "kat7seb l a7tamal",
+      "en": "it computes probabilities"
+     }
+    ],
+    [
+     {
+      "fr": "« L'IA est neutre »",
+      "dar": "« IA neutre »",
+      "en": "\"AI is neutral\""
+     },
+     {
+      "fr": "elle reproduit, voire amplifie, les biais des données",
+      "dar": "kat3awd biais",
+      "en": "it reproduces biases"
+     }
+    ],
+    [
+     {
+      "fr": "« Comme un cerveau »",
+      "dar": "« B7al mokh »",
+      "en": "\"Like a brain\""
+     },
+     {
+      "fr": "sommes pondérées et fonctions mathématiques",
+      "dar": "maths",
+      "en": "just maths"
+     }
+    ],
+    [
+     {
+      "fr": "« Sait tout faire »",
+      "dar": "« Kat3ref kolchi »",
+      "en": "\"Does everything\""
+     },
+     {
+      "fr": "chaque système est spécialisé (IA faible)",
+      "dar": "spécialisé",
+      "en": "specialised"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Russell & Norvig",
+     "dar": "Russell & Norvig",
+     "en": "Russell & Norvig"
+    },
+    {
+     "fr": "comme un humain",
+     "dar": "b7al insan",
+     "en": "like a human"
+    },
+    {
+     "fr": "rationnellement",
+     "dar": "b manti9",
+     "en": "rationally"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Penser",
+      "dar": "Fekker",
+      "en": "Think"
+     },
+     {
+      "fr": "sciences cognitives (General Problem Solver)",
+      "dar": "sciences cognitives",
+      "en": "cognitive science"
+     },
+     {
+      "fr": "logique, démonstrateurs de théorèmes",
+      "dar": "logique",
+      "en": "logic"
+     }
+    ],
+    [
+     {
+      "fr": "Agir",
+      "dar": "Dir",
+      "en": "Act"
+     },
+     {
+      "fr": "test de Turing (1950)",
+      "dar": "Turing",
+      "en": "Turing test"
+     },
+     {
+      "fr": "**agent rationnel** : maximise sa mesure de performance attendue",
+      "dar": "agent rationnel",
+      "en": "rational agent"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Test de Turing** : un juge dialogue par écrit avec un humain et une machine. Intérêt : critère observable. Limites : mesure l'**imitation**, pas la compréhension ; anthropocentré ; les LLM le « réussissent » sans comprendre.\n**Pourquoi maintenant ?** Données (web, capteurs) + calcul (GPU, TPU, cloud) + algorithmes (rétropropagation 1986, Transformer 2017).",
+    "dar": "Turing ; données + calcul + algorithmes.",
+    "en": "Turing; data + compute + algorithms."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Tendances 2026 et AI Act",
+    "dar": "Tendances w AI Act",
+    "en": "Trends and AI Act"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "- **IA générative / LLM** : Transformer pré-entraîné à prédire le token suivant, puis ajusté (fine-tuning) ; vocabulaire : token, prompt.\n- **Modèles de raisonnement**, **IA agentique**, **multimodalité**, **modèles à poids ouverts**.\n- Risques : hallucinations, biais, deepfakes, empreinte environnementale.\n- **AI Act** : entrée en vigueur 1ᵉʳ août 2024 ; interdictions 2 févr. 2025 ; modèles à usage général 2 août 2025 ; transparence 2 août 2026 ; haut risque (annexe III) 2 déc. 2027 ; produits (annexe I) 2 août 2028.",
+    "dar": "- LLM\n- Agents\n- AI Act",
+    "en": "- LLMs\n- Agents\n- AI Act"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Les trois théories morales",
+    "dar": "3 théories morales",
+    "en": "Three moral theories"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Théorie",
+     "dar": "Théorie",
+     "en": "Theory"
+    },
+    {
+     "fr": "On juge par…",
+     "dar": "Kanjogo b…",
+     "en": "Judges by…"
+    },
+    {
+     "fr": "Penseurs",
+     "dar": "Mofakkirin",
+     "en": "Thinkers"
+    },
+    {
+     "fr": "Limite",
+     "dar": "Limite",
+     "en": "Limit"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Conséquentialisme",
+      "dar": "Conséquentialisme",
+      "en": "Consequentialism"
+     },
+     {
+      "fr": "les résultats pour tous",
+      "dar": "natija",
+      "en": "outcomes"
+     },
+     "Bentham, Mill",
+     {
+      "fr": "peut sacrifier un individu ; conséquences difficiles à prévoir",
+      "dar": "y9der ysacrifié",
+      "en": "may sacrifice one"
+     }
+    ],
+    [
+     {
+      "fr": "Déontologisme",
+      "dar": "Déontologisme",
+      "en": "Deontology"
+     },
+     {
+      "fr": "le respect d'une règle, d'un devoir",
+      "dar": "règle",
+      "en": "duty"
+     },
+     "Kant",
+     {
+      "fr": "rigide quand deux devoirs s'opposent",
+      "dar": "rigide",
+      "en": "rigid"
+     }
+    ],
+    [
+     {
+      "fr": "Éthique des vertus",
+      "dar": "Vertus",
+      "en": "Virtue ethics"
+     },
+     {
+      "fr": "le caractère : que ferait une personne vertueuse ?",
+      "dar": "caractère",
+      "en": "character"
+     },
+     "Aristote",
+     {
+      "fr": "difficile à traduire en règles pour une machine",
+      "dar": "sa3ba l machine",
+      "en": "hard to code"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-01",
+    "iq-02",
+    "iq-03",
+    "iq-04",
+    "iq-05",
+    "iq-06",
+    "iq-07",
+    "iq-08"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "AI Act : autonomie, adaptation, déduit ses résultats des données.",
+   "dar": "Définition AI Act.",
+   "en": "AI Act definition."
+  },
+  {
+   "fr": "IA faible aujourd'hui ; symbolique vs connexionniste ; IA ⊃ ML ⊃ DL.",
+   "dar": "Notions.",
+   "en": "Notions."
+  },
+  {
+   "fr": "AI Act : inacceptable, haut, limité, minimal.",
+   "dar": "AI Act.",
+   "en": "AI Act."
+  },
+  {
+   "fr": "Conséquences (Bentham, Mill), devoirs (Kant), vertus (Aristote).",
+   "dar": "Morale.",
+   "en": "Ethics."
+  }
+ ]
+}

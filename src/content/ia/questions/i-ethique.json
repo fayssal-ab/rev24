@@ -1,0 +1,294 @@
+[
+ {
+  "id": "iq-30",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Une application respecte le RGPD et l'AI Act. Est-elle forcément éthique ?",
+   "dar": "Légale = éthique ?",
+   "en": "Legal = ethical?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Non : la loi est un plancher, l'éthique un horizon",
+     "dar": "La : loi = minimum",
+     "en": "No: law is a floor"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Oui : la loi suffit",
+     "dar": "Ah",
+     "en": "Yes"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un fil d'actualité légal peut être conçu pour créer une dépendance ; un modèle conforme peut rester biaisé envers un groupe peu représenté.",
+   "dar": "Loi minimum.",
+   "en": "Law is a minimum."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "intro"
+  ]
+ },
+ {
+  "id": "iq-31",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le chatbot d'une compagnie aérienne invente une règle de remboursement. Qui est responsable envers le client ?",
+   "dar": "Chatbot khtare3 règle. Chkoun responsable ?",
+   "en": "Chatbot invents a refund rule. Who is liable?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "La compagnie qui l'a déployé",
+     "dar": "Charika li déployat",
+     "en": "The deploying company"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le chatbot lui-même",
+     "dar": "Chatbot",
+     "en": "The chatbot"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Le fournisseur du modèle",
+     "dar": "Fournisseur",
+     "en": "The model vendor"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Air Canada (2024) : l'entreprise répond des informations de son site, qu'elles viennent d'un humain ou d'une IA. L'IA n'est **pas une personne juridique**.",
+   "dar": "Déployeur responsable.",
+   "en": "Deployer liable."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Pas une personne juridique.",
+    "dar": "Machi personne juridique.",
+    "en": "Not a legal person."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "responsabilite"
+  ]
+ },
+ {
+  "id": "iq-32",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Votre plateforme vidéo ne vous propose plus que du football depuis un mois :",
+   "dar": "Ghir football chhar :",
+   "en": "Only football for a month:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "bulle épistémique (filtrage algorithmique)",
+     "dar": "bulle épistémique",
+     "en": "filter bubble"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "chambre d'écho",
+     "dar": "chambre d'écho",
+     "en": "echo chamber"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Bulle** : omission, filtrage, plutôt individuel → s'exposer à d'autres sources. **Chambre d'écho** : dynamique de groupe qui rejette activement les autres points de vue → reconstruire la confiance. DSA (2022), art. 38 : fil non fondé sur le profilage pour les très grandes plateformes.",
+   "dar": "Bulle vs chambre.",
+   "en": "Bubble vs chamber."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Pas de groupe qui rejette les autres sources.",
+    "dar": "Bla groupe.",
+    "en": "No group dynamic."
+   }
+  },
+  "tags": [
+   "bulles"
+  ]
+ },
+ {
+  "id": "iq-33",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Outils et pratiques d'**explicabilité** :",
+   "dar": "Outils dyal **explicabilité** :",
+   "en": "**Explainability** tools:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "SHAP (contribution de chaque variable)",
+     "dar": "SHAP",
+     "en": "SHAP"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "LIME (explication locale par un modèle simple)",
+     "dar": "LIME",
+     "en": "LIME"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Fiches modèles (model cards)",
+     "dar": "Model cards",
+     "en": "Model cards"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Augmenter le nombre de couches",
+     "dar": "Zid couches",
+     "en": "More layers"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Explicabilité (XAI) : rendre une décision compréhensible (« refusé à cause de l'emploi instable et de deux retards »). **Transparence** : documenter données, choix, limites. Plus un modèle est performant sur des données complexes, plus il est souvent opaque.",
+   "dar": "SHAP, LIME, model cards.",
+   "en": "SHAP, LIME, model cards."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Ça rend le modèle encore plus opaque.",
+    "dar": "Kayzid opacité.",
+    "en": "Makes it more opaque."
+   }
+  },
+  "tags": [
+   "explicabilite"
+  ]
+ },
+ {
+  "id": "iq-34",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Les 7 exigences d'une IA digne de confiance (UE, 2019) incluent :",
+   "dar": "7 exigences (UE) :",
+   "en": "7 trustworthy-AI requirements:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Action et contrôle humains",
+     "dar": "Contrôle humain",
+     "en": "Human oversight"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Robustesse et sécurité",
+     "dar": "Robustesse",
+     "en": "Robustness"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Transparence",
+     "dar": "Transparence",
+     "en": "Transparency"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Diversité, non-discrimination, équité",
+     "dar": "Équité",
+     "en": "Fairness"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Rentabilité maximale",
+     "dar": "Rentabilité",
+     "en": "Max profit"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "+ vie privée et gouvernance des données, bien-être sociétal et environnemental, responsabilité. Autres cadres : OCDE (2019, révisé 2024), UNESCO (2021, 193 États dont le Maroc), ISO/IEC 42001 (2023), AI Act (2024).",
+   "dar": "7 exigences.",
+   "en": "7 requirements."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Pas une exigence éthique.",
+    "dar": "Machi exigence.",
+    "en": "Not a requirement."
+   }
+  },
+  "tags": [
+   "cadres"
+  ]
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "id": "nx-5",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 2,
+  "title": {
+   "fr": "Sessions, compteur et classement",
+   "dar": "Sessions, compteur, classement",
+   "en": "Sessions, counter, leaderboard"
+  },
+  "statement": {
+   "fr": "TP4 : a) String nom_etudiant (créer, lire, modifier, supprimer, vérifier) ; b) session en Hash (lire et modifier le rôle, supprimer) ; c) compteur visites_site ; d) classement en Sorted Set.",
+   "dar": "String, Hash, compteur, Sorted Set.",
+   "en": "String, Hash, counter, Sorted Set."
+  },
+  "hints": [
+   {
+    "fr": "SET/GET/DEL/EXISTS, HSET/HGET, INCR, ZADD/ZREVRANGE.",
+    "dar": "Commandes.",
+    "en": "Commands."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "a) String",
+     "dar": "a) String",
+     "en": "a) String"
+    },
+    "body": {
+     "fr": "Cycle de vie d'une clé.",
+     "dar": "Clé.",
+     "en": "Key lifecycle."
+    },
+    "code": "SET nom_etudiant \"Fayssal\"\nGET nom_etudiant\nSET nom_etudiant \"Fayssal A.\"\nDEL nom_etudiant\nEXISTS nom_etudiant      # 0"
+   },
+   {
+    "title": {
+     "fr": "b) Hash",
+     "dar": "b) Hash",
+     "en": "b) Hash"
+    },
+    "body": {
+     "fr": "Une session = une clé + plusieurs champs ; `EXPIRE` pour la durée de vie.",
+     "dar": "Hash + EXPIRE.",
+     "en": "Hash + EXPIRE."
+    },
+    "code": "HSET session:abc123 id_utilisateur 42 date_connexion \"2026-01-10\" role etudiant\nHGET session:abc123 role\nHSET session:abc123 role admin\nEXPIRE session:abc123 3600\nDEL session:abc123"
+   },
+   {
+    "title": {
+     "fr": "c) Compteur",
+     "dar": "c) Compteur",
+     "en": "c) Counter"
+    },
+    "body": {
+     "fr": "Atomique.",
+     "dar": "Atomique.",
+     "en": "Atomic."
+    },
+    "code": "SET visites_site 0\nINCR visites_site\nINCRBY visites_site 5\nGET visites_site"
+   },
+   {
+    "title": {
+     "fr": "d) Classement",
+     "dar": "d) Classement",
+     "en": "d) Leaderboard"
+    },
+    "body": {
+     "fr": "Trié automatiquement par score.",
+     "dar": "Trié b score.",
+     "en": "Sorted by score."
+    },
+    "code": "ZADD classement 15 Anas 18 Ghita 12 Youssef\nZREVRANGE classement 0 -1 WITHSCORES"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "String, Hash, INCR, Sorted Set : chaque structure a son usage.",
+   "dar": "Kol structure l isti3mal.",
+   "en": "One structure per use."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier que Redis est en mémoire : sans persistance, une panne fait perdre les sessions.",
+    "dar": "Panne = sessions mchaw.",
+    "en": "Crash loses sessions."
+   }
+  ]
+ }
+]

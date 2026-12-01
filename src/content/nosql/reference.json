@@ -1,0 +1,52 @@
+[
+ {
+  "id": "r-nq-1",
+  "chapter": "n-mongodb",
+  "syntax": "db.coll.find(filtre, projection).sort({champ: -1}).limit(n)",
+  "desc": {
+   "fr": "Lire des documents MongoDB",
+   "dar": "Lire",
+   "en": "Read documents"
+  }
+ },
+ {
+  "id": "r-nq-2",
+  "chapter": "n-mongodb",
+  "syntax": "db.coll.updateMany(filtre, { $set | $inc | $push | $pull : {...} })",
+  "desc": {
+   "fr": "Modifier des documents",
+   "dar": "Modifier",
+   "en": "Update documents"
+  }
+ },
+ {
+  "id": "r-nq-3",
+  "chapter": "n-neo4j",
+  "syntax": "MATCH (a:Label {prop: v})-[:REL]->(b) RETURN b",
+  "desc": {
+   "fr": "Motif Cypher",
+   "dar": "Cypher",
+   "en": "Cypher pattern"
+  }
+ },
+ {
+  "id": "r-nq-4",
+  "chapter": "n-colonnes",
+  "syntax": "create 'table', 'fam1' · put 'table', 'row', 'fam:col', 'v' · get · scan",
+  "desc": {
+   "fr": "HBase shell",
+   "dar": "HBase shell",
+   "en": "HBase shell"
+  }
+ },
+ {
+  "id": "r-nq-5",
+  "chapter": "n-redis",
+  "syntax": "SET/GET/DEL/INCR · HSET/HGET · ZADD/ZREVRANGE",
+  "desc": {
+   "fr": "Commandes Redis",
+   "dar": "Redis",
+   "en": "Redis commands"
+  }
+ }
+]

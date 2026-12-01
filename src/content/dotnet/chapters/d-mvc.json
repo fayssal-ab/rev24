@@ -1,0 +1,227 @@
+{
+ "id": "d-mvc",
+ "module": "dotnet",
+ "order": 2,
+ "title": {
+  "fr": ".NET et ASP.NET MVC : architecture",
+  "dar": ".NET w ASP.NET MVC",
+  "en": ".NET and ASP.NET MVC architecture"
+ },
+ "summary": {
+  "fr": "Plateforme .NET (2002), CLR, CIL et JIT, BCL, namespaces et assemblies, ASP.NET et IIS, patron MVC, déroulement d'une requête, ASP.NET vs Core, structure d'un projet et routage.",
+  "dar": "CLR, JIT, BCL, MVC, routage.",
+  "en": "CLR, JIT, BCL, MVC, routing."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**.NET** (Microsoft, 2002) : plateforme gratuite, multi-langages. **CLR** = machine virtuelle (JIT, mémoire, sécurité, threads). **BCL/FCL** = bibliothèque de classes. **ASP.NET MVC** : Modèle (données), Vue (Razor), Contrôleur (actions) ; routage `{controller}/{action}/{id?}`.",
+    "dar": "CLR, BCL, MVC, routage.",
+    "en": "CLR, BCL, MVC, routing."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Couche",
+     "dar": "Couche",
+     "en": "Layer"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dawr",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Langages",
+      "dar": "Langages",
+      "en": "Languages"
+     },
+     {
+      "fr": "C#, VB.NET, F#, C++ (+ Cobol, Delphi…)",
+      "dar": "C#, VB.NET, F#",
+      "en": "C#, VB.NET, F#"
+     }
+    ],
+    [
+     "ASP.NET",
+     {
+      "fr": "sites dynamiques, WebForms, MVC, services web",
+      "dar": "web",
+      "en": "web"
+     }
+    ],
+    [
+     "ADO.NET (Data, XML)",
+     {
+      "fr": "accès aux bases de données",
+      "dar": "bases",
+      "en": "database access"
+     }
+    ],
+    [
+     "WinForms",
+     {
+      "fr": "interfaces Windows",
+      "dar": "IHM Windows",
+      "en": "Windows UI"
+     }
+    ],
+    [
+     "BCL / FCL",
+     {
+      "fr": "classes de base communes",
+      "dar": "classes de base",
+      "en": "base classes"
+     }
+    ],
+    [
+     "CLR",
+     {
+      "fr": "exécution : JIT, sécurité, mémoire, threads",
+      "dar": "exécution",
+      "en": "execution"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Contrôleur** : classe qui hérite de `Controller`, nom terminé par **Controller**. **Action** : méthode publique, retourne en général un `ActionResult` (`return View();`). `Index()` est l'action par défaut.",
+    "dar": "Controller + action.",
+    "en": "Controller + action."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "// .NET Framework : App_Start/RouteConfig.cs\nroutes.MapRoute(\n    name: \"Default\",\n    url: \"{controller}/{action}/{id}\",\n    defaults: new { controller = \"Home\", action = \"Index\", id = UrlParameter.Optional });\n\n// ASP.NET Core : Program.cs\napp.MapControllerRoute(name: \"default\", pattern: \"{controller=Home}/{action=Index}/{id?}\");",
+   "caption": {
+    "fr": "Routage",
+    "dar": "Routage",
+    "en": "Routing"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Dossier / fichier",
+     "dar": "Dossier",
+     "en": "Folder / file"
+    },
+    {
+     "fr": "Contenu",
+     "dar": "Fih",
+     "en": "Contents"
+    }
+   ],
+   "rows": [
+    [
+     "Controllers/",
+     {
+      "fr": "classes contrôleurs (actions C#)",
+      "dar": "contrôleurs",
+      "en": "controllers"
+     }
+    ],
+    [
+     "Models/",
+     {
+      "fr": "classes de données",
+      "dar": "données",
+      "en": "data classes"
+     }
+    ],
+    [
+     "Views/<Nom>/",
+     {
+      "fr": "pages Razor .cshtml d'un contrôleur",
+      "dar": "pages .cshtml",
+      "en": ".cshtml pages"
+     }
+    ],
+    [
+     "Views/Shared/_Layout.cshtml",
+     {
+      "fr": "gabarit commun",
+      "dar": "layout",
+      "en": "shared layout"
+     }
+    ],
+    [
+     "App_Start/RouteConfig.cs",
+     {
+      "fr": "routes",
+      "dar": "routes",
+      "en": "routes"
+     }
+    ],
+    [
+     "Global.asax",
+     {
+      "fr": "point d'entrée, appelle RouteConfig",
+      "dar": "entrée",
+      "en": "entry point"
+     }
+    ],
+    [
+     "Web.config",
+     {
+      "fr": "configuration (connexion BD…)",
+      "dar": "config",
+      "en": "config"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Atelier 1 : « Que produit la compilation d'un projet C# ? Rôle du JIT ? » → une **assembly** en **CIL** ; le JIT compile le CIL en **code natif** à l'exécution.",
+    "dar": "CIL + JIT.",
+    "en": "CIL + JIT."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dq-10",
+    "dq-11",
+    "dq-12",
+    "dq-13",
+    "dq-14",
+    "dq-15",
+    "dq-16",
+    "dq-17"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "CLR = runtime ; C# → CIL → JIT → natif.",
+   "dar": "CLR, JIT.",
+   "en": "CLR, JIT."
+  },
+  {
+   "fr": "Namespace = regroupement logique ; assembly = .dll.",
+   "dar": "Namespace / assembly.",
+   "en": "Namespace / assembly."
+  },
+  {
+   "fr": "MVC : Modèle, Vue, Contrôleur ; route controller/action/id.",
+   "dar": "MVC, routage.",
+   "en": "MVC, routing."
+  }
+ ]
+}

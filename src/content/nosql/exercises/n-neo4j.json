@@ -1,0 +1,78 @@
+[
+ {
+  "id": "nx-3",
+  "module": "nosql",
+  "chapter": "n-neo4j",
+  "difficulty": 2,
+  "title": {
+   "fr": "Acteurs et films",
+   "dar": "Acteurs w films",
+   "en": "Actors and films"
+  },
+  "statement": {
+   "fr": "TP2, exercice 3 : créer Leonardo DiCaprio (Acteur) et Inception (Film, 2010), les relier par A_JOUE_DANS, puis afficher les films de DiCaprio.",
+   "dar": "DiCaprio, Inception, A_JOUE_DANS.",
+   "en": "DiCaprio, Inception, A_JOUE_DANS."
+  },
+  "hints": [
+   {
+    "fr": "Labels avec `:`, propriétés entre accolades.",
+    "dar": ":Label {prop}.",
+    "en": ":Label {prop}."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Nœuds",
+     "dar": "Nœuds",
+     "en": "Nodes"
+    },
+    "body": {
+     "fr": "Deux labels : Acteur et Film.",
+     "dar": "Acteur, Film.",
+     "en": "Acteur, Film."
+    },
+    "code": "CREATE (:Acteur {nom: \"Leonardo DiCaprio\"})\nCREATE (:Film {titre: \"Inception\", annee: 2010})"
+   },
+   {
+    "title": {
+     "fr": "Relation",
+     "dar": "Relation",
+     "en": "Relationship"
+    },
+    "body": {
+     "fr": "MATCH les deux nœuds, puis CREATE la relation orientée acteur → film.",
+     "dar": "MATCH 9bel CREATE.",
+     "en": "MATCH then CREATE."
+    },
+    "code": "MATCH (a:Acteur {nom: \"Leonardo DiCaprio\"}), (f:Film {titre: \"Inception\"})\nCREATE (a)-[:A_JOUE_DANS]->(f)"
+   },
+   {
+    "title": {
+     "fr": "Vérifier",
+     "dar": "Vérifier",
+     "en": "Check"
+    },
+    "body": {
+     "fr": "Afficher ses films.",
+     "dar": "Affichi.",
+     "en": "Show."
+    },
+    "code": "MATCH (a:Acteur {nom: \"Leonardo DiCaprio\"})-[:A_JOUE_DANS]->(f:Film)\nRETURN f.titre"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "CREATE des nœuds, MATCH + CREATE de la relation, MATCH … RETURN pour vérifier.",
+   "dar": "CREATE, MATCH, RETURN.",
+   "en": "CREATE, MATCH, RETURN."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Relancer CREATE plusieurs fois → doublons (utiliser MERGE).",
+    "dar": "Doublons.",
+    "en": "Duplicates."
+   }
+  ]
+ }
+]

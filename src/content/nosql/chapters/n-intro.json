@@ -1,0 +1,359 @@
+{
+ "id": "n-intro",
+ "module": "nosql",
+ "order": 1,
+ "title": {
+  "fr": "Introduction : SQL vs NoSQL, familles et CAP",
+  "dar": "Mo9addima : SQL vs NoSQL w CAP",
+  "en": "Introduction: SQL vs NoSQL, families and CAP"
+ },
+ "summary": {
+  "fr": "Données structurées ou non, SGBD, historique, principes du NoSQL (scalabilité horizontale, schema-less), outils (MongoDB, Redis, Cassandra, Neo4j, HBase), les 4 familles, théorème CAP, cohérence éventuelle et scalabilité.",
+  "dar": "Principes, outils, 4 familles, CAP, cohérence éventuelle.",
+  "en": "Principles, tools, 4 families, CAP, eventual consistency."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**NoSQL = Not Only SQL** : pas de modèle relationnel, **schéma flexible**, **scalabilité horizontale**.\n**4 familles** : clé-valeur, documentaire, colonnes, graphes.\n**CAP** : en cas de partition, choisir **C** ou **A**.",
+    "dar": "Not Only SQL, 4 familles, CAP.",
+    "en": "Not Only SQL, 4 families, CAP."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Données et SGBD",
+    "dar": "1. Données w SGBD",
+    "en": "1. Data and DBMS"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "- **Donnée structurée** : format prédéfini (date, montant, nom). **Non structurée** : textes, sons, vidéos, images, big data.\n- **SGBD** : logiciel qui manipule (lire, écrire, modifier, supprimer) la base et contrôle l'accès (droits, règles).\n- Histoire : IMS hiérarchique (IBM, années 60) → modèle relationnel de **Codd (1970)** → SQL et DB2 → bases objet (90) → XML, data warehouse, **NoSQL (2000)**.",
+    "dar": "- Structurée / non structurée\n- SGBD\n- Codd 1970",
+    "en": "- Structured / unstructured\n- DBMS\n- Codd 1970"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. SQL vs NoSQL",
+    "dar": "2. SQL vs NoSQL",
+    "en": "2. SQL vs NoSQL"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "SQL (relationnel)",
+     "dar": "SQL",
+     "en": "SQL"
+    },
+    {
+     "fr": "NoSQL",
+     "dar": "NoSQL",
+     "en": "NoSQL"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Modèle",
+      "dar": "Modèle",
+      "en": "Model"
+     },
+     {
+      "fr": "tables, lignes, relations",
+      "dar": "tables",
+      "en": "tables"
+     },
+     {
+      "fr": "clé-valeur, documents JSON, colonnes, graphes",
+      "dar": "clé-valeur, documents…",
+      "en": "key-value, documents…"
+     }
+    ],
+    [
+     {
+      "fr": "Schéma",
+      "dar": "Schéma",
+      "en": "Schema"
+     },
+     {
+      "fr": "fixe",
+      "dar": "fixe",
+      "en": "fixed"
+     },
+     {
+      "fr": "flexible (schema-less)",
+      "dar": "flexible",
+      "en": "flexible"
+     }
+    ],
+    [
+     {
+      "fr": "Montée en charge",
+      "dar": "Scalabilité",
+      "en": "Scaling"
+     },
+     {
+      "fr": "verticale",
+      "dar": "verticale",
+      "en": "vertical"
+     },
+     {
+      "fr": "horizontale (sharding, réplication)",
+      "dar": "horizontale",
+      "en": "horizontal"
+     }
+    ],
+    [
+     {
+      "fr": "Cohérence",
+      "dar": "Cohérence",
+      "en": "Consistency"
+     },
+     {
+      "fr": "ACID, forte",
+      "dar": "ACID",
+      "en": "ACID"
+     },
+     {
+      "fr": "souvent éventuelle (BASE)",
+      "dar": "éventuelle",
+      "en": "often eventual"
+     }
+    ],
+    [
+     {
+      "fr": "Langage",
+      "dar": "Langage",
+      "en": "Language"
+     },
+     {
+      "fr": "SQL standard",
+      "dar": "SQL",
+      "en": "SQL"
+     },
+     {
+      "fr": "API propre : MQL, Cypher, CQL…",
+      "dar": "MQL, Cypher, CQL",
+      "en": "MQL, Cypher, CQL"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Applications** : réseaux sociaux (Neo4j, Cassandra), e-commerce (DynamoDB, MongoDB), streaming (Cassandra, Redis : préférences, cache, sessions, recommandations).",
+    "dar": "Réseaux sociaux, e-commerce, streaming.",
+    "en": "Social networks, e-commerce, streaming."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Outils et familles",
+    "dar": "3. Outils w familles",
+    "en": "3. Tools and families"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Famille",
+     "dar": "Famille",
+     "en": "Family"
+    },
+    {
+     "fr": "Principe",
+     "dar": "Fikra",
+     "en": "Idea"
+    },
+    {
+     "fr": "Usages",
+     "dar": "Isti3mal",
+     "en": "Use cases"
+    },
+    {
+     "fr": "Outils",
+     "dar": "Outils",
+     "en": "Tools"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Clé-valeur",
+      "dar": "Clé-valeur",
+      "en": "Key-value"
+     },
+     {
+      "fr": "dictionnaire / table de hachage : clé unique → valeur",
+      "dar": "clé → valeur",
+      "en": "key → value"
+     },
+     {
+      "fr": "sessions, cache, configuration",
+      "dar": "sessions, cache",
+      "en": "sessions, cache"
+     },
+     "Redis, DynamoDB, Riak, Memcached"
+    ],
+    [
+     {
+      "fr": "Documentaire",
+      "dar": "Documentaire",
+      "en": "Document"
+     },
+     {
+      "fr": "documents JSON/BSON autonomes, collections",
+      "dar": "documents JSON",
+      "en": "JSON documents"
+     },
+     {
+      "fr": "catalogues produits, profils, CMS",
+      "dar": "produits, profils",
+      "en": "catalogues, profiles"
+     },
+     "MongoDB, CouchDB, Firestore"
+    ],
+    [
+     {
+      "fr": "Colonnes",
+      "dar": "Colonnes",
+      "en": "Column"
+     },
+     {
+      "fr": "stockage par colonnes, familles de colonnes (Bigtable)",
+      "dar": "par colonnes",
+      "en": "by column"
+     },
+     {
+      "fr": "logs, IoT, séries temporelles, finance",
+      "dar": "IoT, logs",
+      "en": "IoT, logs"
+     },
+     "Cassandra, HBase, ScyllaDB"
+    ],
+    [
+     {
+      "fr": "Graphes",
+      "dar": "Graphes",
+      "en": "Graph"
+     },
+     {
+      "fr": "nœuds + relations (+ propriétés)",
+      "dar": "nœuds + relations",
+      "en": "nodes + edges"
+     },
+     {
+      "fr": "réseaux sociaux, recommandation, fraude",
+      "dar": "réseaux, fraude",
+      "en": "social, fraud"
+     },
+     "Neo4j, Neptune, OrientDB"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Théorème CAP",
+    "dar": "4. CAP",
+    "en": "4. CAP theorem"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**C** (Consistency) : chaque lecture renvoie la dernière écriture.\n**A** (Availability) : chaque requête reçoit une réponse non erronée.\n**P** (Partition tolerance) : le système fonctionne malgré des liens réseau coupés.\nEn cas de partition : **CP** (on bloque côté isolé : HBase, ZooKeeper, etcd) ou **AP** (on répond des deux côtés puis on réconcilie : Cassandra, Dynamo, Riak).",
+    "dar": "C, A, P ; CP wla AP.",
+    "en": "C, A, P; CP or AP."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "On ne « choisit » pas 2 propriétés sur 3 librement : **P est imposé** par la réalité des réseaux ; le vrai choix se fait entre C et A **pendant** la partition.",
+    "dar": "P mafrouda.",
+    "en": "P is forced."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Cohérence éventuelle et scalabilité",
+    "dar": "5. Cohérence éventuelle",
+    "en": "5. Eventual consistency and scaling"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "- **Cohérence éventuelle** : après une écriture, les répliques peuvent différer un moment puis **convergent** (ex. DNS). + disponibilité, faible latence ; − lectures obsolètes, conflits.\n- **Scalabilité** : verticale (grossir la machine) vs horizontale (ajouter des nœuds) avec **réplication**, **sharding**, **rebalancing**, en évitant les **hotspots**.",
+    "dar": "- Converge\n- Réplication, sharding",
+    "en": "- Converges\n- Replication, sharding"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question type (TP1) : « Définir : théorème CAP, scalabilité, cohérence éventuelle » et « citez trois cas d'application du NoSQL ».",
+    "dar": "CAP, scalabilité, cohérence.",
+    "en": "CAP, scaling, consistency."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "nq-01",
+    "nq-02",
+    "nq-03",
+    "nq-04",
+    "nq-05",
+    "nq-06",
+    "nq-07",
+    "nq-08"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Not Only SQL : schéma flexible, scalabilité horizontale.",
+   "dar": "Not Only SQL.",
+   "en": "Not Only SQL."
+  },
+  {
+   "fr": "4 familles : clé-valeur, documentaire, colonnes, graphes.",
+   "dar": "4 familles.",
+   "en": "4 families."
+  },
+  {
+   "fr": "CAP : P imposé, choix C (CP) ou A (AP).",
+   "dar": "CAP.",
+   "en": "CAP."
+  },
+  {
+   "fr": "Cohérence éventuelle : répliques qui convergent.",
+   "dar": "Cohérence éventuelle.",
+   "en": "Eventual consistency."
+  }
+ ]
+}

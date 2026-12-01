@@ -1,0 +1,28 @@
+{
+ "id": "dotnet",
+ "title": {
+  "fr": ".NET (C# et ASP.NET MVC)",
+  "dar": ".NET (C# w ASP.NET MVC)",
+  "en": ".NET (C# and ASP.NET MVC)"
+ },
+ "subtitle": {
+  "fr": "POO en C#, architecture .NET, patron MVC, routage · ateliers 1 et 2 (contrôleurs, vues, CRUD)",
+  "dar": "POO C#, .NET, MVC, routage · ateliers",
+  "en": "C# OOP, .NET architecture, MVC, routing · workshops"
+ },
+ "color": "#5c3d99",
+ "icon": "code",
+ "theme": "violet",
+ "chapters": [
+  "d-poo",
+  "d-mvc",
+  "d-ateliers"
+ ],
+ "upcoming": [],
+ "annales": [],
+ "weights": {
+  "d-poo": 5,
+  "d-mvc": 4,
+  "d-ateliers": 4
+ }
+}

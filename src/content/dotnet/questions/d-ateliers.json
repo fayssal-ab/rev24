@@ -1,0 +1,354 @@
+[
+ {
+  "id": "dq-20",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le nom d'une classe contrôleur doit…",
+   "dar": "Smiya dyal contrôleur khassha…",
+   "en": "A controller class name must…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "se terminer par « Controller » (ex. StudentController)",
+     "dar": "tsali b Controller",
+     "en": "end with \"Controller\""
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "commencer par « Ctrl »",
+     "dar": "tbda b Ctrl",
+     "en": "start with Ctrl"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "être identique au modèle",
+     "dar": "kif modèle",
+     "en": "match the model"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Convention MVC : `StudentController` répond à `/Student/...`.",
+   "dar": "…Controller.",
+   "en": "…Controller."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "controleur"
+  ]
+ },
+ {
+  "id": "dq-21",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans une vue Razor, `@model List<Atelier2.Models.Student>` sert à…",
+   "dar": "`@model` katdir…",
+   "en": "`@model` does…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "déclarer le type des données reçues ; on les lit ensuite avec @Model",
+     "dar": "tdéclari type dyal data ; @Model bach t9rahom",
+     "en": "declare the data type; read it with @Model"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "créer la table en base",
+     "dar": "tcréer table",
+     "en": "create a DB table"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "appeler le contrôleur",
+     "dar": "tappeler contrôleur",
+     "en": "call the controller"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`@model` (minuscule) = type ; `@Model` (majuscule) = l'objet reçu ; `@foreach (var e in Model) { <td>@e.Nom</td> }`.",
+   "dar": "@model vs @Model.",
+   "en": "@model vs @Model."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "razor"
+  ]
+ },
+ {
+  "id": "dq-22",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi deux actions `Edit` dans `StudentController` ?",
+   "dar": "3lach jouj `Edit` ?",
+   "en": "Why two `Edit` actions?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "GET affiche le formulaire prérempli ; [HttpPost] enregistre les modifications soumises",
+     "dar": "GET formulaire ; POST enregistrer",
+     "en": "GET shows the form; POST saves"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Pour la compatibilité avec IE",
+     "dar": "IE",
+     "en": "IE support"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Une seule suffit toujours",
+     "dar": "Wa7da kafya",
+     "en": "One is enough"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`Edit(int Id)` (GET) cherche l'étudiant et `return View(studentToEdit)` ; `[HttpPost] Edit(Student std)` met à jour puis `RedirectToAction(\"Index\")`.",
+   "dar": "GET + POST.",
+   "en": "GET + POST."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ },
+ {
+  "id": "dq-23",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Après l'enregistrement, revenir à la liste (action `Index`) :",
+   "dar": "Rje3 l Index :",
+   "en": "Go back to Index:"
+  },
+  "answer": [
+   "return RedirectToAction(\"Index\");",
+   "return RedirectToAction(\"Index\")",
+   "RedirectToAction(\"Index\")"
+  ],
+  "explanation": {
+   "fr": "`RedirectToAction` évite qu'un rafraîchissement renvoie le formulaire (motif POST → Redirect → GET).",
+   "dar": "RedirectToAction.",
+   "en": "RedirectToAction."
+  },
+  "wrongExplanations": {
+   "return View(\"Index\");": {
+    "fr": "Ça affiche la vue sans recharger la liste ; on redirige plutôt.",
+    "dar": "Redirect a7san.",
+    "en": "Prefer a redirect."
+   }
+  },
+  "tags": [
+   "crud"
+  ]
+ },
+ {
+  "id": "dq-24",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`public string Bonjour(string nom, string prenom, int n)` : appel `/Test/Bonjour?nom=Sara&prenom=Ali&n=3`. D'où viennent les paramètres ?",
+   "dar": "Mnin kayjiw paramètres ?",
+   "en": "Where do the parameters come from?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "de la chaîne de requête (model binding)",
+     "dar": "mn query string",
+     "en": "from the query string (model binding)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "de la base de données",
+     "dar": "mn base",
+     "en": "from the database"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "du fichier Web.config",
+     "dar": "Web.config",
+     "en": "from Web.config"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le **model binding** associe `?nom=…&prenom=…&n=…` aux paramètres de l'action. Si `n` est absent ou ≤ 0, afficher une seule fois (`int? n` ou valeur par défaut).",
+   "dar": "Model binding.",
+   "en": "Model binding."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "controleur"
+  ]
+ },
+ {
+  "id": "dq-25",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Modèles de vue (scaffolding) proposés par « Ajouter une vue » :",
+   "dar": "Templates dyal vues :",
+   "en": "View scaffolding templates:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "List",
+     "dar": "List",
+     "en": "List"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Create",
+     "dar": "Create",
+     "en": "Create"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Edit",
+     "dar": "Edit",
+     "en": "Edit"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Details",
+     "dar": "Details",
+     "en": "Details"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Delete",
+     "dar": "Delete",
+     "en": "Delete"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Login",
+     "dar": "Login",
+     "en": "Login"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "List, Create, Edit, Details, Delete (+ Empty), avec une **classe de modèle** (ex. Student).",
+   "dar": "List, Create, Edit, Details, Delete.",
+   "en": "List, Create, Edit, Details, Delete."
+  },
+  "wrongExplanations": {
+   "f": {
+    "fr": "Pas un template standard.",
+    "dar": "Machi template.",
+    "en": "Not a standard template."
+   }
+  },
+  "tags": [
+   "razor"
+  ]
+ }
+]

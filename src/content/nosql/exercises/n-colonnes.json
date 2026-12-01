@@ -1,0 +1,77 @@
+[
+ {
+  "id": "nx-4",
+  "module": "nosql",
+  "chapter": "n-colonnes",
+  "difficulty": 3,
+  "title": {
+   "fr": "Capteurs IoT : Cassandra et HBase",
+   "dar": "Capteurs IoT",
+   "en": "IoT sensors"
+  },
+  "statement": {
+   "fr": "TP3, ex. 3 à 5 : modéliser des mesures (température, humidité, date) par capteur, puis les écrire en CQL et en HBase shell.",
+   "dar": "Modéliser w ktb CQL w HBase.",
+   "en": "Model, then write CQL and HBase."
+  },
+  "hints": [
+   {
+    "fr": "Row key = identifiant du capteur ; regrouper les mesures dans une famille.",
+    "dar": "Row key = capteur.",
+    "en": "Row key = sensor."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Conception",
+     "dar": "Conception",
+     "en": "Design"
+    },
+    "body": {
+     "fr": "Entité : **mesure de capteur**. Clé : `id_capteur` (+ date). Familles : `info` (id, emplacement) et `mesures` (temperature, humidite). Adapté aux colonnes : écritures massives, séries temporelles, lecture par capteur.",
+     "dar": "Clé capteur, 2 familles.",
+     "en": "Sensor key, 2 families."
+    }
+   },
+   {
+    "title": {
+     "fr": "Cassandra (CQL)",
+     "dar": "Cassandra",
+     "en": "Cassandra"
+    },
+    "body": {
+     "fr": "Accès : `docker exec -it <conteneur> cqlsh`.",
+     "dar": "cqlsh.",
+     "en": "cqlsh."
+    },
+    "code": "CREATE KEYSPACE smartcity WITH replication = {'class':'SimpleStrategy','replication_factor':1};\nUSE smartcity;\nCREATE TABLE capteurs (id_capteur text, date_mesure timestamp, temperature float, humidite float,\n  PRIMARY KEY (id_capteur, date_mesure));\nINSERT INTO capteurs (id_capteur, date_mesure, temperature, humidite) VALUES ('C1', '2026-01-10 10:00', 21.5, 40);\nSELECT * FROM capteurs WHERE id_capteur = 'C1';"
+   },
+   {
+    "title": {
+     "fr": "HBase shell",
+     "dar": "HBase",
+     "en": "HBase"
+    },
+    "body": {
+     "fr": "Accès : `hbase shell`.",
+     "dar": "hbase shell.",
+     "en": "hbase shell."
+    },
+    "code": "create 'capteurs', 'info', 'mesures'\nput 'capteurs', 'C1', 'info:id_capteur', 'C1'\nput 'capteurs', 'C1', 'mesures:temperature', '21.5'\nput 'capteurs', 'C1', 'mesures:humidite', '40'\nget 'capteurs', 'C1'\nget 'capteurs', 'C1', 'mesures:temperature'\nscan 'capteurs'"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Clé = capteur ; CQL avec clé composite ; HBase avec familles info/mesures et get par row key.",
+   "dar": "Clé capteur.",
+   "en": "Sensor key."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Faire `SELECT * FROM capteurs WHERE temperature > 30` sans clé : refusé par Cassandra.",
+    "dar": "WHERE bla clé = refus.",
+    "en": "Non-key WHERE is refused."
+   }
+  ]
+ }
+]

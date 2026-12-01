@@ -1,0 +1,501 @@
+[
+ {
+  "id": "dq-10",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le **CLR** est…",
+   "dar": "**CLR** howa…",
+   "en": "The **CLR** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la machine virtuelle de .NET qui exécute le code (comme la JVM)",
+     "dar": "machine virtuelle dyal .NET",
+     "en": ".NET's runtime (like the JVM)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un langage de programmation",
+     "dar": "langage",
+     "en": "a language"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le serveur web",
+     "dar": "serveur web",
+     "en": "the web server"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**CLR** (Common Language Runtime) : compile le **CIL** en code natif avec le **JIT**, gère sécurité, mémoire, processus et threads.",
+   "dar": "CLR = runtime + JIT.",
+   "en": "CLR = runtime + JIT."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le serveur web par défaut est IIS.",
+    "dar": "Serveur = IIS.",
+    "en": "The web server is IIS."
+   }
+  },
+  "tags": [
+   "clr"
+  ]
+ },
+ {
+  "id": "dq-11",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Du code source à l'exécution :",
+   "dar": "Mn code l exécution :",
+   "en": "From source to execution:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Code C# (ou VB.NET, F#…)",
+     "dar": "Code C#",
+     "en": "C# code"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Compilation en CIL (assembly .dll / .exe)",
+     "dar": "CIL",
+     "en": "CIL"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Le CLR charge l'assembly",
+     "dar": "CLR",
+     "en": "CLR loads it"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Le JIT traduit en code natif au moment de l'exécution",
+     "dar": "JIT",
+     "en": "JIT to native"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "La compilation produit du **CIL** (langage intermédiaire) dans une **assembly** ; le **JIT** le traduit en code machine « juste à temps ».",
+   "dar": "C# → CIL → JIT → natif.",
+   "en": "C# → CIL → JIT → native."
+  },
+  "tags": [
+   "clr"
+  ]
+ },
+ {
+  "id": "dq-12",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Différence entre **espace de noms** et **assembly** :",
+   "dar": "Namespace vs assembly :",
+   "en": "Namespace vs assembly:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le namespace regroupe logiquement des classes ; l'assembly est le fichier (.dll) qui les contient",
+     "dar": "namespace = boîte logique ; assembly = fichier .dll",
+     "en": "namespace = logical grouping; assembly = .dll file"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "C'est la même chose",
+     "dar": "Nefs l7aja",
+     "en": "Same thing"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "L'assembly est un dossier du projet",
+     "dar": "Dossier",
+     "en": "A project folder"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Namespace** : « boîte » logique (ex. `Appweb.Controllers`). **Assembly** : fichier DLL/EXE compilé. Une assembly peut contenir plusieurs namespaces.",
+   "dar": "Logique vs fichier.",
+   "en": "Logical vs file."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "bases"
+  ]
+ },
+ {
+  "id": "dq-13",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Rôles dans MVC :",
+   "dar": "Adwar f MVC :",
+   "en": "MVC roles:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Modèle : classes qui représentent les données",
+     "dar": "Modèle = données",
+     "en": "Model = data"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Vue : pages HTML/Razor affichées",
+     "dar": "Vue = affichage",
+     "en": "View = display"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Contrôleur : reçoit la requête, sollicite le modèle, choisit la vue",
+     "dar": "Contrôleur = requête",
+     "en": "Controller = request"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Vue : accès direct à la base de données",
+     "dar": "Vue = base",
+     "en": "View = DB access"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "MVC (Trygve Reenskaug, 1978) sépare **données**, **affichage** et **actions**. ASP.NET MVC : Scott Guthrie, 2007, intégré en 2009.",
+   "dar": "M, V, C.",
+   "en": "M, V, C."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "La vue n'accède pas à la base : c'est le rôle du modèle.",
+    "dar": "Vue ma katdkholch l base.",
+    "en": "Views do not touch the DB."
+   }
+  },
+  "tags": [
+   "mvc"
+  ]
+ },
+ {
+  "id": "dq-14",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Déroulement d'une requête ASP.NET MVC :",
+   "dar": "Marahil requête :",
+   "en": "Request flow:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le client déclenche une action → requête HTTP",
+     "dar": "Client → requête",
+     "en": "Client → request"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le routage choisit contrôleur et action",
+     "dar": "Routage",
+     "en": "Routing"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Le contrôleur sollicite le modèle",
+     "dar": "Contrôleur → modèle",
+     "en": "Controller → model"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Le modèle renvoie les données",
+     "dar": "Modèle → données",
+     "en": "Model → data"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Le contrôleur passe les données à la vue",
+     "dar": "Contrôleur → vue",
+     "en": "Controller → view"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "La vue génère le HTML renvoyé au client",
+     "dar": "Vue → HTML",
+     "en": "View → HTML"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "Requête → routage → contrôleur → modèle → contrôleur → vue → HTML.",
+   "dar": "Requête → HTML.",
+   "en": "Request → HTML."
+  },
+  "tags": [
+   "mvc"
+  ]
+ },
+ {
+  "id": "dq-15",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Avec la route `{controller=Home}/{action=Index}/{id?}`, l'URL `/Etudiant/Edit/5` appelle…",
+   "dar": "URL /Etudiant/Edit/5 kat3iyet…",
+   "en": "URL /Etudiant/Edit/5 calls…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "EtudiantController.Edit(5)",
+     "dar": "EtudiantController.Edit(5)",
+     "en": "EtudiantController.Edit(5)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "HomeController.Index()",
+     "dar": "Home.Index",
+     "en": "Home.Index"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "EditController.Etudiant(5)",
+     "dar": "EditController",
+     "en": "EditController"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "1ᵉʳ segment = contrôleur (on ajoute « Controller »), 2ᵉ = action, 3ᵉ = `id` (facultatif). `/` seul → `HomeController.Index`. Le routage **ignore la casse** (`/HOME` = `/home`).",
+   "dar": "controller/action/id.",
+   "en": "controller/action/id."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait l'URL `/`.",
+    "dar": "Hadi /.",
+    "en": "That is `/`."
+   },
+   "c": {
+    "fr": "Ordre inversé.",
+    "dar": "Ordre m9loub.",
+    "en": "Reversed."
+   }
+  },
+  "tags": [
+   "routage"
+  ]
+ },
+ {
+  "id": "dq-16",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans un projet ASP.NET MVC (.NET Framework), `RouteConfig.cs` se trouve dans…",
+   "dar": "RouteConfig.cs fin ?",
+   "en": "RouteConfig.cs lives in…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "App_Start",
+     "dar": "App_Start",
+     "en": "App_Start"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Views/Shared",
+     "dar": "Views/Shared",
+     "en": "Views/Shared"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Models",
+     "dar": "Models",
+     "en": "Models"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`App_Start/RouteConfig.cs` (mapping route → contrôleur/action), appelé par **Global.asax** (point d'entrée). `Web.config` = configuration ; `packages.config` = paquets NuGet ; `Views/Shared/_Layout.cshtml` = gabarit commun.",
+   "dar": "App_Start ; Global.asax.",
+   "en": "App_Start; Global.asax."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Shared contient le _Layout.",
+    "dar": "Shared = layout.",
+    "en": "Shared = layout."
+   },
+   "c": {
+    "fr": "Models = classes de données.",
+    "dar": "Models = données.",
+    "en": "Models = data."
+   }
+  },
+  "tags": [
+   "structure"
+  ]
+ },
+ {
+  "id": "dq-17",
+  "module": "dotnet",
+  "chapter": "d-mvc",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "ASP.NET **Core**, par rapport à ASP.NET classique :",
+   "dar": "ASP.NET **Core** :",
+   "en": "ASP.NET **Core** vs classic:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "multiplateforme (Windows, Mac, Linux) et plus performant",
+     "dar": "multiplateforme w asra3",
+     "en": "cross-platform and faster"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "uniquement Windows",
+     "dar": "ghir Windows",
+     "en": "Windows only"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ne supporte pas C#",
+     "dar": "bla C#",
+     "en": "no C#"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ASP.NET (classique) : Windows, .NET Framework, IIS. ASP.NET **Core** : Windows/Mac/Linux, runtime .NET Core, plus performant, VS ou VS Code.",
+   "dar": "Core = multiplateforme.",
+   "en": "Core = cross-platform."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est ASP.NET classique.",
+    "dar": "Classique.",
+    "en": "Classic."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "aspnet"
+  ]
+ }
+]

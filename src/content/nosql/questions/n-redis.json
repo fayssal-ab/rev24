@@ -1,0 +1,375 @@
+[
+ {
+  "id": "nq-40",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Redis est rapide surtout parce que…",
+   "dar": "Redis sri3 7it…",
+   "en": "Redis is fast mainly because…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "les données sont en mémoire (RAM)",
+     "dar": "data f RAM",
+     "en": "data lives in RAM"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il utilise SQL",
+     "dar": "SQL",
+     "en": "it uses SQL"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il compresse tout sur disque",
+     "dar": "compression",
+     "en": "disk compression"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Redis (**RE**mote **DI**ctionary **S**erver, Salvatore Sanfilippo, 2009) est **en mémoire** ; la **persistance** (snapshots RDB, journal AOF) sert à ne pas tout perdre au redémarrage.",
+   "dar": "En mémoire ; persistance RDB/AOF.",
+   "en": "In memory; RDB/AOF persistence."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "redis"
+  ]
+ },
+ {
+  "id": "nq-41",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Cas d'usage typiques de Redis :",
+   "dar": "Isti3malat Redis :",
+   "en": "Typical Redis uses:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Cache",
+     "dar": "Cache",
+     "en": "Cache"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Sessions utilisateurs",
+     "dar": "Sessions",
+     "en": "Sessions"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Compteurs et classements",
+     "dar": "Compteurs w classements",
+     "en": "Counters and leaderboards"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Pub/Sub (messages)",
+     "dar": "Pub/Sub",
+     "en": "Pub/Sub"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Jointures complexes entre tables",
+     "dar": "Jointures",
+     "en": "Complex joins"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Cache, sessions, compteurs, classements, broker pub/sub. Il ne remplace pas une base relationnelle : pas de requêtes riches ni de relations.",
+   "dar": "Cache, sessions, compteurs, pub/sub.",
+   "en": "Cache, sessions, counters, pub/sub."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Redis n'a pas de jointures.",
+    "dar": "Bla jointures.",
+    "en": "No joins."
+   }
+  },
+  "tags": [
+   "redis"
+  ]
+ },
+ {
+  "id": "nq-42",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Structure Redis la plus adaptée pour une **session** (id_utilisateur, date, rôle) :",
+   "dar": "Structure l **session** :",
+   "en": "Best structure for a **session**:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Hash",
+     "dar": "Hash",
+     "en": "Hash"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "String",
+     "dar": "String",
+     "en": "String"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Sorted Set",
+     "dar": "Sorted Set",
+     "en": "Sorted Set"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un **Hash** regroupe plusieurs champs sous une clé (`session:abc`) : on lit/modifie un champ seul (`HGET`, `HSET`) au lieu de réécrire toute une chaîne.",
+   "dar": "Hash : champs.",
+   "en": "Hash: fields."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Une String obligerait à tout sérialiser.",
+    "dar": "String = kolchi.",
+    "en": "String = everything serialised."
+   },
+   "c": {
+    "fr": "Sorted Set = classement.",
+    "dar": "Classement.",
+    "en": "Leaderboard."
+   }
+  },
+  "tags": [
+   "structures"
+  ]
+ },
+ {
+  "id": "nq-43",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Vérifier que le serveur Redis répond :",
+   "dar": "Tchouf Redis khddam :",
+   "en": "Check that Redis answers:"
+  },
+  "answer": [
+   "PING",
+   "ping"
+  ],
+  "explanation": {
+   "fr": "`PING` → `PONG`. Accès au shell : `redis-cli` (ex. `docker exec -it redis redis-cli`).",
+   "dar": "PING → PONG.",
+   "en": "PING → PONG."
+  },
+  "wrongExplanations": {
+   "STATUS": {
+    "fr": "N'existe pas.",
+    "dar": "Ma kaynach.",
+    "en": "Does not exist."
+   }
+  },
+  "tags": [
+   "commandes"
+  ]
+ },
+ {
+  "id": "nq-44",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Incrémenter le compteur `visites_site` de 1 :",
+   "dar": "Zid 1 l `visites_site` :",
+   "en": "Increment `visites_site`:"
+  },
+  "answer": [
+   "INCR visites_site",
+   "incr visites_site"
+  ],
+  "explanation": {
+   "fr": "`INCR` est **atomique** : idéal sous forte charge (pas de conflit lecture-modification-écriture comme en SQL).",
+   "dar": "INCR atomique.",
+   "en": "INCR is atomic."
+  },
+  "wrongExplanations": {
+   "SET visites_site visites_site+1": {
+    "fr": "Redis ne calcule pas d'expression : INCR.",
+    "dar": "INCR.",
+    "en": "Use INCR."
+   }
+  },
+  "tags": [
+   "commandes"
+  ]
+ },
+ {
+  "id": "nq-45",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Afficher le classement du **meilleur au moins bon** (Sorted Set `classement`) :",
+   "dar": "Classement mn a7san :",
+   "en": "Leaderboard best first:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ZREVRANGE classement 0 -1 WITHSCORES",
+     "dar": "ZREVRANGE",
+     "en": "ZREVRANGE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ZRANGE classement 0 -1",
+     "dar": "ZRANGE",
+     "en": "ZRANGE"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "HGETALL classement",
+     "dar": "HGETALL",
+     "en": "HGETALL"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`ZADD classement 15 Anas` ajoute ; `ZRANGE` trie **croissant**, `ZREVRANGE` **décroissant**.",
+   "dar": "ZREVRANGE décroissant.",
+   "en": "ZREVRANGE is descending."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "ZRANGE donne du plus petit au plus grand.",
+    "dar": "ZRANGE croissant.",
+    "en": "ZRANGE ascending."
+   },
+   "c": {
+    "fr": "HGETALL = Hash.",
+    "dar": "Hash.",
+    "en": "Hash."
+   }
+  },
+  "tags": [
+   "structures"
+  ]
+ },
+ {
+  "id": "nq-46",
+  "module": "nosql",
+  "chapter": "n-redis",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "`GET` sur une clé qui n'existe pas renvoie…",
+   "dar": "GET 3la clé ma kaynach :",
+   "en": "GET on a missing key returns…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "(nil)",
+     "dar": "(nil)",
+     "en": "(nil)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une erreur",
+     "dar": "erreur",
+     "en": "an error"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "0",
+     "dar": "0",
+     "en": "0"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`(nil)`. `EXISTS cle` renvoie 0 ou 1. Redis n'impose **aucun schéma** ; un `SET` sur une clé existante **écrase** la valeur.",
+   "dar": "(nil).",
+   "en": "(nil)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "commandes"
+  ]
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "id": "dx-3",
+  "module": "dotnet",
+  "chapter": "d-ateliers",
+  "difficulty": 3,
+  "title": {
+   "fr": "Atelier 2 : CRUD Student",
+   "dar": "Atelier 2 : CRUD",
+   "en": "Workshop 2: CRUD"
+  },
+  "statement": {
+   "fr": "Classe `Student` (StudentId, StudentName, Age), `StudentController` avec une liste en mémoire, actions Index, Edit GET/POST, puis Create, Details et Delete.",
+   "dar": "Student + CRUD.",
+   "en": "Student + CRUD."
+  },
+  "hints": [
+   {
+    "fr": "Liste `static` pour garder les modifications entre requêtes.",
+    "dar": "Liste static.",
+    "en": "Static list."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Modèle",
+     "dar": "Modèle",
+     "en": "Model"
+    },
+    "body": {
+     "fr": "Dans Models/Student.cs.",
+     "dar": "Models/Student.cs.",
+     "en": "Models/Student.cs."
+    },
+    "code": "public class Student\n{\n    public int StudentId { get; set; }\n    public string StudentName { get; set; }\n    public int Age { get; set; }\n}"
+   },
+   {
+    "title": {
+     "fr": "Index et Edit",
+     "dar": "Index w Edit",
+     "en": "Index and Edit"
+    },
+    "body": {
+     "fr": "La liste est `static` sinon elle est recréée à chaque requête.",
+     "dar": "static.",
+     "en": "static."
+    },
+    "code": "public class StudentController : Controller\n{\n    static List<Student> studentList = new List<Student> {\n        new Student { StudentId = 1, StudentName = \"John\", Age = 18 },\n        new Student { StudentId = 5, StudentName = \"Ron\", Age = 31 }\n    };\n    public ActionResult Index() => View(studentList);\n\n    public ActionResult Edit(int Id)\n    {\n        Student studentToEdit = null;\n        foreach (var s in studentList)\n            if (s.StudentId == Id) { studentToEdit = s; break; }\n        return View(studentToEdit);\n    }\n\n    [HttpPost]\n    public ActionResult Edit(Student std)\n    {\n        foreach (var s in studentList)\n            if (s.StudentId == std.StudentId) { s.StudentName = std.StudentName; s.Age = std.Age; }\n        return RedirectToAction(\"Index\");\n    }"
+   },
+   {
+    "title": {
+     "fr": "Create, Details, Delete",
+     "dar": "Create, Details, Delete",
+     "en": "Create, Details, Delete"
+    },
+    "body": {
+     "fr": "Même démarche, avec les vues générées (Create, Details, Delete).",
+     "dar": "Nefs tari9a.",
+     "en": "Same approach."
+    },
+    "code": "    public ActionResult Create() => View();\n    [HttpPost]\n    public ActionResult Create(Student std) { studentList.Add(std); return RedirectToAction(\"Index\"); }\n    public ActionResult Details(int id) => View(studentList.Find(s => s.StudentId == id));\n    public ActionResult Delete(int id) => View(studentList.Find(s => s.StudentId == id));\n    [HttpPost, ActionName(\"Delete\")]\n    public ActionResult DeleteConfirmed(int id) { studentList.RemoveAll(s => s.StudentId == id); return RedirectToAction(\"Index\"); }\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "GET affiche, POST modifie puis RedirectToAction(\"Index\") ; liste static en mémoire.",
+   "dar": "GET/POST + redirect.",
+   "en": "GET/POST + redirect."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Deux actions POST avec la même signature : d'où `ActionName(\"Delete\")`.",
+    "dar": "Signature wa7da = ActionName.",
+    "en": "Same signature → ActionName."
+   }
+  ]
+ }
+]

@@ -1,0 +1,250 @@
+{
+ "id": "d-poo",
+ "module": "dotnet",
+ "order": 1,
+ "title": {
+  "fr": "C# et programmation orientée objet",
+  "dar": "C# w POO",
+  "en": "C# and object-oriented programming"
+ },
+ "summary": {
+  "fr": "Objet et classe, instanciation avec new, visibilité, initialisation, ToString, propriétés get/set, constructeurs, membres statiques, héritage (virtual, override, base, is) — cours et TP2.",
+  "dar": "Classe, propriétés, constructeurs, static, héritage.",
+  "en": "Classes, properties, constructors, static, inheritance."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Classe** = structure d'un objet ; **objet** = instance créée avec `new`. Membres **private** par défaut. **Propriétés** `{ get; set; }`. **Constructeur** = même nom que la classe, sans type de retour. **static** = partagé. **Héritage** : `class Fille : Mere`, `virtual` / `override`, `base`.",
+    "dar": "Classe, new, private, propriétés, static, héritage.",
+    "en": "Class, new, private, properties, static, inheritance."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Classe et objet",
+    "dar": "1. Classe w objet",
+    "en": "1. Class and object"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Visual Studio : clic droit sur le projet → **Ajouter → Classe**. La classe ne doit pas forcément porter le nom du fichier ; un fichier peut contenir plusieurs classes ; `Main()` est le point d'entrée.",
+    "dar": "Ajouter → Classe ; Main point d'entrée.",
+    "en": "Add → Class; Main is the entry point."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "class Voiture\n{\n    public string Color;\n    public string Model;\n    public int Price;\n    public override string ToString() => \"Voiture [Color=\" + Color + \", Model=\" + Model + \", Price=\" + Price + \"]\";\n}\n\nstatic void Main(string[] args)\n{\n    Voiture voiture = new Voiture();   // classe, nom, new, constructeur\n    voiture.Color = \"red\";\n    voiture.Model = \"Toyota\";\n    voiture.Price = 167000;\n    Console.WriteLine($\"Les caractéristiques sont : {voiture.Color} {voiture.Model}\");\n    Console.WriteLine(voiture);        // appelle ToString()\n}",
+   "caption": {
+    "fr": "Instanciation et ToString",
+    "dar": "new w ToString",
+    "en": "new and ToString"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Sans `override ToString()`, `Console.WriteLine(voiture)` affiche seulement le **nom de la classe** (`MaPremiereApplication.Voiture`).",
+    "dar": "Bla ToString = smiya dyal classe.",
+    "en": "Without ToString you get the class name."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Propriétés et constructeurs",
+    "dar": "2. Propriétés w constructeurs",
+    "en": "2. Properties and constructors"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "class Person\n{\n    private string name;            // champ\n    public string Name               // propriété\n    {\n        get => name;\n        set => name = value;\n    }\n    public int Age { get; }          // lecture seule\n}\n\npublic class CompteBancaire\n{\n    private string titulaire, devise;\n    private double solde;\n    public CompteBancaire(string titulaire, double solde, string devise)\n    {\n        this.titulaire = titulaire; this.solde = solde; this.devise = devise;\n    }\n    public CompteBancaire() { }      // à redéclarer si on veut encore new CompteBancaire()\n}"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Initialiseur d'objet** : `new Personne { Name = \"Nouhaila\", Num = 100 }` appelle le constructeur sans paramètre puis les `set`.",
+    "dar": "Initialiseur d'objet.",
+    "en": "Object initializer."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Membres statiques",
+    "dar": "3. Static",
+    "en": "3. Static members"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "public class Personne\n{\n    public static int NbrPersonnes { get; set; }\n    public Personne() { NbrPersonnes++; }\n}\nConsole.WriteLine(Personne.NbrPersonnes);   // via la classe"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Héritage",
+    "dar": "4. Héritage",
+    "en": "4. Inheritance"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Quand plusieurs classes partagent attributs et méthodes (Enseignant et Etudiant ont ID, nom, prénom), on les met dans une **classe mère** `Personne`. L'héritage permet de **récupérer** le comportement, **ajouter** des membres et **modifier** (redéfinir) des méthodes.",
+    "dar": "Mère = commun ; fille = récupère, zid, beddel.",
+    "en": "Parent = shared; child reuses, adds, overrides."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "class Enseignant : Personne\n{\n    public int Salaire { get; set; }\n    public Enseignant(int num, string nom, string prenom, int salaire) : base(num, nom, prenom) { Salaire = salaire; }\n    public Enseignant() { }\n    public override string ToString() => base.ToString() + \" Enseignant [salaire=\" + Salaire + \"]\";\n}\nPersonne p = new Enseignant(4, \"Adib\", \"Abdellah\", 40000);   // OK\nConsole.WriteLine(p is Enseignant);                          // True"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Mot-clé",
+     "dar": "Mot-clé",
+     "en": "Keyword"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dawr",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`: Mere`",
+      "dar": "`: Mere`",
+      "en": "`: Mere`"
+     },
+     {
+      "fr": "hériter d'une classe",
+      "dar": "hérité",
+      "en": "inherit"
+     }
+    ],
+    [
+     {
+      "fr": "`virtual`",
+      "dar": "`virtual`",
+      "en": "`virtual`"
+     },
+     {
+      "fr": "méthode redéfinissable (classe mère)",
+      "dar": "kattredéfina",
+      "en": "overridable"
+     }
+    ],
+    [
+     {
+      "fr": "`override`",
+      "dar": "`override`",
+      "en": "`override`"
+     },
+     {
+      "fr": "redéfinir (classe fille)",
+      "dar": "redéfinir",
+      "en": "override"
+     }
+    ],
+    [
+     {
+      "fr": "`base`",
+      "dar": "`base`",
+      "en": "`base`"
+     },
+     {
+      "fr": "appeler le constructeur ou une méthode de la mère",
+      "dar": "mère",
+      "en": "call parent"
+     }
+    ],
+    [
+     {
+      "fr": "`is`",
+      "dar": "`is`",
+      "en": "`is`"
+     },
+     {
+      "fr": "tester le type d'un objet",
+      "dar": "test type",
+      "en": "type test"
+     }
+    ],
+    [
+     {
+      "fr": "`this`",
+      "dar": "`this`",
+      "en": "`this`"
+     },
+     {
+      "fr": "l'objet courant",
+      "dar": "objet courant",
+      "en": "current object"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Exercices du cours : classe **Cercle** (rayon, `GetArea()` = πr², `GetPerimeter()` = 2πr) et **Complex** (constructeur, propriétés, `ToString()` → « (1, -2) », `GetMagnitude()` = √(a²+b²), `Sum`).",
+    "dar": "Cercle w Complex.",
+    "en": "Circle and Complex."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dq-01",
+    "dq-02",
+    "dq-03",
+    "dq-04",
+    "dq-05",
+    "dq-06",
+    "dq-07",
+    "dq-08"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Membres private par défaut ; propriétés { get; set; }.",
+   "dar": "private, propriétés.",
+   "en": "private, properties."
+  },
+  {
+   "fr": "Écrire un constructeur supprime le constructeur par défaut implicite.",
+   "dar": "Constructeur par défaut.",
+   "en": "Default constructor."
+  },
+  {
+   "fr": "static = partagé, accès par la classe.",
+   "dar": "static.",
+   "en": "static."
+  },
+  {
+   "fr": "Héritage : `:`, virtual/override, base(...), is.",
+   "dar": "Héritage.",
+   "en": "Inheritance."
+  }
+ ]
+}

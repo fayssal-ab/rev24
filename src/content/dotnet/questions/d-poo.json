@@ -1,0 +1,454 @@
+[
+ {
+  "id": "dq-01",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Visibilité **par défaut** d'un attribut de classe en C# :",
+   "dar": "Visibilité **par défaut** f C# :",
+   "en": "Default member visibility in C#:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "private",
+     "dar": "private",
+     "en": "private"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "public",
+     "dar": "public",
+     "en": "public"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "protected",
+     "dar": "protected",
+     "en": "protected"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Par défaut un membre est **private** : `voiture.Color = \"red\"` ne compile pas tant que `Color` n'est pas `public` (ou exposé par une propriété).",
+   "dar": "private par défaut.",
+   "en": "private by default."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il faut l'écrire explicitement.",
+    "dar": "Khass tktebha.",
+    "en": "Must be explicit."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "visibilite"
+  ]
+ },
+ {
+  "id": "dq-02",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "`public string Name { get; set; }` est…",
+   "dar": "Hadi chno ?",
+   "en": "This is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "une propriété auto-implémentée",
+     "dar": "propriété auto",
+     "en": "an auto-property"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un champ public",
+     "dar": "champ public",
+     "en": "a public field"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "un constructeur",
+     "dar": "constructeur",
+     "en": "a constructor"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Propriété auto-implémentée : le compilateur crée le champ caché. Sans `set` → **lecture seule** ; sans `get` → écriture seule.",
+   "dar": "Propriété auto.",
+   "en": "Auto-property."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Un champ n'a pas de `{ get; set; }`.",
+    "dar": "Champ bla get/set.",
+    "en": "Fields have no accessors."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "proprietes"
+  ]
+ },
+ {
+  "id": "dq-03",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "On ajoute à `CompteBancaire` un constructeur à 3 paramètres. `new CompteBancaire()` …",
+   "dar": "Zdna constructeur b 3 paramètres. `new CompteBancaire()` …",
+   "en": "After adding a 3-parameter constructor, `new CompteBancaire()`…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ne compile plus, sauf si on redéclare un constructeur sans paramètre",
+     "dar": "ma kaycompilach ila ma zdtich constructeur khawi",
+     "en": "fails unless you add a parameterless one"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "marche toujours",
+     "dar": "kaykhdem",
+     "en": "still works"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "crée un objet null",
+     "dar": "null",
+     "en": "creates null"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le constructeur par défaut implicite **disparaît** dès qu'on en écrit un autre ; il faut ajouter `public CompteBancaire() { }`.",
+   "dar": "Constructeur par défaut kaymchi.",
+   "en": "The implicit default disappears."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "constructeur"
+  ]
+ },
+ {
+  "id": "dq-04",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un compteur d'objets créés, partagé par toutes les instances de `Personne`, doit être…",
+   "dar": "Compteur partagé bin ga3 objets :",
+   "en": "A counter shared by all instances must be…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "static",
+     "dar": "static",
+     "en": "static"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "private",
+     "dar": "private",
+     "en": "private"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "virtual",
+     "dar": "virtual",
+     "en": "virtual"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`public static int NbrPersonnes { get; set; }` incrémenté dans chaque constructeur, lu par `Personne.NbrPersonnes` (via la **classe**, pas l'objet).",
+   "dar": "static, Personne.NbrPersonnes.",
+   "en": "static, accessed via the class."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "private ne change pas le partage.",
+    "dar": "private ma kaypartagich.",
+    "en": "private does not share."
+   },
+   "c": {
+    "fr": "virtual sert à la redéfinition.",
+    "dar": "virtual = redéfinition.",
+    "en": "virtual is for overriding."
+   }
+  },
+  "tags": [
+   "static"
+  ]
+ },
+ {
+  "id": "dq-05",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Pour redéfinir `FonctionA2` de `ClassA` dans `ClassB : ClassA` :",
+   "dar": "Bach tredéfini FonctionA2 :",
+   "en": "To override FonctionA2:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la déclarer virtual dans ClassA",
+     "dar": "virtual f ClassA",
+     "en": "virtual in ClassA"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la déclarer override dans ClassB",
+     "dar": "override f ClassB",
+     "en": "override in ClassB"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la déclarer static",
+     "dar": "static",
+     "en": "static"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "appeler la version mère avec base.FonctionA2()",
+     "dar": "base.FonctionA2()",
+     "en": "base.FonctionA2()"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": {
+   "fr": "`virtual` (mère) + `override` (fille). `base.` appelle la version de la classe mère, ex. `base.ToString() + \" Enseignant [salaire=…]\"`.",
+   "dar": "virtual + override + base.",
+   "en": "virtual + override + base."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Une méthode static ne se redéfinit pas.",
+    "dar": "static ma kattredéfinach.",
+    "en": "Static cannot be overridden."
+   }
+  },
+  "tags": [
+   "heritage"
+  ]
+ },
+ {
+  "id": "dq-06",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Laquelle est **fausse** ?",
+   "dar": "Ach mn wa7da **ghalta** ?",
+   "en": "Which is **invalid**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Enseignant e = new Personne(4, \"Adib\", \"Abdellah\");",
+     "dar": "Enseignant = new Personne",
+     "en": "Enseignant = new Personne"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Personne e = new Enseignant(4, \"Adib\", \"Abdellah\", 40000);",
+     "dar": "Personne = new Enseignant",
+     "en": "Personne = new Enseignant"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Enseignant e = new Enseignant(4, \"Adib\", \"Abdellah\", 40000);",
+     "dar": "Enseignant = new Enseignant",
+     "en": "Enseignant = new Enseignant"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une **fille est une mère** (un Enseignant est une Personne) mais pas l'inverse. `is` teste le type : `enseignant2 is Personne` → True.",
+   "dar": "Fille = mère, machi l3ks.",
+   "en": "A child is-a parent, not the reverse."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Valide : un Enseignant est une Personne.",
+    "dar": "S7i7a.",
+    "en": "Valid."
+   },
+   "c": {
+    "fr": "Valide.",
+    "dar": "S7i7a.",
+    "en": "Valid."
+   }
+  },
+  "tags": [
+   "heritage"
+  ]
+ },
+ {
+  "id": "dq-07",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Déclaration de la classe `Etudiant` qui hérite de `Personne` :",
+   "dar": "Etudiant kayhérité mn Personne :",
+   "en": "Declare Etudiant inheriting Personne:"
+  },
+  "answer": [
+   "class Etudiant : Personne",
+   "public class Etudiant : Personne",
+   "class Etudiant:Personne"
+  ],
+  "explanation": {
+   "fr": "En C#, l'héritage s'écrit avec `:` (pas `extends` comme en Java).",
+   "dar": ": machi extends.",
+   "en": "`:` not `extends`."
+  },
+  "wrongExplanations": {
+   "class Etudiant extends Personne": {
+    "fr": "`extends`, c'est Java.",
+    "dar": "Hadi Java.",
+    "en": "That is Java."
+   }
+  },
+  "tags": [
+   "heritage"
+  ]
+ },
+ {
+  "id": "dq-08",
+  "module": "dotnet",
+  "chapter": "d-poo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le constructeur `public Enseignant(int num, string nom, string prenom, int salaire) : base(num, nom, prenom)`…",
+   "dar": "Had constructeur…",
+   "en": "This constructor…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "appelle d'abord le constructeur de Personne avec num, nom, prenom",
+     "dar": "kay3iyet l constructeur dyal Personne",
+     "en": "calls Personne's constructor first"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "crée deux objets",
+     "dar": "jouj objets",
+     "en": "creates two objects"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "est une erreur",
+     "dar": "ghalat",
+     "en": "is an error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`: base(...)` transmet les paramètres communs au constructeur de la **classe mère** ; le corps initialise ensuite `Salaire`.",
+   "dar": ": base(...) = constructeur mère.",
+   "en": ": base(...) = parent constructor."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "heritage"
+  ]
+ }
+]

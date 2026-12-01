@@ -118,7 +118,7 @@ function TalkCoach({ talk }: { talk: Talk }) {
   voicePref = voice;
   useEffect(() => () => stopSpeak(), []);
   const slides = useMemo(() => talk.slides.map((s) => ({ ...s, sentences: s.sentences.map((x) => ({ ...x, en: prudent && x.safe ? x.safe : x.en })) })), [prudent, talk]);
-  const tabs = TABS.filter((t) => t !== 'lexique' || talk.lexicon.length > 0);
+  const tabs = TABS.filter((t) => (t !== 'lexique' || talk.lexicon.length > 0) && (t !== 'jury' || talk.qa.length > 0) && (t !== 'quiz' || talk.quiz.length > 0));
 
   return (
     <div>
@@ -174,6 +174,14 @@ function SlidePreview({ n }: { n: number }) {
   );
   const s = TK.slides.find((x) => x.n === n)!;
   if (TK.image) return <img src={TK.image(n)} alt={s.title.slice(3)} loading="lazy" className="aspect-video w-full rounded-2xl border border-line object-cover" />;
+  if (TK.id !== 'rmrf')
+    return (
+      <div className="flex aspect-video w-full flex-col justify-center gap-3 rounded-2xl border border-line bg-surface2 p-6">
+        <div className="eyebrow">{s.title.slice(0, 2)} · {TK.label}</div>
+        <div className="text-xl font-bold sm:text-2xl">{s.title.slice(3)}</div>
+        <p className="text-sm text-muted">{s.cues}</p>
+      </div>
+    );
   return (
     <div className="aspect-video w-full overflow-hidden rounded-2xl p-4 sm:p-6" style={{ background: C.bg, color: C.ink, fontFamily: 'Poppins, system-ui, sans-serif' }}>
       <div className="text-[10px] font-bold tracking-widest" style={{ color: C.red }}>
@@ -277,7 +285,7 @@ function SlidesTab({ slides, l, prog, save }: TabProps) {
     }}>
       <div className="mb-2 flex items-center justify-between">
         <button className="btn-ghost" onClick={() => go(-1)} disabled={i === 0} aria-label="previous"><Icon name="left" size={16} /></button>
-        <span className="font-semibold">Slide {s.n} / {TK.total}</span>
+        <span className="font-semibold">{TK.id === 'simulation' ? `Scène ${s.n} / ${TK.total}` : `Slide ${s.n} / ${TK.total}`}</span>
         <button className="btn-ghost" onClick={() => go(1)} disabled={i === slides.length - 1} aria-label="next"><Icon name="right" size={16} /></button>
       </div>
       <SlidePreview n={s.n} />

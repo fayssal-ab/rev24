@@ -1,0 +1,164 @@
+[
+ {
+  "id": "mx-2",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "title": {
+   "fr": "TP1 : régression simple complète",
+   "dar": "TP1 kaml",
+   "en": "Full TP1"
+  },
+  "statement": {
+   "fr": "Prédire Salary (DHS) à partir de YearsExperience : charger, nettoyer, visualiser, séparer, entraîner, prédire 8,5 ans, évaluer (MSE, R², réel vs prédit).",
+   "dar": "TP1 mn lowel l lkhr.",
+   "en": "TP1 end to end."
+  },
+  "hints": [
+   {
+    "fr": "Ne touche jamais au test avant l'évaluation finale.",
+    "dar": "Test f lkhr.",
+    "en": "Test only at the end."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Charger et nettoyer",
+     "dar": "Charger",
+     "en": "Load"
+    },
+    "body": {
+     "fr": "80 lignes → 77 après dropna.",
+     "dar": "80 → 77.",
+     "en": "80 → 77."
+    },
+    "code": "import pandas as pd, matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_squared_error, r2_score\n\ndf = pd.read_csv(\"employes_ml_demo.csv\")\nprint(df.head(), df.shape, df.columns)\nprint(df.isna().sum())\ndf = df.dropna()\nprint(df.shape)"
+   },
+   {
+    "title": {
+     "fr": "Visualiser et séparer",
+     "dar": "Visualiser",
+     "en": "Plot and split"
+    },
+    "body": {
+     "fr": "Tendance croissante : une droite est plausible.",
+     "dar": "Croissante.",
+     "en": "Increasing."
+    },
+    "code": "plt.scatter(df[\"YearsExperience\"], df[\"Salary\"])\nplt.xlabel(\"Expérience (années)\"); plt.ylabel(\"Salaire (DHS)\"); plt.title(\"Salaire vs expérience\"); plt.show()\n\nX = df[[\"YearsExperience\"]]; y = df[\"Salary\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)"
+   },
+   {
+    "title": {
+     "fr": "Entraîner et prédire",
+     "dar": "Entraîner",
+     "en": "Train"
+    },
+    "body": {
+     "fr": "a = gain annuel en DHS ; b = salaire prévu à 0 an.",
+     "dar": "a, b.",
+     "en": "a, b."
+    },
+    "code": "model = LinearRegression().fit(X_train, y_train)\nprint(model.coef_[0], model.intercept_)\nfor ans in [3, 8.5, 12]:\n    print(ans, model.predict(pd.DataFrame({\"YearsExperience\": [ans]}))[0])"
+   },
+   {
+    "title": {
+     "fr": "Évaluer",
+     "dar": "Évaluer",
+     "en": "Evaluate"
+    },
+    "body": {
+     "fr": "MSE en DHS² ; R² sans unité. Points proches de la diagonale = bonnes prédictions.",
+     "dar": "MSE DHS², R².",
+     "en": "MSE DHS², R²."
+    },
+    "code": "y_pred = model.predict(X_test)\nprint(mean_squared_error(y_test, y_pred), r2_score(y_test, y_pred))\nplt.scatter(y_test, y_pred)\nplt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()])   # y = x\nplt.xlabel(\"Salaire réel\"); plt.ylabel(\"Salaire prédit\"); plt.show()"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Nettoyage, split 80/20, fit sur train, predict, MSE et R² sur test.",
+   "dar": "Pipeline TP1.",
+   "en": "TP1 pipeline."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Diviser les salaires par 1 000 (consigne : rester en DHS).",
+    "dar": "Khlli DHS.",
+    "en": "Keep DHS."
+   },
+   {
+    "fr": "Évaluer seulement sur train.",
+    "dar": "Ghir train.",
+    "en": "Train only."
+   }
+  ]
+ },
+ {
+  "id": "mx-3",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 3,
+  "title": {
+   "fr": "TP2 : choisir le degré avec le BIC",
+   "dar": "TP2 : BIC",
+   "en": "TP2: BIC"
+  },
+  "statement": {
+   "fr": "Pour d = 1 à 6, entraîner une régression polynomiale sur l'expérience, calculer MSE train et BIC (K = d + 1), garder le degré qui minimise le BIC, puis comparer simple / multiple / polynôme sur le test (RMSE, R²).",
+   "dar": "d = 1..6, BIC, comparaison.",
+   "en": "d = 1..6, BIC, comparison."
+  },
+  "hints": [
+   {
+    "fr": "BIC sur train, jamais sur test.",
+    "dar": "BIC f train.",
+    "en": "BIC on train."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Boucle BIC",
+     "dar": "Boucle",
+     "en": "Loop"
+    },
+    "body": {
+     "fr": "`idxmin()` donne la ligne du BIC minimal.",
+     "dar": "idxmin.",
+     "en": "idxmin."
+    },
+    "code": "import numpy as np\nfrom sklearn.preprocessing import PolynomialFeatures\nrows = []\nn = len(X_train_s)\nfor d in range(1, 7):\n    poly = PolynomialFeatures(degree=d, include_bias=False)\n    Xp = poly.fit_transform(X_train_s)\n    m = LinearRegression().fit(Xp, y_train)\n    mse = mean_squared_error(y_train, m.predict(Xp))\n    rows.append({\"d\": d, \"mse\": mse, \"bic\": n * np.log(mse) + (d + 1) * np.log(n)})\nres = pd.DataFrame(rows)\nbest_d = res.loc[res[\"bic\"].idxmin(), \"d\"]"
+   },
+   {
+    "title": {
+     "fr": "Comparer sur test",
+     "dar": "Comparer",
+     "en": "Compare"
+    },
+    "body": {
+     "fr": "Même test_df pour les 3 modèles ; RMSE = √MSE en DHS.",
+     "dar": "RMSE, R².",
+     "en": "RMSE, R²."
+    },
+    "code": "rmse = np.sqrt(mean_squared_error(y_test, y_pred)); r2 = r2_score(y_test, y_pred)"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Degré = argmin BIC sur train ; comparaison finale unique sur test.",
+   "dar": "argmin BIC.",
+   "en": "argmin BIC."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Utiliser le test pour choisir le degré.",
+    "dar": "Test l choix.",
+    "en": "Using test to select."
+   },
+   {
+    "fr": "Oublier transform() (et pas fit_transform) sur le test.",
+    "dar": "transform f test.",
+    "en": "transform on test."
+   }
+  ]
+ }
+]

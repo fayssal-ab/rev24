@@ -1,0 +1,386 @@
+[
+ {
+  "id": "mq-01",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "La différence entre programmation classique et Machine Learning :",
+   "dar": "Far9 bin programmation classique w ML :",
+   "en": "Classic programming vs ML:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Classique : règles + données → réponses ; ML : données + réponses → règles",
+     "dar": "Classique : règles → réponses ; ML : exemples → règles",
+     "en": "Classic: rules → answers; ML: examples → rules"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le ML n'utilise pas de données",
+     "dar": "ML bla data",
+     "en": "ML uses no data"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il n'y a aucune différence",
+     "dar": "Walou",
+     "en": "None"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le ML **apprend ses règles à partir d'exemples** au lieu d'être programmé règle par règle (pomme / citron).",
+   "dar": "ML kayt3allem mn amthila.",
+   "en": "ML learns rules from examples."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "definition"
+  ]
+ },
+ {
+  "id": "mq-02",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Prédire le **prix** d'un appartement est un problème de…",
+   "dar": "Tprédire **prix** dyal appartement :",
+   "en": "Predicting a flat's **price** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "régression (supervisé)",
+     "dar": "régression",
+     "en": "regression"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "classification",
+     "dar": "classification",
+     "en": "classification"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "clustering",
+     "dar": "clustering",
+     "en": "clustering"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une seule question : a-t-on y, et est-ce un **nombre** (régression) ou une **catégorie** (classification) ? Sans y → non supervisé (clustering).",
+   "dar": "Nombre = régression.",
+   "en": "Number = regression."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La classification prédit une catégorie.",
+    "dar": "Catégorie.",
+    "en": "A category."
+   },
+   "c": {
+    "fr": "Le clustering n'a pas de y.",
+    "dar": "Bla y.",
+    "en": "No y."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "mq-03",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Lesquels sont des problèmes de **classification** ?",
+   "dar": "Chkoun homa **classification** ?",
+   "en": "Which are **classification**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Courriel spam ou non",
+     "dar": "Spam wla la",
+     "en": "Spam or not"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Remboursera-t-il son crédit (oui/non) ?",
+     "dar": "Crédit oui/non",
+     "en": "Repay credit yes/no"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Reconnaître le chiffre 0–9 écrit à la main",
+     "dar": "Chiffre 0–9",
+     "en": "Handwritten digit"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Température de demain",
+     "dar": "Température",
+     "en": "Tomorrow's temperature"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Regrouper des articles sans liste de sujets",
+     "dar": "Regrouper articles",
+     "en": "Grouping articles"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Spam, crédit, chiffre = **catégories**. Température = régression ; regrouper sans étiquettes = **non supervisé**.",
+   "dar": "Catégories.",
+   "en": "Categories."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Nombre → régression.",
+    "dar": "Régression.",
+    "en": "Regression."
+   },
+   "e": {
+    "fr": "Pas de y → clustering.",
+    "dar": "Clustering.",
+    "en": "Clustering."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "mq-04",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans un tableau de données, une **ligne** est…",
+   "dar": "F tableau, **ligne** hiya…",
+   "en": "In a data table, a **row** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un exemple (observation)",
+     "dar": "exemple (observation)",
+     "en": "an example (observation)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une variable explicative",
+     "dar": "variable",
+     "en": "a feature"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la cible",
+     "dar": "cible",
+     "en": "the target"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Ligne = **exemple** ; colonnes = **variables explicatives X** (features) et **cible y**. Le modèle donne une prédiction **ŷ** (« y chapeau »).",
+   "dar": "Ligne = exemple.",
+   "en": "Row = example."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Une variable est une colonne.",
+    "dar": "Colonne.",
+    "en": "A column."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "vocabulaire"
+  ]
+ },
+ {
+  "id": "mq-05",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un étudiant qui a 0 erreur sur les exercices déjà vus mais échoue dès que l'énoncé change illustre…",
+   "dar": "Talib 0 ghalat f exercices li chaf w kaysa9et f jdad :",
+   "en": "Perfect on seen exercises, fails on new ones:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le sur-apprentissage",
+     "dar": "sur-apprentissage",
+     "en": "overfitting"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une bonne généralisation",
+     "dar": "généralisation",
+     "en": "good generalisation"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le clustering",
+     "dar": "clustering",
+     "en": "clustering"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Sur-apprentissage** : il a appris par cœur. D'où la règle : garder un **jeu de test** jamais vu pour juger le modèle.",
+   "dar": "Sur-apprentissage → jeu de test.",
+   "en": "Overfitting → test set."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "generalisation"
+  ]
+ },
+ {
+  "id": "mq-06",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Démarche d'un projet de ML :",
+   "dar": "Marahil projet ML :",
+   "en": "ML project steps:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Collecter les données",
+     "dar": "Collecter",
+     "en": "Collect"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Explorer et nettoyer",
+     "dar": "Explorer",
+     "en": "Explore and clean"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Préparer (encoder, mettre à l'échelle, séparer train/test)",
+     "dar": "Préparer",
+     "en": "Prepare"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Entraîner un modèle",
+     "dar": "Entraîner",
+     "en": "Train"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Évaluer sur le test",
+     "dar": "Évaluer",
+     "en": "Evaluate"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Collecter → explorer/nettoyer → préparer → entraîner → évaluer. « Un modèle n'est jamais meilleur que ses données. »",
+   "dar": "5 marahil.",
+   "en": "5 steps."
+  },
+  "tags": [
+   "demarche"
+  ]
+ }
+]

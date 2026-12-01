@@ -1,0 +1,168 @@
+{
+ "id": "m-r2-bic",
+ "module": "ml",
+ "order": 3,
+ "title": {
+  "fr": "R², régression multiple, polynomiale et BIC",
+  "dar": "R², multiple, polynomiale, BIC",
+  "en": "R², multiple and polynomial regression, BIC"
+ },
+ "summary": {
+  "fr": "Coefficient de détermination R² (SStot, SSres), régression multiple et forme vectorielle ŷ = Xᵀ·A + b, interprétation des coefficients, régression polynomiale de degré d et choix du degré par le critère BIC.",
+  "dar": "R², multiple, polynomiale, BIC.",
+  "en": "R², multiple, polynomial, BIC."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**R² = 1 − SSres / SStot** = part de la variation de y expliquée. **Multiple** : ŷ = b + a₁X₁ + … = Xᵀ·A + b (plan / hyperplan). **Polynomiale** : ŷ = b + a₁X + … + a_dX^d. **BIC = n ln(MSE) + K ln(n)** : le plus petit gagne.",
+    "dar": "R², multiple, polynomiale, BIC.",
+    "en": "R², multiple, polynomial, BIC."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "R² sur l'exemple du cours",
+    "dar": "R² f l'exemple",
+    "en": "R² worked example"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Erreur totale",
+      "dar": "SStot",
+      "en": "SStot"
+     },
+     "body": {
+      "fr": "Salaires 40k, 50k, 90k ; moyenne 60k ; erreurs −20k, −10k, +30k → SStot = 1 400 000 000.",
+      "dar": "SStot = 1,4 milliard.",
+      "en": "SStot = 1.4 bn."
+     }
+    },
+    {
+     "title": {
+      "fr": "Erreur du modèle",
+      "dar": "SSres",
+      "en": "SSres"
+     },
+     "body": {
+      "fr": "ŷ = 25 000X + 15 000 → 40k, 65k, 90k ; erreurs 0, −15k, 0 → SSres = 225 000 000.",
+      "dar": "SSres = 225 M.",
+      "en": "SSres = 225 M."
+     }
+    },
+    {
+     "title": {
+      "fr": "R²",
+      "dar": "R²",
+      "en": "R²"
+     },
+     "body": {
+      "fr": "(1 400 − 225) / 1 400 = 0,84 → **R² = 84 %**.",
+      "dar": "84 %.",
+      "en": "84 %."
+     }
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Notations** : Xᵢ = i-ème variable (colonne), Xʲ = j-ème cas (ligne), Xᵢʲ = valeur de la colonne i au cas j. Exemple : X⁷ = [13, 42, 3] et X₁⁷ = 13.",
+    "dar": "Xᵢ colonne, Xʲ ligne.",
+    "en": "Xᵢ column, Xʲ row."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Modèle",
+     "dar": "Modèle",
+     "en": "Model"
+    },
+    {
+     "fr": "Forme",
+     "dar": "Forme",
+     "en": "Form"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Simple",
+      "dar": "Simple",
+      "en": "Simple"
+     },
+     "ŷ = b + a × Expérience"
+    ],
+    [
+     {
+      "fr": "Multiple",
+      "dar": "Multiple",
+      "en": "Multiple"
+     },
+     "ŷ = b + a₁ × Expérience + a₂ × Âge + a₃ × Niveau"
+    ],
+    [
+     {
+      "fr": "Polynomial (degré 2)",
+      "dar": "Polynomial",
+      "en": "Polynomial"
+     },
+     "ŷ = b + a₁ × Expérience + a₂ × Expérience²"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Pourquoi ln(MSE) ? Le log rend les écarts comparables (MSE 10 → 100 → 1 000 donne ln 2,3 → 4,6 → 6,9). Pourquoi × n ? On mesure l'erreur sur **tout** le jeu.",
+    "dar": "ln kaynaqqas l far9.",
+    "en": "ln compresses differences."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Un degré trop élevé colle au train (MSE train ↓) mais généralise mal : le BIC remonte car K ln(n) augmente. C'est le **sur-apprentissage**.",
+    "dar": "Degré kbir = sur-apprentissage.",
+    "en": "High degree overfits."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-20",
+    "mq-21",
+    "mq-22",
+    "mq-23",
+    "mq-24",
+    "mq-25"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "R² = 1 − SSres/SStot (1 parfait, 0 = moyenne).",
+   "dar": "R².",
+   "en": "R²."
+  },
+  {
+   "fr": "Multiple : coefficients « toutes choses égales par ailleurs », pas de causalité.",
+   "dar": "Multiple.",
+   "en": "Multiple."
+  },
+  {
+   "fr": "BIC = n ln(MSE) + K ln(n), à minimiser, calculé sur train.",
+   "dar": "BIC.",
+   "en": "BIC."
+  }
+ ]
+}

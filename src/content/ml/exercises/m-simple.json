@@ -1,0 +1,75 @@
+[
+ {
+  "id": "mx-1",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "title": {
+   "fr": "Deux droites candidates",
+   "dar": "Jouj droites",
+   "en": "Two candidate lines"
+  },
+  "statement": {
+   "fr": "Exercice 2.2 : points (1,1 ; 39 000) et (10,3 ; 105 000). D₁ : ŷ = 5 000X + 40 000 ; D₂ : ŷ = 7 000X + 31 000. Laquelle est la plus proche ?",
+   "dar": "D₁ wla D₂ ?",
+   "en": "D₁ or D₂?"
+  },
+  "hints": [
+   {
+    "fr": "Calcule ŷ pour X = 1,1 et 10,3 avec chaque droite.",
+    "dar": "7seb ŷ.",
+    "en": "Compute ŷ."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "D₁",
+     "dar": "D₁",
+     "en": "D₁"
+    },
+    "body": {
+     "fr": "ŷ(1,1) = 45 500 (écart 6 500) ; ŷ(10,3) = 91 500 (écart 13 500).",
+     "dar": "6 500 w 13 500.",
+     "en": "6,500 and 13,500."
+    }
+   },
+   {
+    "title": {
+     "fr": "D₂",
+     "dar": "D₂",
+     "en": "D₂"
+    },
+    "body": {
+     "fr": "ŷ(1,1) = 38 700 (écart 300) ; ŷ(10,3) = 103 100 (écart 1 900).",
+     "dar": "300 w 1 900.",
+     "en": "300 and 1,900."
+    }
+   },
+   {
+    "title": {
+     "fr": "Conclusion",
+     "dar": "Conclusion",
+     "en": "Conclusion"
+    },
+    "body": {
+     "fr": "**D₂** est bien plus proche. Les deux montent (a > 0) ; D₁ coupe l'axe plus haut (40 000 > 31 000). Une droite qui descend (a < 0) contredirait la tendance croissante.",
+     "dar": "D₂.",
+     "en": "D₂."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "D₂ : écarts 300 et 1 900 contre 6 500 et 13 500.",
+   "dar": "D₂ a7san.",
+   "en": "D₂ is closer."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Choisir D₁ parce que son b est plus haut.",
+    "dar": "b kbir machi mzyan daroori.",
+    "en": "Higher b is not better."
+   }
+  ]
+ }
+]

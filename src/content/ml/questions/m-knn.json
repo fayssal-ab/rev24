@@ -1,0 +1,230 @@
+[
+ {
+  "id": "mq-40",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Algorithme des k plus proches voisins :",
+   "dar": "Algorithme KNN :",
+   "en": "KNN algorithm:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Calculer la distance entre le nouveau point et chaque point du jeu",
+     "dar": "7seb distance m3a kol point",
+     "en": "Distance to every point"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Garder les k plus petites distances",
+     "dar": "Khod k a9rab",
+     "en": "Keep the k smallest"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Prendre la classe majoritaire parmi ces k voisins",
+     "dar": "Classe majoritaire",
+     "en": "Majority class"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Distances → k plus proches → **vote majoritaire**. KNN est un algorithme de **classification** supervisée.",
+   "dar": "Distance, k, vote.",
+   "en": "Distance, k, vote."
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mq-41",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Iris mystère (longueur 2,5 ; largeur 0,75), k = 3 : 2 voisins setosa et 1 versicolor. Prédiction ?",
+   "dar": "k = 3 : 2 setosa, 1 versicolor :",
+   "en": "k = 3: 2 setosa, 1 versicolor:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "setosa",
+     "dar": "setosa",
+     "en": "setosa"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "versicolor",
+     "dar": "versicolor",
+     "en": "versicolor"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "virginica",
+     "dar": "virginica",
+     "en": "virginica"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Vote majoritaire : 2 contre 1 → **setosa**. Avec k = 5, le résultat peut changer : le choix de k demande plusieurs essais.",
+   "dar": "Majorité = setosa.",
+   "en": "Majority = setosa."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Minoritaire.",
+    "dar": "Ghir wa7ed.",
+    "en": "Minority."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mq-42",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi écrit-on `prediction[0]` ?",
+   "dar": "3lach `prediction[0]` ?",
+   "en": "Why `prediction[0]`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "predict renvoie un tableau (une prédiction par ligne demandée)",
+     "dar": "predict kayrje3 tableau",
+     "en": "predict returns an array"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Pour prendre le premier voisin",
+     "dar": "Awal voisin",
+     "en": "First neighbour"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Pour arrondir",
+     "dar": "Arrondi",
+     "en": "To round"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`model.predict([[longueur, largeur]])` reçoit une liste de points et renvoie une liste de labels ; ici un seul élément.",
+   "dar": "Liste → [0].",
+   "en": "List → [0]."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ },
+ {
+  "id": "mq-43",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`d = list(zip(x, y))` sert à…",
+   "dar": "`zip(x, y)` katdir…",
+   "en": "`zip(x, y)` does…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "former les couples (longueur, largeur) attendus par fit",
+     "dar": "couples (x, y)",
+     "en": "build (x, y) pairs"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "trier les points",
+     "dar": "trier",
+     "en": "sort points"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "calculer les distances",
+     "dar": "distances",
+     "en": "compute distances"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Deux listes → une liste de tuples [(1.4, 0.2), …] ; puis `KNeighborsClassifier(n_neighbors=k).fit(d, lab)`.",
+   "dar": "Tuples.",
+   "en": "Tuples."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ }
+]

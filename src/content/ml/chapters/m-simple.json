@@ -1,0 +1,140 @@
+{
+ "id": "m-simple",
+ "module": "ml",
+ "order": 2,
+ "title": {
+  "fr": "Régression linéaire simple, coût et descente de gradient",
+  "dar": "Régression simple, coût, gradient",
+  "en": "Simple regression, cost and gradient descent"
+ },
+ "summary": {
+  "fr": "ŷ = aX + b, rôle de a et de b, résidus, MSE, fonction coût J(a, b) en forme de bol, descente de gradient et taux d'apprentissage α — exercices 2.1 à 4.2.",
+  "dar": "ŷ = aX + b, MSE, J, gradient, α.",
+  "en": "ŷ = aX + b, MSE, J, gradient, α."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**ŷ = aX + b** : a = pente (gain par unité de X), b = valeur pour X = 0. **Résidu** = yᵢ − ŷᵢ. **MSE** = moyenne des résidus au carré. **J(a, b) = 1/(2n) Σ (y − (ax + b))²** a une forme de **bol** ; la **descente de gradient** descend vers son minimum.",
+    "dar": "ŷ = aX + b, MSE, J, gradient.",
+    "en": "ŷ = aX + b, MSE, J, gradient."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**MSE** = (1/n) Σ (yᵢ − ŷᵢ)².\n**J(a, b)** = 1/(2n) Σ (yᵢ − (a xᵢ + b))² = MSE / 2.\n**Mise à jour** : A ← A − α · ∂J/∂A et B ← B − α · ∂J/∂B, avec α le **taux d'apprentissage**.",
+    "dar": "MSE, J, mise à jour.",
+    "en": "MSE, J, update rule."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Paramètre",
+     "dar": "Paramètre",
+     "en": "Parameter"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dawr",
+     "en": "Role"
+    },
+    {
+     "fr": "Effet visuel",
+     "dar": "Chno kaybane",
+     "en": "Visual effect"
+    }
+   ],
+   "rows": [
+    [
+     "b",
+     {
+      "fr": "valeur de ŷ quand X = 0 (salaire de base)",
+      "dar": "X = 0",
+      "en": "value at X = 0"
+     },
+     {
+      "fr": "translation verticale",
+      "dar": "tal3a/hbta",
+      "en": "vertical shift"
+     }
+    ],
+    [
+     "a",
+     {
+      "fr": "variation de ŷ quand X augmente de 1",
+      "dar": "zyada b unité",
+      "en": "change per unit"
+     },
+     {
+      "fr": "inclinaison : a > 0 monte, a < 0 descend, a = 0 horizontale",
+      "dar": "inclinaison",
+      "en": "slope"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Exemple du cours (292 ingénieurs) : ŷ ≈ 8 784 × X + 134 338 → 5 ans ⇒ ŷ ≈ 178 000 DHS.",
+    "dar": "8 784 × 5 + 134 338 ≈ 178 000.",
+    "en": "8,784 × 5 + 134,338 ≈ 178,000."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "α **trop grand** : on saute par-dessus le minimum (oscillation, divergence). α **trop petit** : la convergence est très lente.",
+    "dar": "α kbir = ysauté ; sghir = bti2.",
+    "en": "Large α overshoots; small α is slow."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "import numpy as np\nX = np.array([1, 2, 3]); y = np.array([2, 2, 5])\na, b, alpha = 0.0, 0.0, 0.05\nfor _ in range(2000):\n    y_hat = a * X + b\n    da = -(1 / len(X)) * np.sum((y - y_hat) * X)   # ∂J/∂a\n    db = -(1 / len(X)) * np.sum(y - y_hat)         # ∂J/∂b\n    a, b = a - alpha * da, b - alpha * db\nprint(round(a, 2), round(b, 2))   # 1.5  0.0  → le minimum est M₂",
+   "caption": {
+    "fr": "Descente de gradient à la main",
+    "dar": "Gradient b Python",
+    "en": "Gradient descent by hand"
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-10",
+    "mq-11",
+    "mq-12",
+    "mq-13",
+    "mq-14",
+    "mq-15",
+    "mq-16"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "ŷ = aX + b : a = pente, b = ordonnée à l'origine.",
+   "dar": "a, b.",
+   "en": "a, b."
+  },
+  {
+   "fr": "MSE = moyenne des résidus au carré ; J = MSE / 2.",
+   "dar": "MSE, J.",
+   "en": "MSE, J."
+  },
+  {
+   "fr": "A ← A − α ∂J/∂A ; α ni trop grand ni trop petit.",
+   "dar": "Gradient.",
+   "en": "Gradient."
+  }
+ ]
+}

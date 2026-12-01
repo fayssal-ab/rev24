@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-const modules = process.argv.slice(2).length ? process.argv.slice(2) : ['linux', 'data', 'ro', 'oracle', 'mobile', 'virtualisation', 'nosql', 'dotnet'];
+const modules = process.argv.slice(2).length ? process.argv.slice(2) : ['linux', 'data', 'ro', 'oracle', 'mobile', 'virtualisation', 'nosql', 'dotnet', 'ml'];
 for (const id of modules) {
   const raw = await import(`../content-src/${id}/index.ts`);
   // drop questions / exercises / … of chapters that are no longer listed in module.chapters (e.g. retired annales)

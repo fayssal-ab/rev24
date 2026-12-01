@@ -1,0 +1,164 @@
+{
+ "id": "m-tp-regression",
+ "module": "ml",
+ "order": 4,
+ "title": {
+  "fr": "TP1 et TP2 : régression en Python",
+  "dar": "TP1 w TP2 : Python",
+  "en": "Labs 1–2: regression in Python"
+ },
+ "summary": {
+  "fr": "pandas et scikit-learn : chargement, valeurs manquantes, nuage de points, train_test_split, LinearRegression (coef_, intercept_), prédiction, MSE/RMSE/R², StandardScaler sans fuite de données, PolynomialFeatures et BIC.",
+  "dar": "pandas, sklearn, split, fit, métriques, BIC.",
+  "en": "pandas, sklearn, split, fit, metrics, BIC."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Pipeline : `read_csv` → `isna().sum()` / `dropna()` → `train_test_split(test_size=0.2, random_state=42)` → `LinearRegression().fit(X_train, y_train)` → `predict(X_test)` → `mean_squared_error`, `r2_score`. Toute préparation (scaler, polynôme) est **ajustée sur train** puis appliquée au test.",
+    "dar": "Pipeline sklearn.",
+    "en": "sklearn pipeline."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Fonction",
+     "dar": "Fonction",
+     "en": "Function"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dawr",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`df.isna().sum()` / `df.dropna()`",
+      "dar": "`df.isna().sum()` / `df.dropna()`",
+      "en": "`df.isna().sum()` / `df.dropna()`"
+     },
+     {
+      "fr": "compter / supprimer les manquants",
+      "dar": "manquants",
+      "en": "missing values"
+     }
+    ],
+    [
+     {
+      "fr": "`df[[\"col\"]]` vs `df[\"col\"]`",
+      "dar": "`df[[\"col\"]]` vs `df[\"col\"]`",
+      "en": "`df[[\"col\"]]` vs `df[\"col\"]`"
+     },
+     {
+      "fr": "DataFrame 2D (X) vs Series (y)",
+      "dar": "2D vs Series",
+      "en": "2D vs Series"
+     }
+    ],
+    [
+     {
+      "fr": "`train_test_split`",
+      "dar": "`train_test_split`",
+      "en": "`train_test_split`"
+     },
+     {
+      "fr": "séparer apprentissage / test",
+      "dar": "split",
+      "en": "split"
+     }
+    ],
+    [
+     {
+      "fr": "`LinearRegression().fit`",
+      "dar": "`LinearRegression().fit`",
+      "en": "`LinearRegression().fit`"
+     },
+     {
+      "fr": "apprendre a et b",
+      "dar": "t3allem",
+      "en": "learn a, b"
+     }
+    ],
+    [
+     {
+      "fr": "`StandardScaler`",
+      "dar": "`StandardScaler`",
+      "en": "`StandardScaler`"
+     },
+     {
+      "fr": "centrer-réduire (fit sur train)",
+      "dar": "standardiser",
+      "en": "standardise"
+     }
+    ],
+    [
+     {
+      "fr": "`PolynomialFeatures(degree=d)`",
+      "dar": "`PolynomialFeatures(degree=d)`",
+      "en": "`PolynomialFeatures(degree=d)`"
+     },
+     {
+      "fr": "créer X, X², …",
+      "dar": "X, X²",
+      "en": "X, X²"
+     }
+    ],
+    [
+     {
+      "fr": "`mean_squared_error`, `r2_score`",
+      "dar": "`mean_squared_error`, `r2_score`",
+      "en": "`mean_squared_error`, `r2_score`"
+     },
+     {
+      "fr": "MSE (DHS²) et R²",
+      "dar": "MSE, R²",
+      "en": "MSE, R²"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Level est codé 1 = Licence, 2 = Master, 3 = Doctorat : ce codage **ordinal** suppose des écarts égaux. Alternative : variables indicatrices (one-hot).",
+    "dar": "Codage 1/2/3 limité → one-hot.",
+    "en": "Ordinal coding is limited → one-hot."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-30",
+    "mq-31",
+    "mq-32",
+    "mq-33",
+    "mq-34"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "dropna avant fit ; split 80/20 avec random_state=42.",
+   "dar": "Nettoyage, split.",
+   "en": "Clean, split."
+  },
+  {
+   "fr": "fit_transform sur train, transform sur test (pas de fuite).",
+   "dar": "Pas de fuite.",
+   "en": "No leakage."
+  },
+  {
+   "fr": "Métriques sur test ; BIC sur train pour le degré.",
+   "dar": "Métriques.",
+   "en": "Metrics."
+  }
+ ]
+}

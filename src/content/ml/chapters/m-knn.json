@@ -1,0 +1,80 @@
+{
+ "id": "m-knn",
+ "module": "ml",
+ "order": 5,
+ "title": {
+  "fr": "TP : k plus proches voisins (iris)",
+  "dar": "TP KNN (iris)",
+  "en": "Lab: k-nearest neighbours (iris)"
+ },
+ "summary": {
+  "fr": "Jeu iris d'Edgar Anderson (1936), visualisation pétales longueur/largeur, principe du KNN (distances, k voisins, vote), KNeighborsClassifier de scikit-learn, influence de k.",
+  "dar": "Iris, KNN, scikit-learn, choix de k.",
+  "en": "Iris, KNN, scikit-learn, k."
+ },
+ "estimatedMinutes": 20,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "KNN : pour classer un point, on regarde ses **k plus proches voisins** et on prend la **classe majoritaire**. Pas de vraie phase d'apprentissage : le modèle garde les exemples.",
+    "dar": "k voisins, vote.",
+    "en": "k neighbours, vote."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Iris : 3 espèces (0 setosa, 1 versicolor, 2 virginica), mesures des pétales en cm. Les nuages setosa sont bien séparés ; versicolor et virginica se mélangent un peu.",
+    "dar": "3 espèces.",
+    "en": "3 species."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "import pandas, matplotlib.pyplot as plt\nfrom sklearn.neighbors import KNeighborsClassifier\niris = pandas.read_csv(\"iris.csv\")\nx = iris.loc[:, \"petal_length\"]; y = iris.loc[:, \"petal_width\"]; lab = iris.loc[:, \"species\"]\nlongueur, largeur, k = 2.5, 0.75, 3\nplt.axis(\"equal\")\nfor c, col, nom in [(0, \"g\", \"setosa\"), (1, \"r\", \"versicolor\"), (2, \"b\", \"virginica\")]:\n    plt.scatter(x[lab == c], y[lab == c], color=col, label=nom)\nplt.scatter(longueur, largeur, color=\"k\"); plt.legend()\nd = list(zip(x, y))\nmodel = KNeighborsClassifier(n_neighbors=k).fit(d, lab)\nprediction = model.predict([[longueur, largeur]])\nprint([\"setosa\", \"versicolor\", \"virginica\"][prediction[0]])\nplt.show()",
+   "caption": {
+    "fr": "knn_iris_2.py (simplifié)",
+    "dar": "knn_iris_2.py",
+    "en": "knn_iris_2.py"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "À faire 3 : refaire avec k = 5, 7… Un k trop petit est sensible au bruit ; un k trop grand efface les frontières. On choisit k par essais (validation).",
+    "dar": "Jarreb k mkhtalfin.",
+    "en": "Try several k."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-40",
+    "mq-41",
+    "mq-42",
+    "mq-43"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Distances → k plus proches → vote majoritaire.",
+   "dar": "KNN.",
+   "en": "KNN."
+  },
+  {
+   "fr": "KNeighborsClassifier(n_neighbors=k).fit(d, lab) puis predict([[…]])[0].",
+   "dar": "sklearn.",
+   "en": "sklearn."
+  },
+  {
+   "fr": "Le choix de k change la prédiction.",
+   "dar": "Choix de k.",
+   "en": "Choice of k."
+  }
+ ]
+}

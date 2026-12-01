@@ -1,0 +1,332 @@
+{
+ "id": "v-tp4",
+ "module": "virtualisation",
+ "order": 6,
+ "title": {
+  "fr": "TP4 — Hyperviseur de type 1 : Hyper-V",
+  "dar": "TP4 — Hyper-V",
+  "en": "Lab 4 — Type 1 hypervisor: Hyper-V"
+ },
+ "summary": {
+  "fr": "Installer le rôle Hyper-V sur Windows Server 2016 (Gestionnaire de serveur ou Install-WindowsFeature), créer VM1_Tinny, exporter/importer pour obtenir VM2, et créer les commutateurs virtuels externe, interne et privé avec tests ping.",
+  "dar": "Rôle Hyper-V, VM1, export/import, commutateurs externe/interne/privé.",
+  "en": "Hyper-V role, VM1, export/import, external/internal/private switches."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Hyper-V = **type 1** (rôle Windows Server). VM1_Tinny : Gen 1, 1 Go, 10 Go. Export/Import « copier (ID unique) » → VM2.\nCommutateurs : **Externe** (réseau physique), **Interne** (VMs + hôte), **Privé** (VMs seulement).",
+    "dar": "Hyper-V, VM1, export/import, 3 switches.",
+    "en": "Hyper-V, VM1, export/import, 3 switches."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 1 — Installer le rôle",
+    "dar": "Manip 1 — Rôle",
+    "en": "Step 1 — Install the role"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Gestionnaire de serveur → **Gérer → Ajouter des rôles et fonctionnalités** → Installation basée sur un rôle → serveur de destination → cocher **Hyper-V** (+ Ajouter des fonctionnalités) → **ne pas** créer de commutateur maintenant → migration (même génération de CPU, même domaine AD) → emplacements par défaut → « Redémarrer automatiquement » → Installer.",
+    "dar": "Gestionnaire de serveur → Ajouter des rôles → Hyper-V.",
+    "en": "Server Manager → Add roles → Hyper-V."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart\nGet-WindowsFeature Hyper-V      # vérifier : [X] Hyper-V",
+   "caption": {
+    "fr": "Équivalent PowerShell",
+    "dar": "B PowerShell",
+    "en": "PowerShell equivalent"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 2 — Créer VM1_Tinny",
+    "dar": "Manip 2 — VM1_Tinny",
+    "en": "Step 2 — Create VM1_Tinny"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Page de l'assistant",
+     "dar": "Page",
+     "en": "Wizard page"
+    },
+    {
+     "fr": "Valeur",
+     "dar": "Valeur",
+     "en": "Value"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Nom",
+      "dar": "Smiya",
+      "en": "Name"
+     },
+     "VM1_Tinny"
+    ],
+    [
+     {
+      "fr": "Génération",
+      "dar": "Génération",
+      "en": "Generation"
+     },
+     {
+      "fr": "Génération 1",
+      "dar": "Gen 1",
+      "en": "Gen 1"
+     }
+    ],
+    [
+     {
+      "fr": "Mémoire",
+      "dar": "Mémoire",
+      "en": "Memory"
+     },
+     "1 Go"
+    ],
+    [
+     {
+      "fr": "Réseau",
+      "dar": "Réseau",
+      "en": "Network"
+     },
+     {
+      "fr": "Non connecté",
+      "dar": "Non connecté",
+      "en": "Not connected"
+     }
+    ],
+    [
+     {
+      "fr": "Disque",
+      "dar": "Disque",
+      "en": "Disk"
+     },
+     "10 Go"
+    ],
+    [
+     {
+      "fr": "Installation",
+      "dar": "Installation",
+      "en": "Install"
+     },
+     {
+      "fr": "CD de démarrage : ISO CorePure64-15.0",
+      "dar": "ISO Tiny Core",
+      "en": "Tiny Core ISO"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Puis clic droit → **Se connecter** → Action → **Démarrer**.",
+    "dar": "Se connecter → Démarrer.",
+    "en": "Connect → Start."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 3 — Exporter puis importer (VM2)",
+    "dar": "Manip 3 — Export/Import",
+    "en": "Step 3 — Export then import"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Exporter",
+      "dar": "Exporter",
+      "en": "Export"
+     },
+     "body": {
+      "fr": "Actions de VM1_Tinny → Exporter → choisir le dossier → Exporter.",
+      "dar": "Exporter → dossier.",
+      "en": "Export → folder."
+     }
+    },
+    {
+     "title": {
+      "fr": "Importer",
+      "dar": "Importer",
+      "en": "Import"
+     },
+     "body": {
+      "fr": "Importer un ordinateur virtuel → Localiser le dossier → sélectionner VM1_Tinny → **Copier l'ordinateur virtuel (créer un ID unique)** → dossiers → Terminer.",
+      "dar": "Copier (ID unique).",
+      "en": "Copy (new unique ID)."
+     }
+    },
+    {
+     "title": {
+      "fr": "Renommer",
+      "dar": "Renommer",
+      "en": "Rename"
+     },
+     "body": {
+      "fr": "Renommer la copie en **VM2_Tinny** pour ne pas avoir deux VMs du même nom.",
+      "dar": "VM2_Tinny.",
+      "en": "VM2_Tinny."
+     }
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 4 — Commutateurs virtuels",
+    "dar": "Manip 4 — Switches",
+    "en": "Step 4 — Virtual switches"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "VM ↔ VM",
+     "dar": "VM ↔ VM",
+     "en": "VM ↔ VM"
+    },
+    {
+     "fr": "VM ↔ hôte",
+     "dar": "VM ↔ hôte",
+     "en": "VM ↔ host"
+    },
+    {
+     "fr": "VM ↔ réseau physique",
+     "dar": "VM ↔ réseau",
+     "en": "VM ↔ physical"
+    },
+    {
+     "fr": "Adaptateur sur l'hôte",
+     "dar": "Adaptateur",
+     "en": "Host adapter"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "**Externe** (vSwitch1)",
+      "dar": "Externe",
+      "en": "External"
+     },
+     "✅",
+     "✅",
+     "✅",
+     {
+      "fr": "oui (lié à la carte physique)",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "**Interne** (vSwitch2)",
+      "dar": "Interne",
+      "en": "Internal"
+     },
+     "✅",
+     "✅",
+     "❌",
+     {
+      "fr": "oui (IP à fixer)",
+      "dar": "ah",
+      "en": "yes (set an IP)"
+     }
+    ],
+    [
+     {
+      "fr": "**Privé** (vSwitch3)",
+      "dar": "Privé",
+      "en": "Private"
+     },
+     "✅",
+     "❌",
+     "❌",
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Équivalents VMware : externe ≈ **bridged**, interne ≈ **host-only**, privé ≈ **LAN Segment**.",
+    "dar": "Externe ≈ bridged, interne ≈ host-only, privé ≈ LAN Segment.",
+    "en": "External ≈ bridged, internal ≈ host-only, private ≈ LAN Segment."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question type : « Quel commutateur pour un labo isolé qui ne doit pas joindre l'hôte ? » → **Privé**.",
+    "dar": "Labo m3azel → Privé.",
+    "en": "Isolated lab → Private."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-50",
+    "vt-51",
+    "vt-52",
+    "vt-53",
+    "vt-54",
+    "vt-55",
+    "vt-56"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Hyper-V = type 1 ; rôle via Gestionnaire de serveur ou Install-WindowsFeature.",
+   "dar": "Rôle Hyper-V.",
+   "en": "Hyper-V role."
+  },
+  {
+   "fr": "VM1_Tinny : Gen 1, 1 Go, non connecté, 10 Go.",
+   "dar": "VM1_Tinny.",
+   "en": "VM1_Tinny."
+  },
+  {
+   "fr": "Import « copier (ID unique) » puis renommer.",
+   "dar": "ID unique.",
+   "en": "Unique ID."
+  },
+  {
+   "fr": "Externe = tout ; interne = VMs + hôte ; privé = VMs seulement.",
+   "dar": "3 switches.",
+   "en": "3 switches."
+  }
+ ]
+}

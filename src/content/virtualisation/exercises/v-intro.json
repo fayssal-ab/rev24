@@ -1,0 +1,92 @@
+[
+ {
+  "id": "vt-x-1",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "title": {
+   "fr": "Convaincre un DSI",
+   "dar": "Te9na3 DSI",
+   "en": "Convince an IT manager"
+  },
+  "statement": {
+   "fr": "Une PME a 3 serveurs physiques (messagerie, web, applications internes), chacun utilisé à ~30 %. Explique en 5 lignes ce que la virtualisation change, avec les 4 objectifs du cours.",
+   "dar": "PME 3endha 3 serveurs (~30 % kol wa7ed). Charr7 f 5 stour chno katbeddel virtualisation b 4 objectifs.",
+   "en": "An SME has 3 physical servers at ~30 % each. In 5 lines, explain what virtualisation changes using the 4 goals."
+  },
+  "hints": [
+   {
+    "fr": "Pense consolidation : 3 VMs sur 1 serveur.",
+    "dar": "Consolidation : 3 VMs f serveur wa7ed.",
+    "en": "Think consolidation."
+   },
+   {
+    "fr": "N'oublie pas la migration à chaud.",
+    "dar": "Migration à chaud.",
+    "en": "Mention live migration."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Optimisation",
+     "dar": "Optimisation",
+     "en": "Optimisation"
+    },
+    "body": {
+     "fr": "Les 3 serveurs deviennent 3 VMs sur un seul hôte : l'utilisation passe de ~30 % à ~90 %.",
+     "dar": "3 VMs f hôte wa7ed : 30 % → 90 %.",
+     "en": "3 VMs on one host: ~30 % → ~90 %."
+    }
+   },
+   {
+    "title": {
+     "fr": "Coûts",
+     "dar": "Coûts",
+     "en": "Costs"
+    },
+    "body": {
+     "fr": "Moins de machines : moins d'espace, d'électricité, de refroidissement et de maintenance.",
+     "dar": "Ma9al dyal machines = ma9al dyal coûts.",
+     "en": "Fewer machines: less space, power, cooling, maintenance."
+    }
+   },
+   {
+    "title": {
+     "fr": "Flexibilité",
+     "dar": "Flexibilité",
+     "en": "Flexibility"
+    },
+    "body": {
+     "fr": "Un nouveau serveur = une nouvelle VM créée en quelques minutes, sans achat de matériel.",
+     "dar": "Serveur jdid = VM jdida f d9ay9.",
+     "en": "A new server = a new VM in minutes."
+    }
+   },
+   {
+    "title": {
+     "fr": "Temps d'arrêt",
+     "dar": "Temps d'arrêt",
+     "en": "Downtime"
+    },
+    "body": {
+     "fr": "Les VMs sont isolées et peuvent être migrées (à chaud) vers un autre hôte en cas de panne.",
+     "dar": "VMs m3azlin w y9dro ytmigraw.",
+     "en": "VMs are isolated and can be live-migrated."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Consolidation 3 → 1 hôte, ~30 % → ~90 %, moins de coûts (−60 %) et d'énergie (−80 %), déploiement rapide, haute disponibilité par migration.",
+   "dar": "3 → 1, 30 → 90 %, coûts, flexibilité, disponibilité.",
+   "en": "3 → 1 host, 30 → 90 %, costs, flexibility, availability."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Dire que la virtualisation rend chaque application plus rapide.",
+    "dar": "Tgoul virtualisation katsra3 l app.",
+    "en": "Claiming it makes each app faster."
+   }
+  ]
+ }
+]

@@ -1,0 +1,581 @@
+[
+ {
+  "id": "vt-10",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le **système invité** (guest) est…",
+   "dar": "**Système invité** howa…",
+   "en": "The **guest system** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'OS installé à l'intérieur d'une machine virtuelle",
+     "dar": "OS li f l VM",
+     "en": "the OS installed inside a VM"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "l'OS principal de l'ordinateur physique",
+     "dar": "OS dyal machine physique",
+     "en": "the main OS of the physical computer"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'hyperviseur",
+     "dar": "hyperviseur",
+     "en": "the hypervisor"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Hôte** (host) = l'OS de la machine physique ; **invité** (guest) = l'OS **dans** la VM.",
+   "dar": "Host = physique ; guest = f VM.",
+   "en": "Host = physical OS; guest = OS inside the VM."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est le système **hôte**.",
+    "dar": "Hadak host.",
+    "en": "That is the **host**."
+   },
+   "c": {
+    "fr": "L'hyperviseur crée et gère les VMs.",
+    "dar": "Hyperviseur kaygéri VMs.",
+    "en": "The hypervisor manages VMs."
+   }
+  },
+  "tags": [
+   "termes"
+  ]
+ },
+ {
+  "id": "vt-11",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quelles sont les **4 ressources virtuelles indispensables** d'une VM ?",
+   "dar": "Chno homa **4 ressources** dyal VM ?",
+   "en": "Which are the **4 essential virtual resources** of a VM?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "CPU virtuel",
+     "dar": "CPU virtuel",
+     "en": "virtual CPU"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "RAM virtuelle",
+     "dar": "RAM virtuelle",
+     "en": "virtual RAM"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Carte réseau virtuelle",
+     "dar": "Carte réseau virtuelle",
+     "en": "virtual NIC"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Disque virtuel",
+     "dar": "Disque virtuel",
+     "en": "virtual disk"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Carte graphique dédiée",
+     "dar": "Carte graphique",
+     "en": "dedicated GPU"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Comme une machine physique : **CPU, RAM, carte réseau, disque** — tous virtuels, instanciés depuis les ressources de l'hôte.",
+   "dar": "CPU, RAM, réseau, disque.",
+   "en": "CPU, RAM, NIC, disk."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Pas dans la liste des 4 indispensables.",
+    "dar": "Machi mn 4.",
+    "en": "Not one of the 4."
+   }
+  },
+  "tags": [
+   "ressources"
+  ]
+ },
+ {
+  "id": "vt-12",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels sont les **2 rôles majeurs** d'un hyperviseur (VMM) ?",
+   "dar": "Chno homa **2 rôles** dyal hyperviseur ?",
+   "en": "Which are the **2 main roles** of a hypervisor (VMM)?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Créer les ressources virtuelles propres à chaque VM",
+     "dar": "Tsayb ressources virtuelles l kol VM",
+     "en": "Create each VM's virtual resources"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Répartir les ressources physiques entre les VMs",
+     "dar": "Tferre9 ressources physiques",
+     "en": "Share physical resources among VMs"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Installer automatiquement l'OS invité",
+     "dar": "Tinstalli OS invité",
+     "en": "Install the guest OS automatically"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Remplacer le BIOS de l'hôte",
+     "dar": "Tbeddel BIOS",
+     "en": "Replace the host BIOS"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "L'hyperviseur **crée** le matériel émulé de chaque VM et joue le **chef d'orchestre** qui **alloue** les ressources (dans des limites fixées). Il **agrège** les ressources dans un pool puis les **alloue**.",
+   "dar": "Tsayb + tferre9 (agrégation → allocation).",
+   "en": "Create + allocate (aggregate then allocate)."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "C'est l'utilisateur qui installe l'OS invité.",
+    "dar": "User li kayinstalli OS.",
+    "en": "The user installs the guest OS."
+   },
+   "d": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "hyperviseur"
+  ]
+ },
+ {
+  "id": "vt-13",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un hyperviseur de **type 1** (bare-metal)…",
+   "dar": "Hyperviseur **type 1**…",
+   "en": "A **type 1** (bare-metal) hypervisor…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "s'exécute directement sur le matériel physique",
+     "dar": "kaykhdem direct 3la matériel",
+     "en": "runs directly on the hardware"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "s'installe comme une application sur Windows ou Linux",
+     "dar": "kaytinstalla b7al application",
+     "en": "installs like an app on an OS"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ne peut exécuter qu'une seule VM",
+     "dar": "VM wa7da",
+     "en": "runs a single VM only"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Type 1 = **directement sur le matériel**, meilleures performances et isolation. Ex. : **ESXi, Hyper-V, KVM, Xen/Citrix, Proxmox, Nutanix AHV**.",
+   "dar": "Type 1 = direct 3la matériel.",
+   "en": "Type 1 = on bare metal."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est le **type 2**.",
+    "dar": "Hadak type 2.",
+    "en": "That is **type 2**."
+   },
+   "c": {
+    "fr": "Il en exécute plusieurs.",
+    "dar": "Bzaf.",
+    "en": "It runs many."
+   }
+  },
+  "tags": [
+   "types-hyp"
+  ]
+ },
+ {
+  "id": "vt-14",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Lesquels sont des hyperviseurs de **type 2** ?",
+   "dar": "Chkoun homa hyperviseurs **type 2** ?",
+   "en": "Which are **type 2** hypervisors?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Oracle VirtualBox",
+     "dar": "VirtualBox",
+     "en": "VirtualBox"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "VMware Workstation",
+     "dar": "VMware Workstation",
+     "en": "VMware Workstation"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "VMware ESXi",
+     "dar": "ESXi",
+     "en": "ESXi"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Microsoft Hyper-V",
+     "dar": "Hyper-V",
+     "en": "Hyper-V"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Parallels Desktop",
+     "dar": "Parallels",
+     "en": "Parallels"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Type 2 (hébergés) : **VirtualBox, VMware Workstation/Player/Fusion, Parallels, QEMU, Virtual PC**. ESXi et Hyper-V sont de **type 1**.",
+   "dar": "Type 2 : VirtualBox, Workstation, Parallels.",
+   "en": "Type 2: VirtualBox, Workstation, Parallels."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "ESXi est de type 1 (bare-metal).",
+    "dar": "ESXi type 1.",
+    "en": "ESXi is type 1."
+   },
+   "d": {
+    "fr": "Hyper-V est de type 1.",
+    "dar": "Hyper-V type 1.",
+    "en": "Hyper-V is type 1."
+   }
+  },
+  "tags": [
+   "types-hyp"
+  ]
+ },
+ {
+  "id": "vt-15",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Un PC hôte a **16 Go** de RAM. L'OS hôte garde **4 Go**, les autres applications **2 Go**, l'hyperviseur de type 2 lui-même **1 Go**. Combien de Go reste-t-il **au maximum** pour toutes les VMs ?",
+   "dar": "Hôte 16 Go. OS 4, applis 2, hyperviseur 1. Ch7al ba9i l VMs ?",
+   "en": "Host has 16 GB. OS 4, apps 2, hypervisor 1. How many GB at most for VMs?"
+  },
+  "answer": 9,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "16 − 4 (OS) − 2 (applis) − 1 (hyperviseur) = **9 Go**. Avec un type 2, les VMs n'ont que ce que l'OS **puis** l'hyperviseur leur laissent.",
+   "dar": "16 − 4 − 2 − 1 = 9.",
+   "en": "16 − 4 − 2 − 1 = 9 GB."
+  },
+  "wrongExplanations": {
+   "10": {
+    "fr": "Tu as oublié la part de l'hyperviseur.",
+    "dar": "Nsiti hyperviseur.",
+    "en": "You forgot the hypervisor itself."
+   },
+   "11": {
+    "fr": "Tu as oublié les autres applications.",
+    "dar": "Nsiti applis.",
+    "en": "You forgot the other apps."
+   },
+   "12": {
+    "fr": "L'OS hôte et l'hyperviseur consomment aussi.",
+    "dar": "OS w hyperviseur kaykhdmo.",
+    "en": "OS and hypervisor also consume."
+   }
+  },
+  "tags": [
+   "type2",
+   "ressources"
+  ]
+ },
+ {
+  "id": "vt-16",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Mode réseau où la VM accède à Internet **via l'IP de l'hôte**, sans adresse sur le réseau local, avec un DHCP intégré à l'hyperviseur (mode par défaut) :",
+   "dar": "Mode réseau fin VM katkhrej l Internet b IP dyal hôte, DHCP f hyperviseur (par défaut) :",
+   "en": "Mode where the VM reaches the Internet **through the host IP**, with the hypervisor's DHCP (default):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "NAT",
+     "dar": "NAT",
+     "en": "NAT"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Bridged (accès par pont)",
+     "dar": "Bridged",
+     "en": "Bridged"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Host-only",
+     "dar": "Host-only",
+     "en": "Host-only"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "LAN Segment",
+     "dar": "LAN Segment",
+     "en": "LAN Segment"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**NAT** = mode par défaut : Internet oui, mais la VM n'est pas visible sur le LAN.",
+   "dar": "NAT par défaut.",
+   "en": "NAT is the default."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "En bridged, la VM obtient sa **propre IP** sur le LAN.",
+    "dar": "Bridged = IP dyalha f LAN.",
+    "en": "Bridged gives its own LAN IP."
+   },
+   "c": {
+    "fr": "Host-only : pas d'Internet.",
+    "dar": "Host-only bla Internet.",
+    "en": "Host-only: no Internet."
+   },
+   "d": {
+    "fr": "LAN Segment : totalement isolé.",
+    "dar": "Isolé.",
+    "en": "Fully isolated."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "vt-17",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel mode réseau VMware crée un réseau **privé totalement isolé** : les VMs se parlent entre elles, mais **ni avec l'hôte**, ni avec le LAN, ni Internet ?",
+   "dar": "Ach mn mode : VMs bin3athom ghir, bla hôte bla LAN bla Internet ?",
+   "en": "Which VMware mode is **fully isolated** (VMs only, no host)?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "LAN Segment",
+     "dar": "LAN Segment",
+     "en": "LAN Segment"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Host-only",
+     "dar": "Host-only",
+     "en": "Host-only"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "NAT",
+     "dar": "NAT",
+     "en": "NAT"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**LAN Segment** : VMs ↔ VMs seulement. **Host-only** permet en plus de joindre **l'hôte**.",
+   "dar": "LAN Segment = VMs ghir.",
+   "en": "LAN Segment = VMs only."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Host-only laisse joindre l'hôte.",
+    "dar": "Host-only fih hôte.",
+    "en": "Host-only reaches the host."
+   },
+   "c": {
+    "fr": "NAT donne Internet.",
+    "dar": "NAT fih Internet.",
+    "en": "NAT gives Internet."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "vt-18",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "**Exigences** pour créer une VM (cours) :",
+   "dar": "**Chorot** bach tsayb VM :",
+   "en": "**Requirements** to create a VM:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Un processeur qui supporte la virtualisation (Intel VT-x / AMD SVM)",
+     "dar": "CPU fih virtualisation",
+     "en": "A CPU with virtualisation support"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Activer l'option de virtualisation dans le BIOS",
+     "dar": "Tfa3el virtualisation f BIOS",
+     "en": "Enable it in the BIOS"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "2 Go de RAM minimum (4 Go et plus recommandés)",
+     "dar": "2 Go min (4+ mzyan)",
+     "en": "2 GB min (4+ recommended)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Une connexion Internet permanente",
+     "dar": "Internet dima",
+     "en": "A permanent Internet link"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Machine physique + OS, CPU compatible, option **activée dans le BIOS** (« Intel Virtualization Technology », SVM/VMX), RAM ≥ 2 Go, espace disque = hyperviseur + somme des disques des VMs.",
+   "dar": "CPU, BIOS, RAM, disque.",
+   "en": "CPU, BIOS, RAM, disk."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Internet n'est pas nécessaire pour faire tourner une VM.",
+    "dar": "Internet machi daroori.",
+    "en": "Internet is not required."
+   }
+  },
+  "tags": [
+   "exigences"
+  ]
+ }
+]

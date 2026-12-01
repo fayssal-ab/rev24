@@ -1,0 +1,452 @@
+[
+ {
+  "id": "vt-20",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Format **natif** des disques virtuels de VirtualBox :",
+   "dar": "Format **natif** dyal disques f VirtualBox :",
+   "en": "VirtualBox **native** disk format:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "VDI",
+     "dar": "VDI",
+     "en": "VDI"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "VMDK",
+     "dar": "VMDK",
+     "en": "VMDK"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "VHDX",
+     "dar": "VHDX",
+     "en": "VHDX"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**VDI** = VirtualBox Disk Image. VMDK est le format VMware, VHD/VHDX celui de Hyper-V.",
+   "dar": "VDI = VirtualBox.",
+   "en": "VDI = VirtualBox."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "VMDK = VMware.",
+    "dar": "VMDK = VMware.",
+    "en": "VMDK = VMware."
+   },
+   "c": {
+    "fr": "VHDX = Hyper-V.",
+    "dar": "VHDX = Hyper-V.",
+    "en": "VHDX = Hyper-V."
+   }
+  },
+  "tags": [
+   "disque"
+  ]
+ },
+ {
+  "id": "vt-21",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un disque à **allocation dynamique**…",
+   "dar": "Disque **dynamique**…",
+   "en": "A **dynamically allocated** disk…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "démarre petit et grossit au fur et à mesure jusqu'à la taille maximale",
+     "dar": "kaybda sghir w kaykber",
+     "en": "starts small and grows up to the max"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "occupe tout de suite sa taille maximale",
+     "dar": "kayakhod kolchi mn lowel",
+     "en": "takes its full size at once"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ne peut pas dépasser 10 Go",
+     "dar": "ma ifoutch 10 Go",
+     "en": "cannot exceed 10 GB"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Dynamique = grossit selon les données écrites. **Taille fixe** = toute la capacité réservée dès la création.",
+   "dar": "Dynamique kaykber ; fixe kolchi mn lowel.",
+   "en": "Dynamic grows; fixed reserves all."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est la **taille fixe**.",
+    "dar": "Hadi fixe.",
+    "en": "That is **fixed size**."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "disque"
+  ]
+ },
+ {
+  "id": "vt-22",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "À propos de l'**export** d'une VM VirtualBox :",
+   "dar": "Chno s7i7 3la **export** ?",
+   "en": "About **exporting** a VM:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Il produit un fichier standard OVF ou OVA",
+     "dar": "Kaykhrej OVF wla OVA",
+     "en": "It produces a standard OVF/OVA file"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le fichier peut être importé dans d'autres plateformes de virtualisation",
+     "dar": "Y9der ytimporta f plateformes khrin",
+     "en": "It can be imported into other platforms"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il se fait VM allumée",
+     "dar": "VM ch3ela",
+     "en": "It is done with the VM running"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Il crée un clone lié",
+     "dar": "Clone lié",
+     "en": "It creates a linked clone"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "Exporter (Fichier → Exporter un appareil virtuel), **VM éteinte** : OVF (Open Virtualization Format) / OVA (Open Virtual Appliance) → partage et transfert entre plateformes.",
+   "dar": "OVF/OVA, VM tafya.",
+   "en": "OVF/OVA, VM powered off."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "On ferme la VM avant d'exporter.",
+    "dar": "Sedd VM 9bel.",
+    "en": "Power off first."
+   },
+   "d": {
+    "fr": "Le clone lié vient du menu Cloner.",
+    "dar": "Clone lié = Cloner.",
+    "en": "Linked clone is in Clone."
+   }
+  },
+  "tags": [
+   "export"
+  ]
+ },
+ {
+  "id": "vt-23",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "**Clonage lié** (linked clone) :",
+   "dar": "**Clone lié** :",
+   "en": "**Linked clone**:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la nouvelle VM partage les disques de la VM d'origine",
+     "dar": "VM jdida katpartagi disques m3a l asliya",
+     "en": "the new VM shares the original's disks"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "tous les fichiers sont dupliqués de façon indépendante",
+     "dar": "kolchi mkopié bou7do",
+     "en": "all files are duplicated independently"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "c'est un fichier OVA",
+     "dar": "OVA",
+     "en": "it is an OVA file"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Complet** = tout dupliqué, indépendant. **Lié** = partage les disques de la VM d'origine (rapide, léger, mais dépendant).",
+   "dar": "Complet indépendant ; lié partagé.",
+   "en": "Full = independent; linked = shared disks."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est le clonage **complet**.",
+    "dar": "Hadak complet.",
+    "en": "That is a **full** clone."
+   },
+   "c": {
+    "fr": "OVA = export.",
+    "dar": "OVA = export.",
+    "en": "OVA = export."
+   }
+  },
+  "tags": [
+   "clone"
+  ]
+ },
+ {
+  "id": "vt-24",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Commande pour afficher l'adresse **IP** et **MAC** de la VM Ubuntu :",
+   "dar": "Commande bach tchouf IP w MAC f Ubuntu :",
+   "en": "Command to show the Ubuntu VM IP and MAC:"
+  },
+  "answer": [
+   "ip address show",
+   "ip a",
+   "ip addr",
+   "ip addr show",
+   "ip address"
+  ],
+  "explanation": {
+   "fr": "`ip address show` (raccourci `ip a`). Sur l'hôte Windows : `ipconfig`.",
+   "dar": "ip a ; f Windows ipconfig.",
+   "en": "`ip a`; on Windows `ipconfig`."
+  },
+  "wrongExplanations": {
+   "ipconfig": {
+    "fr": "`ipconfig` est la commande **Windows** (hôte).",
+    "dar": "ipconfig = Windows.",
+    "en": "`ipconfig` is Windows."
+   },
+   "ifconfig": {
+    "fr": "Ancienne commande, pas celle du TP.",
+    "dar": "9dima.",
+    "en": "Legacy, not the lab command."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "vt-25",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 3,
+  "kind": "command",
+  "prompt": {
+   "fr": "Monte le dossier partagé VirtualBox nommé `partage` sur `/home/Partage` (en root) :",
+   "dar": "Monti dossier partagé `partage` f `/home/Partage` :",
+   "en": "Mount the shared folder `partage` on `/home/Partage`:"
+  },
+  "answer": [
+   "mount -t vboxsf partage /home/Partage",
+   "sudo mount -t vboxsf partage /home/Partage"
+  ],
+  "explanation": {
+   "fr": "`mount -t vboxsf NOM_PARTAGE POINT_MONTAGE`, après avoir installé les **additions invité** et créé le répertoire.",
+   "dar": "mount -t vboxsf nom point.",
+   "en": "`mount -t vboxsf NAME MOUNTPOINT`."
+  },
+  "wrongExplanations": {
+   "mount partage /home/Partage": {
+    "fr": "Il faut préciser le type `-t vboxsf`.",
+    "dar": "Khass -t vboxsf.",
+    "en": "Type `-t vboxsf` is required."
+   },
+   "mount -t vboxsf /home/Partage partage": {
+    "fr": "Ordre : nom du partage **puis** point de montage.",
+    "dar": "Nom 9bel point.",
+    "en": "Share name first."
+   }
+  },
+  "tags": [
+   "partage"
+  ]
+ },
+ {
+  "id": "vt-26",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Installer et tester Apache dans la VM Ubuntu :",
+   "dar": "Installer Apache w test :",
+   "en": "Install and test Apache:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "sudo apt update",
+     "dar": "sudo apt update",
+     "en": "sudo apt update"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "sudo apt install apache2",
+     "dar": "sudo apt install apache2",
+     "en": "sudo apt install apache2"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "sudo service apache2 status",
+     "dar": "sudo service apache2 status",
+     "en": "sudo service apache2 status"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Ouvrir http://127.0.0.1 dans la VM",
+     "dar": "Ouvrir http://127.0.0.1 dans la VM",
+     "en": "Ouvrir http://127.0.0.1 dans la VM"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Passer la carte en « Accès par pont » et ouvrir http://IP_de_la_VM depuis l'hôte",
+     "dar": "Passer la carte en « Accès par pont » et ouvrir http://IP_de_la_VM depuis l'hôte",
+     "en": "Passer la carte en « Accès par pont » et ouvrir http://IP_de_la_VM depuis l'hôte"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Mettre à jour, installer, vérifier le service, tester en local, puis rendre le serveur accessible sur le LAN avec le mode **pont (bridged)**.",
+   "dar": "update, install, status, 127.0.0.1, bridged.",
+   "en": "update, install, status, localhost, bridged."
+  },
+  "tags": [
+   "apache"
+  ]
+ },
+ {
+  "id": "vt-27",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Deux VMs clonées ont la **même adresse MAC** (conflit niveau 2). Solution du TP :",
+   "dar": "Jouj VMs b nefs MAC. 7al :",
+   "en": "Two clones have the **same MAC**. Fix:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "VM éteinte : Configuration → Réseau → Avancé → générer une adresse MAC aléatoire",
+     "dar": "VM tafya : Réseau → Avancé → MAC aléatoire",
+     "en": "Power off: Network → Advanced → random MAC"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Changer l'adresse IP",
+     "dar": "Beddel IP",
+     "en": "Change the IP"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Remplacer la carte réseau physique",
+     "dar": "Beddel carte physique",
+     "en": "Replace the physical NIC"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le conflit est de **niveau 2** (MAC). VirtualBox permet de régénérer une MAC (changement logiciel ; la MAC physique, elle, est gravée).",
+   "dar": "MAC = niveau 2 ; régénérer.",
+   "en": "Layer-2 conflict: regenerate the MAC."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "L'IP est de niveau 3, le conflit reste.",
+    "dar": "IP niveau 3.",
+    "en": "IP is layer 3."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ }
+]

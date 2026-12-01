@@ -1,4 +1,14 @@
 {
+ "compro/01 - Annexe - Exposé - La communication lors d'un entretien d'embauche.pdf": {
+  "pages": 21,
+  "date": "2026-12-01",
+  "size": 15253662
+ },
+ "compro/02 - Annexe - Exposé - Script de la partie 4 (étude de cas et conclusion).pdf": {
+  "pages": 6,
+  "date": "2026-12-01",
+  "size": 1072987
+ },
  "data/01 - Cours - Chap 0 - Introduction à l'analyse de données.pdf": {
   "pages": 25,
   "date": "2026-10-04",
@@ -79,10 +89,15 @@
   "date": "2026-10-07",
   "size": 293562
  },
- "ia/06 - Contrôle - Devoir de contrôle - RGPD et éthique de l'IA.pdf": {
-  "pages": 4,
-  "date": "2026-10-20",
-  "size": 391387
+ "linux/00 - Annexe - Cours expliqué et questions-réponses du CC (26 pages).pdf": {
+  "pages": 26,
+  "date": "2026-11-27",
+  "size": 287893
+ },
+ "linux/00 - Annexe - Fiche des commandes du CC (Installation, FHS, démarrage).pdf": {
+  "pages": 5,
+  "date": "2026-11-25",
+  "size": 114315
  },
  "linux/01 - Cours - Chapitre 1 - Introduction et installation.pdf": {
   "pages": 80,
@@ -169,11 +184,6 @@
   "date": "2026-11-14",
   "size": 7496
  },
- "mobile/05 - Contrôle - CC1 - Ma liste de films (projet individuel).pdf": {
-  "pages": 3,
-  "date": "2026-11-16",
-  "size": 64600
- },
  "nosql/01 - Cours - Introduction au NoSQL.pdf": {
   "pages": 47,
   "date": "2026-10-05",
@@ -209,6 +219,11 @@
   "date": "2026-11-02",
   "size": 156451
  },
+ "oracle/01 - Cours - Chapitres 1 et 2 - Introduction, DBA et architecture (cours ABD partie 1).pdf": {
+  "pages": 59,
+  "date": "2026-11-26",
+  "size": 4086779
+ },
  "oracle/02 - Cours - Chapitre 2 - Architecture globale.pdf": {
   "pages": 17,
   "date": "2026-10-24",
@@ -224,15 +239,10 @@
   "date": "2026-10-17",
   "size": 112580
  },
- "oracle/05 - Contrôle - CC 2025-2026 (énoncé).pdf": {
+ "oracle/07 - TP - TP2 - Instance, CDB et PDB.pdf": {
   "pages": 3,
-  "date": "2026-11-21",
-  "size": 205990
- },
- "oracle/06 - Contrôle - CC 2025-2026 (corrigé).pdf": {
-  "pages": 6,
-  "date": "2026-11-21",
-  "size": 457802
+  "date": "2026-11-14",
+  "size": 90924
  },
  "ro/01 - Cours - Graphes - définitions et terminologie.pdf": {
   "pages": 16,
@@ -253,16 +263,6 @@
   "pages": 1,
   "date": "2026-11-15",
   "size": 6360101
- },
- "ro/05 - Contrôle - Contrôle continu RO 2025-2026.pdf": {
-  "pages": 2,
-  "date": "2025-11-18",
-  "size": 162199
- },
- "ro/06 - Contrôle - Contrôle RO du 16-12-2022 (Pr. Benouahmane).pdf": {
-  "pages": 2,
-  "date": "2022-12-15",
-  "size": 97860
  },
  "virtualisation/01 - Cours - Chapitre 1 - Introduction à la virtualisation.pdf": {
   "pages": 45,
@@ -288,5 +288,10 @@
   "pages": 5,
   "date": "2025-03-25",
   "size": 210694
+ },
+ "virtualisation/06 - TP - TP4 - Hyperviseur de type 1 (Hyper-V).pdf": {
+  "pages": 4,
+  "date": "2024-04-21",
+  "size": 730978
  }
 }

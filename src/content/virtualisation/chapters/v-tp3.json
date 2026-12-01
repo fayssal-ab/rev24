@@ -1,0 +1,182 @@
+{
+ "id": "v-tp3",
+ "module": "virtualisation",
+ "order": 5,
+ "title": {
+  "fr": "TP3 — Hyperviseur de type 1 : VMware vSphere ESXi",
+  "dar": "TP3 — ESXi",
+  "en": "Lab 3 — Type 1 hypervisor: VMware ESXi"
+ },
+ "summary": {
+  "fr": "Vocabulaire vSphere (ESXi, vSphere Client, vCenter, vMotion, DRS), prérequis (4 Go), installation dans une VM, IP statique (F2), accès par client web HTTPS, upload d'ISO dans le datastore et création d'une VM Tiny Core.",
+  "dar": "vSphere, 4 Go, F2, client web, datastore, VM.",
+  "en": "vSphere, 4 GB, F2, web client, datastore, VM."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "ESXi = type 1, **≥ 4 Go**, efface le disque cible. Config de base en console (**F2**), tout le reste depuis un **navigateur** : `https://IP_ESXi`. ISO → **datastore1**, puis Créer une VM.",
+    "dar": "ESXi : 4 Go, F2, https, datastore.",
+    "en": "ESXi: 4 GB, F2, https, datastore."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Nom commercial",
+     "dar": "Smiya",
+     "en": "Product"
+    },
+    {
+     "fr": "Contenu",
+     "dar": "Fih",
+     "en": "Contents"
+    },
+    {
+     "fr": "Prix",
+     "dar": "Taman",
+     "en": "Cost"
+    }
+   ],
+   "rows": [
+    [
+     "vSphere Hypervisor",
+     {
+      "fr": "ESXi seul, piloté par client web",
+      "dar": "ESXi bou7do",
+      "en": "ESXi alone"
+     },
+     {
+      "fr": "gratuit (essai 60 jours)",
+      "dar": "Fabor",
+      "en": "free / trial"
+     }
+    ],
+    [
+     "vSphere",
+     {
+      "fr": "ESXi + vSphere Client + **vCenter** (plusieurs ESXi) + vMotion, DRS…",
+      "dar": "ESXi + vCenter…",
+      "en": "ESXi + vCenter…"
+     },
+     {
+      "fr": "payant",
+      "dar": "Bflous",
+      "en": "paid"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Déroulé du TP",
+    "dar": "Marahil",
+    "en": "Lab flow"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Prérequis",
+      "dar": "Prérequis",
+      "en": "Prerequisites"
+     },
+     "body": {
+      "fr": "Machine ESXi : ≥ 4 Go RAM + carte Ethernet. Machine cliente : carte réseau + navigateur, sur le même réseau.",
+      "dar": "4 Go + client.",
+      "en": "4 GB + a client machine."
+     }
+    },
+    {
+     "title": {
+      "fr": "Installer",
+      "dar": "Installer",
+      "en": "Install"
+     },
+     "body": {
+      "fr": "VM_ESXi : type VMware ESX, « ESXi 7 or later », 4 Go, disque recommandé ; booter sur l'ISO, accepter, choisir le disque, retirer le support, redémarrer.",
+      "dar": "VM_ESXi, 4 Go.",
+      "en": "VM_ESXi, 4 GB."
+     }
+    },
+    {
+     "title": {
+      "fr": "Réseau",
+      "dar": "Réseau",
+      "en": "Network"
+     },
+     "body": {
+      "fr": "IP via DHCP par défaut (ex. 192.168.73.128). Sinon **F2** → root → Configure Management Network → IPv4 → Set static IPv4 address (même réseau que le client).",
+      "dar": "F2 → IP statique.",
+      "en": "F2 → static IP."
+     }
+    },
+    {
+     "title": {
+      "fr": "Client web",
+      "dar": "Client web",
+      "en": "Web client"
+     },
+     "body": {
+      "fr": "`https://192.168.73.128` → avertissement SSL (certificat inconnu) → Avancé / Continuer → authentification root. Tableau de bord : CPU, mémoire, stockage, matériel, interfaces.",
+      "dar": "https://IP.",
+      "en": "https://IP."
+     }
+    },
+    {
+     "title": {
+      "fr": "Créer la VM",
+      "dar": "VM",
+      "en": "Create the VM"
+     },
+     "body": {
+      "fr": "Upload de l'ISO Tiny Core dans datastore1 (dossier ISO), puis Créer/Enregistrer une VM → nom/OS → datastore → CD/DVD 1 = ISO → Terminer → Mettre sous tension.",
+      "dar": "Upload ISO → VM.",
+      "en": "Upload ISO → VM."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "L'alerte SSL est normale ici : c'est **ton** serveur avec un certificat auto-signé. Sur Internet, une telle alerte doit être prise au sérieux.",
+    "dar": "SSL normal hna.",
+    "en": "The SSL warning is expected here."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-40",
+    "vt-41",
+    "vt-42",
+    "vt-43",
+    "vt-44",
+    "vt-45"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "ESXi ≥ 4 Go, efface le disque → test dans une VM.",
+   "dar": "4 Go.",
+   "en": "4 GB."
+  },
+  {
+   "fr": "F2 pour l'IP statique ; gestion par https://IP.",
+   "dar": "F2, https.",
+   "en": "F2, https."
+  },
+  {
+   "fr": "ISO dans datastore1, puis Créer une VM ; vCenter pour plusieurs ESXi.",
+   "dar": "datastore, vCenter.",
+   "en": "datastore, vCenter."
+  }
+ ]
+}

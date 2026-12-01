@@ -1,0 +1,547 @@
+{
+ "id": "v-intro",
+ "module": "virtualisation",
+ "order": 1,
+ "title": {
+  "fr": "Chap 1 — Introduction à la virtualisation",
+  "dar": "Fasl 1 — Mo9addima l virtualisation",
+  "en": "Ch. 1 — Introduction to virtualisation"
+ },
+ "summary": {
+  "fr": "Définition, intérêt (30 % → 90 %), les 4 objectifs, cloisonnement et transparence, historique de 1960 à la virtualisation 3.0, les 6 types de ressources virtualisées et les enjeux en entreprise.",
+  "dar": "Ta3rif, intérêt, 4 objectifs, cloisonnement w transparence, tarikh, 6 anwa3 w enjeux.",
+  "en": "Definition, benefits, the 4 goals, isolation and transparency, history, the 6 kinds of virtualised resources and business stakes."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Virtualisation** = créer une version virtuelle d'une ressource physique (machine, serveur, réseau, stockage) grâce à une **couche d'abstraction**.\n**4 objectifs** : optimiser les ressources, réduire les coûts, gagner en flexibilité, réduire les temps d'arrêt.\n**2 principes** : cloisonnement (isolation) et transparence (rien ne change pour l'OS invité).",
+    "dar": "**Virtualisation** = version virtuelle + couche d'abstraction. **4 objectifs** w **2 principes** (cloisonnement, transparence).",
+    "en": "**Virtualisation** = virtual version of a physical resource via an **abstraction layer**. **4 goals**, **2 principles** (isolation, transparency)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Le problème : deux mondes",
+    "dar": "1. L mochkil : jouj 3awalim",
+    "en": "1. The problem: two worlds"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Le **matériel** vieillit, tombe en panne ou devient obsolète, alors que le **logiciel** dépend souvent d'un matériel précis. La virtualisation « **transforme du matériel en logiciel** » : elle simule un système physique sur un système physique réel et permet par exemple d'exécuter **plusieurs systèmes d'exploitation sur la même machine**.",
+    "dar": "Matériel kaykhser w kayweli 9dim, w logiciel mrbout b matériel. Virtualisation katred matériel logiciel : bzaf d systèmes f machine wa7da.",
+    "en": "Hardware ages and fails while software depends on it. Virtualisation \"turns hardware into software\": several OSes on one machine."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Définition** : créer une **version virtuelle** d'un environnement physique (ordinateur, serveur, réseau ou stockage).\n**But** : fournir une **couche d'abstraction** qui isole les applications et les utilisateurs du matériel réel.\n**Cas le plus courant** : la virtualisation **matérielle**, où plusieurs OS partagent un même ordinateur tout en restant indépendants.",
+    "dar": "**Ta3rif** : version virtuelle dyal environnement physique. **Hadaf** : couche d'abstraction. **L akthar** : virtualisation matérielle.",
+    "en": "**Definition**: a **virtual version** of a physical environment. **Goal**: an **abstraction layer**. **Most common**: hardware virtualisation."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Intérêt : de 30 % à 90 %",
+    "dar": "2. Intérêt : mn 30 % l 90 %",
+    "en": "2. Benefit: from 30 % to 90 %"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Avant",
+     "dar": "9bel",
+     "en": "Before"
+    },
+    {
+     "fr": "Avec virtualisation",
+     "dar": "B virtualisation",
+     "en": "With virtualisation"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Serveurs",
+      "dar": "Serveurs",
+      "en": "Servers"
+     },
+     {
+      "fr": "3 serveurs physiques : messagerie, web, applis internes",
+      "dar": "3 serveurs physiques",
+      "en": "3 physical servers"
+     },
+     {
+      "fr": "1 serveur physique qui héberge 3 VMs",
+      "dar": "1 serveur, 3 VMs",
+      "en": "1 server, 3 VMs"
+     }
+    ],
+    [
+     {
+      "fr": "Utilisation",
+      "dar": "Utilisation",
+      "en": "Usage"
+     },
+     {
+      "fr": "~30 % chacun (5 à 15 % en moyenne), le reste est gaspillé",
+      "dar": "~30 %",
+      "en": "~30 %"
+     },
+     {
+      "fr": "jusqu'à ~90 % du matériel",
+      "dar": "~90 %",
+      "en": "up to ~90 %"
+     }
+    ],
+    [
+     {
+      "fr": "Isolation",
+      "dar": "Isolation",
+      "en": "Isolation"
+     },
+     {
+      "fr": "séparés physiquement pour éviter les conflits",
+      "dar": "mfar9in physiquement",
+      "en": "physically separated"
+     },
+     {
+      "fr": "chaque VM isolée et sécurisée",
+      "dar": "kol VM m3azla",
+      "en": "each VM isolated"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Imagine 3 voitures qui roulent chacune avec un seul passager : beaucoup de dépenses pour peu de monde. La virtualisation, c'est mettre les 3 passagers dans **une seule voiture** — chacun garde sa place (isolation), et on paie un seul plein.",
+    "dar": "3 tomobilat kol wa7da b rakib wa7ed. Virtualisation = 3 rokkab f tomobil wa7da, kol wa7ed f blastou.",
+    "en": "Three cars each with one passenger vs one car with three seats."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Les 4 objectifs",
+    "dar": "3. 4 objectifs",
+    "en": "3. The 4 goals"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Objectif",
+     "dar": "Objectif",
+     "en": "Goal"
+    },
+    {
+     "fr": "Problème sans virtualisation",
+     "dar": "Mochkil",
+     "en": "Problem"
+    },
+    {
+     "fr": "Apport",
+     "dar": "Chno katzid",
+     "en": "Gain"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "1. Optimisation des ressources",
+      "dar": "1. Optimisation",
+      "en": "1. Resource optimisation"
+     },
+     {
+      "fr": "serveurs puissants mais sous-utilisés (5–15 %)",
+      "dar": "serveurs ma mesta3mlinch",
+      "en": "under-used servers"
+     },
+     {
+      "fr": "un serveur héberge plusieurs VMs",
+      "dar": "serveur wa7ed, bzaf d VMs",
+      "en": "one server, many VMs"
+     }
+    ],
+    [
+     {
+      "fr": "2. Réduction des coûts",
+      "dar": "2. Coûts",
+      "en": "2. Lower costs"
+     },
+     {
+      "fr": "espace, énergie, refroidissement, achat et maintenance",
+      "dar": "blassa, kahraba, tbrid, maintenance",
+      "en": "space, power, cooling, maintenance"
+     },
+     {
+      "fr": "moins de machines, gestion centralisée",
+      "dar": "ma9al d machines",
+      "en": "fewer machines, central management"
+     }
+    ],
+    [
+     {
+      "fr": "3. Flexibilité commerciale",
+      "dar": "3. Flexibilité",
+      "en": "3. Flexibility"
+     },
+     {
+      "fr": "acheter et installer un serveur est long et rigide",
+      "dar": "chra serveur twil",
+      "en": "buying a server is slow"
+     },
+     {
+      "fr": "VM créée en quelques minutes, sans matériel ni espace en plus",
+      "dar": "VM f d9ay9",
+      "en": "VM in minutes"
+     }
+    ],
+    [
+     {
+      "fr": "4. Réduction des temps d'arrêt",
+      "dar": "4. Temps d'arrêt",
+      "en": "4. Less downtime"
+     },
+     {
+      "fr": "un serveur en panne = tous ses services coupés",
+      "dar": "serveur tay7 = services tay7in",
+      "en": "one failure = all services down"
+     },
+     {
+      "fr": "VMs isolées, migration (à chaud) vers un autre hôte",
+      "dar": "migration à chaud",
+      "en": "live migration"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Deux principes fondamentaux",
+    "dar": "4. Jouj principes",
+    "en": "4. Two core principles"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "- **Cloisonnement** : chaque système d'exploitation fonctionne de manière **indépendante** et ne peut **interférer** avec les autres en aucune manière.\n- **Transparence** : fonctionner en mode virtualisé **ne change rien** au fonctionnement de l'OS et des applications. La transparence implique la **compatibilité** : toute application peut tourner sur un système virtualisé sans modification.",
+    "dar": "- **Cloisonnement** : kol OS bou7do.\n- **Transparence** : walou ma kaytbeddel l OS ; compatibilité.",
+    "en": "- **Isolation**: each OS is independent.\n- **Transparency**: nothing changes for the OS; implies compatibility."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-04"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Historique",
+    "dar": "5. Tarikh",
+    "en": "5. History"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Date",
+     "dar": "Date",
+     "en": "Date"
+    },
+    {
+     "fr": "Événement",
+     "dar": "Chno w9e3",
+     "en": "Event"
+    }
+   ],
+   "rows": [
+    [
+     "1960",
+     {
+      "fr": "IBM partitionne logiquement les **mainframes** en machines virtuelles (une tâche en panne n'affecte pas les autres)",
+      "dar": "IBM w mainframes",
+      "en": "IBM partitions mainframes"
+     }
+    ],
+    [
+     "1980–1990",
+     {
+      "fr": "Baisse d'intérêt : l'architecture **client-serveur** domine",
+      "dar": "Client-serveur",
+      "en": "Client-server era"
+     }
+    ],
+    [
+     "1999",
+     {
+      "fr": "**VMware** virtualise les serveurs **x86**",
+      "dar": "VMware x86",
+      "en": "VMware on x86"
+     }
+    ],
+    [
+     "2003",
+     {
+      "fr": "**Paravirtualisation** avec **Xen**",
+      "dar": "Xen",
+      "en": "Xen paravirtualisation"
+     }
+    ],
+    [
+     "2005",
+     {
+      "fr": "**Intel et AMD** intègrent la virtualisation **matérielle** (VT-x, AMD-V)",
+      "dar": "Intel/AMD",
+      "en": "Intel/AMD hardware support"
+     }
+    ],
+    [
+     "2007",
+     {
+      "fr": "**KVM** (Kernel-based Virtual Machine) intégré au noyau **Linux**",
+      "dar": "KVM",
+      "en": "KVM in Linux"
+     }
+    ],
+    [
+     "2008",
+     {
+      "fr": "Microsoft sort **Hyper-V**",
+      "dar": "Hyper-V",
+      "en": "Hyper-V"
+     }
+    ],
+    [
+     "2009",
+     {
+      "fr": "**Virtualisation 3.0** : automatisation, conteneurs, microservices, orientation **cloud**",
+      "dar": "Virtualisation 3.0",
+      "en": "Virtualisation 3.0"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Virtualisation complète vs paravirtualisation",
+    "dar": "Complète vs para",
+    "en": "Full vs paravirtualisation"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Complète",
+      "dar": "Complète",
+      "en": "Full"
+     },
+     "body": {
+      "fr": "L'OS invité dit « écris A à l'emplacement X ». L'hyperviseur **intercepte et traduit** : en réalité c'est l'emplacement Y du vrai disque, puis il écrit en Y.",
+      "dar": "Invité ma 3arefch ; hyperviseur kayintercepti w kaytraduisi X → Y.",
+      "en": "Guest unaware; hypervisor intercepts and maps X → Y."
+     }
+    },
+    {
+     "title": {
+      "fr": "Paravirtualisation",
+      "dar": "Para",
+      "en": "Para"
+     },
+     "body": {
+      "fr": "L'OS invité **modifié** dit directement « hyperviseur, écris A à ton emplacement virtuel X » : moins de traduction, **plus performant** et plus administrable.",
+      "dar": "Invité mbeddel kayhder direct m3a hyperviseur → asra3.",
+      "en": "Modified guest asks the hypervisor directly → faster."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "De la virtualisation **au cloud** : le cloud reprend les mêmes principes mais à **l'échelle globale et automatisée**, avec des ressources **à la demande** accessibles via Internet.",
+    "dar": "Cloud = virtualisation 3la scale kbir w automatisé, à la demande.",
+    "en": "Cloud = virtualisation at global, automated scale, on demand."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Les types de ressources virtualisées",
+    "dar": "6. Anwa3 dyal ressources",
+    "en": "6. Kinds of virtualised resources"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "Idée",
+     "dar": "Fikra",
+     "en": "Idea"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Serveurs",
+      "dar": "Serveurs",
+      "en": "Servers"
+     },
+     {
+      "fr": "plusieurs serveurs virtuels autonomes et isolés dans un serveur physique",
+      "dar": "bzaf d serveurs virtuels f wa7ed physique",
+      "en": "many isolated virtual servers in one physical server"
+     }
+    ],
+    [
+     {
+      "fr": "Stockage",
+      "dar": "Stockage",
+      "en": "Storage"
+     },
+     {
+      "fr": "regrouper des disques (même hétérogènes) en une grande unité virtuelle gérée par logiciel",
+      "dar": "pool dyal disques",
+      "en": "pool disks into one virtual unit"
+     }
+    ],
+    [
+     {
+      "fr": "Applications",
+      "dar": "Applications",
+      "en": "Applications"
+     },
+     {
+      "fr": "exécuter une appli dans un environnement isolé, sans toucher à l'OS, aux fichiers ni au registre (fin des conflits)",
+      "dar": "app m3azla bla ma tbeddel OS",
+      "en": "isolated apps, no OS changes"
+     }
+    ],
+    [
+     {
+      "fr": "Postes de travail",
+      "dar": "Postes de travail",
+      "en": "Desktops"
+     },
+     {
+      "fr": "**VDI** (bureaux sur un serveur distant) ou virtualisation **locale** (hyperviseur sur le PC)",
+      "dar": "VDI wla local",
+      "en": "VDI or local"
+     }
+    ],
+    [
+     {
+      "fr": "Données",
+      "dar": "Données",
+      "en": "Data"
+     },
+     {
+      "fr": "une couche unifiée : plusieurs sources vues comme une seule base cohérente",
+      "dar": "bzaf d sources = base wa7da",
+      "en": "many sources seen as one"
+     }
+    ],
+    [
+     {
+      "fr": "Réseaux",
+      "dar": "Réseaux",
+      "en": "Networks"
+     },
+     {
+      "fr": "réseau logiciel : combiner des réseaux physiques ou en découper un en réseaux virtuels indépendants",
+      "dar": "réseau logiciel",
+      "en": "software-defined networks"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "7. Enjeux en entreprise",
+    "dar": "7. Enjeux",
+    "en": "7. Business stakes"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "- **Réduction des coûts (−60 %)** : moins de matériel, d'espace, d'énergie, de câblage et de personnel.\n- **Sécurité** : cloisonnement, serveur physique invisible pour l'utilisateur, continuité lors d'un déplacement de VM, indépendance vis-à-vis de l'hôte.\n- **Économie d'énergie (−80 %)** : GreenIT, consolidation, gestion dynamique des ressources.\n- **Tests d'applications** : environnements créés vite, isolés, reproductibles, restaurables.\n- **Disponibilité des services** : sauvegarde/restauration plus faciles, migration des VMs vers une autre machine en cas de panne.",
+    "dar": "- Coûts −60 %\n- Sécurité\n- Énergie −80 %\n- Tests\n- Disponibilité",
+    "en": "- Costs −60 %\n- Security\n- Energy −80 %\n- Testing\n- Availability"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question type : « Citez et expliquez les deux principes de la virtualisation » → **cloisonnement** + **transparence** (avec compatibilité). Et « citez les 4 objectifs » → optimisation, coûts, flexibilité, temps d'arrêt.",
+    "dar": "So2al type : 2 principes w 4 objectifs.",
+    "en": "Typical question: the 2 principles and the 4 goals."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-01",
+    "vt-03",
+    "vt-05",
+    "vt-06"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Virtualisation = version virtuelle d'une ressource physique via une couche d'abstraction.",
+   "dar": "Virtualisation = version virtuelle + abstraction.",
+   "en": "Virtualisation = virtual version via an abstraction layer."
+  },
+  {
+   "fr": "4 objectifs : optimisation, coûts, flexibilité, temps d'arrêt.",
+   "dar": "4 objectifs.",
+   "en": "4 goals."
+  },
+  {
+   "fr": "2 principes : cloisonnement et transparence.",
+   "dar": "2 principes.",
+   "en": "2 principles."
+  },
+  {
+   "fr": "6 types : serveurs, stockage, applications, postes de travail, données, réseaux.",
+   "dar": "6 anwa3.",
+   "en": "6 kinds."
+  }
+ ]
+}

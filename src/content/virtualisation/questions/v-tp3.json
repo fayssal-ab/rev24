@@ -1,0 +1,391 @@
+[
+ {
+  "id": "vt-40",
+  "module": "virtualisation",
+  "chapter": "v-tp3",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "RAM **minimum** pour installer ESXi :",
+   "dar": "RAM **minimum** l ESXi :",
+   "en": "**Minimum** RAM for ESXi:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "4 096 Mo (4 Go)",
+     "dar": "4 Go",
+     "en": "4 GB"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "1 Go",
+     "dar": "1 Go",
+     "en": "1 GB"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "16 Go",
+     "dar": "16 Go",
+     "en": "16 GB"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Impossible d'installer ESXi avec moins de **4 096 Mo**. En production, souvent une centaine de Go.",
+   "dar": "4 Go min.",
+   "en": "4 GB min."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Trop peu.",
+    "dar": "Ghir chwiya.",
+    "en": "Too little."
+   },
+   "c": {
+    "fr": "Recommandé pour la prod, pas le minimum.",
+    "dar": "Machi minimum.",
+    "en": "Not the minimum."
+   }
+  },
+  "tags": [
+   "prerequis"
+  ]
+ },
+ {
+  "id": "vt-41",
+  "module": "virtualisation",
+  "chapter": "v-tp3",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi installe-t-on ESXi **dans une VM** (Workstation/VirtualBox) au TP ?",
+   "dar": "3lach ESXi f VM f TP ?",
+   "en": "Why install ESXi **inside a VM** in the lab?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Parce qu'ESXi efface tout le disque sur lequel il s'installe",
+     "dar": "ESXi kaymsse7 disque kaml",
+     "en": "ESXi wipes the target disk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Parce qu'ESXi est un hyperviseur de type 2",
+     "dar": "ESXi type 2",
+     "en": "ESXi is type 2"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Parce qu'ESXi ne fonctionne que dans une VM",
+     "dar": "Ghir f VM",
+     "en": "It only runs in a VM"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ESXi (type 1) **écrase tout le disque**, même partitionné. On le teste donc dans une VM (type ESX, « VMware ESXi 7 or later », 4 Go).",
+   "dar": "Kaymsse7 disque.",
+   "en": "It wipes the disk."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "ESXi est de type 1.",
+    "dar": "Type 1.",
+    "en": "Type 1."
+   },
+   "c": {
+    "fr": "Il tourne normalement sur un serveur physique.",
+    "dar": "Serveur physique.",
+    "en": "Normally on bare metal."
+   }
+  },
+  "tags": [
+   "installation"
+  ]
+ },
+ {
+  "id": "vt-42",
+  "module": "virtualisation",
+  "chapter": "v-tp3",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Sur la console ESXi, quelle touche ouvre la configuration (IP statique…) ?",
+   "dar": "Ach mn touche kat7el configuration f ESXi ?",
+   "en": "Which key opens configuration on the ESXi console?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "F2",
+     "dar": "F2",
+     "en": "F2"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "F12",
+     "dar": "F12",
+     "en": "F12"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Ctrl+Alt+Suppr",
+     "dar": "Ctrl+Alt+Suppr",
+     "en": "Ctrl+Alt+Del"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**F2** → login root → Configure Management Network → IPv4 Configuration → Set static IPv4 address.",
+   "dar": "F2.",
+   "en": "F2."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "vt-43",
+  "module": "virtualisation",
+  "chapter": "v-tp3",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Comment administre-t-on ESXi pour créer des VMs ?",
+   "dar": "Kifach katgéri ESXi ?",
+   "en": "How do you manage ESXi to create VMs?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Depuis une autre machine, avec un navigateur : https://IP_de_l_ESXi",
+     "dar": "Mn machine khra b navigateur https://IP",
+     "en": "From another machine: https://ESXi_IP"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Directement sur l'écran de l'hôte ESXi",
+     "dar": "Direct f écran ESXi",
+     "en": "On the ESXi screen itself"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Avec VirtualBox",
+     "dar": "B VirtualBox",
+     "en": "With VirtualBox"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On ne crée **pas** de VMs sur l'hôte ESXi lui-même : on passe par le **client web** (avertissement certificat SSL à accepter, c'est ton serveur), ou vSphere Client / vCenter.",
+   "dar": "Client web.",
+   "en": "Web client."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La console ESXi sert seulement à la config de base.",
+    "dar": "Console ghir config.",
+    "en": "Console is basic config only."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "client"
+  ]
+ },
+ {
+  "id": "vt-44",
+  "module": "virtualisation",
+  "chapter": "v-tp3",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Créer une VM Tiny Core sur ESXi (client web) :",
+   "dar": "Tsayb VM f ESXi :",
+   "en": "Create a Tiny Core VM on ESXi:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Stockage → datastore1 → Explorateur → Upload de l'ISO",
+     "dar": "Stockage → datastore1 → Explorateur → Upload de l'ISO",
+     "en": "Stockage → datastore1 → Explorateur → Upload de l'ISO"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Machines virtuelles → Créer/Enregistrer une VM",
+     "dar": "Machines virtuelles → Créer/Enregistrer une VM",
+     "en": "Machines virtuelles → Créer/Enregistrer une VM"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Nom et OS invité",
+     "dar": "Nom et OS invité",
+     "en": "Nom et OS invité"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Choisir la banque de données (datastore1)",
+     "dar": "Choisir la banque de données (datastore1)",
+     "en": "Choisir la banque de données (datastore1)"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Matériel : CD/DVD 1 → fichier ISO du datastore",
+     "dar": "Matériel : CD/DVD 1 → fichier ISO du datastore",
+     "en": "Matériel : CD/DVD 1 → fichier ISO du datastore"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Prêt à terminer → Terminer",
+     "dar": "Prêt à terminer → Terminer",
+     "en": "Prêt à terminer → Terminer"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "Mettre sous tension et installer",
+     "dar": "Mettre sous tension et installer",
+     "en": "Mettre sous tension et installer"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6"
+  ],
+  "explanation": {
+   "fr": "On **uploade** d'abord l'ISO dans le datastore, puis on crée la VM et on monte l'ISO.",
+   "dar": "ISO lowel, mn b3d VM.",
+   "en": "Upload the ISO first."
+  },
+  "tags": [
+   "vm"
+  ]
+ },
+ {
+  "id": "vt-45",
+  "module": "virtualisation",
+  "chapter": "v-tp3",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "À propos de la suite **vSphere** :",
+   "dar": "3la **vSphere** :",
+   "en": "About **vSphere**:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "vSphere Hypervisor = ESXi seul, pilotable par client web (gratuit / essai)",
+     "dar": "ESXi bou7do",
+     "en": "ESXi alone via web client"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "vCenter pilote plusieurs ESXi",
+     "dar": "vCenter = bzaf d ESXi",
+     "en": "vCenter manages several ESXi hosts"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "vMotion et DRS sont des fonctionnalités multi-ESXi",
+     "dar": "vMotion, DRS",
+     "en": "vMotion and DRS are multi-host features"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "vCenter est obligatoire pour créer une seule VM",
+     "dar": "vCenter daroori",
+     "en": "vCenter is mandatory for one VM"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "ESXi seul suffit pour une VM (client web). vCenter + vMotion/DRS servent aux architectures **multi-ESXi**.",
+   "dar": "vCenter = multi-ESXi.",
+   "en": "vCenter = multi-host."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Le client web d'un ESXi suffit.",
+    "dar": "Client web kafi.",
+    "en": "The ESXi web client is enough."
+   }
+  },
+  "tags": [
+   "vsphere"
+  ]
+ }
+]

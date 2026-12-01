@@ -1,0 +1,75 @@
+[
+ {
+  "id": "vt-x-4",
+  "module": "virtualisation",
+  "chapter": "v-tp1",
+  "difficulty": 3,
+  "title": {
+   "fr": "Hôte et VM sur le même réseau ?",
+   "dar": "Hôte w VM f nefs réseau ?",
+   "en": "Same network?"
+  },
+  "statement": {
+   "fr": "Hôte Windows : `192.168.1.25/24`. VM en NAT : `10.0.2.15/24`. a) Adresse réseau et broadcast de chacune. b) Sont-elles sur le même réseau ? c) Que faire pour que la VM soit sur le réseau de l'hôte ?",
+   "dar": "Hôte 192.168.1.25/24, VM 10.0.2.15/24. Réseau, broadcast, nefs réseau ?",
+   "en": "Host 192.168.1.25/24, VM 10.0.2.15/24. Network, broadcast, same network?"
+  },
+  "hints": [
+   {
+    "fr": "/24 = masque 255.255.255.0 : on garde les 3 premiers octets.",
+    "dar": "/24 = 3 octets.",
+    "en": "/24 keeps 3 bytes."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "a) Calcul",
+     "dar": "a) 7sab",
+     "en": "a) Compute"
+    },
+    "body": {
+     "fr": "Hôte : réseau **192.168.1.0**, broadcast **192.168.1.255**. VM : réseau **10.0.2.0**, broadcast **10.0.2.255**.",
+     "dar": "Hôte 192.168.1.0/255 ; VM 10.0.2.0/255.",
+     "en": "Host 192.168.1.0/.255; VM 10.0.2.0/.255."
+    }
+   },
+   {
+    "title": {
+     "fr": "b) Même réseau ?",
+     "dar": "b) Nefs réseau ?",
+     "en": "b) Same?"
+    },
+    "body": {
+     "fr": "**Non** : adresses réseau différentes. En NAT, la VM est derrière l'hôte (réseau privé de l'hyperviseur) ; elle sort vers Internet mais n'est pas joignable directement depuis le LAN.",
+     "dar": "La : NAT.",
+     "en": "No: NAT."
+    }
+   },
+   {
+    "title": {
+     "fr": "c) Solution",
+     "dar": "c) 7al",
+     "en": "c) Fix"
+    },
+    "body": {
+     "fr": "Passer la carte en **Accès par pont (bridged)** : la VM obtient une IP en 192.168.1.x via le DHCP du réseau, et `ping` fonctionne dans les deux sens.",
+     "dar": "Bridged → 192.168.1.x.",
+     "en": "Bridged → 192.168.1.x."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Réseaux différents (192.168.1.0 vs 10.0.2.0) ; passer en bridged.",
+   "dar": "Mkhtalfin ; bridged.",
+   "en": "Different; use bridged."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Comparer seulement le dernier octet.",
+    "dar": "Tchouf ghir akhir octet.",
+    "en": "Comparing only the last byte."
+   }
+  ]
+ }
+]

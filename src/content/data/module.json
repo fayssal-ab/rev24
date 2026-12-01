@@ -20,8 +20,7 @@
   "nettoyage",
   "visu",
   "tests",
-  "demos",
-  "blanc"
+  "demos"
  ],
  "upcoming": [
   {
@@ -34,36 +33,7 @@
    }
   }
  ],
- "annales": [
-  {
-   "id": "blanc-controle",
-   "title": {
-    "fr": "Examen blanc du contrôle — pandas, loi normale, Student",
-    "dar": "Examen blanc dyal contrôle — pandas, loi normale, Student",
-    "en": "Mock test — pandas, normal law, Student"
-   },
-   "minutes": 90,
-   "intro": {
-    "fr": "3 exercices, aucune question de cours : pandas (6 pts), loi normale avec les 3 cas ≠, <, > (7 pts), Student avec les 3 cas (7 pts). Toutes les données sont dans l'énoncé. Écris sur papier (code + 7 lignes par test), puis compare avec la correction détaillée.",
-    "dar": "3 exercices, bla questions de cours : pandas (6), loi normale 3 cas ≠, <, > (7), Student 3 cas (7). Data kamla f l énoncé. Kteb f wer9a, mn ba3d 9aren m3a correction mfssla.",
-    "en": "3 exercises, no theory questions: pandas (6), normal law in the 3 cases (7), Student in the 3 cases (7). All data in the statement. Write on paper, then compare with the detailed solution."
-   },
-   "parts": [
-    {
-     "exerciseId": "d-x-b1",
-     "points": 6
-    },
-    {
-     "exerciseId": "d-x-b2",
-     "points": 7
-    },
-    {
-     "exerciseId": "d-x-b3",
-     "points": 7
-    }
-   ]
-  }
- ],
+ "annales": [],
  "weights": {
   "tests": 5,
   "pandas": 4,
@@ -71,7 +41,6 @@
   "nettoyage": 3,
   "rappel": 3,
   "visu": 2,
-  "d-intro": 1,
-  "blanc": 1
+  "d-intro": 1
  }
 }

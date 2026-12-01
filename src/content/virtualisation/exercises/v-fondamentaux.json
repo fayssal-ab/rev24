@@ -1,0 +1,112 @@
+[
+ {
+  "id": "vt-x-2",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "title": {
+   "fr": "Choisir le bon mode réseau",
+   "dar": "Khtar mode réseau",
+   "en": "Pick the right network mode"
+  },
+  "statement": {
+   "fr": "Pour chaque besoin, donne le mode réseau VMware : a) VM qui doit seulement naviguer sur Internet ; b) serveur web VM accessible par tous les PC du LAN ; c) labo de 3 VMs qui ne doit **jamais** toucher l'hôte ni le réseau ; d) VM qui doit parler à l'hôte mais sans Internet.",
+   "dar": "a) Internet ghir ; b) serveur f LAN ; c) 3 VMs m3azlin ; d) hôte bla Internet.",
+   "en": "a) Internet only; b) web server on the LAN; c) isolated lab; d) host only, no Internet."
+  },
+  "hints": [
+   {
+    "fr": "Qui donne une IP sur le LAN ?",
+    "dar": "Chkoun kay3ti IP f LAN ?",
+    "en": "Which gives a LAN IP?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Réponses",
+     "dar": "Jawab",
+     "en": "Answers"
+    },
+    "body": {
+     "fr": "a) **NAT** ; b) **Bridged** (la VM a sa propre IP sur le LAN) ; c) **LAN Segment** ; d) **Host-only**.",
+     "dar": "a) NAT ; b) Bridged ; c) LAN Segment ; d) Host-only.",
+     "en": "a) NAT; b) Bridged; c) LAN Segment; d) Host-only."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "NAT / Bridged / LAN Segment / Host-only.",
+   "dar": "NAT / Bridged / LAN Segment / Host-only.",
+   "en": "NAT / Bridged / LAN Segment / Host-only."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Choisir NAT pour un serveur à rendre accessible au LAN.",
+    "dar": "NAT l serveur.",
+    "en": "Using NAT for a LAN server."
+   }
+  ]
+ },
+ {
+  "id": "vt-x-3",
+  "module": "virtualisation",
+  "chapter": "v-fondamentaux",
+  "difficulty": 2,
+  "title": {
+   "fr": "Type 1 ou type 2 ?",
+   "dar": "Type 1 wla 2 ?",
+   "en": "Type 1 or type 2?"
+  },
+  "statement": {
+   "fr": "Compare les hyperviseurs de type 1 et de type 2 (emplacement, performances, isolation, public, 2 exemples chacun).",
+   "dar": "9aren type 1 w type 2.",
+   "en": "Compare type 1 and type 2."
+  },
+  "hints": [
+   {
+    "fr": "Où s'installe chacun ?",
+    "dar": "Fin kaytinstalla ?",
+    "en": "Where does each install?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Type 1 (bare-metal)",
+     "dar": "Type 1",
+     "en": "Type 1"
+    },
+    "body": {
+     "fr": "Directement sur le matériel ; meilleures performances et isolation ; datacenters. Ex. : VMware ESXi, Microsoft Hyper-V, KVM, Proxmox.",
+     "dar": "Direct 3la matériel ; datacenter.",
+     "en": "On hardware; datacenters."
+    }
+   },
+   {
+    "title": {
+     "fr": "Type 2 (hébergé)",
+     "dar": "Type 2",
+     "en": "Type 2"
+    },
+    "body": {
+     "fr": "Sur un OS hôte, comme une application ; plus simple à installer ; performances et isolation moindres (l'OS consomme aussi) ; usage personnel, tests. Ex. : VirtualBox, VMware Workstation.",
+     "dar": "F OS, b7al app ; tests.",
+     "en": "On a host OS; personal use, tests."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Type 1 = sur le matériel (ESXi, Hyper-V) ; type 2 = sur un OS (VirtualBox, Workstation).",
+   "dar": "Type 1 matériel, type 2 OS.",
+   "en": "Type 1 hardware, type 2 OS."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Classer Hyper-V en type 2 parce qu'il s'active depuis Windows.",
+    "dar": "Hyper-V machi type 2.",
+    "en": "Hyper-V is not type 2."
+   }
+  ]
+ }
+]

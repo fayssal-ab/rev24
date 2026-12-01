@@ -1,0 +1,587 @@
+[
+ {
+  "id": "vt-01",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quelle est la meilleure définition de la **virtualisation** ?",
+   "dar": "Chnou a7san ta3rif dyal **virtualisation** ?",
+   "en": "What is the best definition of **virtualisation**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Créer une version virtuelle d'un environnement physique (ordinateur, serveur, réseau, stockage)",
+     "dar": "Tsayb version virtuelle dyal environnement physique (PC, serveur, réseau, stockage)",
+     "en": "Creating a virtual version of a physical environment (computer, server, network, storage)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Remplacer tout le matériel par le cloud",
+     "dar": "Tbeddel ga3 l matériel b cloud",
+     "en": "Replacing all hardware with the cloud"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Installer deux systèmes en dual boot",
+     "dar": "Tinstalli jouj systèmes f dual boot",
+     "en": "Installing two systems in dual boot"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "La virtualisation **crée une version virtuelle** d'une ressource physique et fournit une **couche d'abstraction** qui isole les applications du matériel réel.",
+   "dar": "Virtualisation = version virtuelle + couche d'abstraction bin applications w matériel.",
+   "en": "Virtualisation **creates a virtual version** of a physical resource and adds an **abstraction layer** between apps and hardware."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le cloud reprend la virtualisation mais n'est pas sa définition.",
+    "dar": "Cloud kaybni 3la virtualisation, machi howa ta3rif.",
+    "en": "The cloud builds on virtualisation; it is not its definition."
+   },
+   "c": {
+    "fr": "En dual boot, un seul système tourne à la fois : ce n'est pas de la virtualisation.",
+    "dar": "Dual boot = système wa7ed f merra.",
+    "en": "Dual boot runs one system at a time."
+   }
+  },
+  "tags": [
+   "definition"
+  ]
+ },
+ {
+  "id": "vt-02",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Avant la virtualisation, un serveur dédié à une seule application utilise environ…",
+   "dar": "9bel virtualisation, serveur khdam b application wa7da kaysta3mel ta9riban…",
+   "en": "Before virtualisation, a server dedicated to one application uses about…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "30 % de ses ressources (5 à 15 % en moyenne selon le cours)",
+     "dar": "30 % (5–15 % f l moyenne)",
+     "en": "30 % of its resources (5–15 % on average)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "90 % de ses ressources",
+     "dar": "90 %",
+     "en": "90 %"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "100 % de ses ressources",
+     "dar": "100 %",
+     "en": "100 %"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le cours parle de **~30 %** pour l'exemple des 3 serveurs, et de **5 à 15 %** en moyenne. Après consolidation, on monte vers **90 %**.",
+   "dar": "~30 % (wla 5–15 %), w mor consolidation ~90 %.",
+   "en": "~30 % (5–15 % on average); ~90 % after consolidation."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "90 % c'est **après** virtualisation.",
+    "dar": "90 % = mor virtualisation.",
+    "en": "90 % is **after** virtualisation."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "interet"
+  ]
+ },
+ {
+  "id": "vt-03",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels sont les **4 objectifs** de la virtualisation vus en cours ?",
+   "dar": "Chno homa **4 objectifs** dyal virtualisation ?",
+   "en": "Which are the **4 goals** of virtualisation seen in class?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Optimisation des ressources",
+     "dar": "Optimisation dyal ressources",
+     "en": "Resource optimisation"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Réduction des coûts de gestion et de ressources",
+     "dar": "Réduction dyal coûts",
+     "en": "Lower management and resource costs"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Amélioration de la flexibilité commerciale",
+     "dar": "Flexibilité commerciale",
+     "en": "Better business flexibility"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Réduction des temps d'arrêt",
+     "dar": "Réduction dyal temps d'arrêt",
+     "en": "Less downtime"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Supprimer le besoin d'un système d'exploitation",
+     "dar": "Bla système d'exploitation",
+     "en": "Removing the need for an OS"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Les 4 objectifs : **optimiser** les ressources, **réduire les coûts**, gagner en **flexibilité**, **réduire les temps d'arrêt** (migration à chaud).",
+   "dar": "4 objectifs : optimisation, coûts, flexibilité, temps d'arrêt.",
+   "en": "4 goals: optimise, cut costs, flexibility, less downtime."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Chaque VM a toujours son propre OS invité.",
+    "dar": "Kol VM 3endha OS invité.",
+    "en": "Each VM still runs its own guest OS."
+   }
+  },
+  "tags": [
+   "objectifs"
+  ]
+ },
+ {
+  "id": "vt-04",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le principe de **cloisonnement** signifie que…",
+   "dar": "Principe dyal **cloisonnement** ma3nah…",
+   "en": "The **isolation (cloisonnement)** principle means that…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "chaque système fonctionne indépendamment et ne peut pas interférer avec les autres",
+     "dar": "kol système khdam bou7do w ma y9derch ydakhal f lakhrin",
+     "en": "each system runs independently and cannot interfere with the others"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le système invité ne voit aucune différence avec une machine réelle",
+     "dar": "invité ma kaychouf ta far9 m3a machine 7a9i9iya",
+     "en": "the guest sees no difference from a real machine"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "les VMs partagent le même système de fichiers",
+     "dar": "VMs kaypartagiw nefs système de fichiers",
+     "en": "VMs share the same file system"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Cloisonnement** = isolation. La réponse b décrit la **transparence**, l'autre principe.",
+   "dar": "Cloisonnement = isolation ; b = transparence.",
+   "en": "**Isolation**; option b is **transparency**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est la **transparence**.",
+    "dar": "Hadi transparence.",
+    "en": "That is **transparency**."
+   },
+   "c": {
+    "fr": "Faux : chaque VM a son propre disque virtuel.",
+    "dar": "Ghalat : kol VM 3endha disque dyalha.",
+    "en": "False: each VM has its own virtual disk."
+   }
+  },
+  "tags": [
+   "principes"
+  ]
+ },
+ {
+  "id": "vt-05",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Remets l'**historique** de la virtualisation dans l'ordre.",
+   "dar": "Rtteb **tarikh** dyal virtualisation.",
+   "en": "Put the **history** of virtualisation in order."
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "1960 : IBM partitionne les mainframes en VMs",
+     "dar": "1960 : IBM — mainframes",
+     "en": "1960: IBM partitions mainframes"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "1999 : VMware virtualise les serveurs x86",
+     "dar": "1999 : VMware x86",
+     "en": "1999: VMware on x86"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "2003 : paravirtualisation avec Xen",
+     "dar": "2003 : Xen",
+     "en": "2003: paravirtualisation (Xen)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "2005 : Intel et AMD ajoutent la virtualisation matérielle",
+     "dar": "2005 : Intel/AMD VT",
+     "en": "2005: Intel/AMD hardware virtualisation"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "2007 : KVM arrive dans Linux",
+     "dar": "2007 : KVM",
+     "en": "2007: KVM in Linux"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "2008 : Microsoft sort Hyper-V",
+     "dar": "2008 : Hyper-V",
+     "en": "2008: Hyper-V"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "1960 IBM → (1980-90 creux client-serveur) → 1999 VMware → 2003 Xen → 2005 VT-x/AMD-V → 2007 KVM → 2008 Hyper-V → 2009 virtualisation 3.0.",
+   "dar": "Retiens les dates clés.",
+   "en": "Key dates to remember."
+  },
+  "tags": [
+   "historique"
+  ]
+ },
+ {
+  "id": "vt-06",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "En **paravirtualisation**, le système invité…",
+   "dar": "F **paravirtualisation**, système invité…",
+   "en": "In **paravirtualisation**, the guest OS…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "est modifié et s'adresse directement à l'hyperviseur",
+     "dar": "mbeddel w kayhder direct m3a hyperviseur",
+     "en": "is modified and talks directly to the hypervisor"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ignore l'hyperviseur, qui intercepte et traduit ses accès",
+     "dar": "ma kay3refch hyperviseur, li kayintercepti",
+     "en": "ignores the hypervisor, which intercepts and translates"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "s'exécute sans hyperviseur",
+     "dar": "bla hyperviseur",
+     "en": "runs without a hypervisor"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Paravirtualisation (Xen, 2003) : OS invité **modifié** qui « parle » à l'hyperviseur → plus performant. En virtualisation **complète**, l'hyperviseur **intercepte et traduit** (b).",
+   "dar": "Para = invité mbeddel kayhder m3a hyperviseur.",
+   "en": "Para = modified guest that talks to the hypervisor."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça décrit la virtualisation **complète**.",
+    "dar": "Hadi virtualisation complète.",
+    "en": "That is **full** virtualisation."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "historique",
+   "paravirt"
+  ]
+ },
+ {
+  "id": "vt-07",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels sont des **types de ressources virtualisées** cités dans le cours ?",
+   "dar": "Chno homa **anwa3 dyal ressources** li kaytvirtualisaw ?",
+   "en": "Which **kinds of virtualised resources** are listed in class?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Serveurs",
+     "dar": "Serveurs",
+     "en": "Servers"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Stockage",
+     "dar": "Stockage",
+     "en": "Storage"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Applications",
+     "dar": "Applications",
+     "en": "Applications"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Postes de travail",
+     "dar": "Postes de travail",
+     "en": "Desktops"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Données",
+     "dar": "Données",
+     "en": "Data"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Réseaux",
+     "dar": "Réseaux",
+     "en": "Networks"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "Les **6 types** : serveurs, stockage, applications, postes de travail (VDI ou local), données, réseaux.",
+   "dar": "6 anwa3 kamlin s7a7.",
+   "en": "All **6** are correct."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "vt-08",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "La **virtualisation du stockage** consiste à…",
+   "dar": "**Virtualisation dyal stockage** hiya…",
+   "en": "**Storage virtualisation** means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "regrouper plusieurs périphériques physiques en une seule unité de stockage virtuelle",
+     "dar": "tjma3 bzaf dyal disques physiques f unité virtuelle wa7da",
+     "en": "pooling several physical devices into one virtual storage unit"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "donner à chaque utilisateur un accès direct aux disques",
+     "dar": "kol user kaydkhol direct l disques",
+     "en": "giving each user direct disk access"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "copier les fichiers dans le cloud",
+     "dar": "tcopier fichiers l cloud",
+     "en": "copying files to the cloud"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On **met en commun** des disques (même de fournisseurs différents) dans une grande unité virtuelle gérée par logiciel ; les utilisateurs n'accèdent **pas** directement aux disques physiques.",
+   "dar": "Pool dyal disques ; user ma kaydkholch direct.",
+   "en": "Pooling; users do **not** reach the physical disks."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est justement l'inverse.",
+    "dar": "L3ks.",
+    "en": "The opposite."
+   },
+   "c": {
+    "fr": "Ce n'est pas forcément du cloud.",
+    "dar": "Machi daroriyan cloud.",
+    "en": "Not necessarily cloud."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "vt-09",
+  "module": "virtualisation",
+  "chapter": "v-intro",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels **enjeux en entreprise** de la virtualisation le cours chiffre-t-il ?",
+   "dar": "Chno homa **enjeux** li l cours 3tahom ar9am ?",
+   "en": "Which **business stakes** does the course give figures for?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Réduction des coûts (−60 %)",
+     "dar": "Coûts (−60 %)",
+     "en": "Costs (−60 %)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Économie d'énergie (−80 %)",
+     "dar": "Énergie (−80 %)",
+     "en": "Energy (−80 %)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Vitesse du processeur (+50 %)",
+     "dar": "CPU (+50 %)",
+     "en": "CPU speed (+50 %)"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "Le cours cite **−60 % de coûts** et **−80 % d'énergie**, plus sécurité, tests d'applications et disponibilité des services.",
+   "dar": "−60 % coûts, −80 % énergie.",
+   "en": "−60 % costs, −80 % energy."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "La virtualisation n'accélère pas le processeur.",
+    "dar": "Virtualisation ma katsra3ch CPU.",
+    "en": "Virtualisation does not speed up the CPU."
+   }
+  },
+  "tags": [
+   "enjeux"
+  ]
+ }
+]

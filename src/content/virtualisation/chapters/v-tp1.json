@@ -1,0 +1,298 @@
+{
+ "id": "v-tp1",
+ "module": "virtualisation",
+ "order": 3,
+ "title": {
+  "fr": "TP1 — Hyperviseur de type 2 : VirtualBox",
+  "dar": "TP1 — VirtualBox",
+  "en": "Lab 1 — Type 2 hypervisor: VirtualBox"
+ },
+ "summary": {
+  "fr": "Créer la VM Lab1 (Ubuntu, 2 Go, VDI 10 Go), disque dynamique ou fixe, NAT vs pont, installation, export OVF/OVA, clone complet ou lié, adresses IP/MAC, dossier partagé (vboxsf) et serveur Apache accessible depuis le LAN.",
+  "dar": "Lab1, VDI, NAT/pont, export, clone, IP/MAC, partage, Apache.",
+  "en": "Lab1, VDI, NAT/bridged, export, clone, IP/MAC, shared folder, Apache."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "VDI = format VirtualBox. Dynamique = grossit ; fixe = réservé d'avance.\n**Export** = OVF/OVA (VM éteinte) ; **clone** complet (indépendant) ou lié (disques partagés).\nNAT pour naviguer ; **pont** pour un serveur accessible du LAN.",
+    "dar": "VDI, export OVF/OVA, clone, NAT vs pont.",
+    "en": "VDI, OVF/OVA, clones, NAT vs bridged."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 1–2 — Créer et configurer la VM",
+    "dar": "Manip 1–2 — Tsayb VM",
+    "en": "Steps 1–2 — Create and configure"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Paramètre",
+     "dar": "Paramètre",
+     "en": "Setting"
+    },
+    {
+     "fr": "Valeur du TP",
+     "dar": "Valeur",
+     "en": "Value"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Nom",
+      "dar": "Smiya",
+      "en": "Name"
+     },
+     "Lab1"
+    ],
+    [
+     {
+      "fr": "Type / version",
+      "dar": "Type",
+      "en": "Type"
+     },
+     "Linux / Ubuntu (64-bit)"
+    ],
+    [
+     "RAM",
+     {
+      "fr": "≥ 2048 Mo (prise sur l'hôte pendant l'exécution)",
+      "dar": "≥ 2048 Mo",
+      "en": "≥ 2048 MB"
+     }
+    ],
+    [
+     {
+      "fr": "Disque",
+      "dar": "Disque",
+      "en": "Disk"
+     },
+     {
+      "fr": "VDI, 10 Go, dynamique ou fixe",
+      "dar": "VDI 10 Go",
+      "en": "VDI 10 GB"
+     }
+    ],
+    [
+     {
+      "fr": "Stockage",
+      "dar": "Stockage",
+      "en": "Storage"
+     },
+     {
+      "fr": "ISO ubuntu-20.10-desktop-amd64 dans le lecteur CD du contrôleur IDE",
+      "dar": "ISO f CD",
+      "en": "ISO in the CD drive"
+     }
+    ],
+    [
+     {
+      "fr": "Réseau",
+      "dar": "Réseau",
+      "en": "Network"
+     },
+     {
+      "fr": "Carte 1 activée, NAT (pont pour un serveur)",
+      "dar": "NAT",
+      "en": "NAT (bridged for a server)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 4 — Exporter, cloner, copier",
+    "dar": "Manip 4 — Export, clone, copie",
+    "en": "Step 4 — Export, clone, copy"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Méthode",
+     "dar": "Méthode",
+     "en": "Method"
+    },
+    {
+     "fr": "Résultat",
+     "dar": "Natija",
+     "en": "Result"
+    },
+    {
+     "fr": "Usage",
+     "dar": "Isti3mal",
+     "en": "Use"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Exporter",
+      "dar": "Exporter",
+      "en": "Export"
+     },
+     {
+      "fr": "fichier **OVF / OVA** standard (disques + configuration)",
+      "dar": "OVF/OVA",
+      "en": "OVF/OVA"
+     },
+     {
+      "fr": "partager, changer de plateforme",
+      "dar": "partage",
+      "en": "share, move platforms"
+     }
+    ],
+    [
+     {
+      "fr": "Cloner — complet",
+      "dar": "Clone complet",
+      "en": "Full clone"
+     },
+     {
+      "fr": "copie indépendante de tous les fichiers",
+      "dar": "copie kamla",
+      "en": "independent copy"
+     },
+     {
+      "fr": "tests, développement",
+      "dar": "tests",
+      "en": "tests"
+     }
+    ],
+    [
+     {
+      "fr": "Cloner — lié",
+      "dar": "Clone lié",
+      "en": "Linked clone"
+     },
+     {
+      "fr": "partage les disques de l'original",
+      "dar": "disques mpartagin",
+      "en": "shares disks"
+     },
+     {
+      "fr": "rapide et léger",
+      "dar": "sri3",
+      "en": "fast, light"
+     }
+    ],
+    [
+     {
+      "fr": "Copier / coller",
+      "dar": "Copier/coller",
+      "en": "Copy/paste"
+     },
+     {
+      "fr": "copie manuelle des fichiers",
+      "dar": "copie b yed",
+      "en": "manual copy"
+     },
+     {
+      "fr": "risqué : chemins à corriger",
+      "dar": "khater",
+      "en": "error-prone"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 5 — Réseau",
+    "dar": "Manip 5 — Réseau",
+    "en": "Step 5 — Network"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "ip address show        # dans la VM : MAC (link/ether), IP, masque\nipconfig               # sur l'hôte Windows\nping 192.168.1.25      # tester la connectivité"
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-24",
+    "vt-27"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 6 — Dossier partagé",
+    "dar": "Manip 6 — Dossier partagé",
+    "en": "Step 6 — Shared folder"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "# 1) Configuration → Dossiers partagés → + (nom : partage)\n# 2) Périphériques → Insérer l'image CD des additions invité\nsudo su\nmkdir -p /home/Partage\nmount -t vboxsf partage /home/Partage"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Manip 7 — Serveur web Apache",
+    "dar": "Manip 7 — Apache",
+    "en": "Step 7 — Apache web server"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "sudo apt update\nsudo apt install apache2\nsudo service apache2 status\n# navigateur de la VM : http://127.0.0.1\n# carte en « Accès par pont » (mode promiscuité autorisé, câble branché)\n# depuis l'hôte : http://IP_DU_SERVEUR"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Depuis une autre machine, on tape l'**IP du serveur**, pas `127.0.0.1` ni `localhost` (qui désignent toujours la machine elle-même).",
+    "dar": "Mn machine khra : IP dyal serveur, machi 127.0.0.1.",
+    "en": "From another machine use the server IP, not localhost."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-20",
+    "vt-21",
+    "vt-22",
+    "vt-23",
+    "vt-25",
+    "vt-26"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "VDI ; disque dynamique (grossit) ou fixe (réservé).",
+   "dar": "VDI.",
+   "en": "VDI."
+  },
+  {
+   "fr": "Export = OVF/OVA ; clone complet ou lié.",
+   "dar": "Export, clone.",
+   "en": "Export, clone."
+  },
+  {
+   "fr": "`ip a` dans la VM, `ipconfig` sur Windows ; MAC en double → MAC aléatoire.",
+   "dar": "ip a / ipconfig.",
+   "en": "ip a / ipconfig."
+  },
+  {
+   "fr": "`mount -t vboxsf partage /home/Partage` ; Apache visible du LAN en mode pont.",
+   "dar": "vboxsf, pont.",
+   "en": "vboxsf, bridged."
+  }
+ ]
+}

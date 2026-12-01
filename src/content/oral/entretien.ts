@@ -20,18 +20,19 @@ export const SLIDES: Slide[] = [
   },
   {
     n: 17,
-    title: '17 Simulation d’un entretien',
-    keywords: ['simulation', 'développeur', 'junior', 'pourquoi', 'choisir', 'stages', 'entreprise', 'motivation', 'concret'],
-    cues: 'Dev web junior → « Pourquoi vous ? » → 2 stages + lien entreprise + motivation → court et concret (compte 1, 2, 3 sur les doigts)',
+    title: '17 Simulation d’un entretien (je suis le recruteur)',
+    keywords: ['bonjour', 'installez-vous', 'présenter', 'pourquoi', 'choisir', 'merci', 'contacterons', 'exemple', 'projet', 'réalisé', 'candidats', 'meilleure', 'impression'],
+    cues: 'Jeu de rôle, je suis le recruteur · Candidat 1 : se présenter ? → pourquoi vous ? → « Merci pour votre temps » · Candidat 2 : se présenter ? → pourquoi vous ? → exemple de projet ? → « Très bien… bientôt » · Public : quel candidat a fait la meilleure impression ? Pourquoi ?',
     sentences: [
-      s('Après l’analyse, passons à la pratique avec une simulation d’entretien.', 'Mn ba3d l analyse, ndouzo l pratique b simulation dyal entretien.', 'After the analysis, let’s move on to practice with a mock interview.', 'Transition'),
-      s('Un candidat postule comme développeur web junior.', 'Wa7d l candidat 7tt candidature ka développeur web junior.', 'A candidate applies for a junior web developer job.'),
-      s('Le recruteur lui pose une question qu’on entend dans presque tous les entretiens : pourquoi devrions-nous vous choisir ?', 'Recruteur kaysowlou so2al kaytsme3 f ga3 les entretiens ta9riban : 3lach khassna nkhtarouk ?', 'The recruiter asks a question heard in almost every interview: why should we choose you?', '« Pourquoi vous ? »'),
-      s('Voici sa réponse : j’ai fait deux stages en développement web et j’aime travailler en équipe.', 'Hahowa jwabou : dert jouj stages f développement web w kanbghi nkhdem f équipe.', 'Here is his answer: I did two internships in web development and I like teamwork.', 'Lire naturellement'),
-      s('Votre entreprise crée des outils pour les PME : je veux y apporter mes compétences et continuer à progresser.', 'Charika dyalkom katsayb outils l PME : bghit nzid les compétences dyali w nb9a ntqddem.', 'Your company builds tools for SMEs: I want to bring my skills and keep growing.'),
-      s('Cette réponse est bonne pour trois raisons.', 'Had jwab mzyan 3la 9bel 3 d l asbab.', 'This answer is good for three reasons.', '3 raisons'),
-      s('Elle donne des compétences concrètes, les deux stages ; elle fait le lien avec l’entreprise ; et elle montre la motivation.', 'Kat3ti compétences concrètes (2 stages), katrbet m3a charika, w katbayyen motivation.', 'It gives concrete skills, the two internships; it links to the company; and it shows motivation.', 'Compétences + entreprise + motivation'),
-      s('C’est court, concret et lié au poste.', '9sir, concret w mrbout b l poste.', 'Short, concrete and tied to the job.', 'Court et concret')
+      s('Bonjour, installez-vous. Pouvez-vous vous présenter ?', 'Salam, glss. Wach t9der t9ddem rasek ?', 'Hello, have a seat. Could you introduce yourself?', 'Candidat 1 (mal préparé) · laisse-le répondre'),
+      s('Pourquoi devrions-nous vous choisir ?', '3lach khassna nkhtarouk ?', 'Why should we choose you?', 'Attends sa réponse (il hésite)'),
+      s('D’accord. Merci pour votre temps. Nous vous contacterons.', 'Wakha. Choukran 3la l wa9t dyalek. Ghadi ntasslo bik.', 'All right. Thank you for your time. We will contact you.', 'Ton neutre, un peu froid'),
+      s('Bonjour, installez-vous. Pouvez-vous vous présenter ?', 'Salam, glss. Wach t9der t9ddem rasek ?', 'Hello, have a seat. Could you introduce yourself?', 'Candidat 2 (bien préparé) · laisse-le répondre'),
+      s('Pourquoi devrions-nous vous choisir ?', '3lach khassna nkhtarouk ?', 'Why should we choose you?', 'Attends sa réponse'),
+      s('Pouvez-vous nous donner un exemple d’un projet que vous avez réalisé ?', 'Wach t9der t3tina mithal 3la chi projet dertih ?', 'Can you give us an example of a project you completed?', 'Question en plus : il est préparé'),
+      s('Très bien, merci pour vos réponses. Nous vous contacterons bientôt.', 'Mzyan bzaf, choukran 3la ajwiba dyalek. Ghadi ntasslo bik 9rib.', 'Very good, thank you for your answers. We will contact you soon.', 'Sourire : ton plus chaleureux'),
+      s('Maintenant, nous avons vu deux candidats pour le même poste.', 'Daba chefna jouj candidats l nefs l poste.', 'We have now seen two candidates for the same job.', 'Tourne-toi vers le public'),
+      s('Selon vous, quel candidat a fait la meilleure impression ? Pourquoi ?', '3la 7sabkom, ach mn candidat 3ta a7san impression ? 3lach ?', 'In your opinion, which candidate made the better impression? Why?', 'Laisse quelques secondes au public, puis slide 18')
     ]
   },
   {
@@ -89,7 +90,9 @@ export const SLIDES: Slide[] = [
 
 export const TRANSITIONS: [string, string][] = [
   ['15→16', 'Merci Ismail. Je vais maintenant vous présenter la dernière partie.'],
-  ['16→17', 'Après l’analyse, passons à la pratique avec une simulation d’entretien.'],
+  ['16→17', 'Bonjour, installez-vous. Pouvez-vous vous présenter ?'],
+  ['17 · candidat 2', 'Bonjour, installez-vous. Pouvez-vous vous présenter ?'],
+  ['17 · public', 'Maintenant, nous avons vu deux candidats pour le même poste.'],
   ['17→18', 'Maintenant, comparons deux candidats qui ont le même diplôme et les mêmes compétences.'],
   ['18→19', 'Alors, comment devenir le candidat B ? Voici trois recommandations simples.'],
   ['19→20', 'Pour conclure : la communication est la clé d’un entretien réussi.'],
@@ -117,10 +120,12 @@ export const QA: [string, string, string, string[]][] = [
 export const QUIZ: [string, string[], number][] = [
   ['Ma partie commence à quelle slide ?', ['12', '14', '16', '18'], 2],
   ['Je parle juste après…', ['Ismail', 'personne', 'la conclusion', 'le jury'], 0],
-  ['Poste du candidat dans la simulation ?', ['Data analyst', 'Développeur web junior', 'Chef de projet', 'Commercial'], 1],
-  ['Question du recruteur ?', ['Quel est votre défaut ?', 'Pourquoi devrions-nous vous choisir ?', 'Où vous voyez-vous dans 5 ans ?', 'Quel salaire ?'], 1],
-  ['Combien de stages dans la réponse ?', ['1', '2', '3', 'aucun'], 1],
-  ['Les 3 raisons d’une bonne réponse ?', ['Diplôme, âge, salaire', 'Compétences, lien avec l’entreprise, motivation', 'Humour, rapidité, longueur', 'Stages, loisirs, famille'], 1],
+  ['Dans la simulation (slide 17), mon rôle est…', ['le candidat 1', 'le candidat 2', 'le recruteur', 'le présentateur'], 2],
+  ['Combien de candidats répondent dans la simulation ?', ['1', '2', '3', '4'], 1],
+  ['Première question à chaque candidat ?', ['Quel salaire voulez-vous ?', 'Pouvez-vous vous présenter ?', 'Quel est votre défaut ?', 'Où vous voyez-vous dans 5 ans ?'], 1],
+  ['Question posée aux deux candidats ?', ['Pourquoi devrions-nous vous choisir ?', 'Avez-vous des questions ?', 'Quand pouvez-vous commencer ?', 'Parlez-vous anglais ?'], 0],
+  ['Question posée seulement au candidat 2 ?', ['Pouvez-vous vous présenter ?', 'Un exemple de projet que vous avez réalisé ?', 'Pourquoi vous ?', 'Votre salaire ?'], 1],
+  ['Après les deux scènes, je demande au public…', ['de lire la slide', 'quel candidat a fait la meilleure impression, et pourquoi', 'de poser des questions', 'd’applaudir'], 1],
   ['Le candidat A…', ['est retenu', 'est refusé', 'est en attente', 'n’est pas comparé'], 1],
   ['Méthode utilisée par le candidat B ?', ['SMART', 'STAR', 'SWOT', 'PDCA'], 1],
   ['La différence entre A et B vient…', ['du diplôme', 'des compétences', 'de la communication', 'de l’âge'], 2],
@@ -128,7 +133,7 @@ export const QUIZ: [string, string[], number][] = [
   ['Les 3 piliers de la conclusion ?', ['Verbal, non-verbal, écoute active', 'CV, lettre, entretien', 'Stage, diplôme, projet', 'Regard, sourire, voix'], 0],
   ['Sujet de l’ouverture ?', ['Le télétravail', 'Visio et IA dans le recrutement', 'Les réseaux sociaux', 'Le salaire'], 1],
   ['Après la question d’ouverture, je…', ['passe vite à Merci', 'marque une pause de 2 secondes', 'lis la slide', 'regarde l’écran'], 1],
-  ['Durée visée pour ma partie ?', ['≈ 1 min', '≈ 3 min', '≈ 6 min', '≈ 10 min'], 1]
+  ['Durée visée pour ma partie ?', ['≈ 1 min', '≈ 4 min', '≈ 8 min', '≈ 10 min'], 1]
 ];
 
 export const CHECKLIST = [
@@ -137,8 +142,9 @@ export const CHECKLIST = [
   'Pieds stables, mains visibles, bras non croisés',
   'Regarder le public et le jury, pas l’écran · chouf f nas',
   'Parler lentement et fort, pause après chaque idée',
-  'Compter sur les doigts : 3 raisons (17), 3 conseils (19)',
+  'Slide 17 : je suis le recruteur, seulement les questions ; les 2 candidats répondent eux-mêmes',
+  'Compter sur les doigts : 3 conseils (19)',
   'Pause de 2 s après la question d’ouverture (20)',
   'Sourire · appliquer ce que tu présentes'
 ];
-export const WARMUP = ['candidature', 'recruteur', 'pertinentes', 'visioconférence', 'intelligence artificielle'];
+export const WARMUP = ['installez-vous', 'devrions-nous', 'contacterons', 'candidature', 'recruteur', 'pertinentes', 'visioconférence', 'intelligence artificielle'];

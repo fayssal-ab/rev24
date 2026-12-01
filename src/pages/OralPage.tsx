@@ -285,7 +285,7 @@ function SlidesTab({ slides, l, prog, save }: TabProps) {
     }}>
       <div className="mb-2 flex items-center justify-between">
         <button className="btn-ghost" onClick={() => go(-1)} disabled={i === 0} aria-label="previous"><Icon name="left" size={16} /></button>
-        <span className="font-semibold">{TK.id === 'simulation' ? `Scène ${s.n} / ${TK.total}` : `Slide ${s.n} / ${TK.total}`}</span>
+        <span className="font-semibold">Slide {s.n} / {TK.total}</span>
         <button className="btn-ghost" onClick={() => go(1)} disabled={i === slides.length - 1} aria-label="next"><Icon name="right" size={16} /></button>
       </div>
       <SlidePreview n={s.n} />

@@ -1,7 +1,6 @@
 /** Talks available in the oral coach (profile → Présentation orale, only for accounts with the `oral` feature). */
 import * as rmrf from './rmrf';
 import * as entretien from './entretien';
-import * as simulation from './simulation';
 import type { Slide } from './rmrf';
 
 type T3 = [string, string, string];
@@ -61,13 +60,13 @@ export const TALKS: Talk[] = [
     id: 'entretien',
     label: 'Entretien d’embauche',
     title: 'Coach oral · Entretien d’embauche',
-    sub: ['Partie 4 (Fayssal) · slides 16 → 21 · environ 3 minutes · en français', 'Partie 4 (Fayssal) · slides 16 → 21 · ta9riban 3 d9aye9 · b l français', 'Part 4 (Fayssal) · slides 16 → 21 · about 3 minutes · in French'],
+    sub: ['Partie 4 (Fayssal) · slides 16 → 21 avec la simulation (je suis le recruteur) · environ 4 minutes · en français', 'Partie 4 (Fayssal) · slides 16 → 21 m3a simulation (ana recruteur) · ta9riban 4 d9aye9', 'Part 4 (Fayssal) · slides 16 → 21 with the role-play (I am the recruiter) · about 4 minutes · in French'],
     voices: [['fr-FR', 'Français (France)'], ['fr-CA', 'Français (Canada)']],
     glossLabel: 'EN',
     slides: entretien.SLIDES,
     total: 21,
-    targetMs: 180000,
-    perSlide: [25, 50],
+    targetMs: 240000,
+    perSlide: [20, 90],
     transitions: entretien.TRANSITIONS,
     tech: entretien.TECH,
     facts: [],
@@ -79,27 +78,5 @@ export const TALKS: Talk[] = [
     image: (n) => `/oral/entretien/slide${n}.png`,
     hasPrudent: false,
     voiceTest: 'La communication est la clé d’un entretien réussi.'
-  },
-  {
-    id: 'simulation',
-    label: 'Simulation (recruteur)',
-    title: 'Coach oral · Simulation d’entretien',
-    sub: ['Jeu de rôle · tu es le recruteur : seulement tes questions, les 2 candidats répondent · ≈ 2 minutes · en français', 'Jeu de rôle · nta recruteur : ghir les questions dyalek, 2 candidats kayjawbo · ≈ 2 d9aye9', 'Role-play · you are the recruiter: only your questions, 2 candidates answer · ≈ 2 min · in French'],
-    voices: [['fr-FR', 'Français (France)'], ['fr-CA', 'Français (Canada)']],
-    glossLabel: 'EN',
-    slides: simulation.SLIDES,
-    total: 3,
-    targetMs: 120000,
-    perSlide: [15, 60],
-    transitions: simulation.TRANSITIONS,
-    tech: [],
-    facts: [],
-    lexicon: [],
-    qa: [],
-    quiz: [],
-    checklist: simulation.CHECKLIST,
-    warmup: simulation.WARMUP,
-    hasPrudent: false,
-    voiceTest: 'Bonjour, installez-vous. Pouvez-vous vous présenter ?'
   }
 ];

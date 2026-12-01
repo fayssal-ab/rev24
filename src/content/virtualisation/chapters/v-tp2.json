@@ -1,0 +1,177 @@
+{
+ "id": "v-tp2",
+ "module": "virtualisation",
+ "order": 4,
+ "title": {
+  "fr": "TP2 — Hyperviseur de type 2 : VMware Workstation",
+  "dar": "TP2 — VMware Workstation",
+  "en": "Lab 2 — Type 2 hypervisor: VMware Workstation"
+ },
+ "summary": {
+  "fr": "Installation, assistant Custom (compatibilité matérielle, ISO, Lab2 4 Go / 20 Go), modes réseau, contrôleurs SCSI et types de disque, fichiers .vmdk, allocation et découpage, clonage et snapshots.",
+  "dar": "Installation, Custom, réseau, SCSI, VMDK, clone, snapshots.",
+  "en": "Install, Custom wizard, network, SCSI, VMDK, clone, snapshots."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "VMware Workstation Pro = type 2. Disques **.vmdk**. Snapshot = point de restauration (mémoire + paramètres + disques). Clone : VM → Manage → Clone.",
+    "dar": "Workstation, VMDK, snapshot, clone.",
+    "en": "Workstation, VMDK, snapshot, clone."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Assistant « Custom » pas à pas",
+    "dar": "Assistant Custom",
+    "en": "Custom wizard"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Compatibilité matérielle",
+      "dar": "Compatibilité",
+      "en": "Hardware compatibility"
+     },
+     "body": {
+      "fr": "Détermine le matériel virtuel disponible : BIOS/EFI, emplacements PCI, nombre max de processeurs, mémoire max…",
+      "dar": "Matériel virtuel disponible.",
+      "en": "Which virtual hardware is available."
+     }
+    },
+    {
+     "title": {
+      "fr": "Système à installer",
+      "dar": "OS",
+      "en": "Guest OS"
+     },
+     "body": {
+      "fr": "Disque physique, **fichier ISO**, ou « I will install the operating system later ».",
+      "dar": "Disc, ISO wla later.",
+      "en": "Disc, ISO, or later."
+     }
+    },
+    {
+     "title": {
+      "fr": "Lab2",
+      "dar": "Lab2",
+      "en": "Lab2"
+     },
+     "body": {
+      "fr": "Linux / Ubuntu 64-bit, **4 Go** RAM, **20 Go** disque. Ne pas dépasser les capacités de l'hôte (VMware prévient).",
+      "dar": "Ubuntu, 4 Go, 20 Go.",
+      "en": "Ubuntu, 4 GB, 20 GB."
+     }
+    },
+    {
+     "title": {
+      "fr": "Réseau",
+      "dar": "Réseau",
+      "en": "Network"
+     },
+     "body": {
+      "fr": "Bridged (sa propre IP sur le réseau externe), NAT (IP de l'hôte), Host-only (réseau privé avec l'hôte), ou pas de réseau. TP : **bridged**.",
+      "dar": "Bridged f TP.",
+      "en": "Bridged in the lab."
+     }
+    },
+    {
+     "title": {
+      "fr": "Contrôleur SCSI",
+      "dar": "SCSI",
+      "en": "SCSI"
+     },
+     "body": {
+      "fr": "BusLogic (parallèle), **LSI Logic** (parallèle, meilleures performances et compatibilité), LSI Logic SAS (série).",
+      "dar": "LSI Logic a7san.",
+      "en": "LSI Logic performs best."
+     }
+    },
+    {
+     "title": {
+      "fr": "Type et disque",
+      "dar": "Disque",
+      "en": "Disk"
+     },
+     "body": {
+      "fr": "IDE / SCSI / SATA / NVMe ; créer un nouveau disque, réutiliser un existant ou un disque physique ; tout allouer maintenant ou au fur et à mesure ; un seul fichier ou découpé.",
+      "dar": "Type, nouveau, allocation, split.",
+      "en": "Type, new disk, allocation, split."
+     }
+    },
+    {
+     "title": {
+      "fr": "Récapitulatif",
+      "dar": "Résumé",
+      "en": "Summary"
+     },
+     "body": {
+      "fr": "« Customize Hardware… » pour corriger ; plus tard : VM → Settings (certains changements exigent la VM éteinte).",
+      "dar": "Customize Hardware.",
+      "en": "Customize Hardware."
+     }
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Snapshots",
+    "dar": "Snapshots",
+    "en": "Snapshots"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Le snapshot enregistre **mémoire + paramètres + état des .vmdk**. Ensuite, tout ce qui change est écrit dans un **autre fichier**. Utile avant une opération risquée : si tout va bien on **consolide**, sinon on **supprime** et on revient. Plusieurs snapshots peuvent s'enchaîner ; le **Snapshot Manager** permet de les garder, cloner ou supprimer.",
+    "dar": "Snapshot = point de retour ; consolider wla supprimer.",
+    "en": "Snapshot = return point; consolidate or delete."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Snapshot ≠ sauvegarde : il dépend des disques de la VM. Pour une vraie copie indépendante, on **clone** ou on **exporte**.",
+    "dar": "Snapshot machi backup.",
+    "en": "A snapshot is not a backup."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-30",
+    "vt-31",
+    "vt-32",
+    "vt-33",
+    "vt-34",
+    "vt-35"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Disques .vmdk ; LSI Logic = meilleur contrôleur SCSI.",
+   "dar": "VMDK, LSI Logic.",
+   "en": "VMDK, LSI Logic."
+  },
+  {
+   "fr": "Lab2 : Ubuntu 64-bit, 4 Go, 20 Go, bridged.",
+   "dar": "Lab2.",
+   "en": "Lab2."
+  },
+  {
+   "fr": "Snapshot = mémoire + paramètres + disques ; Go To pour revenir.",
+   "dar": "Snapshot.",
+   "en": "Snapshot."
+  }
+ ]
+}

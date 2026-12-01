@@ -541,38 +541,25 @@ export const module: Module = {
   id: 'mobile',
   title: L(['Développement mobile', 'Développement mobile', 'Mobile development']),
   subtitle: L([
-    "Préparation au contrôle — Android natif (Java) : outils, fichiers d'un écran, cycle de vie, unités et dimensions, navigation et passage de données, ConstraintLayout, ListView et RecyclerView",
-    "Préparation l contrôle — Android natif (Java) : outils, fichiers dyal écran, cycle de vie, unités w dimensions, navigation w passage dyal data, ConstraintLayout, ListView w RecyclerView",
-    'Test preparation — native Android (Java): tools, screen files, lifecycle, units and dimensions, navigation and data passing, ConstraintLayout, ListView and RecyclerView'
+    "Android natif (Java) : outils, fichiers d'un écran, cycle de vie, unités et dimensions, navigation et passage de données, ConstraintLayout, ListView et RecyclerView",
+    "Android natif (Java) : outils, fichiers dyal écran, cycle de vie, unités w dimensions, navigation w passage dyal data, ConstraintLayout, ListView w RecyclerView",
+    'Native Android (Java): tools, screen files, lifecycle, units and dimensions, navigation and data passing, ConstraintLayout, ListView and RecyclerView'
   ]),
   color: '#0f6f8f',
   icon: 'phone',
   theme: 'violet',
-  chapters: ['ecran', 'cycle', 'dimensions', 'navigation', 'constraint', 'listes', 'traces', 'annale', 'rattrapage', 'qcm-prof'],
+  chapters: ['ecran', 'cycle', 'dimensions', 'navigation', 'constraint', 'listes', 'traces'],
   upcoming: [
     { id: 'mob-prep-suite', order: 10, title: L(["Suite de la préparation (diapos restantes)", "Tkmila dyal préparation (diapos li ba9in)", 'Rest of the preparation (remaining slides)']) }
   ],
-  annales: [
-    {
-      id: 'cc-2025',
-      title: L(['Contrôle 2025-2026 (26/11/2025)', 'Contrôle 2025-2026', 'Test 2025-2026']),
-      minutes: 90,
-      intro: L(["1h30. Partie I : questions générales (12 pts). Partie II : code (8 pts). La clarté et la simplicité des réponses et du code sont prises en compte.", "1h30. Partie I (12 pts), Partie II (8 pts).", '1h30. Part I (12 pts), Part II (8 pts).']),
-      parts: [{ exerciseId: 'mob-a-1', points: 4 }, { exerciseId: 'mob-a-2', points: 4 }, { exerciseId: 'mob-a-3', points: 4 }, { exerciseId: 'mob-a-4', points: 1 }, { exerciseId: 'mob-a-5', points: 4 }, { exerciseId: 'mob-a-6', points: 3 }]
-    },
-    {
-      id: 'ratt-2025',
-      title: L(['Rattrapage 2025-2026 (03/01/2026)', 'Rattrapage 2025-2026', 'Resit 2025-2026']),
-      minutes: 90,
-      intro: L(["1h30. Partie I : 12 questions générales (12 pts). Partie II : interprétation d'un layout (8 pts).", "1h30. Partie I (12 pts), Partie II (8 pts).", '1h30. Part I (12 pts), Part II (8 pts).']),
-      parts: [{ exerciseId: 'mob-r-1', points: 6 }, { exerciseId: 'mob-r-2', points: 6 }, { exerciseId: 'mob-r-3', points: 8 }]
-    }
-  ],
-  weights: { cycle: 5, navigation: 5, listes: 5, traces: 4, annale: 4, rattrapage: 4, 'qcm-prof': 5, constraint: 4, ecran: 4, dimensions: 4 }
+  annales: [],
+  weights: { cycle: 5, navigation: 5, listes: 5, traces: 4, constraint: 4, ecran: 4, dimensions: 4 }
 };
 
-export const chapters = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10];
-export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8, ...qRatt, ...qProf];
+void [c8, c9, c10]; // contrôle terminé : annale, rattrapage et QCM du prof retirés
+export const chapters = [c1, c2, c3, c4, c5, c6, c7];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8].filter((q) => !['annale', 'rattrapage', 'qcm-prof'].includes(q.chapter));
+void [qRatt, qProf];
 export const exercises = exs;
 export const flashcards = fcs;
 export const reference = [

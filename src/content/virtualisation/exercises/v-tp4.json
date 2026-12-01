@@ -1,0 +1,75 @@
+[
+ {
+  "id": "vt-x-5",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 3,
+  "title": {
+   "fr": "Résultats de ping attendus",
+   "dar": "Natija dyal ping",
+   "en": "Expected ping results"
+  },
+  "statement": {
+   "fr": "VM1 et VM2 sont branchées sur le même commutateur Hyper-V. Pour chaque type (externe, interne, privé), indique si ces ping réussissent : VM1 → VM2, VM → hôte, VM → autre PC du LAN. Pour l'interne et le privé, que faut-il configurer à la main ?",
+   "dar": "VM1, VM2 f nefs switch. Ping f kol type ?",
+   "en": "VM1, VM2 on the same switch. Which pings succeed per type?"
+  },
+  "hints": [
+   {
+    "fr": "Qui a un adaptateur sur l'hôte ?",
+    "dar": "Chkoun 3endou adaptateur ?",
+    "en": "Who has a host adapter?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Externe (vSwitch1)",
+     "dar": "Externe",
+     "en": "External"
+    },
+    "body": {
+     "fr": "VM1 → VM2 ✅, VM → hôte ✅, VM → LAN ✅ (IP du réseau physique, souvent DHCP).",
+     "dar": "Kolchi ✅.",
+     "en": "All ✅."
+    }
+   },
+   {
+    "title": {
+     "fr": "Interne (vSwitch2)",
+     "dar": "Interne",
+     "en": "Internal"
+    },
+    "body": {
+     "fr": "VM1 → VM2 ✅, VM → hôte ✅, VM → LAN ❌. Il faut donner une IP à l'adaptateur **vSwitch2** de l'hôte et des IP du même réseau aux VMs (ex. 192.168.100.1 / .11 / .12).",
+     "dar": "LAN ❌ ; IP b yed.",
+     "en": "LAN ❌; set IPs manually."
+    }
+   },
+   {
+    "title": {
+     "fr": "Privé (vSwitch3)",
+     "dar": "Privé",
+     "en": "Private"
+    },
+    "body": {
+     "fr": "VM1 → VM2 ✅, VM → hôte ❌, VM → LAN ❌. Pas d'adaptateur sur l'hôte ; IP à fixer sur les VMs.",
+     "dar": "Ghir VM ↔ VM.",
+     "en": "VM ↔ VM only."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Externe : tout ; interne : VMs + hôte ; privé : VMs seulement.",
+   "dar": "Externe / interne / privé.",
+   "en": "External / internal / private."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Croire que l'interne donne accès au LAN.",
+    "dar": "Interne = LAN ? La.",
+    "en": "Thinking internal reaches the LAN."
+   }
+  ]
+ }
+]

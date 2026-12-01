@@ -1,11 +1,14 @@
 # GROUP22 · EMSI — study hub 4IIR
 
-Site de révision pour les contrôles de 4IIR (EMSI Rabat, 2026/2027) :
+Site de révision pour les modules de 4IIR (EMSI Rabat, 2026/2027) :
 
 - **Administration Unix / Linux RHEL 9** : Intro, TP1 → TP5, utilisateurs et droits ;
 - **Analyse de données** (Pr. A. Kadiri) : Chap 0 + rappel (statistique descriptive, régression), Chap 1 pandas + Feuille N°1, Chap 2 nettoyage, Chap 4 visualisation, Chap 5 tests d'hypothèses (lois et tables) — reconstruit depuis les supports du Drive, expliqué pas à pas ;
-- **Recherche Opérationnelle** (graphes) : définitions, matrices, Euler/Hamilton, coloration, Kruskal/Prim, Dijkstra, annale du contrôle 2025-2026 (examen blanc chronométré). Les corrigés numériques sont calculés par `src/lib/graph/` (testé) ;
-- **Administration Oracle 1** (19c) : Chap 2 architecture (connexion, instance, CDB/PDB, exercices 1 et 2), Chap 3 instance (schéma interactif de l'instance, SGA, PGA, processus, UPDATE vs SELECT, STARTUP/SHUTDOWN), TP1 corrigé ; chapitres 1 et 4 à 8 « bientôt disponibles ».
+- **Recherche Opérationnelle** (graphes) : définitions, matrices, Euler/Hamilton, coloration, Kruskal/Prim, Dijkstra. Les corrigés numériques sont calculés par `src/lib/graph/` (testé) ;
+- **Administration Oracle 1** (19c) : Chap 2 architecture (connexion, instance, CDB/PDB, exercices 1 et 2), Chap 3 instance (schéma interactif de l'instance, SGA, PGA, processus, UPDATE vs SELECT, STARTUP/SHUTDOWN), TP1 corrigé ; supports du cours ABD partie 1 et du TP2 dans la bibliothèque ;
+- **Virtualisation et Cloud** : Chap 1 introduction, Chap 2 fondamentaux (hyperviseurs type 1/2, modes réseau), TP1 VirtualBox, TP2 VMware Workstation, TP3 ESXi, TP4 Hyper-V ; chapitres 3 à 8 « bientôt disponibles ».
+
+Les contrôles continus sont terminés : les énoncés, corrigés, annales et examens blancs ont été retirés, et tous les chapitres Linux sont rouverts. L'exposé de communication (entretien d'embauche) est dans la bibliothèque, section Communication professionnelle 3.
 
 Il propose des cours animés, des QCM (5 types), des exercices corrigés pas à pas, des flashcards (SM-2) et un examen blanc. Il inclut aussi un **terminal RHEL 9 simulé** avec missions, un **labo de stats** et un **coach de présentation orale** (dans le profil, avec un téléprompteur qui suit la voix). La progression est enregistrée sur l'appareil (localStorage), y compris la position de lecture dans chaque chapitre. Le tout est en **français, darija (alphabet latin) et anglais**, fonctionne hors-ligne (PWA) et n'a pas de backend.
 

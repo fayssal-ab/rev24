@@ -1,0 +1,397 @@
+[
+ {
+  "id": "vt-50",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Commande PowerShell pour installer le rôle **Hyper-V** (avec les outils de gestion) sur Windows Server :",
+   "dar": "Commande PowerShell bach tinstalli **Hyper-V** :",
+   "en": "PowerShell command to install the **Hyper-V** role:"
+  },
+  "answer": [
+   "Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart",
+   "Install-WindowsFeature Hyper-V -IncludeManagementTools -Restart",
+   "Install-WindowsFeature -Name Hyper-V -IncludeManagementTools",
+   "Install-WindowsFeature Hyper-V -IncludeManagementTools"
+  ],
+  "explanation": {
+   "fr": "Cmdlet `Install-WindowsFeature` (le TP la cite) ; `-IncludeManagementTools` ajoute le Gestionnaire Hyper-V, `-Restart` redémarre si besoin.",
+   "dar": "Install-WindowsFeature.",
+   "en": "`Install-WindowsFeature`."
+  },
+  "wrongExplanations": {
+   "Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V": {
+    "fr": "Ça, c'est pour Windows 10/11 client, pas Windows Server.",
+    "dar": "Hadi Windows client.",
+    "en": "That is for Windows client."
+   }
+  },
+  "tags": [
+   "role"
+  ]
+ },
+ {
+  "id": "vt-51",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Pour la **migration à chaud** entre hôtes Hyper-V, il faut :",
+   "dar": "Bach migration à chaud :",
+   "en": "Live migration between Hyper-V hosts needs:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "des processeurs de même génération (voire identiques)",
+     "dar": "CPU nefs génération",
+     "en": "same CPU generation"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "des hôtes membres du même domaine Active Directory",
+     "dar": "nefs domaine AD",
+     "en": "same AD domain"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "des VMs éteintes",
+     "dar": "VMs tafyin",
+     "en": "powered-off VMs"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "Elle déplace une VM **allumée** : même génération de CPU + même domaine **AD**.",
+   "dar": "CPU + AD.",
+   "en": "CPU + AD."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Justement non : la VM reste allumée.",
+    "dar": "La, VM ch3ela.",
+    "en": "No: the VM stays on."
+   }
+  },
+  "tags": [
+   "migration"
+  ]
+ },
+ {
+  "id": "vt-52",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Paramètres de **VM1_Tinny** dans le TP :",
+   "dar": "Paramètres dyal **VM1_Tinny** :",
+   "en": "**VM1_Tinny** settings:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Génération 1, 1 Go RAM, réseau non connecté, disque 10 Go, ISO Tiny Core",
+     "dar": "Gen 1, 1 Go, non connecté, 10 Go",
+     "en": "Gen 1, 1 GB, not connected, 10 GB"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Génération 2, 4 Go, vSwitch1, 20 Go",
+     "dar": "Gen 2, 4 Go",
+     "en": "Gen 2, 4 GB"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Génération 1, 2 Go, NAT, 20 Go",
+     "dar": "Gen 1, 2 Go, NAT",
+     "en": "Gen 1, 2 GB, NAT"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "VM1_Tinny : **Génération 1**, **1 Go**, **Non connecté** (le réseau vient après avec les commutateurs), **10 Go**, installation depuis l'ISO.",
+   "dar": "Gen 1, 1 Go, 10 Go.",
+   "en": "Gen 1, 1 GB, 10 GB."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Hyper-V n'a pas de mode « NAT » dans cet assistant.",
+    "dar": "Ma kaynch NAT hna.",
+    "en": "No NAT option here."
+   }
+  },
+  "tags": [
+   "vm"
+  ]
+ },
+ {
+  "id": "vt-53",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "À l'import, pourquoi choisir « **Copier l'ordinateur virtuel (créer un ID unique)** » ?",
+   "dar": "3lach « Copier (ID unique) » f import ?",
+   "en": "Why pick \"**Copy the VM (create a new unique ID)**\"?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Pour obtenir une deuxième VM distincte de l'originale",
+     "dar": "Bach tkoun VM jdida mkhtalfa",
+     "en": "to get a second VM distinct from the original"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Pour remplacer la VM d'origine",
+     "dar": "Tbeddel l asliya",
+     "en": "to replace the original"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Pour exporter au format OVA",
+     "dar": "OVA",
+     "en": "to export as OVA"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Copier + **nouvel ID** = vraie nouvelle VM (VM2). Ensuite on la **renomme** pour éviter deux VMs du même nom.",
+   "dar": "ID jdid + renommer.",
+   "en": "New ID, then rename."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "On garde VM1 et on ajoute VM2.",
+    "dar": "VM1 tab9a.",
+    "en": "VM1 stays."
+   },
+   "c": {
+    "fr": "Hyper-V exporte dans son propre format de dossier.",
+    "dar": "Hyper-V format dyalou.",
+    "en": "Hyper-V uses its own export folder."
+   }
+  },
+  "tags": [
+   "export"
+  ]
+ },
+ {
+  "id": "vt-54",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Commutateur Hyper-V : VMs ↔ VMs **et** VMs ↔ hôte, **sans** réseau physique :",
+   "dar": "Switch : VMs w hôte, bla réseau physique :",
+   "en": "Switch: VMs and host, no physical network:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Interne",
+     "dar": "Interne",
+     "en": "Internal"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Externe",
+     "dar": "Externe",
+     "en": "External"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Privé",
+     "dar": "Privé",
+     "en": "Private"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Externe** = lié à une carte physique (tout le réseau) ; **Interne** = VMs + hôte ; **Privé** = VMs entre elles seulement.",
+   "dar": "Externe / Interne / Privé.",
+   "en": "External / Internal / Private."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Externe donne accès au réseau physique.",
+    "dar": "Externe = réseau physique.",
+    "en": "External reaches the physical network."
+   },
+   "c": {
+    "fr": "Privé exclut l'hôte.",
+    "dar": "Privé bla hôte.",
+    "en": "Private excludes the host."
+   }
+  },
+  "tags": [
+   "switch"
+  ]
+ },
+ {
+  "id": "vt-55",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Après création de **vSwitch3 (privé)**, l'adaptateur virtuel apparaît-il dans « Connexions réseau » de l'hôte ?",
+   "dar": "vSwitch3 privé : kayban adaptateur f hôte ?",
+   "en": "Does a **private** switch show an adapter on the host?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Non : l'hôte n'est pas relié à un commutateur privé",
+     "dar": "La : hôte machi mrbout",
+     "en": "No: the host is not attached"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Oui, comme pour l'interne",
+     "dar": "Ah",
+     "en": "Yes"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Oui, et il reçoit l'IP de la carte physique",
+     "dar": "Ah b IP",
+     "en": "Yes, with the physical IP"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Externe et interne créent un adaptateur **vEthernet** sur l'hôte ; le **privé non**, d'où l'échec du ping VM → hôte.",
+   "dar": "Privé bla adaptateur.",
+   "en": "Private: no host adapter."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Seuls externe/interne en créent un.",
+    "dar": "Ghir externe/interne.",
+    "en": "Only external/internal."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "switch"
+  ]
+ },
+ {
+  "id": "vt-56",
+  "module": "virtualisation",
+  "chapter": "v-tp4",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Créer et tester **vSwitch1 (externe)** :",
+   "dar": "Tsayb w test vSwitch1 :",
+   "en": "Create and test **vSwitch1 (external)**:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Gestionnaire de commutateur virtuel → Nouveau → Externe → Créer",
+     "dar": "Gestionnaire de commutateur virtuel → Nouveau → Externe → Créer",
+     "en": "Gestionnaire de commutateur virtuel → Nouveau → Externe → Créer"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Nommer vSwitch1 et choisir la carte physique → Appliquer (accepter l'alerte)",
+     "dar": "Nommer vSwitch1 et choisir la carte physique → Appliquer (accepter l'alerte)",
+     "en": "Nommer vSwitch1 et choisir la carte physique → Appliquer (accepter l'alerte)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Paramètres de VM1 et VM2 → Carte réseau → vSwitch1",
+     "dar": "Paramètres de VM1 et VM2 → Carte réseau → vSwitch1",
+     "en": "Paramètres de VM1 et VM2 → Carte réseau → vSwitch1"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Vérifier l'adaptateur vSwitch1 dans Connexions réseau",
+     "dar": "Vérifier l'adaptateur vSwitch1 dans Connexions réseau",
+     "en": "Vérifier l'adaptateur vSwitch1 dans Connexions réseau"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Relever les IP et tester ping VM ↔ VM et VM ↔ hôte",
+     "dar": "Relever les IP et tester ping VM ↔ VM et VM ↔ hôte",
+     "en": "Relever les IP et tester ping VM ↔ VM et VM ↔ hôte"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Créer le commutateur, le lier à la carte physique, y brancher les VMs, puis tester avec ping.",
+   "dar": "Switch → VMs → ping.",
+   "en": "Switch → VMs → ping."
+  },
+  "tags": [
+   "switch"
+  ]
+ }
+]

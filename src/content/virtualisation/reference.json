@@ -1,0 +1,52 @@
+[
+ {
+  "id": "r-vt-1",
+  "chapter": "v-tp1",
+  "syntax": "ip address show  (ip a)",
+  "desc": {
+   "fr": "IP, masque et MAC dans la VM Linux",
+   "dar": "IP w MAC f VM",
+   "en": "IP and MAC in the Linux VM"
+  }
+ },
+ {
+  "id": "r-vt-2",
+  "chapter": "v-tp1",
+  "syntax": "ipconfig",
+  "desc": {
+   "fr": "IP de l'hôte Windows",
+   "dar": "IP dyal hôte Windows",
+   "en": "Windows host IP"
+  }
+ },
+ {
+  "id": "r-vt-3",
+  "chapter": "v-tp1",
+  "syntax": "mount -t vboxsf partage /home/Partage",
+  "desc": {
+   "fr": "Monter un dossier partagé VirtualBox",
+   "dar": "Monter dossier partagé",
+   "en": "Mount a VirtualBox shared folder"
+  }
+ },
+ {
+  "id": "r-vt-4",
+  "chapter": "v-tp1",
+  "syntax": "sudo apt install apache2 ; sudo service apache2 status",
+  "desc": {
+   "fr": "Installer et vérifier Apache",
+   "dar": "Apache",
+   "en": "Install and check Apache"
+  }
+ },
+ {
+  "id": "r-vt-5",
+  "chapter": "v-tp4",
+  "syntax": "Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart",
+  "desc": {
+   "fr": "Installer le rôle Hyper-V (Windows Server)",
+   "dar": "Rôle Hyper-V",
+   "en": "Install the Hyper-V role"
+  }
+ }
+]

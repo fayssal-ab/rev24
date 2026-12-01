@@ -1,0 +1,382 @@
+[
+ {
+  "id": "vt-30",
+  "module": "virtualisation",
+  "chapter": "v-tp2",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Extension des disques virtuels **VMware** :",
+   "dar": "Extension dyal disques **VMware** :",
+   "en": "**VMware** virtual disk extension:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": ".vmdk (Virtual Machine DisK)",
+     "dar": ".vmdk",
+     "en": ".vmdk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": ".vdi",
+     "dar": ".vdi",
+     "en": ".vdi"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": ".iso",
+     "dar": ".iso",
+     "en": ".iso"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**VMDK** = Virtual Machine DisK. `.vdi` = VirtualBox ; `.iso` = image d'installation.",
+   "dar": "VMDK = VMware.",
+   "en": "VMDK = VMware."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": ".vdi = VirtualBox.",
+    "dar": "VirtualBox.",
+    "en": "VirtualBox."
+   },
+   "c": {
+    "fr": ".iso = image CD/DVD.",
+    "dar": "ISO = CD.",
+    "en": "ISO = CD image."
+   }
+  },
+  "tags": [
+   "disque"
+  ]
+ },
+ {
+  "id": "vt-31",
+  "module": "virtualisation",
+  "chapter": "v-tp2",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un **snapshot** capture…",
+   "dar": "**Snapshot** kayched…",
+   "en": "A **snapshot** captures…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'état complet de la VM : mémoire, paramètres et disques virtuels",
+     "dar": "état kaml : mémoire, paramètres, disques",
+     "en": "the full state: memory, settings and disks"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "seulement les fichiers de l'utilisateur",
+     "dar": "ghir fichiers",
+     "en": "user files only"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une copie OVF exportable",
+     "dar": "OVF",
+     "en": "an OVF copy"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un snapshot = **point de restauration** : à partir de là, les changements vont dans un **fichier séparé**, l'état initial est préservé. On peut revenir (**Go To**), consolider ou supprimer.",
+   "dar": "Point de restauration.",
+   "en": "A restore point."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il prend tout l'état de la VM.",
+    "dar": "Kolchi.",
+    "en": "Whole VM state."
+   },
+   "c": {
+    "fr": "Ça, c'est l'export.",
+    "dar": "Hadak export.",
+    "en": "That is export."
+   }
+  },
+  "tags": [
+   "snapshot"
+  ]
+ },
+ {
+  "id": "vt-32",
+  "module": "virtualisation",
+  "chapter": "v-tp2",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Tester un snapshot comme dans le TP :",
+   "dar": "Test snapshot b7al TP :",
+   "en": "Test a snapshot like in the lab:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Créer un dossier sur le bureau",
+     "dar": "Créer un dossier sur le bureau",
+     "en": "Créer un dossier sur le bureau"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Snapshot Manager → Take Snapshot",
+     "dar": "Snapshot Manager → Take Snapshot",
+     "en": "Snapshot Manager → Take Snapshot"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Supprimer le dossier",
+     "dar": "Supprimer le dossier",
+     "en": "Supprimer le dossier"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Sélectionner le snapshot → Go To",
+     "dar": "Sélectionner le snapshot → Go To",
+     "en": "Sélectionner le snapshot → Go To"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Constater que le dossier est revenu",
+     "dar": "Constater que le dossier est revenu",
+     "en": "Constater que le dossier est revenu"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "État mémorisé **avant** la suppression → « Go To » ramène la VM à cet état : le dossier réapparaît.",
+   "dar": "Snapshot 9bel, Go To mn b3d.",
+   "en": "Snapshot before, Go To after."
+  },
+  "tags": [
+   "snapshot"
+  ]
+ },
+ {
+  "id": "vt-33",
+  "module": "virtualisation",
+  "chapter": "v-tp2",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "« Allocate all disk space now » signifie…",
+   "dar": "« Allocate all disk space now » ma3nah…",
+   "en": "\"Allocate all disk space now\" means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "réserver tout de suite les 20 Go sur l'hôte",
+     "dar": "tréservi 20 Go daba",
+     "en": "reserve all 20 GB now"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "découper le disque en plusieurs fichiers",
+     "dar": "tfer9 disque",
+     "en": "split the disk"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "utiliser un disque physique",
+     "dar": "disque physique",
+     "en": "use a physical disk"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Sinon l'espace est alloué **au fur et à mesure** jusqu'à 20 Go. « Split into multiple files » est une autre option (stockage en plusieurs fichiers).",
+   "dar": "Kolchi daba wla chwiya b chwiya.",
+   "en": "All now vs on demand."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est « Split virtual disk into multiple files ».",
+    "dar": "Split.",
+    "en": "That is split."
+   },
+   "c": {
+    "fr": "Ça, c'est « Use a physical disk ».",
+    "dar": "Physical disk.",
+    "en": "That is physical disk."
+   }
+  },
+  "tags": [
+   "disque"
+  ]
+ },
+ {
+  "id": "vt-34",
+  "module": "virtualisation",
+  "chapter": "v-tp2",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Dans l'assistant **Custom**, VMware propose comme types de disque virtuel :",
+   "dar": "Types dyal disque f Custom :",
+   "en": "Virtual disk types offered in Custom:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "IDE",
+     "dar": "IDE",
+     "en": "IDE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "SCSI",
+     "dar": "SCSI",
+     "en": "SCSI"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "SATA",
+     "dar": "SATA",
+     "en": "SATA"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "NVMe",
+     "dar": "NVMe",
+     "en": "NVMe"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "VDI",
+     "dar": "VDI",
+     "en": "VDI"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "IDE, SCSI, SATA, NVMe = types de **connectique**. Contrôleurs SCSI : BusLogic, LSI Logic (meilleures perfs), LSI Logic SAS (série).",
+   "dar": "IDE, SCSI, SATA, NVMe.",
+   "en": "IDE, SCSI, SATA, NVMe."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "VDI est un **format de fichier** VirtualBox.",
+    "dar": "VDI = format VirtualBox.",
+    "en": "VDI is a VirtualBox file format."
+   }
+  },
+  "tags": [
+   "disque"
+  ]
+ },
+ {
+  "id": "vt-35",
+  "module": "virtualisation",
+  "chapter": "v-tp2",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le TP2 crée la VM **Lab2** avec…",
+   "dar": "TP2 Lab2 b…",
+   "en": "Lab 2 VM settings:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Ubuntu 64-bit, 4 Go de RAM, disque de 20 Go, réseau bridged",
+     "dar": "Ubuntu, 4 Go, 20 Go, bridged",
+     "en": "Ubuntu, 4 GB, 20 GB, bridged"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Ubuntu, 2 Go, 10 Go, NAT",
+     "dar": "2 Go, 10 Go, NAT",
+     "en": "2 GB, 10 GB, NAT"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Windows, 1 Go, 10 Go, host-only",
+     "dar": "Windows, 1 Go",
+     "en": "Windows, 1 GB"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Lab2 : Linux/Ubuntu 64-bit, **4 Go** de RAM, **20 Go** (minimum recommandé par VMware pour Ubuntu), réseau **bridged**.",
+   "dar": "4 Go, 20 Go, bridged.",
+   "en": "4 GB, 20 GB, bridged."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça ressemble au TP1 (VirtualBox).",
+    "dar": "Hadak TP1.",
+    "en": "That is lab 1."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "config"
+  ]
+ }
+]

@@ -2,9 +2,13 @@
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-const modules = process.argv.slice(2).length ? process.argv.slice(2) : ['linux', 'data', 'ro', 'oracle', 'mobile'];
+const modules = process.argv.slice(2).length ? process.argv.slice(2) : ['linux', 'data', 'ro', 'oracle', 'mobile', 'virtualisation'];
 for (const id of modules) {
-  const src = await import(`../content-src/${id}/index.ts`);
+  const raw = await import(`../content-src/${id}/index.ts`);
+  // drop questions / exercises / … of chapters that are no longer listed in module.chapters (e.g. retired annales)
+  const open = new Set<string>(raw.module.chapters);
+  const keep = <T extends { chapter: string }>(l: T[] | undefined) => (l ?? []).filter((x) => open.has(x.chapter));
+  const src = { ...raw, chapters: raw.chapters.filter((c: { id: string }) => open.has(c.id)), questions: keep(raw.questions), exercises: keep(raw.exercises), missions: keep(raw.missions), reference: keep(raw.reference) };
   const out = join(process.cwd(), 'src/content', id);
   rmSync(out, { recursive: true, force: true });
   for (const d of ['chapters', 'questions', 'exercises']) mkdirSync(join(out, d), { recursive: true });

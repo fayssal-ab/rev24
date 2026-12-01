@@ -1,0 +1,501 @@
+{
+ "id": "v-fondamentaux",
+ "module": "virtualisation",
+ "order": 2,
+ "title": {
+  "fr": "Chap 2 — Fondamentaux : hyperviseurs et modes réseau",
+  "dar": "Fasl 2 — Hyperviseurs w modes réseau",
+  "en": "Ch. 2 — Fundamentals: hypervisors and network modes"
+ },
+ "summary": {
+  "fr": "Terminologie (hôte, invité, VM), les 4 ressources virtuelles, rôles et fonctionnement de l'hyperviseur, type 1 vs type 2, répartition des ressources, exigences pour créer une VM et les modes réseau VMware (NAT, Bridged, Host-only, LAN Segment, Custom).",
+  "dar": "Termes, ressources, hyperviseur, type 1/2, exigences, modes réseau.",
+  "en": "Terms, resources, hypervisor roles, type 1 vs 2, requirements, network modes."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Hôte** = machine/OS physique ; **invité** = OS dans la VM. L'**hyperviseur** (VMM) **crée** les ressources virtuelles et **répartit** les ressources physiques.\n**Type 1** : sur le matériel (ESXi, Hyper-V, KVM). **Type 2** : sur un OS (VirtualBox, VMware Workstation).",
+    "dar": "Host / guest, hyperviseur, type 1 vs type 2.",
+    "en": "Host / guest, hypervisor, type 1 vs type 2."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Cas d'usage",
+    "dar": "1. Cas d'usage",
+    "en": "1. Use cases"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "- **Consolidation** de serveurs obsolètes sur un seul matériel moderne ;\n- **Tests et développement** isolés, sans toucher la production ;\n- **Télétravail sécurisé** avec des postes virtuels ;\n- **Extensions temporaires** (événement) puis suppression ;\n- **Reprise après sinistre** : restauration immédiate d'une VM depuis une sauvegarde.",
+    "dar": "- Consolidation\n- Tests\n- Télétravail\n- Extensions\n- Reprise après sinistre",
+    "en": "- Consolidation\n- Testing\n- Remote work\n- Temporary scale-out\n- Disaster recovery"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Terminologie",
+    "dar": "2. Mots",
+    "en": "2. Terminology"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Terme",
+     "dar": "Kelma",
+     "en": "Term"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Machine hôte",
+      "dar": "Machine hôte",
+      "en": "Host machine"
+     },
+     {
+      "fr": "machine physique qui héberge une ou plusieurs VMs",
+      "dar": "machine physique",
+      "en": "physical machine"
+     }
+    ],
+    [
+     {
+      "fr": "Système hôte (host)",
+      "dar": "Host",
+      "en": "Host OS"
+     },
+     {
+      "fr": "OS principal de l'ordinateur physique",
+      "dar": "OS dyal physique",
+      "en": "main OS of the physical machine"
+     }
+    ],
+    [
+     {
+      "fr": "Machine virtuelle (VM)",
+      "dar": "VM",
+      "en": "VM"
+     },
+     {
+      "fr": "ordinateur virtuel déployé sur la machine physique",
+      "dar": "PC virtuel",
+      "en": "virtual computer"
+     }
+    ],
+    [
+     {
+      "fr": "Système invité (guest)",
+      "dar": "Guest",
+      "en": "Guest OS"
+     },
+     {
+      "fr": "OS installé dans la VM",
+      "dar": "OS f VM",
+      "en": "OS inside the VM"
+     }
+    ],
+    [
+     {
+      "fr": "Hyperviseur (VMM)",
+      "dar": "Hyperviseur",
+      "en": "Hypervisor (VMM)"
+     },
+     {
+      "fr": "plateforme qui crée et gère les VMs et leurs ressources",
+      "dar": "kaygéri VMs",
+      "en": "creates and manages VMs"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Une machine physique a **4 ressources** : CPU, RAM, carte réseau, disque. Une VM a les **4 mêmes, en virtuel**, instanciées à partir des ressources de l'hôte.",
+    "dar": "4 ressources : CPU, RAM, réseau, disque — virtuels f VM.",
+    "en": "4 resources: CPU, RAM, NIC, disk — virtual in a VM."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. L'hyperviseur",
+    "dar": "3. Hyperviseur",
+    "en": "3. The hypervisor"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Fonctionnement",
+    "dar": "Kifach kaykhdem",
+    "en": "How it works"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Rôle 1 — Créer",
+      "dar": "Rôle 1 — Tsayb",
+      "en": "Role 1 — Create"
+     },
+     "body": {
+      "fr": "Il émule pour chaque VM un CPU, de la mémoire, du stockage, une carte réseau… La VM **ne sait pas** qu'elle est virtuelle : elle ne se sert pas directement chez l'hôte.",
+      "dar": "Kaysayb matériel virtuel ; VM ma 3arfach.",
+      "en": "Emulates hardware; the VM is unaware."
+     }
+    },
+    {
+     "title": {
+      "fr": "Rôle 2 — Répartir",
+      "dar": "Rôle 2 — Tferre9",
+      "en": "Role 2 — Allocate"
+     },
+     "body": {
+      "fr": "« Chef d'orchestre » : il donne à chaque VM ce dont elle a besoin, au bon moment, dans les limites fixées.",
+      "dar": "Chef d'orchestre.",
+      "en": "Conductor within set limits."
+     }
+    },
+    {
+     "title": {
+      "fr": "Agrégation → allocation",
+      "dar": "Agrégation → allocation",
+      "en": "Aggregate → allocate"
+     },
+     "body": {
+      "fr": "Il **regroupe** RAM, cycles CPU, stockage et bande passante dans un **pool**, puis **alloue** une part définie à chaque VM selon sa configuration.",
+      "dar": "Pool, mn b3d kol VM 7a99ha.",
+      "en": "Pool, then a defined share per VM."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Type 1 (bare-metal)",
+     "dar": "Type 1",
+     "en": "Type 1"
+    },
+    {
+     "fr": "Type 2 (hébergé)",
+     "dar": "Type 2",
+     "en": "Type 2"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Où ?",
+      "dar": "Fin ?",
+      "en": "Where?"
+     },
+     {
+      "fr": "directement sur le matériel",
+      "dar": "direct 3la matériel",
+      "en": "on the hardware"
+     },
+     {
+      "fr": "sur un OS hôte, comme une application",
+      "dar": "f OS b7al app",
+      "en": "on a host OS"
+     }
+    ],
+    [
+     {
+      "fr": "Performances / isolation",
+      "dar": "Performances",
+      "en": "Performance"
+     },
+     {
+      "fr": "meilleures",
+      "dar": "a7san",
+      "en": "better"
+     },
+     {
+      "fr": "légèrement inférieures (l'OS consomme aussi)",
+      "dar": "9el",
+      "en": "slightly lower"
+     }
+    ],
+    [
+     {
+      "fr": "Installation",
+      "dar": "Installation",
+      "en": "Setup"
+     },
+     {
+      "fr": "plus complexe",
+      "dar": "S3iba",
+      "en": "harder"
+     },
+     {
+      "fr": "facile ; plusieurs type 2 peuvent coexister",
+      "dar": "sahla",
+      "en": "easy"
+     }
+    ],
+    [
+     {
+      "fr": "Exemples",
+      "dar": "Amthila",
+      "en": "Examples"
+     },
+     {
+      "fr": "ESXi, Hyper-V, KVM, Citrix Hypervisor (Xen), Oracle VM Server, Nutanix AHV, RHV, Proxmox",
+      "dar": "ESXi, Hyper-V, KVM, Proxmox",
+      "en": "ESXi, Hyper-V, KVM, Proxmox"
+     },
+     {
+      "fr": "VirtualBox, VMware Workstation / Player / Fusion, Parallels, QEMU, Virtual PC",
+      "dar": "VirtualBox, Workstation",
+      "en": "VirtualBox, Workstation"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "**Hyper-V** s'active depuis Windows mais c'est bien un **type 1** : une fois le rôle installé, il passe **sous** Windows, directement sur le matériel.",
+    "dar": "Hyper-V = type 1 wakha kaytfa3el mn Windows.",
+    "en": "Hyper-V is type 1 even though you enable it from Windows."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Type 2 : qui reçoit quoi ?",
+    "dar": "4. Type 2 : chkoun kayakhod chno ?",
+    "en": "4. Type 2: who gets what?"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "L'OS hôte se sert d'abord ; le reste est partagé entre les applications, **dont** l'hyperviseur. L'hyperviseur garde une part pour lui et répartit le reste entre les VMs, qui **ne peuvent pas** dépasser ce qu'on leur donne. Un type 2 n'a **aucune priorité** sur les ressources : il peut se retrouver à court.",
+    "dar": "OS lowel, mn b3d applis w hyperviseur, mn b3d VMs.",
+    "en": "Host OS first, then apps incl. the hypervisor, then VMs."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-15"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Exigences pour créer une VM",
+    "dar": "5. Chorot",
+    "en": "5. Requirements"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "1. Une machine physique avec un OS ;\n2. un processeur qui supporte la virtualisation (Intel/AMD récent) ;\n3. l'option **activée dans le BIOS** (« Intel Virtualization Technology », SVM ou VMX) ;\n4. **2 Go** de RAM minimum, **4 Go et +** recommandés ;\n5. un espace disque = hyperviseur + somme des disques des VMs.",
+    "dar": "1. Machine + OS ; 2. CPU ; 3. BIOS ; 4. RAM ; 5. Disque.",
+    "en": "1. Machine + OS; 2. CPU; 3. BIOS; 4. RAM; 5. Disk."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Message « **VT-x is disabled in the BIOS** » ? Redémarre, entre dans le BIOS → Configuration système → active **Virtualization Technology**.",
+    "dar": "VT-x disabled → BIOS → Virtualization Technology.",
+    "en": "\"VT-x is disabled\" → enable it in the BIOS."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Modes réseau (VMware Workstation)",
+    "dar": "6. Modes réseau",
+    "en": "6. Network modes"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Mode",
+     "dar": "Mode",
+     "en": "Mode"
+    },
+    {
+     "fr": "Internet",
+     "dar": "Internet",
+     "en": "Internet"
+    },
+    {
+     "fr": "LAN physique",
+     "dar": "LAN",
+     "en": "LAN"
+    },
+    {
+     "fr": "Hôte",
+     "dar": "Hôte",
+     "en": "Host"
+    },
+    {
+     "fr": "Entre VMs",
+     "dar": "Bin VMs",
+     "en": "VM ↔ VM"
+    },
+    {
+     "fr": "Idée",
+     "dar": "Fikra",
+     "en": "Idea"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "**NAT** (défaut)",
+      "dar": "NAT",
+      "en": "NAT"
+     },
+     "✅",
+     "❌",
+     "✅",
+     "✅",
+     {
+      "fr": "via l'IP de l'hôte, DHCP de l'hyperviseur",
+      "dar": "b IP dyal hôte",
+      "en": "through host IP"
+     }
+    ],
+    [
+     {
+      "fr": "**Bridged**",
+      "dar": "Bridged",
+      "en": "Bridged"
+     },
+     "✅",
+     "✅",
+     "✅",
+     "✅",
+     {
+      "fr": "la VM est une machine du LAN, avec sa propre IP (DHCP du réseau)",
+      "dar": "IP dyalha f LAN",
+      "en": "own LAN IP"
+     }
+    ],
+    [
+     {
+      "fr": "**Host-only**",
+      "dar": "Host-only",
+      "en": "Host-only"
+     },
+     "❌",
+     "❌",
+     "✅",
+     "✅",
+     {
+      "fr": "réseau privé VM ↔ hôte",
+      "dar": "VM ↔ hôte",
+      "en": "VM ↔ host"
+     }
+    ],
+    [
+     {
+      "fr": "**LAN Segment**",
+      "dar": "LAN Segment",
+      "en": "LAN Segment"
+     },
+     "❌",
+     "❌",
+     "❌",
+     "✅",
+     {
+      "fr": "réseau totalement isolé",
+      "dar": "m3azel",
+      "en": "fully isolated"
+     }
+    ],
+    [
+     {
+      "fr": "**Custom (VMnetX)**",
+      "dar": "Custom",
+      "en": "Custom"
+     },
+     "—",
+     "—",
+     "—",
+     "✅",
+     {
+      "fr": "réseau virtuel choisi ; chaque VMnet = un commutateur virtuel",
+      "dar": "VMnet = switch",
+      "en": "each VMnet = a virtual switch"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question type : « Quel mode pour rendre un serveur web VM accessible depuis tout le LAN ? » → **Bridged** (accès par pont).",
+    "dar": "Serveur f LAN → Bridged.",
+    "en": "Web server on the LAN → Bridged."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-13",
+    "vt-14",
+    "vt-16",
+    "vt-17"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Hôte = physique ; invité = OS dans la VM ; hyperviseur = crée + répartit.",
+   "dar": "Host, guest, hyperviseur.",
+   "en": "Host, guest, hypervisor."
+  },
+  {
+   "fr": "Type 1 sur le matériel (ESXi, Hyper-V, KVM) ; type 2 sur un OS (VirtualBox, Workstation).",
+   "dar": "Type 1 / type 2.",
+   "en": "Type 1 / type 2."
+  },
+  {
+   "fr": "Activer VT-x / SVM dans le BIOS ; RAM ≥ 2 Go.",
+   "dar": "BIOS + RAM.",
+   "en": "BIOS + RAM."
+  },
+  {
+   "fr": "NAT (défaut), Bridged (IP sur le LAN), Host-only (hôte), LAN Segment (isolé), Custom (VMnet).",
+   "dar": "Modes réseau.",
+   "en": "Network modes."
+  }
+ ]
+}

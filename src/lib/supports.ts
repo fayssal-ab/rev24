@@ -51,8 +51,6 @@ export function parseSupport(path: string, url: string): Support | null {
  * readable by anyone enrolled in the Classroom course.
  */
 const DRIVE_LINKS: Support[] = [
-  { module: 'mobile', order: 6, kind: 'controle', title: 'Contrôle 2025-2026 (26/11/2025)', url: 'https://drive.google.com/file/d/1y9ARCBkWTF4EpA47cvKs_rT_vqaqG6cc/view', ext: 'link', file: 'Contrôle_Mobile_2025.pdf' },
-  { module: 'mobile', order: 7, kind: 'controle', title: 'Rattrapage 2025-2026 (03/01/2026)', url: 'https://drive.google.com/file/d/1vLdYnTC1ZfAsWtIUwKUxTzyLSarPV0aE/view', ext: 'link', file: 'ContrôleRattrapage_Mobile_2025.pdf' }
 ];
 
 export const SUPPORTS: Support[] = [...Object.entries(files).map(([p, u]) => parseSupport(p, u)), ...DRIVE_LINKS]
@@ -66,7 +64,6 @@ export const SUPPORTS: Support[] = [...Object.entries(files).map(([p, u]) => par
 export const EXTRA_SUBJECTS: { id: string; icon: string; color: string; title: { fr: string; dar: string; en: string } }[] = [
   { id: 'ml', icon: 'sparkles', color: '#1f6f5c', title: { fr: 'Machine Learning', dar: 'Machine Learning', en: 'Machine learning' } },
   { id: 'ia', icon: 'scale', color: '#6b4c9a', title: { fr: 'Introduction et éthique de l\'IA', dar: 'Introduction w éthique dyal IA', en: 'Introduction to AI and ethics' } },
-  { id: 'virtualisation', icon: 'layers', color: '#3d5a80', title: { fr: 'Virtualisation et Cloud', dar: 'Virtualisation w Cloud', en: 'Virtualisation and cloud' } },
   { id: 'nosql', icon: 'database', color: '#2f7d4f', title: { fr: 'NoSQL', dar: 'NoSQL', en: 'NoSQL' } },
   { id: 'dotnet', icon: 'code', color: '#5c3d99', title: { fr: '.NET (C# et ASP.NET MVC)', dar: '.NET (C# w ASP.NET MVC)', en: '.NET (C# and ASP.NET MVC)' } },
   { id: 'progav', icon: 'bolt', color: '#8a5a1c', title: { fr: 'Programmation avancée', dar: 'Programmation avancée', en: 'Advanced programming' } },

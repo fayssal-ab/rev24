@@ -1,4 +1,4 @@
-import { setCtx, L, h, p, def, tip, trap, exam, key, table, code, steps, quiz, single, multi, num, order, ex, ref } from '../lib';
+import { setCtx, L, p, def, tip, trap, exam, key, table, code, steps, quiz, single, multi, num, order, ex, ref } from '../lib';
 import type { Module, Chapter, Question, Exercise, RefEntry } from '../../src/lib/schema';
 
 /**

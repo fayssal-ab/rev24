@@ -18,11 +18,13 @@ interface Tok {
 }
 
 /**
- * Live prompter: the whole script (slides 9 → 12) as one continuous text, always starting from
+ * Live prompter: the whole script of the selected talk as one continuous text, always starting from
  * the first slide. With Chrome speech recognition the text follows your voice (current word
  * highlighted, already-said words dimmed); otherwise it scrolls at a chosen pace.
  */
-export function LivePrompter({ slides, l }: { slides: Slide[]; l: Lang3 }) {
+export function LivePrompter({ slides, l, speech = 'en-US', targetMs = 240000 }: { slides: Slide[]; l: Lang3; speech?: string; targetMs?: number }) {
+  const first = slides[0]?.n ?? 1;
+  const mmss = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, '0')}`;
   const { toks, expected, slideStart } = useMemo(() => {
     const toks: Tok[] = [];
     const expected: string[] = [];
@@ -89,7 +91,7 @@ export function LivePrompter({ slides, l }: { slides: Slide[]; l: Lang3 }) {
   const listen = () => {
     if (!SR) return;
     const r = new SR();
-    r.lang = 'en-US';
+    r.lang = speech;
     r.interimResults = true;
     r.continuous = true;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -155,7 +157,7 @@ export function LivePrompter({ slides, l }: { slides: Slide[]; l: Lang3 }) {
       <div className="card flex flex-wrap items-center gap-2 p-3">
         {!running ? (
           <button className="btn-primary" onClick={begin} data-testid="live-start">
-            <Icon name={mode === 'voice' ? 'mic' : 'play'} size={16} /> {tr(l, 'Démarrer depuis la slide 9', 'Bda mn slide 9', 'Start from slide 9')}
+            <Icon name={mode === 'voice' ? 'mic' : 'play'} size={16} /> {tr(l, `Démarrer depuis la slide ${first}`, `Bda mn slide ${first}`, `Start from slide ${first}`)}
           </button>
         ) : (
           <button className="btn-primary !bg-bad" onClick={stop}>
@@ -190,10 +192,10 @@ export function LivePrompter({ slides, l }: { slides: Slide[]; l: Lang3 }) {
           <Icon name="maximize" size={13} /> {tr(l, 'Plein écran', 'Écran kaml', 'Fullscreen')}
         </button>
         <div className="ml-auto flex items-center gap-3">
-          <span className={`font-mono text-2xl font-bold tabular-nums ${el > 300000 ? 'text-bad' : el > 240000 ? 'text-warn' : 'text-ok'}`}>
+          <span className={`font-mono text-2xl font-bold tabular-nums ${el > targetMs * 1.25 ? 'text-bad' : el > targetMs ? 'text-warn' : 'text-ok'}`}>
             {Math.floor(el / 60000)}:{String(Math.floor(el / 1000) % 60).padStart(2, '0')}
           </span>
-          <span className="text-xs text-muted">/ 4:00</span>
+          <span className="text-xs text-muted">/ {mmss(targetMs)}</span>
         </div>
       </div>
       {!SR && <p className="text-xs text-muted">{tr(l, 'Le suivi de la voix demande Chrome (ordinateur ou Android). Ici : défilement automatique.', 'Suivi dyal sout khass Chrome. Hna : défilement auto.', 'Voice follow needs Chrome (desktop or Android). Using auto-scroll here.')}</p>}
@@ -245,7 +247,7 @@ export function LivePrompter({ slides, l }: { slides: Slide[]; l: Lang3 }) {
 
       {report && (
         <div className="card grid gap-3 p-4 text-sm sm:grid-cols-4">
-          <Metric label={tr(l, 'Durée', 'Lmodda', 'Duration')} value={`${Math.floor(report.ms / 60000)}:${String(Math.round(report.ms / 1000) % 60).padStart(2, '0')}`} hint={tr(l, 'cible ≈ 4:00', 'lhadaf ≈ 4:00', 'target ≈ 4:00')} />
+          <Metric label={tr(l, 'Durée', 'Lmodda', 'Duration')} value={`${Math.floor(report.ms / 60000)}:${String(Math.round(report.ms / 1000) % 60).padStart(2, '0')}`} hint={tr(l, `cible ≈ ${mmss(targetMs)}`, `lhadaf ≈ ${mmss(targetMs)}`, `target ≈ ${mmss(targetMs)}`)} />
           <Metric label={tr(l, 'Script couvert', 'Script li 9riti', 'Script covered')} value={`${Math.round((100 * report.reached) / expected.length)} %`} />
           <Metric label={tr(l, 'Débit', 'Sor3a', 'Pace')} value={report.said ? `${wpm(words(report.said).length, report.ms)}` : '—'} hint={tr(l, 'mots/min, cible 120–140', 'klma/d9i9a, 120–140', 'wpm, target 120–140')} />
           <Metric label={tr(l, 'Hésitations', 'Euh…', 'Fillers')} value={report.said ? String(countFillers(report.said)) : '—'} hint="euh, um, like" />

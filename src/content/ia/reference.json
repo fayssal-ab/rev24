@@ -1,0 +1,22 @@
+[
+ {
+  "id": "r-iq-1",
+  "chapter": "i-recherche",
+  "syntax": "f(n) = g(n) + h(n) · d_M = |Δx| + |Δy| · TSP : (n−1)!/2",
+  "desc": {
+   "fr": "A*, Manhattan, TSP",
+   "dar": "A*, TSP",
+   "en": "A*, TSP"
+  }
+ },
+ {
+  "id": "r-iq-2",
+  "chapter": "i-rgpd",
+  "syntax": "RGPD art. 3 (champ) · art. 4.1 (donnée personnelle) · art. 5 (7 principes) · art. 9 (sensibles) · 72 h",
+  "desc": {
+   "fr": "Articles clés du RGPD",
+   "dar": "Articles RGPD",
+   "en": "Key GDPR articles"
+  }
+ }
+]

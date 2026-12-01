@@ -1,0 +1,459 @@
+[
+ {
+  "id": "iq-10",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Structure de OPEN pour le **BFS** :",
+   "dar": "OPEN f **BFS** :",
+   "en": "OPEN in **BFS**:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "file FIFO",
+     "dar": "file FIFO",
+     "en": "FIFO queue"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "pile LIFO",
+     "dar": "pile LIFO",
+     "en": "LIFO stack"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "file de priorité sur h",
+     "dar": "priorité h",
+     "en": "priority on h"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "BFS : **file FIFO**, niveau par niveau, solution la plus courte en nombre d'actions, mémoire O(b^d). DFS : **pile LIFO**, peu de mémoire O(b·m), pas d'optimalité, risque de boucles.",
+   "dar": "BFS FIFO, DFS LIFO.",
+   "en": "BFS FIFO, DFS LIFO."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est le DFS.",
+    "dar": "DFS.",
+    "en": "DFS."
+   },
+   "c": {
+    "fr": "Ça, c'est GBFS.",
+    "dar": "GBFS.",
+    "en": "GBFS."
+   }
+  },
+  "tags": [
+   "aveugle"
+  ]
+ },
+ {
+  "id": "iq-11",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Arbre : A → (B, C) ; B → (D, E) ; C → (F, G) ; D → H ; E → T. Ordre de visite **BFS** (gauche → droite) jusqu'à T :",
+   "dar": "Ordre BFS ḥtta T :",
+   "en": "BFS visit order up to T:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "A",
+     "dar": "A",
+     "en": "A"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "B",
+     "dar": "B",
+     "en": "B"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "C",
+     "dar": "C",
+     "en": "C"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "D",
+     "dar": "D",
+     "en": "D"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "E",
+     "dar": "E",
+     "en": "E"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "F",
+     "dar": "F",
+     "en": "F"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "G",
+     "dar": "G",
+     "en": "G"
+    }
+   },
+   {
+    "id": "s7",
+    "text": {
+     "fr": "H",
+     "dar": "H",
+     "en": "H"
+    }
+   },
+   {
+    "id": "s8",
+    "text": {
+     "fr": "T",
+     "dar": "T",
+     "en": "T"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6",
+   "s7",
+   "s8"
+  ],
+  "explanation": {
+   "fr": "Niveau par niveau : A | B C | D E F G | H T. Chemin le plus court : A → B → E → T (3 liens). Le DFS visite A, B, D, H, E, T.",
+   "dar": "Niveau b niveau.",
+   "en": "Level by level."
+  },
+  "tags": [
+   "aveugle"
+  ]
+ },
+ {
+  "id": "iq-12",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Distance de **Manhattan** entre A = (2, 5) et B = (7, 2) :",
+   "dar": "Manhattan bin (2,5) w (7,2) :",
+   "en": "Manhattan distance (2,5)–(7,2):"
+  },
+  "answer": 8,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "|2 − 7| + |5 − 2| = 5 + 3 = **8**. Euclidienne : √(25 + 9) = √34 ≈ 5,83 ; on a toujours d_E ≤ d_M.",
+   "dar": "5 + 3.",
+   "en": "5 + 3."
+  },
+  "wrongExplanations": {
+   "5.83": {
+    "fr": "Ça, c'est l'euclidienne.",
+    "dar": "Euclidienne.",
+    "en": "That is Euclidean."
+   }
+  },
+  "tags": [
+   "heuristique"
+  ]
+ },
+ {
+  "id": "iq-13",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "A* : à Fagaras, g = 239 km et h = 176. Calcule **f**.",
+   "dar": "Fagaras : g = 239, h = 176. f ?",
+   "en": "Fagaras: g = 239, h = 176. f?"
+  },
+  "answer": 415,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "f(n) = g(n) + h(n) = 239 + 176 = **415**. GBFS n'utiliserait que h = 176.",
+   "dar": "g + h.",
+   "en": "g + h."
+  },
+  "wrongExplanations": {
+   "63": {
+    "fr": "On additionne.",
+    "dar": "Jme3.",
+    "en": "Add them."
+   },
+   "176": {
+    "fr": "Ça, c'est le critère du GBFS.",
+    "dar": "GBFS.",
+    "en": "GBFS criterion."
+   }
+  },
+  "tags": [
+   "astar"
+  ]
+ },
+ {
+  "id": "iq-14",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Sur la carte de Roumanie (Arad → Bucarest) :",
+   "dar": "Arad → Bucarest :",
+   "en": "Arad → Bucharest:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "GBFS trouve 450 km (non optimal), A* trouve 418 km (optimal)",
+     "dar": "GBFS 450, A* 418",
+     "en": "GBFS 450, A* 418"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Les deux trouvent 418 km",
+     "dar": "Bjouj 418",
+     "en": "Both 418"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "GBFS trouve 418 km",
+     "dar": "GBFS 418",
+     "en": "GBFS 418"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "GBFS : Arad → Sibiu → Fagaras → Bucarest = 140 + 99 + 211 = 450 km (3 développements). A* : Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucarest = 418 km. A* est optimal si h est **admissible**.",
+   "dar": "A* optimal.",
+   "en": "A* optimal."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "astar"
+  ]
+ },
+ {
+  "id": "iq-15",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Une heuristique est **admissible** si…",
+   "dar": "Heuristique **admissible** :",
+   "en": "An heuristic is **admissible** if…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "elle ne surestime jamais le coût réel restant",
+     "dar": "ma katfoutch l coût l7a9i9i",
+     "en": "it never overestimates"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "elle est toujours exacte",
+     "dar": "dima exacte",
+     "en": "always exact"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "elle est toujours nulle",
+     "dar": "dima 0",
+     "en": "always zero"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Admissible : h(n) ≤ h*(n) → A* optimal en arbre. **Consistante** : h(n) ≤ coût(n, n′) + h(n′) → optimal en graphe. Toute heuristique consistante est admissible (pas l'inverse). La distance à vol d'oiseau est admissible.",
+   "dar": "h ≤ h*.",
+   "en": "h ≤ h*."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "h = 0 est admissible mais inutile.",
+    "dar": "h = 0 inutile.",
+    "en": "h = 0 is useless."
+   }
+  },
+  "tags": [
+   "astar"
+  ]
+ },
+ {
+  "id": "iq-16",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "TSP : nombre de circuits distincts pour **5 villes** ?",
+   "dar": "TSP : ch7al circuit l 5 mdon ?",
+   "en": "TSP: circuits for **5 cities**?"
+  },
+  "answer": 12,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "(n − 1)! / 2 = 4! / 2 = **12** (un circuit et son inverse sont identiques). 10 villes : 181 440 ; 20 villes : 6,1 × 10¹⁶ → **explosion combinatoire** → métaheuristiques.",
+   "dar": "4!/2.",
+   "en": "4!/2."
+  },
+  "wrongExplanations": {
+   "24": {
+    "fr": "Divise par 2.",
+    "dar": "9ssem 3la 2.",
+    "en": "Divide by 2."
+   },
+   "120": {
+    "fr": "(n−1)!/2, pas n!.",
+    "dar": "(n−1)!/2.",
+    "en": "(n−1)!/2."
+   }
+  },
+  "tags": [
+   "tsp"
+  ]
+ },
+ {
+  "id": "iq-17",
+  "module": "ia",
+  "chapter": "i-recherche",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Cycle d'un algorithme génétique :",
+   "dar": "Cycle dyal AG :",
+   "en": "Genetic algorithm cycle:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Population initiale",
+     "dar": "Population",
+     "en": "Initial population"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Évaluation (fitness)",
+     "dar": "Fitness",
+     "en": "Fitness"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Sélection des meilleurs",
+     "dar": "Sélection",
+     "en": "Selection"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Croisement (crossover)",
+     "dar": "Croisement",
+     "en": "Crossover"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Mutation",
+     "dar": "Mutation",
+     "en": "Mutation"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Nouvelle population, jusqu'au critère d'arrêt",
+     "dar": "Nouvelle population",
+     "en": "New population"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "AG (Holland, 1975) : sélection (roulette, tournoi), **croisement** pour combiner, **mutation** pour garder la diversité. Autres métaheuristiques : recuit simulé, colonies de fourmis, essaims particulaires.",
+   "dar": "Sélection, croisement, mutation.",
+   "en": "Selection, crossover, mutation."
+  },
+  "tags": [
+   "ag"
+  ]
+ }
+]

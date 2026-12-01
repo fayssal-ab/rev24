@@ -1,0 +1,260 @@
+{
+ "id": "i-rgpd",
+ "module": "ia",
+ "order": 3,
+ "title": {
+  "fr": "Chap 3 — Le RGPD : protéger les données",
+  "dar": "Fasl 3 — RGPD",
+  "en": "Ch. 3 — GDPR"
+ },
+ "summary": {
+  "fr": "Pourquoi un règlement, objectifs, champ d'application (établissement, ciblage), traitement, loi 09-08 et CNDP, donnée personnelle / sensible / pseudonymisée / anonyme, risques (profilage, discrimination, IA), 7 principes, bases légales, droits, rôles, AIPD, notification 72 h, sanctions.",
+  "dar": "Cadre, données, principes, droits, sanctions.",
+  "en": "Scope, data, principles, rights, fines."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**RGPD** (UE 2016/679, appliqué le 25/05/2018) : règlement directement applicable. S'applique si l'organisation est **établie** dans l'UE ou **cible** des personnes dans l'UE. **Donnée personnelle** = permet d'identifier, même par recoupement. **7 principes**, **6 bases légales**, droits des personnes, **72 h** pour notifier une fuite, jusqu'à **4 % du CA**.",
+    "dar": "RGPD essentiel.",
+    "en": "GDPR essentials."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Objectif",
+     "dar": "Objectif",
+     "en": "Goal"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mithal",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Renforcer les droits",
+      "dar": "Droits",
+      "en": "Rights"
+     },
+     {
+      "fr": "effacement, portabilité",
+      "dar": "effacement",
+      "en": "erasure, portability"
+     }
+    ],
+    [
+     {
+      "fr": "Responsabiliser",
+      "dar": "Responsabiliser",
+      "en": "Accountability"
+     },
+     {
+      "fr": "prouver sa conformité",
+      "dar": "prouver",
+      "en": "prove compliance"
+     }
+    ],
+    [
+     {
+      "fr": "Harmoniser",
+      "dar": "Harmoniser",
+      "en": "Harmonise"
+     },
+     {
+      "fr": "un seul texte pour 27 pays",
+      "dar": "texte wa7ed",
+      "en": "one text"
+     }
+    ],
+    [
+     {
+      "fr": "Sécuriser",
+      "dar": "Sécuriser",
+      "en": "Secure"
+     },
+     {
+      "fr": "notifier toute fuite en 72 h",
+      "dar": "72 h",
+      "en": "72 h"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Traitement** : toute opération sur des données personnelles (collecte, conservation, consultation, transmission, effacement…) — un simple fichier Excel des inscrits d'un club en est un.\n**Donnée personnelle** (art. 4.1) : toute information sur une personne identifiée ou **identifiable**, directement ou indirectement (nom, e-mail, IP, voix, géolocalisation…).",
+    "dar": "Traitement, donnée personnelle.",
+    "en": "Processing, personal data."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Une donnée « professionnelle » reste personnelle (e-mail nominatif, badge, horaires de connexion). `contact@entreprise.ma` ou une statistique agrégée ne le sont pas.",
+    "dar": "Pro = personnelle.",
+    "en": "Work data is personal."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "RGPD",
+     "dar": "RGPD",
+     "en": "GDPR"
+    },
+    {
+     "fr": "Loi 09-08 (Maroc)",
+     "dar": "09-08",
+     "en": "Law 09-08"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Autorité",
+      "dar": "Autorité",
+      "en": "Authority"
+     },
+     {
+      "fr": "une par pays (CNIL…)",
+      "dar": "CNIL…",
+      "en": "one per country"
+     },
+     "CNDP"
+    ],
+    [
+     {
+      "fr": "Logique",
+      "dar": "Logique",
+      "en": "Approach"
+     },
+     {
+      "fr": "responsabilisation",
+      "dar": "accountability",
+      "en": "accountability"
+     },
+     {
+      "fr": "formalités préalables",
+      "dar": "déclaration",
+      "en": "prior formalities"
+     }
+    ],
+    [
+     "DPO",
+     {
+      "fr": "obligatoire dans certains cas",
+      "dar": "parfois",
+      "en": "sometimes"
+     },
+     {
+      "fr": "non prévu",
+      "dar": "la",
+      "en": "none"
+     }
+    ],
+    [
+     {
+      "fr": "Fuite",
+      "dar": "Fuite",
+      "en": "Breach"
+     },
+     {
+      "fr": "notification sous 72 h",
+      "dar": "72 h",
+      "en": "72 h"
+     },
+     {
+      "fr": "pas de délai fixé",
+      "dar": "bla délai",
+      "en": "no deadline"
+     }
+    ],
+    [
+     {
+      "fr": "Sanctions",
+      "dar": "Sanctions",
+      "en": "Fines"
+     },
+     {
+      "fr": "20 M€ ou 4 % du CA mondial",
+      "dar": "4 %",
+      "en": "4 %"
+     },
+     {
+      "fr": "10 000 à 300 000 DH, voire prison",
+      "dar": "10k–300k DH",
+      "en": "10k–300k MAD"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Risques** : profilage (Kosinski), Cambridge Analytica (87 M de comptes), recrutement Amazon biaisé, ciblage des vulnérables, usurpation d'identité, data brokers. **IA** : scraping (Clearview AI, 20 M€), réutilisation de finalité (ChatGPT suspendu en Italie en 2023, 15 M€), mémorisation par le modèle, fuites via les prompts.",
+    "dar": "Risques + IA.",
+    "en": "Risks + AI."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Règle d'or pour l'ingénieur : ne jamais coller de données clients dans un outil d'IA non validé par l'entreprise. Entraîner un modèle sur des données pseudonymisées reste un traitement soumis au RGPD.",
+    "dar": "Ma tcollich data clients.",
+    "en": "Never paste customer data."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-20",
+    "iq-21",
+    "iq-22",
+    "iq-23",
+    "iq-24",
+    "iq-25",
+    "iq-26"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Règlement UE 2016/679, appliqué le 25 mai 2018 ; établissement ou ciblage.",
+   "dar": "Cadre.",
+   "en": "Scope."
+  },
+  {
+   "fr": "Personnelle (identifiable) ; sensible (art. 9) ; pseudonymisée ≠ anonyme.",
+   "dar": "Données.",
+   "en": "Data."
+  },
+  {
+   "fr": "7 principes (art. 5) ; notification 72 h ; 4 % du CA.",
+   "dar": "Principes.",
+   "en": "Principles."
+  },
+  {
+   "fr": "Maroc : loi 09-08 et CNDP.",
+   "dar": "Maroc.",
+   "en": "Morocco."
+  }
+ ]
+}

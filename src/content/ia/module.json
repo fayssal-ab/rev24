@@ -1,0 +1,30 @@
+{
+ "id": "ia",
+ "title": {
+  "fr": "Introduction et éthique de l'IA",
+  "dar": "Introduction w éthique dyal IA",
+  "en": "Introduction to AI and ethics"
+ },
+ "subtitle": {
+  "fr": "Définitions et AI Act · recherche (BFS, DFS, A*) et métaheuristiques · RGPD · éthique de l'IA",
+  "dar": "AI Act · BFS, A* · RGPD · éthique",
+  "en": "AI Act · BFS, A* · GDPR · ethics"
+ },
+ "color": "#6b4c9a",
+ "icon": "scale",
+ "theme": "violet",
+ "chapters": [
+  "i-intro",
+  "i-recherche",
+  "i-rgpd",
+  "i-ethique"
+ ],
+ "upcoming": [],
+ "annales": [],
+ "weights": {
+  "i-intro": 5,
+  "i-recherche": 5,
+  "i-rgpd": 4,
+  "i-ethique": 4
+ }
+}

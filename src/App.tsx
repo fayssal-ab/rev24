@@ -127,7 +127,6 @@ export function App() {
               <Route path="/profil/donnees" element={<ProfilePage tab="data" />} />
               {/* old links */}
               <Route path="/progression" element={<Navigate to="/profil" replace />} />
-              <Route path="/oral/rm-rf" element={<Navigate to="/profil/oral" replace />} />
               <Route path="/connexion" element={<LoginRoute />} />
               <Route path="/24h" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />

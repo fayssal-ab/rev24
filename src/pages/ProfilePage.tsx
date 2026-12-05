@@ -66,7 +66,7 @@ function AvatarEditor() {
   );
 }
 
-const OralPage = lazy(() => import('./OralPage'));
+const ProjetPage = lazy(() => import('./ProjetPage'));
 const BADGES = ['chmod', 'root', 'h0', 'terminal', 'exam', 'streak'];
 
 type Tab = 'progress' | 'oral' | 'data';
@@ -80,7 +80,7 @@ export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
   const canSeeOral = useCanSeeOral();
   const allTabs: { to: string; key: UIKey; icon: string; id: Tab }[] = [
     { to: '/profil', key: 'profile.tab.progress', icon: 'chart', id: 'progress' },
-    { to: '/profil/oral', key: 'profile.tab.oral', icon: 'mic', id: 'oral' },
+    { to: '/profil/oral', key: 'profile.tab.oral', icon: 'phone', id: 'oral' },
     { to: '/profil/donnees', key: 'profile.tab.data', icon: 'database', id: 'data' }
   ];
   const tabs = allTabs.filter((x) => x.id !== 'oral' || canSeeOral);
@@ -131,7 +131,7 @@ export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
       {tab === 'progress' && <ProgressTab />}
       {tab === 'oral' && canSeeOral && (
         <Suspense fallback={<Loading />}>
-          <OralPage />
+          <ProjetPage />
         </Suspense>
       )}
       {tab === 'data' && <DataTab />}

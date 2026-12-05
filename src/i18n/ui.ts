@@ -341,6 +341,7 @@ export const UI = {
   'profile.title': { fr: 'Mon profil', dar: 'Profil dyali', en: 'My profile' },
   'profile.tab.progress': { fr: 'Progression', dar: 'Taqaddum', en: 'Progress' },
   'profile.tab.oral': { fr: 'Présentation du projet', dar: 'Présentation du projet', en: 'Project presentation' },
+  'profile.tab.questions': { fr: 'Questions et modifications', dar: 'As2ila w modifications', en: 'Questions and edits' },
   'profile.tab.data': { fr: 'Données', dar: 'Données', en: 'Data' },
   'profile.data.title': { fr: 'Sauvegarde sur cet appareil', dar: 'Sauvegarde f had l appareil', en: 'Saved on this device' },
   'profile.data.desc': { fr: 'Tout est enregistré automatiquement dans le navigateur de cet appareil. Chaque personne garde sa propre progression sur son téléphone ou son ordinateur.', dar: 'Kolchi kaytsauvegarda automatiquement f navigateur dyal had l appareil. Kol wa7ed kaykhelli taqaddum dyalo f telephone wla PC dyalo.', en: 'Everything is saved automatically in this device\'s browser. Each person keeps their own progress on their phone or computer.' },

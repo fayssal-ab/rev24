@@ -67,9 +67,10 @@ function AvatarEditor() {
 }
 
 const ProjetPage = lazy(() => import('./ProjetPage'));
+const OralPrepPage = lazy(() => import('./OralPrepPage'));
 const BADGES = ['chmod', 'root', 'h0', 'terminal', 'exam', 'streak'];
 
-type Tab = 'progress' | 'oral' | 'data';
+type Tab = 'progress' | 'oral' | 'questions' | 'data';
 
 export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
   const { t } = useT();
@@ -81,9 +82,10 @@ export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
   const allTabs: { to: string; key: UIKey; icon: string; id: Tab }[] = [
     { to: '/profil', key: 'profile.tab.progress', icon: 'chart', id: 'progress' },
     { to: '/profil/oral', key: 'profile.tab.oral', icon: 'phone', id: 'oral' },
+    { to: '/profil/questions', key: 'profile.tab.questions', icon: 'chat', id: 'questions' },
     { to: '/profil/donnees', key: 'profile.tab.data', icon: 'database', id: 'data' }
   ];
-  const tabs = allTabs.filter((x) => x.id !== 'oral' || canSeeOral);
+  const tabs = allTabs.filter((x) => (x.id !== 'oral' && x.id !== 'questions') || canSeeOral);
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <section className="relative overflow-hidden rounded-2xl bg-navy p-6 text-white sm:p-8">
@@ -132,6 +134,11 @@ export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
       {tab === 'oral' && canSeeOral && (
         <Suspense fallback={<Loading />}>
           <ProjetPage />
+        </Suspense>
+      )}
+      {tab === 'questions' && canSeeOral && (
+        <Suspense fallback={<Loading />}>
+          <OralPrepPage />
         </Suspense>
       )}
       {tab === 'data' && <DataTab />}

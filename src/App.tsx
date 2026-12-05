@@ -55,8 +55,8 @@ function LoginRoute() {
 }
 
 /** The oral-presentation coach is private (see useCanSeeOral). */
-function OralRoute() {
-  return useCanSeeOral() ? <ProfilePage tab="oral" /> : <Navigate to="/profil" replace />;
+function OralRoute({ tab = 'oral' }: { tab?: 'oral' | 'questions' }) {
+  return useCanSeeOral() ? <ProfilePage tab={tab} /> : <Navigate to="/profil" replace />;
 }
 
 /** Unlock badges whenever progress changes. */
@@ -124,6 +124,7 @@ export function App() {
               />
               <Route path="/profil" element={<ProfilePage />} />
               <Route path="/profil/oral" element={<OralRoute />} />
+              <Route path="/profil/questions" element={<OralRoute tab="questions" />} />
               <Route path="/profil/donnees" element={<ProfilePage tab="data" />} />
               {/* old links */}
               <Route path="/progression" element={<Navigate to="/profil" replace />} />

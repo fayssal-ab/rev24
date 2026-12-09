@@ -58,6 +58,41 @@
     "mq-42",
     "mq-43"
    ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Distance et vote, à la main",
+    "dar": "Distance w vote b l-yed",
+    "en": "Distance and vote by hand"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "Distance euclidienne entre (x₁ ; y₁) et (x₂ ; y₂) : **d = √((x₁ − x₂)² + (y₁ − y₂)²)** (Pythagore). KNN calcule cette distance vers **tous** les points du jeu, garde les k plus petites et fait voter leurs classes.",
+    "dar": "d = √(Δx² + Δy²).",
+    "en": "d = √(Δx² + Δy²)."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "KNN mesure des distances : si une variable est en cm et une autre en mm (ou en DHS), la plus grande échelle domine. D'où la **standardisation** (section 8) avant un KNN sur des variables d'unités différentes.",
+    "dar": "Standardiser 9bel KNN.",
+    "en": "Standardise before KNN."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-93",
+    "mq-94",
+    "mq-95",
+    "mq-96"
+   ]
   }
  ],
  "keyPoints": [

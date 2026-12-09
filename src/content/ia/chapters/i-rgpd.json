@@ -3,32 +3,97 @@
  "module": "ia",
  "order": 3,
  "title": {
-  "fr": "Chap 3 — Le RGPD : protéger les données",
-  "dar": "Fasl 3 — RGPD",
-  "en": "Ch. 3 — GDPR"
+  "fr": "Chap 3 — Le RGPD : protéger les données personnelles",
+  "dar": "Fasl 3 — RGPD : 7mayat données personnelles",
+  "en": "Ch. 3 — The GDPR: protecting personal data"
  },
  "summary": {
-  "fr": "Pourquoi un règlement, objectifs, champ d'application (établissement, ciblage), traitement, loi 09-08 et CNDP, donnée personnelle / sensible / pseudonymisée / anonyme, risques (profilage, discrimination, IA), 7 principes, bases légales, droits, rôles, AIPD, notification 72 h, sanctions.",
-  "dar": "Cadre, données, principes, droits, sanctions.",
-  "en": "Scope, data, principles, rights, fines."
+  "fr": "Les six sections du cours : le cadre (pourquoi un règlement, objectifs, champ d'application, traitement, loi 09-08 et CNDP), les données (personnelle, sensible, pseudonymisée, anonyme), les risques (et ceux de l'IA), les 7 principes et les 6 bases légales, les droits (dont l'article 22), les responsabilités (acteurs, registre, AIPD, 72 h, DPO, sanctions).",
+  "dar": "Les 6 sections : cadre, données, risques, principes w bases légales, droits (m3a art. 22), responsabilités w sanctions.",
+  "en": "The six sections: framework, data, risks, principles and legal bases, rights (incl. art. 22), responsibilities and fines."
  },
- "estimatedMinutes": 40,
+ "estimatedMinutes": 60,
  "sections": [
   {
    "type": "callout",
    "kind": "key",
    "body": {
-    "fr": "**RGPD** (UE 2016/679, appliqué le 25/05/2018) : règlement directement applicable. S'applique si l'organisation est **établie** dans l'UE ou **cible** des personnes dans l'UE. **Donnée personnelle** = permet d'identifier, même par recoupement. **7 principes**, **6 bases légales**, droits des personnes, **72 h** pour notifier une fuite, jusqu'à **4 % du CA**.",
-    "dar": "RGPD essentiel.",
-    "en": "GDPR essentials."
+    "fr": "**RGPD** = règlement (UE) **2016/679**, adopté le **27 avril 2016**, appliqué le **25 mai 2018**. S'applique si l'organisation est **établie** dans l'UE (art. 3.1) ou **cible** des personnes dans l'UE (art. 3.2). Donnée personnelle = permet d'identifier, **même par recoupement**. **7 principes** (art. 5), **6 bases légales** (art. 6), **8 droits**, **72 h** pour notifier une violation, amendes jusqu'à **4 % du CA mondial**. Maroc : **loi 09-08** et **CNDP**.",
+    "dar": "**RGPD** = 2016/679, tbna f 27/04/2016, tṭbb9 men 25/05/2018. Kaytṭbb9 ila l-organisation **mstab9a f UE** (3.1) wla **katstahdef nass f UE** (3.2). Donnée personnelle = katkhllik t3ref chakhs, wakha b recoupement. 7 principes, 6 bases légales, 8 droits, 72 sa3a, 7tal 4 % men CA. F Maghrib : 9anoun 09-08 w CNDP.",
+    "en": "**GDPR** = Regulation (EU) 2016/679, adopted 27 April 2016, applied 25 May 2018. Applies if the organisation is **established** in the EU (3.1) or **targets** people in the EU (3.2). Personal data = identifies, even by cross-referencing. 7 principles, 6 legal bases, 8 rights, 72 h breach notice, fines up to 4% of global turnover. Morocco: Law 09-08 and the CNDP."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Pour commencer** : avant 9 h 30, au moins **six organisations** ont déjà traité vos données — le téléphone enregistre votre position (7 h), la carte de tramway valide votre trajet (7 h 45), le paiement par carte au café (8 h 10), le badge et la caméra de l'école (8 h 30), le Wi-Fi identifie votre appareil (9 h), la montre mesure votre rythme cardiaque (9 h 15). Qui fixe les règles ? Que peuvent-elles en faire ? Quels sont vos droits ? C'est l'objet du RGPD.",
+    "dar": "**Bach nbdaw** : 9bel 9h30, 3al a9al **6 organisations** 3aljo data dyalek — téléphone (position), tramway (trajet), café (carte bancaire), école (badge w caméra), Wi-Fi (appareil), montre (9alb). Chkoun kay7et l-9awa3id ? Chno ymken ydirou biha ? Chno homa l-7o9ou9 dyalek ? Hada howa RGPD.",
+    "en": "**To start**: before 9:30, at least **six organisations** have processed your data — phone location, tram card, card payment, school badge and camera, Wi-Fi device ID, smartwatch heart rate. Who sets the rules? What may they do? What are your rights? That is the GDPR."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 1 — Le cadre : pourquoi, pour qui, où ?",
+    "dar": "Section 1 — Cadre : 3lach, l chkoun, fin ?",
+    "en": "Section 1 — Framework: why, for whom, where?"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "La **directive 95/46/CE** (1995) était devenue insuffisante face aux réseaux sociaux, aux smartphones, aux objets connectés, au Big Data et à l'IA. Chronologie : 1995 directive → 2009 loi 09-08 (Maroc) → 2016 adoption du RGPD → 2018 application → 2024 AI Act. **En d'autres termes** : le RGPD dit ce qu'une organisation a le droit de faire avec des informations qui concernent une personne.",
+    "dar": "Directive 1995 ma b9atch kafya m3a réseaux sociaux, smartphones, objets connectés, Big Data w IA. Tarikh : 1995 directive → 2009 09-08 → 2016 RGPD tbna → 2018 tṭbb9 → 2024 AI Act. B klam sahl : RGPD kay9oul chno 3and l-organisation l-7e9 tdir b data dyal chi chakhs.",
+    "en": "The 1995 directive no longer fitted social networks, smartphones, IoT, Big Data and AI. Timeline: 1995 directive → 2009 Law 09-08 → 2016 GDPR adopted → 2018 applied → 2024 AI Act. In short: the GDPR says what an organisation may do with information about a person."
    }
   },
   {
    "type": "table",
    "headers": [
     {
+     "fr": "Directive (1995)",
+     "dar": "Directive (1995)",
+     "en": "Directive (1995)"
+    },
+    {
+     "fr": "Règlement (depuis 2018)",
+     "dar": "Règlement (2018)",
+     "en": "Regulation (2018)"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Chaque pays **transpose** à sa façon (loi française, espagnole, allemande…)",
+      "dar": "Kol dawla katdir 9anoun dyalha",
+      "en": "Each country transposes its own law"
+     },
+     {
+      "fr": "**Applicable directement**, sans transposition",
+      "dar": "Direct, bla transposition",
+      "en": "Directly applicable"
+     }
+    ],
+    [
+     {
+      "fr": "Règles différentes d'un pays à l'autre",
+      "dar": "Règles mkhtalfa",
+      "en": "Different rules"
+     },
+     {
+      "fr": "Mêmes règles dans les 27 États (marges : âge du consentement numérique 13–16 ans)",
+      "dar": "Nefs règles f 27 (marge : 3mer 13–16)",
+      "en": "Same rules in 27 states (margin: digital consent age 13–16)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
      "fr": "Objectif",
-     "dar": "Objectif",
+     "dar": "Hadaf",
      "en": "Goal"
     },
     {
@@ -40,70 +105,126 @@
    "rows": [
     [
      {
-      "fr": "Renforcer les droits",
-      "dar": "Droits",
-      "en": "Rights"
+      "fr": "Renforcer les droits des individus",
+      "dar": "Droits dyal nass",
+      "en": "Strengthen rights"
      },
      {
-      "fr": "effacement, portabilité",
-      "dar": "effacement",
+      "fr": "droit à l'effacement, à la portabilité",
+      "dar": "effacement, portabilité",
       "en": "erasure, portability"
      }
     ],
     [
      {
-      "fr": "Responsabiliser",
+      "fr": "Responsabiliser les organisations",
       "dar": "Responsabiliser",
       "en": "Accountability"
      },
      {
-      "fr": "prouver sa conformité",
-      "dar": "prouver",
+      "fr": "prouver sa conformité (accountability)",
+      "dar": "tbet conformité",
       "en": "prove compliance"
      }
     ],
     [
      {
-      "fr": "Harmoniser",
+      "fr": "Harmoniser les règles en Europe",
       "dar": "Harmoniser",
       "en": "Harmonise"
      },
      {
       "fr": "un seul texte pour 27 pays",
       "dar": "texte wa7ed",
-      "en": "one text"
+      "en": "one text for 27"
      }
     ],
     [
      {
-      "fr": "Sécuriser",
+      "fr": "Sécuriser l'environnement numérique",
       "dar": "Sécuriser",
       "en": "Secure"
      },
      {
-      "fr": "notifier toute fuite en 72 h",
-      "dar": "72 h",
-      "en": "72 h"
+      "fr": "signaler toute fuite en 72 h",
+      "dar": "fuite f 72 h",
+      "en": "report breaches in 72 h"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Règle",
+     "dar": "Règle",
+     "en": "Rule"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mithal",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Établissement · art. 3.1",
+      "dar": "Établissement · 3.1",
+      "en": "Establishment · 3.1"
+     },
+     {
+      "fr": "organisation établie dans l'UE, même si le traitement a lieu ailleurs",
+      "dar": "mstab9a f UE wakha traitement barra",
+      "en": "established in the EU, wherever processing happens"
+     },
+     {
+      "fr": "banque française dont les serveurs sont au Maroc",
+      "dar": "banque française, serveurs f Maghrib",
+      "en": "French bank, servers in Morocco"
+     }
+    ],
+    [
+     {
+      "fr": "Ciblage · art. 3.2",
+      "dar": "Ciblage · 3.2",
+      "en": "Targeting · 3.2"
+     },
+     {
+      "fr": "organisation hors UE qui propose biens/services à des personnes dans l'UE ou suit leur comportement",
+      "dar": "barra UE walakin katbi3 l nass f UE wla kattb3 slouk dyalhom",
+      "en": "non-EU, offers goods/services to or monitors people in the EU"
+     },
+     {
+      "fr": "site marocain qui livre en France",
+      "dar": "site maghribi kaylivri Fransa",
+      "en": "Moroccan site shipping to France"
      }
     ]
    ]
   },
   {
    "type": "callout",
-   "kind": "def",
+   "kind": "trap",
    "body": {
-    "fr": "**Traitement** : toute opération sur des données personnelles (collecte, conservation, consultation, transmission, effacement…) — un simple fichier Excel des inscrits d'un club en est un.\n**Donnée personnelle** (art. 4.1) : toute information sur une personne identifiée ou **identifiable**, directement ou indirectement (nom, e-mail, IP, voix, géolocalisation…).",
-    "dar": "Traitement, donnée personnelle.",
-    "en": "Processing, personal data."
+    "fr": "Ce n'est **pas la nationalité** qui compte, mais **le lieu où se trouve la personne** : un touriste marocain à Paris est protégé par le RGPD. Toute organisation est concernée (entreprise, école, association, hôpital, administration, site web) ; seule exception : l'usage **purement personnel** (votre carnet d'adresses).",
+    "dar": "Machi jinsiya, blasa. Ga3 les organisations ; ghir usage personnel kharj.",
+    "en": "Location, not nationality. Every organisation; only purely personal use is excluded."
    }
   },
   {
    "type": "callout",
-   "kind": "trap",
+   "kind": "def",
    "body": {
-    "fr": "Une donnée « professionnelle » reste personnelle (e-mail nominatif, badge, horaires de connexion). `contact@entreprise.ma` ou une statistique agrégée ne le sont pas.",
-    "dar": "Pro = personnelle.",
-    "en": "Work data is personal."
+    "fr": "**Traitement** (art. 4.2) : toute opération appliquée à des données personnelles, automatisée ou non : collecte, enregistrement, conservation, consultation, utilisation, transmission, effacement… Le **cycle de vie** : collecte → stockage → analyse → partage → archivage → suppression. Un simple fichier **Excel** des inscrits à un club est un traitement.",
+    "dar": "**Traitement** (4.2) : ay 3amaliya 3la données personnelles (collecte, stockage, consultation, partage, suppression…). Fichier Excel dyal club = traitement.",
+    "en": "**Processing** (4.2): any operation on personal data (collection, storage, use, sharing, deletion…). An Excel list of club members is processing."
    }
   },
   {
@@ -115,17 +236,34 @@
      "en": "Criterion"
     },
     {
-     "fr": "RGPD",
+     "fr": "RGPD (UE)",
      "dar": "RGPD",
-     "en": "GDPR"
+     "en": "GDPR (EU)"
     },
     {
-     "fr": "Loi 09-08 (Maroc)",
+     "fr": "Loi n° 09-08 (Maroc)",
      "dar": "09-08",
-     "en": "Law 09-08"
+     "en": "Law 09-08 (Morocco)"
     }
    ],
    "rows": [
+    [
+     {
+      "fr": "Texte",
+      "dar": "Texte",
+      "en": "Text"
+     },
+     {
+      "fr": "règlement (UE) 2016/679, applicable en 2018",
+      "dar": "2016/679 (2018)",
+      "en": "Reg. 2016/679 (2018)"
+     },
+     {
+      "fr": "loi du 18 février 2009 (dahir n° 1-09-15)",
+      "dar": "18/02/2009",
+      "en": "18 Feb 2009"
+     }
+    ],
     [
      {
       "fr": "Autorité",
@@ -133,11 +271,15 @@
       "en": "Authority"
      },
      {
-      "fr": "une par pays (CNIL…)",
-      "dar": "CNIL…",
+      "fr": "une par pays (CNIL en France…)",
+      "dar": "wa7da f kol dawla",
       "en": "one per country"
      },
-     "CNDP"
+     {
+      "fr": "CNDP",
+      "dar": "CNDP",
+      "en": "CNDP"
+     }
     ],
     [
      {
@@ -146,32 +288,32 @@
       "en": "Approach"
      },
      {
-      "fr": "responsabilisation",
-      "dar": "accountability",
+      "fr": "responsabilisation : documenter et prouver",
+      "dar": "responsabilisation",
       "en": "accountability"
      },
      {
-      "fr": "formalités préalables",
-      "dar": "déclaration",
-      "en": "prior formalities"
+      "fr": "formalités préalables : déclaration ou autorisation",
+      "dar": "déclaration / autorisation",
+      "en": "prior declaration / authorisation"
      }
     ],
     [
      "DPO",
      {
       "fr": "obligatoire dans certains cas",
-      "dar": "parfois",
-      "en": "sometimes"
+      "dar": "parfois obligatoire",
+      "en": "sometimes mandatory"
      },
      {
-      "fr": "non prévu",
-      "dar": "la",
-      "en": "none"
+      "fr": "non prévu par la loi",
+      "dar": "ma kaynch",
+      "en": "not required"
      }
     ],
     [
      {
-      "fr": "Fuite",
+      "fr": "Fuite de données",
       "dar": "Fuite",
       "en": "Breach"
      },
@@ -181,9 +323,9 @@
       "en": "72 h"
      },
      {
-      "fr": "pas de délai fixé",
+      "fr": "pas de délai légal fixé",
       "dar": "bla délai",
-      "en": "no deadline"
+      "en": "no fixed deadline"
      }
     ],
     [
@@ -193,14 +335,14 @@
       "en": "Fines"
      },
      {
-      "fr": "20 M€ ou 4 % du CA mondial",
-      "dar": "4 %",
-      "en": "4 %"
+      "fr": "jusqu'à 20 M€ ou 4 % du CA mondial",
+      "dar": "20 M€ / 4 %",
+      "en": "€20M / 4%"
      },
      {
-      "fr": "10 000 à 300 000 DH, voire prison",
-      "dar": "10k–300k DH",
-      "en": "10k–300k MAD"
+      "fr": "10 000 à 300 000 DH (doublées pour une personne morale), voire prison",
+      "dar": "10 000–300 000 DH, ḥabs",
+      "en": "MAD 10k–300k (doubled for companies), even prison"
      }
     ]
    ]
@@ -208,51 +350,1328 @@
   {
    "type": "text",
    "body": {
-    "fr": "**Risques** : profilage (Kosinski), Cambridge Analytica (87 M de comptes), recrutement Amazon biaisé, ciblage des vulnérables, usurpation d'identité, data brokers. **IA** : scraping (Clearview AI, 20 M€), réutilisation de finalité (ChatGPT suspendu en Italie en 2023, 15 M€), mémorisation par le modèle, fuites via les prompts.",
-    "dar": "Risques + IA.",
-    "en": "Risks + AI."
-   }
-  },
-  {
-   "type": "callout",
-   "kind": "exam",
-   "body": {
-    "fr": "Règle d'or pour l'ingénieur : ne jamais coller de données clients dans un outil d'IA non validé par l'entreprise. Entraîner un modèle sur des données pseudonymisées reste un traitement soumis au RGPD.",
-    "dar": "Ma tcollich data clients.",
-    "en": "Never paste customer data."
+    "fr": "Une entreprise marocaine doit souvent respecter **les deux textes** : un **centre d'appels** qui travaille pour une banque française agit comme **sous-traitant** d'une organisation européenne ; un **site qui vend à des clients en Europe** relève du **critère de ciblage**. Actualité : une refonte de la loi 09-08, pour l'aligner sur le RGPD, est en discussion.",
+    "dar": "Charika maghribiya ghaliban khass t7trem **bjouj** : centre d'appels l banque française = sous-traitant ; site kaybi3 l Europe = ciblage. W kayn nicha9 bach ytbeddel 09-08 b7al RGPD.",
+    "en": "A Moroccan company often must respect **both**: a call centre for a French bank is a processor; a site selling to Europe falls under targeting. A reform aligning Law 09-08 with the GDPR is under discussion."
    }
   },
   {
    "type": "miniQuiz",
    "questionIds": [
     "iq-20",
+    "iq-40",
+    "iq-41",
     "iq-21",
+    "iq-42",
+    "iq-43",
+    "iq-26"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 2 — Données personnelles et données sensibles",
+    "dar": "Section 2 — Données personnelles w sensibles",
+    "en": "Section 2 — Personal and special-category data"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Donnée personnelle** (art. 4.1) : toute information se rapportant à une personne physique **identifiée ou identifiable**, **directement ou indirectement**. En d'autres termes : toute information qui permet de retrouver quelqu'un, **seule ou combinée** à d'autres.",
+    "dar": "**Donnée personnelle** (4.1) : ay ma3louma 3la chakhs m3rouf wla ymken nt3arfou 3lih, direct wla b recoupement.",
+    "en": "**Personal data** (4.1): any information on an identified or identifiable natural person, directly or indirectly."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Donnée",
+     "dar": "Donnée",
+     "en": "Data"
+    },
+    {
+     "fr": "Comment elle identifie",
+     "dar": "Kifach",
+     "en": "How it identifies"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Nom, prénom · e-mail, téléphone · empreinte, visage",
+      "dar": "Smiya, email, tel, wjeh",
+      "en": "Name, e-mail, phone, face"
+     },
+     {
+      "fr": "directement",
+      "dar": "direct",
+      "en": "directly"
+     }
+    ],
+    [
+     {
+      "fr": "Adresse IP, identifiant · données bancaires · données médicales · historique d'achat · géolocalisation",
+      "dar": "IP, bank, santé, achats, position",
+      "en": "IP, bank, health, purchases, location"
+     },
+     {
+      "fr": "par recoupement",
+      "dar": "b recoupement",
+      "en": "by cross-referencing"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Le saviez-vous ? **Code postal + date de naissance + sexe** suffisent à identifier **87 %** des Américains (Sweeney, 2000).",
+    "dar": "Code postal + date naissance + sexe = 87 %.",
+    "en": "ZIP + birth date + sex = 87%."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Exemple",
+     "dar": "Mithal",
+     "en": "Example"
+    },
+    {
+     "fr": "Personnelle ?",
+     "dar": "Personnelle ?",
+     "en": "Personal?"
+    }
+   ],
+   "rows": [
+    [
+     "prenom.nom@entreprise.ma",
+     {
+      "fr": "oui : e-mail nominatif d'un salarié",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     "contact@entreprise.ma",
+     {
+      "fr": "non : adresse générique",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "Plaque d'immatriculation",
+      "dar": "Plaque",
+      "en": "Number plate"
+     },
+     {
+      "fr": "oui : le propriétaire est retrouvable",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "Voix enregistrée d'un client",
+      "dar": "Sawt",
+      "en": "Recorded voice"
+     },
+     {
+      "fr": "oui : elle identifie",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "Température moyenne à Rabat",
+      "dar": "Température",
+      "en": "Temperature"
+     },
+     {
+      "fr": "non : aucune personne",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "Effectif par filière (agrégé)",
+      "dar": "Statistique",
+      "en": "Aggregated count"
+     },
+     {
+      "fr": "non : pas d'individu",
+      "dar": "la",
+      "en": "no"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Une donnée « **professionnelle** » reste personnelle : l'e-mail nominatif d'un salarié, son badge ou ses horaires de connexion sont protégés. La bonne question n'est pas « contient-elle un nom ? » mais « permet-elle de retrouver une personne, seule ou par recoupement ? ».",
+    "dar": "Data professionnelle = ba9i personnelle.",
+    "en": "Work data is still personal."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Données d'origine",
+     "dar": "Asliya",
+     "en": "Original"
+    },
+    {
+     "fr": "Pseudonymisées",
+     "dar": "Pseudonymisées",
+     "en": "Pseudonymised"
+    },
+    {
+     "fr": "Anonymisées",
+     "dar": "Anonymisées",
+     "en": "Anonymised"
+    }
+   ],
+   "rows": [
+    [
+     "Salma B. · Fès · Diabète",
+     "4F7A · Fès · Diabète",
+     {
+      "fr": "Fès-Meknès : taux de diabète 8,1 %",
+      "dar": "Fès-Meknès 8,1 %",
+      "en": "Fès-Meknès 8.1%"
+     }
+    ],
+    [
+     "Youssef K. · Fès · Asthme",
+     "9C2E · Fès · Asthme",
+     {
+      "fr": "Tanger-Tétouan : 7,6 %",
+      "dar": "Tanger 7,6 %",
+      "en": "Tanger 7.6%"
+     }
+    ],
+    [
+     "Imane T. · Tanger · Diabète",
+     "1B8D · Tanger · Diabète",
+     "—"
+    ],
+    [
+     {
+      "fr": "Statut",
+      "dar": "Statut",
+      "en": "Status"
+     },
+     {
+      "fr": "nom → code, la table de correspondance existe : **reste personnelle**, RGPD",
+      "dar": "ba9i personnelle",
+      "en": "still personal"
+     },
+     {
+      "fr": "statistiques agrégées, retour impossible : **hors RGPD**",
+      "dar": "kharj RGPD",
+      "en": "outside the GDPR"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Données sensibles** (art. 9) : santé, biométrie (si elle sert à identifier), génétique, origine raciale ou ethnique, convictions religieuses ou philosophiques, opinions politiques, appartenance syndicale, vie ou orientation sexuelle. **Interdites par principe**, sauf exceptions : consentement explicite, médecine et soins, intérêt public (santé publique…), droit du travail.",
+    "dar": "**Sensibles** (9) : sa77a, biométrie, génétique, asl, din, siyasa, syndicat, 7ayat jinsiya → mamnou3a f l-asl, ghir exceptions (consentement explicite, soins, intérêt public, droit du travail).",
+    "en": "**Special categories** (9): health, biometrics (for ID), genetics, origin, religion, politics, union, sex life → banned in principle, with exceptions."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Pour l'ingénieur IA : un modèle peut **déduire** une donnée sensible à partir de données banales (la santé à partir des achats) : cette **inférence** est elle aussi encadrée.",
+    "dar": "Inférence dyal data sensible = encadrée.",
+    "en": "Inferring special data is regulated too."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
     "iq-22",
     "iq-23",
+    "iq-44",
+    "iq-45"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 3 — Les risques : quand les données se retournent contre nous",
+    "dar": "Section 3 — Risques",
+    "en": "Section 3 — Risks"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Risque",
+     "dar": "Risque",
+     "en": "Risk"
+    },
+    {
+     "fr": "Exemple réel",
+     "dar": "Mithal",
+     "en": "Real case"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Profiler une personne",
+      "dar": "Profilage",
+      "en": "Profiling"
+     },
+     {
+      "fr": "à partir de leurs « J'aime » Facebook, un modèle a deviné orientation sexuelle, religion ou opinions politiques (Kosinski et al., 2013)",
+      "dar": "Likes → din, siyasa (Kosinski 2013)",
+      "en": "Likes → religion, politics (Kosinski 2013)"
+     }
+    ],
+    [
+     {
+      "fr": "Manipuler des comportements",
+      "dar": "Manipulation",
+      "en": "Manipulation"
+     },
+     {
+      "fr": "Cambridge Analytica (2018) : 87 millions de comptes Facebook exploités pour cibler des messages politiques",
+      "dar": "Cambridge Analytica : 87 M",
+      "en": "Cambridge Analytica: 87M"
+     }
+    ],
+    [
+     {
+      "fr": "Discriminer",
+      "dar": "Discrimination",
+      "en": "Discrimination"
+     },
+     {
+      "fr": "Amazon abandonne en 2018 un outil de recrutement entraîné sur des CV surtout masculins, qui pénalisait les candidates",
+      "dar": "Amazon recrutement 2018",
+      "en": "Amazon hiring tool 2018"
+     }
+    ],
+    [
+     {
+      "fr": "Cibler abusivement",
+      "dar": "Ciblage abusif",
+      "en": "Abusive targeting"
+     },
+     {
+      "fr": "crédit rapide ou jeux d'argent montrés aux personnes jugées vulnérables",
+      "dar": "crédit / jeux l nass ḍ3af",
+      "en": "loans/gambling ads to the vulnerable"
+     }
+    ],
+    [
+     {
+      "fr": "Usurper une identité",
+      "dar": "Usurpation",
+      "en": "Identity theft"
+     },
+     {
+      "fr": "une fuite d'e-mails et de numéros alimente l'hameçonnage et la fraude au « faux conseiller bancaire »",
+      "dar": "phishing",
+      "en": "phishing"
+     }
+    ],
+    [
+     {
+      "fr": "Revendre les données",
+      "dar": "Revente",
+      "en": "Resale"
+     },
+     {
+      "fr": "les courtiers en données (data brokers) achètent et revendent des profils, à l'insu des personnes",
+      "dar": "data brokers",
+      "en": "data brokers"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Étape de l'IA",
+     "dar": "Marhala",
+     "en": "AI stage"
+    },
+    {
+     "fr": "Risque",
+     "dar": "Risque",
+     "en": "Risk"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mithal",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     "Collecte",
+     {
+      "fr": "aspiration massive (scraping)",
+      "dar": "scraping",
+      "en": "scraping"
+     },
+     {
+      "fr": "Clearview AI : 20 M€ (CNIL, 2022), base de plus de 20 milliards de photos de visages",
+      "dar": "Clearview 20 M€",
+      "en": "Clearview €20M"
+     }
+    ],
+    [
+     "Entraînement",
+     {
+      "fr": "données réutilisées pour une autre finalité",
+      "dar": "finalité khra",
+      "en": "purpose creep"
+     },
+     {
+      "fr": "Italie 2023 : ChatGPT suspendu un mois ; 15 M€ à OpenAI (2024)",
+      "dar": "ChatGPT Italie",
+      "en": "ChatGPT Italy"
+     }
+    ],
+    [
+     "Modèle",
+     {
+      "fr": "mémorisation de données d'entraînement",
+      "dar": "mémorisation",
+      "en": "memorisation"
+     },
+     {
+      "fr": "un modèle de langage ressort un e-mail ou un numéro vu à l'entraînement",
+      "dar": "kaykhrrej email",
+      "en": "outputs an e-mail"
+     }
+    ],
+    [
+     "Utilisation",
+     {
+      "fr": "inférence de données sensibles, fuites via les requêtes",
+      "dar": "inférence, fuites",
+      "en": "inference, leaks"
+     },
+     {
+      "fr": "des salariés collent des données clients dans un chatbot public non validé",
+      "dar": "data clients f chatbot",
+      "en": "client data in a chatbot"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Bonne pratique à citer : **ne jamais** saisir de données clients ou personnelles dans un outil d'IA qui n'a pas été validé par l'entreprise.",
+    "dar": "Ma tcollich data clients f outil IA ma mvalidich.",
+    "en": "Never paste client data into an unapproved AI tool."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-46"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 4 — Les principes fondamentaux",
+    "dar": "Section 4 — Les principes",
+    "en": "Section 4 — Principles"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Principe (art. 5)",
+     "dar": "Principe",
+     "en": "Principle"
+    },
+    {
+     "fr": "En une phrase",
+     "dar": "Jomla",
+     "en": "In one line"
+    },
+    {
+     "fr": "YallaFood conforme",
+     "dar": "Conforme",
+     "en": "Compliant"
+    },
+    {
+     "fr": "YallaFood non conforme",
+     "dar": "Non conforme",
+     "en": "Non-compliant"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "1. Licéité, loyauté, transparence",
+      "dar": "1. Transparence",
+      "en": "1. Lawfulness, transparency"
+     },
+     {
+      "fr": "informer clairement l'utilisateur",
+      "dar": "khbbar l-user",
+      "en": "inform clearly"
+     },
+     {
+      "fr": "politique de confidentialité claire à l'inscription",
+      "dar": "politique claire",
+      "en": "clear privacy policy"
+     },
+     {
+      "fr": "adresses revendues à des annonceurs sans le dire",
+      "dar": "revente mkhbia",
+      "en": "hidden resale"
+     }
+    ],
+    [
+     {
+      "fr": "2. Limitation des finalités",
+      "dar": "2. Finalités",
+      "en": "2. Purpose limitation"
+     },
+     {
+      "fr": "un objectif précis, fixé à l'avance",
+      "dar": "hadaf m7dd",
+      "en": "set purpose"
+     },
+     {
+      "fr": "l'adresse sert à livrer",
+      "dar": "adresse l livraison",
+      "en": "address for delivery"
+     },
+     {
+      "fr": "l'adresse sert à un score de solvabilité",
+      "dar": "score solvabilité",
+      "en": "credit score"
+     }
+    ],
+    [
+     {
+      "fr": "3. Minimisation",
+      "dar": "3. Minimisation",
+      "en": "3. Minimisation"
+     },
+     {
+      "fr": "le strict nécessaire",
+      "dar": "ghir darouri",
+      "en": "only what is needed"
+     },
+     {
+      "fr": "nom, adresse, téléphone",
+      "dar": "smiya, adresse, tel",
+      "en": "name, address, phone"
+     },
+     {
+      "fr": "date de naissance et religion demandées",
+      "dar": "naissance w din",
+      "en": "birth date and religion"
+     }
+    ],
+    [
+     {
+      "fr": "4. Exactitude",
+      "dar": "4. Exactitude",
+      "en": "4. Accuracy"
+     },
+     {
+      "fr": "données correctes et à jour",
+      "dar": "s7i7a w jdida",
+      "en": "correct, up to date"
+     },
+     {
+      "fr": "le client peut corriger son adresse",
+      "dar": "ysse77 adresse",
+      "en": "can fix address"
+     },
+     {
+      "fr": "livreur envoyé à une adresse obsolète",
+      "dar": "adresse 9dima",
+      "en": "stale address"
+     }
+    ],
+    [
+     {
+      "fr": "5. Limitation de la conservation",
+      "dar": "5. Conservation",
+      "en": "5. Storage limitation"
+     },
+     {
+      "fr": "supprimer ou anonymiser après usage",
+      "dar": "msa7 ba3d",
+      "en": "delete after use"
+     },
+     {
+      "fr": "historique supprimé 3 ans après la dernière commande",
+      "dar": "3 snin",
+      "en": "3 years"
+     },
+     {
+      "fr": "comptes inactifs gardés indéfiniment",
+      "dar": "dima",
+      "en": "kept forever"
+     }
+    ],
+    [
+     {
+      "fr": "6. Intégrité et confidentialité",
+      "dar": "6. Sécurité",
+      "en": "6. Integrity, confidentiality"
+     },
+     {
+      "fr": "sécuriser",
+      "dar": "sécuriser",
+      "en": "secure"
+     },
+     {
+      "fr": "mots de passe chiffrés, accès limités",
+      "dar": "chiffrement",
+      "en": "hashed passwords, access control"
+     },
+     {
+      "fr": "base clients ouverte à tous les livreurs",
+      "dar": "base m7loula",
+      "en": "open to all couriers"
+     }
+    ],
+    [
+     {
+      "fr": "7. Responsabilité (accountability)",
+      "dar": "7. Responsabilité",
+      "en": "7. Accountability"
+     },
+     {
+      "fr": "pouvoir prouver sa conformité",
+      "dar": "tbet",
+      "en": "prove compliance"
+     },
+     {
+      "fr": "registre des traitements à jour",
+      "dar": "registre",
+      "en": "records up to date"
+     },
+     {
+      "fr": "aucune trace des choix",
+      "dar": "walou",
+      "en": "no record"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Base légale (art. 6)",
+     "dar": "Base légale",
+     "en": "Legal basis"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mithal",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Consentement",
+      "dar": "Consentement",
+      "en": "Consent"
+     },
+     {
+      "fr": "newsletter, cookies publicitaires",
+      "dar": "newsletter, cookies",
+      "en": "newsletter, ad cookies"
+     }
+    ],
+    [
+     {
+      "fr": "Contrat",
+      "dar": "Contrat",
+      "en": "Contract"
+     },
+     {
+      "fr": "l'adresse pour livrer une commande",
+      "dar": "adresse l livraison",
+      "en": "address to deliver"
+     }
+    ],
+    [
+     {
+      "fr": "Obligation légale",
+      "dar": "Obligation légale",
+      "en": "Legal obligation"
+     },
+     {
+      "fr": "conserver les factures, déclarer les salaires",
+      "dar": "factures, salaires",
+      "en": "invoices, payroll"
+     }
+    ],
+    [
+     {
+      "fr": "Intérêts vitaux",
+      "dar": "Intérêts vitaux",
+      "en": "Vital interests"
+     },
+     {
+      "fr": "transmettre le dossier d'un patient inconscient",
+      "dar": "patient ghayb",
+      "en": "unconscious patient"
+     }
+    ],
+    [
+     {
+      "fr": "Mission d'intérêt public",
+      "dar": "Intérêt public",
+      "en": "Public task"
+     },
+     {
+      "fr": "inscriptions dans une université publique",
+      "dar": "université publique",
+      "en": "public university"
+     }
+    ],
+    [
+     {
+      "fr": "Intérêt légitime",
+      "dar": "Intérêt légitime",
+      "en": "Legitimate interest"
+     },
+     {
+      "fr": "lutte contre la fraude, si les droits de la personne ne priment pas",
+      "dar": "fraude",
+      "en": "fraud prevention"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Sans base légale, le traitement est **illicite**. Un **consentement valide** est **libre** (sans contrainte ni chantage), **spécifique** (une finalité), **éclairé** (on sait à quoi on consent), **univoque** (acte clair : cocher, cliquer) — et il se **retire aussi facilement** qu'il se donne. « ☐ J'accepte de recevoir des offres » : case **vide** par défaut ; case pré-cochée = invalide.",
+    "dar": "Bla base légale = illicite. Consentement valide : libre, spécifique, éclairé, univoque, w yt7iyed b nefs sohoula. Case pré-cochée = ma kat7sebch.",
+    "en": "No legal basis = unlawful. Valid consent: free, specific, informed, unambiguous, withdrawable as easily. Pre-ticked box = invalid."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Art. 25",
+     "dar": "Art. 25",
+     "en": "Art. 25"
+    },
+    {
+     "fr": "Idée",
+     "dar": "Fikra",
+     "en": "Idea"
+    },
+    {
+     "fr": "Exemples",
+     "dar": "Amthila",
+     "en": "Examples"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Dès la conception (privacy by design)",
+      "dar": "By design",
+      "en": "By design"
+     },
+     {
+      "fr": "intégrer la protection dès le premier croquis, pas à la fin",
+      "dar": "men lowel",
+      "en": "from the first sketch"
+     },
+     {
+      "fr": "chiffrer les données sensibles, pseudonymiser les identifiants, ne prévoir que les champs utiles",
+      "dar": "chiffrer, pseudonymiser, champs utiles",
+      "en": "encrypt, pseudonymise, useful fields"
+     }
+    ],
+    [
+     {
+      "fr": "Par défaut (privacy by default)",
+      "dar": "By default",
+      "en": "By default"
+     },
+     {
+      "fr": "les réglages les plus protecteurs sont actifs sans action de l'utilisateur",
+      "dar": "réglages protecteurs automatiquement",
+      "en": "protective settings by default"
+     },
+     {
+      "fr": "profil privé, géolocalisation désactivée, partage partenaires désactivé",
+      "dar": "profil privé, géoloc off",
+      "en": "private profile, location off"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Les **quatre questions** de l'ingénieur avant la première ligne de code : **quelles données ? pour quoi faire ? combien de temps ? qui y accède ?**",
+    "dar": "4 as2ila : chno ? 3lach ? 7tal imta ? chkoun ?",
+    "en": "Four questions: what? why? how long? who?"
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
     "iq-24",
+    "iq-47",
+    "iq-48",
+    "iq-49",
+    "iq-50"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 5 — Les droits des personnes",
+    "dar": "Section 5 — Les droits",
+    "en": "Section 5 — Rights"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Droit",
+     "dar": "Droit",
+     "en": "Right"
+    },
+    {
+     "fr": "Ce qu'il permet",
+     "dar": "Chno kaysm7",
+     "en": "What it allows"
+    },
+    {
+     "fr": "Article",
+     "dar": "Article",
+     "en": "Article"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Information",
+      "dar": "Information",
+      "en": "Information"
+     },
+     {
+      "fr": "savoir qui collecte, pourquoi et combien de temps",
+      "dar": "chkoun, 3lach, ch7al",
+      "en": "who, why, how long"
+     },
+     "13-14"
+    ],
+    [
+     {
+      "fr": "Accès",
+      "dar": "Accès",
+      "en": "Access"
+     },
+     {
+      "fr": "voir quelles données sont collectées",
+      "dar": "chouf data",
+      "en": "see the data"
+     },
+     "15"
+    ],
+    [
+     {
+      "fr": "Rectification",
+      "dar": "Rectification",
+      "en": "Rectification"
+     },
+     {
+      "fr": "corriger une donnée inexacte",
+      "dar": "sse77",
+      "en": "correct"
+     },
+     "16"
+    ],
+    [
+     {
+      "fr": "Effacement (« droit à l'oubli »)",
+      "dar": "Effacement",
+      "en": "Erasure"
+     },
+     {
+      "fr": "faire supprimer ses données",
+      "dar": "msa7",
+      "en": "delete"
+     },
+     "17"
+    ],
+    [
+     {
+      "fr": "Limitation",
+      "dar": "Limitation",
+      "en": "Restriction"
+     },
+     {
+      "fr": "geler temporairement l'usage",
+      "dar": "jmmed",
+      "en": "freeze use"
+     },
+     "18"
+    ],
+    [
+     {
+      "fr": "Portabilité",
+      "dar": "Portabilité",
+      "en": "Portability"
+     },
+     {
+      "fr": "récupérer ses données pour les transférer",
+      "dar": "n9ell",
+      "en": "take data elsewhere"
+     },
+     "20"
+    ],
+    [
+     {
+      "fr": "Opposition",
+      "dar": "Opposition",
+      "en": "Objection"
+     },
+     {
+      "fr": "refuser un traitement, ex. la prospection",
+      "dar": "rfed",
+      "en": "object, e.g. marketing"
+     },
+     "21"
+    ],
+    [
+     {
+      "fr": "Décision automatisée",
+      "dar": "Décision automatisée",
+      "en": "Automated decision"
+     },
+     {
+      "fr": "ne pas être jugé par une seule machine",
+      "dar": "machi ghir machine",
+      "en": "not judged by a machine alone"
+     },
+     "22"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Article 22** : toute personne a le droit de ne pas faire l'objet d'une décision fondée **exclusivement** sur un traitement automatisé, y compris le **profilage**, produisant des **effets juridiques** ou l'affectant de manière **significative** (dossier de crédit → score → refus automatique). Elle peut exiger : une **intervention humaine**, d'**exprimer son point de vue**, de **contester** la décision. Exceptions : décision nécessaire à un contrat, autorisée par la loi ou fondée sur un consentement explicite — toujours avec ces garanties.",
+    "dar": "**Art. 22** : 7e9 bach ma tkounch décision 3lik ghir b machine (b7al refus crédit). T9der tṭleb : insan ychouf, t3ṭi rayek, tconteste.",
+    "en": "**Art. 22**: right not to be subject to a solely automated decision with legal or significant effects. You can demand human review, give your view, contest."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Cas réel — CJUE, 7 décembre 2023, SCHUFA** : quand une banque s'appuie **de manière déterminante** sur un score de crédit calculé automatiquement par une société spécialisée, ce score constitue **lui-même** une décision automatisée au sens de l'article 22. (Lien avec le chapitre 4 : expliquer une décision prise par une IA.)",
+    "dar": "**SCHUFA (CJUE 2023)** : ila banque kat3tamed b ziyada 3la score automatique, l-score b rasou = décision automatisée (art. 22).",
+    "en": "**SCHUFA (CJEU 2023)**: if a bank relies decisively on an automated credit score, the score itself is an automated decision under art. 22."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Exercer un droit : le parcours",
+    "dar": "Parcours dyal demande",
+    "en": "Exercising a right"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "1. Demande",
+      "dar": "1. Demande",
+      "en": "1. Request"
+     },
+     "body": {
+      "fr": "par e-mail, formulaire ou courrier, auprès de l'organisation",
+      "dar": "email, formulaire, courrier",
+      "en": "e-mail, form, letter"
+     }
+    },
+    {
+     "title": {
+      "fr": "2. Vérification",
+      "dar": "2. Vérification",
+      "en": "2. Check"
+     },
+     "body": {
+      "fr": "l'organisation peut vérifier l'identité du demandeur",
+      "dar": "tchouf l-identité",
+      "en": "identity check"
+     }
+    },
+    {
+     "title": {
+      "fr": "3. Réponse",
+      "dar": "3. Jawab",
+      "en": "3. Answer"
+     },
+     "body": {
+      "fr": "sous **1 mois**, prolongeable de 2 mois si la demande est complexe",
+      "dar": "1 chhar (+2)",
+      "en": "1 month (+2)"
+     }
+    },
+    {
+     "title": {
+      "fr": "4. Gratuité",
+      "dar": "4. Bla flouss",
+      "en": "4. Free"
+     },
+     "body": {
+      "fr": "gratuite, sauf demande abusive",
+      "dar": "fabor sauf abus",
+      "en": "free unless abusive"
+     }
+    },
+    {
+     "title": {
+      "fr": "5. Recours",
+      "dar": "5. Recours",
+      "en": "5. Remedy"
+     },
+     "body": {
+      "fr": "plainte auprès de l'autorité : CNIL, CNDP…",
+      "dar": "chikaya l CNIL / CNDP",
+      "en": "complaint to the authority"
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Essayez : le bouton « **Télécharger vos informations** » d'Instagram ou Spotify = le droit d'accès en pratique. Côté entreprise : prévoir **dès la conception** une fonction d'export et de suppression des données d'un client, sinon chaque demande devient un chantier manuel.",
+    "dar": "Bouton télécharger = accès. Côté dev : export w suppression men lowel.",
+    "en": "\"Download your data\" = access. Build export/delete in from the start."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-51",
+    "iq-52",
+    "iq-53"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 6 — Responsabilités et sanctions",
+    "dar": "Section 6 — Responsabilités w sanctions",
+    "en": "Section 6 — Responsibilities and fines"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Acteur",
+     "dar": "Acteur",
+     "en": "Actor"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dawr",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Personne concernée",
+      "dar": "Personne concernée",
+      "en": "Data subject"
+     },
+     {
+      "fr": "celle dont on traite les données ; elle exerce ses droits",
+      "dar": "mol data, 3ando l-7o9ou9",
+      "en": "whose data; exercises rights"
+     }
+    ],
+    [
+     {
+      "fr": "Responsable du traitement",
+      "dar": "Responsable",
+      "en": "Controller"
+     },
+     {
+      "fr": "décide du **pourquoi** (finalités) et du **comment** (moyens) ; tient le registre",
+      "dar": "kay9errer 3lach w kifach",
+      "en": "decides why and how"
+     }
+    ],
+    [
+     {
+      "fr": "Sous-traitant",
+      "dar": "Sous-traitant",
+      "en": "Processor"
+     },
+     {
+      "fr": "traite pour le compte du responsable, sur ses instructions (contrat, art. 28)",
+      "dar": "kaykhddem l 7ssab responsable",
+      "en": "processes on behalf"
+     }
+    ],
+    [
+     "DPO",
+     {
+      "fr": "délégué : conseille et contrôle en interne",
+      "dar": "conseil w contrôle",
+      "en": "advises and monitors"
+     }
+    ],
+    [
+     {
+      "fr": "Autorité de contrôle",
+      "dar": "Autorité",
+      "en": "Supervisory authority"
+     },
+     {
+      "fr": "CNIL (France), CNDP (Maroc) : contrôle, conseille, sanctionne",
+      "dar": "CNIL, CNDP",
+      "en": "CNIL, CNDP"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    },
+    {
+     "fr": "Article",
+     "dar": "Article",
+     "en": "Article"
+    },
+    {
+     "fr": "Contenu",
+     "dar": "Contenu",
+     "en": "Content"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Registre des traitements",
+      "dar": "Registre",
+      "en": "Records"
+     },
+     "30",
+     {
+      "fr": "liste de tous les traitements : finalité, données, destinataires, durée",
+      "dar": "liste traitements",
+      "en": "list of processing"
+     }
+    ],
+    [
+     {
+      "fr": "Analyse d'impact (AIPD)",
+      "dar": "AIPD",
+      "en": "DPIA"
+     },
+     "35",
+     {
+      "fr": "obligatoire pour les traitements à risque élevé : profilage, sensibles à grande échelle, surveillance systématique",
+      "dar": "risque élevé",
+      "en": "high-risk processing"
+     }
+    ],
+    [
+     {
+      "fr": "Contrat de sous-traitance",
+      "dar": "Contrat",
+      "en": "Processor contract"
+     },
+     "28",
+     {
+      "fr": "instructions, confidentialité, sécurité, sort des données",
+      "dar": "obligations sous-traitant",
+      "en": "processor duties"
+     }
+    ],
+    [
+     {
+      "fr": "Mesures de sécurité",
+      "dar": "Sécurité",
+      "en": "Security"
+     },
+     "32",
+     {
+      "fr": "chiffrement, contrôle des accès, sauvegardes, tests réguliers",
+      "dar": "chiffrement…",
+      "en": "encryption…"
+     }
+    ],
+    [
+     {
+      "fr": "Notification des violations",
+      "dar": "Notification",
+      "en": "Breach notice"
+     },
+     "33-34",
+     {
+      "fr": "autorité sous 72 h ; personnes si risque élevé",
+      "dar": "72 h",
+      "en": "72 h"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Accountability** : ce n'est pas à l'autorité de prouver une faute, c'est à l'organisation de **prouver qu'elle respecte** le RGPD.",
+    "dar": "L-organisation hiya li khass tbet.",
+    "en": "The organisation must prove compliance."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Violation de données** (art. 4.12) : destruction, perte, altération, divulgation ou accès non autorisé à des données personnelles, accidentel ou illicite. Exemples : ordinateur portable volé non chiffré, rançongiciel qui bloque le fichier clients, e-mail envoyé au mauvais destinataire. Compte à rebours : **H0** découverte → **H+24** évaluation (quelles données ? combien de personnes ? quel risque ?) → **≤ H+72** notifier l'autorité, sauf risque improbable (art. 33) → **sans délai** informer les personnes si risque élevé (art. 34). Et toujours : documenter chaque violation dans un registre interne.",
+    "dar": "**Violation** (4.12) : ḍiya3, tbdil, ttsrib wla dkhoul bla 7e9. PC mesrou9, ransomware, email ghalat. H0 → H+24 ta9yim → ≤ H+72 autorité → nass ila risque kbir. Dima sejjel f registre.",
+    "en": "**Breach** (4.12): destruction, loss, alteration, disclosure or unauthorised access. H0 → H+24 assess → ≤ H+72 notify → inform people if high risk. Always log it."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Plafond",
+     "dar": "Plafond",
+     "en": "Cap"
+    },
+    {
+     "fr": "Pour…",
+     "dar": "L…",
+     "en": "For…"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "10 M€ ou 2 % du CA mondial",
+      "dar": "10 M€ / 2 %",
+      "en": "€10M / 2%"
+     },
+     {
+      "fr": "manquements aux **obligations** : sécurité, registre, notification, DPO",
+      "dar": "obligations",
+      "en": "obligations"
+     }
+    ],
+    [
+     {
+      "fr": "20 M€ ou 4 % du CA mondial",
+      "dar": "20 M€ / 4 %",
+      "en": "€20M / 4%"
+     },
+     {
+      "fr": "violation des **principes**, des **bases légales**, des **droits** ou des règles de **transfert**",
+      "dar": "principes, bases, droits, transferts",
+      "en": "principles, bases, rights, transfers"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "On retient le **montant le plus élevé** des deux. Amendes record (M€) : **Meta 2023 : 1 200** · **Amazon 2021 : 746** (annulée en appel en mars 2026 pour un motif de procédure, dossier renvoyé à l'autorité luxembourgeoise) · **TikTok 2025 : 530** · **LinkedIn 2024 : 310** · **Uber 2024 : 290** · **Google 2019 : 50** · **Clearview AI 2022 : 20**. Au-delà de l'amende : perte de réputation et de clients, enquêtes, actions collectives, parfois **suspension du service** (ChatGPT en Italie, 2023).",
+    "dar": "Kanakhdo l-kbir fihom. Records : Meta 1 200 M€, Amazon 746 (tlghat f appel 2026), TikTok 530, LinkedIn 310, Uber 290, Google 50, Clearview 20. W kayn ḍrar f sum3a, clients, w 7atta suspension (ChatGPT f Italie).",
+    "en": "The higher amount applies. Records (€M): Meta 1,200; Amazon 746 (annulled on appeal 2026); TikTok 530; LinkedIn 310; Uber 290; Google 50; Clearview 20. Plus reputation loss, lawsuits, even suspension."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
     "iq-25",
-    "iq-26"
+    "iq-54",
+    "iq-55",
+    "iq-56",
+    "iq-57"
    ]
   }
  ],
  "keyPoints": [
   {
-   "fr": "Règlement UE 2016/679, appliqué le 25 mai 2018 ; établissement ou ciblage.",
+   "fr": "RGPD 2016/679, appliqué le 25/05/2018 ; règlement (pas de transposition) ; établissement (3.1) ou ciblage (3.2).",
    "dar": "Cadre.",
-   "en": "Scope."
+   "en": "Framework."
   },
   {
-   "fr": "Personnelle (identifiable) ; sensible (art. 9) ; pseudonymisée ≠ anonyme.",
+   "fr": "Personnelle = identifiable même par recoupement ; sensibles (art. 9) interdites par principe ; pseudonymisée ≠ anonyme.",
    "dar": "Données.",
    "en": "Data."
   },
   {
-   "fr": "7 principes (art. 5) ; notification 72 h ; 4 % du CA.",
+   "fr": "7 principes (art. 5), 6 bases légales (art. 6), consentement libre/spécifique/éclairé/univoque, art. 25 by design / by default.",
    "dar": "Principes.",
    "en": "Principles."
   },
   {
-   "fr": "Maroc : loi 09-08 et CNDP.",
+   "fr": "8 droits (art. 13 à 22), réponse sous 1 mois ; art. 22 : intervention humaine, point de vue, contestation (SCHUFA).",
+   "dar": "Droits.",
+   "en": "Rights."
+  },
+  {
+   "fr": "Responsable / sous-traitant / DPO / autorité ; registre, AIPD ; 72 h ; 2 % ou 4 % du CA mondial.",
+   "dar": "Responsabilités.",
+   "en": "Responsibilities."
+  },
+  {
+   "fr": "Maroc : loi 09-08 (2009), CNDP, formalités préalables, 10 000 à 300 000 DH.",
    "dar": "Maroc.",
    "en": "Morocco."
   }

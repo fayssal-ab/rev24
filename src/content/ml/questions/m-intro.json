@@ -382,5 +382,548 @@
   "tags": [
    "demarche"
   ]
+ },
+ {
+  "id": "mq-50",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Programmation classique pour distinguer pomme / citron : « si rouge et rond → pomme ». Quel est le problème ?",
+   "dar": "Programmation classique : « ila 7mer w mdowwer → pomme ». Fin l-mochkil ?",
+   "en": "Classic rule « red and round → apple »: what is the problem?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Une pomme jaune ou un citron un peu rond font échouer la règle : on ajoute des cas sans fin",
+     "dar": "Pomme sfra wla citron mdowwer kaykhssrou la règle : kanzido cas bla nihaya",
+     "en": "A yellow apple or a round lemon breaks the rule: endless special cases"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le programme est trop rapide",
+     "dar": "Sri3 bzaf",
+     "en": "Too fast"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il faut un réseau de neurones",
+     "dar": "Khass réseau de neurones",
+     "en": "A neural network is required"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est l'exemple du cours : le programme à règles devient **fragile** et grossit sans arrêt. En ML on montre **1 000 fruits déjà identifiés** (couleur, forme, poids) et la machine trouve elle-même ce qui les distingue. Nouvelle variété ? On montre de nouveaux exemples, **sans réécrire une ligne de code**.",
+   "dar": "Les règles katwelli fragile. F ML kanwerriw 1000 fakiha m3arfin w hiya katl9a la règle bou7dha.",
+   "en": "Rules get fragile; ML learns from 1,000 labelled fruits."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le ML classique (ce module) n'utilise pas de réseau profond.",
+    "dar": "ML classique bla réseau.",
+    "en": "Classic ML needs no deep network."
+   }
+  },
+  "tags": [
+   "definition"
+  ]
+ },
+ {
+  "id": "mq-51",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le Deep Learning est…",
+   "dar": "Deep Learning howa…",
+   "en": "Deep Learning is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la partie du ML qui utilise des réseaux de neurones profonds (images, son, texte)",
+     "dar": "jouz2 mn ML b réseaux de neurones profonds",
+     "en": "the part of ML using deep neural networks"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un synonyme d'IA",
+     "dar": "nefs l-ma3na dyal IA",
+     "en": "a synonym of AI"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'inverse du ML",
+     "dar": "l3eks dyal ML",
+     "en": "the opposite of ML"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Trois cercles emboîtés : **IA** ⊃ **Machine Learning** ⊃ **Deep Learning**. Ce module travaille dans le cercle du milieu : le ML « classique » sur des **données en tableau**.",
+   "dar": "IA ⊃ ML ⊃ DL. Had l-module : ML classique 3la tableau.",
+   "en": "AI ⊃ ML ⊃ DL; this module: classic ML on tables."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "L'IA inclut aussi des systèmes à règles écrites à la main.",
+    "dar": "IA fiha 7ta les règles.",
+    "en": "AI also includes hand-written rules."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "definition"
+  ]
+ },
+ {
+  "id": "mq-52",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Lesquelles sont des données **non structurées** ?",
+   "dar": "Chkoun homa données **non structurées** ?",
+   "en": "Which are **unstructured** data?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Des photos de radiographies",
+     "dar": "Tswer radio",
+     "en": "X-ray photos"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Des enregistrements audio d'appels",
+     "dar": "Tasjilat audio",
+     "en": "Call recordings"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Des avis clients en texte libre",
+     "dar": "Commentaires b texte",
+     "en": "Free-text reviews"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Un fichier CSV employés (âge, salaire)",
+     "dar": "CSV employés",
+     "en": "An employee CSV"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "**Structurées** = lignes et colonnes (tableur, base de données, CSV). **Non structurées** = textes, images, sons, vidéos. Dans ce module : données **structurées**.",
+   "dar": "Structurées = tableau ; non structurées = texte, image, son, vidéo.",
+   "en": "Structured = rows/columns; unstructured = text, image, sound, video."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Un CSV est rangé en lignes et colonnes : structuré.",
+    "dar": "CSV = structuré.",
+    "en": "A CSV is structured."
+   }
+  },
+  "tags": [
+   "donnees"
+  ]
+ },
+ {
+  "id": "mq-53",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Des tumeurs mesurées au microscope **sans diagnostic** sont des données…",
+   "dar": "Tumeurs m9yassin **bla diagnostic** homa données…",
+   "en": "Tumours measured **without diagnosis** are…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "non étiquetées",
+     "dar": "non étiquetées",
+     "en": "unlabelled"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "étiquetées",
+     "dar": "étiquetées",
+     "en": "labelled"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "non structurées",
+     "dar": "non structurées",
+     "en": "unstructured"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Étiquetée** = chaque exemple a sa réponse y (ce fruit est une pomme, cet ingénieur gagne 277 000 DHS). **Non étiquetée** = on a seulement les X. C'est cette question (« connaît-on y ? ») qui décide du **type d'apprentissage**.",
+   "dar": "Étiquetée = 3ndha y. Bla y = non étiquetée.",
+   "en": "Labelled = has y."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Les mesures sont dans un tableau : elles sont structurées.",
+    "dar": "F tableau = structurées.",
+    "en": "In a table = structured."
+   }
+  },
+  "tags": [
+   "donnees"
+  ]
+ },
+ {
+  "id": "mq-54",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "En apprentissage **non supervisé**, après avoir regroupé les fruits, la machine sait-elle qu'un groupe contient des pommes ?",
+   "dar": "F non supervisé, l-machine kat3ref belli groupe fih pommes ?",
+   "en": "Unsupervised: does the machine know a group is apples?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Non : elle sait seulement que les fruits d'un groupe se ressemblent ; c'est nous qui donnons un sens aux groupes",
+     "dar": "La : kat3ref ghir belli kayt chabho ; 7na li kan3tiw smiya",
+     "en": "No: only that they look alike; we name the groups"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Oui, elle nomme chaque groupe",
+     "dar": "Ah, katsemmi",
+     "en": "Yes, it names them"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Oui, si k = 2",
+     "dar": "Ah ila k = 2",
+     "en": "Yes if k = 2"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Pas de y → **pas d'erreur à corriger**, seulement des ressemblances à trouver. Comme trier une pile de photos par ressemblance sans savoir qui est dessus. Tâche principale : le **clustering** (ex. regrouper des clients en profils).",
+   "dar": "Bla y, bla erreur : ghir tchabouh.",
+   "en": "No y, no error: only similarity."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "k-means ne connaît jamais le nom des groupes.",
+    "dar": "k-means ma kay3refch smiyat.",
+    "en": "k-means never knows names."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "mq-55",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Cours : ŷ ≈ 8 784 × X + 134 338 (292 ingénieurs). Salaire prédit (DHS, arrondi au millier) pour **5 ans** ?",
+   "dar": "ŷ ≈ 8784X + 134338. X = 5 ? (arrondi l alf)",
+   "en": "ŷ ≈ 8784X + 134338. X = 5? (nearest thousand)"
+  },
+  "answer": 178000,
+  "tolerance": 1000,
+  "explanation": {
+   "fr": "8 784 × 5 = 43 920 ; 43 920 + 134 338 = 178 258 ≈ **178 000 DHS**. a = 8 784 : chaque année ajoute ≈ 8 784 DHS ; b = 134 338 : salaire d'un débutant (0 an).",
+   "dar": "43 920 + 134 338 ≈ 178 000.",
+   "en": "43,920 + 134,338 ≈ 178,000."
+  },
+  "wrongExplanations": {
+   "43920": {
+    "fr": "Il manque b = 134 338.",
+    "dar": "Nsiti b.",
+    "en": "You forgot b."
+   }
+  },
+  "tags": [
+   "regression"
+  ]
+ },
+ {
+  "id": "mq-56",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "569 tumeurs du sein, X₁ = taille des noyaux, X₂ = texture, y = bénigne / maligne. Le modèle obtient **89 %** de bonnes réponses. Pourquoi pas 100 % ?",
+   "dar": "569 tumeurs, 89 %. 3lach machi 100 % ?",
+   "en": "569 tumours, 89 %. Why not 100 %?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Aucune droite ne sépare parfaitement les points : certaines tumeurs bénignes et malignes se ressemblent",
+     "dar": "7ta droite ma katfre9 kolchi : kayn li kaytchabho",
+     "en": "No line separates all points: some look alike"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le modèle n'a pas été entraîné",
+     "dar": "Ma t-entraînach",
+     "en": "Not trained"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il fallait 1 000 tumeurs",
+     "dar": "Khass 1000",
+     "en": "Needed 1,000"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Classification** : la machine place une **frontière** et la déplace jusqu'à faire le moins d'erreurs possible. 357 bénignes, 212 malignes. Les nuages se chevauchent → un peu d'erreur est inévitable.",
+   "dar": "Frontière ; les nuages kaydakhlo f ba3d.",
+   "en": "A boundary; clouds overlap."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Ce n'est pas qu'une question de quantité : les classes se chevauchent.",
+    "dar": "Machi ghir l-3adad.",
+    "en": "Not just quantity."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "mq-57",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "On cache le diagnostic des 569 tumeurs ; **k-means** forme 2 groupes qui coïncident à **86 %** avec le vrai diagnostic. Ce résultat illustre…",
+   "dar": "Kan khabbiw diagnostic, k-means 2 groupes = 86 %. Hada…",
+   "en": "Hidden diagnosis, k-means → 86 % match. This shows…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "que le non supervisé peut retrouver une structure réelle sans voir une seule étiquette",
+     "dar": "non supervisé kayl9a structure bla étiquette",
+     "en": "unsupervised finds real structure without labels"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "que k-means est supervisé",
+     "dar": "k-means supervisé",
+     "en": "k-means is supervised"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "que la classification est inutile",
+     "dar": "classification ma kat-nfa3ch",
+     "en": "classification is useless"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "k-means (chapitre 3) répète **deux gestes simples** jusqu'à ce que plus rien ne bouge. Il ignore ce que représentent les groupes ; on vérifie **après coup** avec le vrai diagnostic (86 %, un peu moins que la classification : 89 %).",
+   "dar": "k-means bla y ; kanverifiw mn b3d.",
+   "en": "k-means has no y; checked afterwards."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il ne reçoit que les X.",
+    "dar": "Ghir X.",
+    "en": "Only X."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "mq-58",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Droite de départ ŷ = 5 000X + 100 000. Ingénieur : 16 ans, 277 000 DHS. **Erreur** y − ŷ (DHS) ?",
+   "dar": "ŷ = 5000X + 100000, X = 16, y = 277000. y − ŷ ?",
+   "en": "ŷ = 5000X + 100000, X = 16, y = 277000. y − ŷ?"
+  },
+  "answer": 97000,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "ŷ = 5 000 × 16 + 100 000 = 180 000 ; y − ŷ = 277 000 − 180 000 = **97 000**. Droite trop basse → on augmente a et b. Après des centaines de tours : ŷ = 8 784 × 16 + 134 338 ≈ 274 900 → erreur ≈ 2 100.",
+   "dar": "180 000 ; 97 000.",
+   "en": "180,000; 97,000."
+  },
+  "wrongExplanations": {
+   "180000": {
+    "fr": "Ça, c'est ŷ, pas l'erreur.",
+    "dar": "Hadi ŷ.",
+    "en": "That is ŷ."
+   },
+   "-97000": {
+    "fr": "L'erreur se calcule y − ŷ (réel − prédit).",
+    "dar": "y − ŷ.",
+    "en": "y − ŷ."
+   }
+  },
+  "tags": [
+   "entrainement"
+  ]
+ },
+ {
+  "id": "mq-59",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Boucle d'entraînement (schéma des fruits) :",
+   "dar": "Boucle d'entraînement :",
+   "en": "Training loop:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Prédire une réponse ŷ",
+     "dar": "Prédire ŷ",
+     "en": "Predict ŷ"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "La comparer au vrai y (erreur)",
+     "dar": "Comparer m3a y",
+     "en": "Compare with y"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Corriger le modèle (a, b)",
+     "dar": "Corriger a, b",
+     "en": "Correct a, b"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Recommencer jusqu'à presque ne plus se tromper",
+     "dar": "3awed",
+     "en": "Repeat"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "**Prédire → comparer → corriger**, et on recommence. Les réponses y jouent le rôle du **professeur qui corrige** : c'est l'apprentissage supervisé. En pratique, on corrige avec les erreurs de **tous** les exemples à la fois (fonction coût + descente de gradient).",
+   "dar": "Prédire, comparer, corriger, 3awed.",
+   "en": "Predict, compare, correct, repeat."
+  },
+  "tags": [
+   "entrainement"
+  ]
  }
 ]

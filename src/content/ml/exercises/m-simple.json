@@ -71,5 +71,733 @@
     "en": "Higher b is not better."
    }
   ]
+ },
+ {
+  "id": "mx-12",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 2.1 — Lire un modèle Ŷ = aX + b",
+   "dar": "Exercice 2.1 — 9ra modèle",
+   "en": "Exercise 2.1 — Read a model"
+  },
+  "statement": {
+   "fr": "Salaire = 6 000 × (Années d'expérience) + 30 000.\n1. Valeurs de a et b ?\n2. Que représente b pour 0 an d'expérience ?\n3. Compléter : « Pour chaque année supplémentaire, le modèle prédit… »\n4. Salaire prédit pour 4,5 ans, puis 10 ans.\n5. b → 35 000 (a inchangé) : comment bouge la droite ? Et si a → 0 ?",
+   "dar": "Salaire = 6000X + 30000 : a, b, ma3na, 4,5 w 10 ans, b = 35 000, a = 0.",
+   "en": "Salary = 6000X + 30000: a, b, meaning, 4.5 and 10 years, b → 35,000, a → 0."
+  },
+  "hints": [
+   {
+    "fr": "Remplace X par la valeur, puis ajoute b.",
+    "dar": "Bddel X w zid b.",
+    "en": "Plug X in, add b."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1–3. Lire",
+     "dar": "1–3. 9ra",
+     "en": "1–3. Read"
+    },
+    "body": {
+     "fr": "a = **6 000**, b = **30 000**. b = salaire d'**embauche** prédit (0 an). a : « …**6 000 DHS de plus** par année d'expérience ».",
+     "dar": "a = 6000, b = 30000 (embauche), +6000/3am.",
+     "en": "a = 6000, b = 30000 (starting), +6000/year."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Calculer",
+     "dar": "4. 7seb",
+     "en": "4. Compute"
+    },
+    "body": {
+     "fr": "4,5 ans : 6 000 × 4,5 + 30 000 = 27 000 + 30 000 = **57 000 DHS**. 10 ans : 60 000 + 30 000 = **90 000 DHS**.",
+     "dar": "57 000 w 90 000.",
+     "en": "57,000 and 90,000."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Déplacer",
+     "dar": "5. 7errek",
+     "en": "5. Shift"
+    },
+    "body": {
+     "fr": "b = 35 000 : la droite **monte de 5 000**, parallèle (translation verticale). a = 0 : droite **horizontale** ŷ = 30 000 → l'expérience n'a plus aucun effet.",
+     "dar": "b → tal3a 5000 ; a = 0 → ofo9iya.",
+     "en": "Up 5,000; a = 0 → flat."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "a = 6 000, b = 30 000 ; 57 000 et 90 000 DHS ; translation de +5 000 ; a = 0 → horizontale.",
+   "dar": "57 000, 90 000.",
+   "en": "57,000, 90,000."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Confondre a et b.",
+    "dar": "a ≠ b.",
+    "en": "Mixing a and b."
+   },
+   {
+    "fr": "Dire que b = 35 000 change la pente.",
+    "dar": "b ma kaybeddelch l-mayl.",
+    "en": "b does not change the slope."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "a = 6000, b = 30000",
+     "dar": "a, b",
+     "en": "a, b"
+    },
+    "any": [
+     "6000 && 30000",
+     "6 000 && 30 000"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "57 000",
+     "dar": "57 000",
+     "en": "57,000"
+    },
+    "any": [
+     "57000",
+     "57 000",
+     "57.000"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "90 000",
+     "dar": "90 000",
+     "en": "90,000"
+    },
+    "any": [
+     "90000",
+     "90 000",
+     "90.000"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "translation / parallèle",
+     "dar": "parallèle",
+     "en": "parallel"
+    },
+    "any": [
+     "parall",
+     "translat",
+     "monte"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "horizontale",
+     "dar": "horizontale",
+     "en": "flat"
+    },
+    "any": [
+     "horizontal"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-13",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 3.1 — Résidus et MSE à la main",
+   "dar": "Exercice 3.1 — Résidus w MSE",
+   "en": "Exercise 3.1 — Residuals and MSE by hand"
+  },
+  "statement": {
+   "fr": "Points (1 ; 2), (2 ; 2), (3 ; 5) ; modèle Ŷ = 2X − 1.\n1. Compléter le tableau X, Y, Ŷ, résidu yᵢ − ŷᵢ, résidu².\n2. Somme des résidus : le modèle ne fait-il aucune erreur ?\n3. Somme des carrés, puis MSE.\n4. J(2, −1) avec J(a,b) = 1/(2n) Σ (y − (ax + b))². Relation entre J et MSE ?",
+   "dar": "3 points, ŷ = 2X − 1 : tableau, somme résidus, MSE, J.",
+   "en": "3 points, ŷ = 2X − 1: table, residual sum, MSE, J."
+  },
+  "hints": [
+   {
+    "fr": "Résidu = réel − prédit.",
+    "dar": "Résidu = y − ŷ.",
+    "en": "Residual = y − ŷ."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Tableau",
+     "dar": "1. Tableau",
+     "en": "1. Table"
+    },
+    "body": {
+     "fr": "X = 1 : ŷ = 1, résidu **1**, carré 1. X = 2 : ŷ = 3, résidu **−1**, carré 1. X = 3 : ŷ = 5, résidu **0**, carré 0.",
+     "dar": "Résidus 1, −1, 0.",
+     "en": "Residuals 1, −1, 0."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Somme",
+     "dar": "2. Somme",
+     "en": "2. Sum"
+    },
+    "body": {
+     "fr": "1 + (−1) + 0 = **0**, et pourtant le modèle se trompe sur 2 points sur 3 : les erreurs positives et négatives **s'annulent**. On ne peut rien conclure → il faut les **carrés**.",
+     "dar": "Somme 0 walakin kayn ghalat : kayt7ayydo.",
+     "en": "Sum 0 but errors exist: they cancel."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. MSE",
+     "dar": "3. MSE",
+     "en": "3. MSE"
+    },
+    "body": {
+     "fr": "Σ résidus² = 1 + 1 + 0 = **2** ; MSE = 2 / 3 ≈ **0,67**.",
+     "dar": "2 ; MSE = 0,67.",
+     "en": "2; MSE = 0.67."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. J",
+     "dar": "4. J",
+     "en": "4. J"
+    },
+    "body": {
+     "fr": "J(2, −1) = 2 / (2 × 3) = 1/3 ≈ **0,33**. **J = MSE / 2** : le ½ simplifie la dérivée (le 2 de (u²)′ s'annule).",
+     "dar": "J = 0,33 = MSE/2.",
+     "en": "J = 0.33 = MSE/2."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Résidus 1, −1, 0 ; somme 0 (trompeuse) ; Σ² = 2 ; MSE ≈ 0,67 ; J ≈ 0,33 = MSE / 2.",
+   "dar": "MSE 0,67 ; J 0,33.",
+   "en": "MSE 0.67; J 0.33."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Conclure « somme nulle = modèle parfait ».",
+    "dar": "Somme 0 ≠ parfait.",
+    "en": "Zero sum ≠ perfect."
+   },
+   {
+    "fr": "Diviser par n au lieu de 2n pour J.",
+    "dar": "J = /2n.",
+    "en": "J divides by 2n."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "résidus 1, −1, 0",
+     "dar": "1, −1, 0",
+     "en": "1, −1, 0"
+    },
+    "any": [
+     "-1",
+     "−1"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "les erreurs s'annulent",
+     "dar": "kayt7ayydo",
+     "en": "they cancel"
+    },
+    "any": [
+     "annul",
+     "compens"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "MSE = 0,67",
+     "dar": "MSE 0,67",
+     "en": "MSE 0.67"
+    },
+    "any": [
+     "0,67",
+     "0.67",
+     "2/3",
+     "0,666",
+     "0.666"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "J = 0,33 = MSE/2",
+     "dar": "J = MSE/2",
+     "en": "J = MSE/2"
+    },
+    "any": [
+     "0,33",
+     "0.33",
+     "1/3",
+     "mse/2",
+     "mse / 2"
+    ],
+    "w": 2
+   }
+  ]
+ },
+ {
+  "id": "mx-14",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 3,
+  "title": {
+   "fr": "Exercice 3.2 — Comparer des modèles avec la fonction coût",
+   "dar": "Exercice 3.2 — Comparer b J",
+   "en": "Exercise 3.2 — Compare models with the cost"
+  },
+  "statement": {
+   "fr": "Mêmes points (1 ; 2), (2 ; 2), (3 ; 5). M₁ : Ŷ = 2X − 1 ; M₂ : Ŷ = 1,5X ; M₃ : Ŷ = 3X − 2.\n1. J pour M₂ et M₃ (M₁ : exercice 3.1).\n2. Classer du meilleur au moins bon.\n3. Pour M₃, quels points contribuent le plus au coût ? Pourquoi le MSE pénalise-t-il fortement les grandes erreurs ?\n4. M₂ donne le plus petit coût possible : où est-il sur le bol ? Coordonnées (a ; b) ?",
+   "dar": "J(M₂), J(M₃), classement, points li kaykebbro coût, fin M₂ f l-bol.",
+   "en": "J(M₂), J(M₃), ranking, which points cost most, M₂ on the bowl."
+  },
+  "hints": [
+   {
+    "fr": "Fais un tableau ŷ / résidu / carré pour chaque modèle.",
+    "dar": "Tableau l kol modèle.",
+    "en": "One table per model."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. M₂",
+     "dar": "1. M₂",
+     "en": "1. M₂"
+    },
+    "body": {
+     "fr": "ŷ = 1,5 ; 3 ; 4,5 → résidus 0,5 ; −1 ; 0,5 → carrés 0,25 ; 1 ; 0,25 → Σ = 1,5 → **J = 1,5/6 = 0,25**.",
+     "dar": "J(M₂) = 0,25.",
+     "en": "J(M₂) = 0.25."
+    }
+   },
+   {
+    "title": {
+     "fr": "1. M₃",
+     "dar": "1. M₃",
+     "en": "1. M₃"
+    },
+    "body": {
+     "fr": "ŷ = 1 ; 4 ; 7 → résidus 1 ; −2 ; −2 → carrés 1 ; 4 ; 4 → Σ = 9 → **J = 9/6 = 1,5**.",
+     "dar": "J(M₃) = 1,5.",
+     "en": "J(M₃) = 1.5."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Classement",
+     "dar": "2. Tartib",
+     "en": "2. Ranking"
+    },
+    "body": {
+     "fr": "**M₂ (0,25) < M₁ (0,33) < M₃ (1,5)**. M₂ est le meilleur.",
+     "dar": "M₂ < M₁ < M₃.",
+     "en": "M₂ < M₁ < M₃."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Grandes erreurs",
+     "dar": "3. Akhta2 kbar",
+     "en": "3. Big errors"
+    },
+    "body": {
+     "fr": "Pour M₃, les points (2 ; 2) et (3 ; 5) (résidu −2 → carré 4) font 8 des 9 unités. Une erreur 2 fois plus grande compte **4 fois** plus : le carré **amplifie** les grandes erreurs.",
+     "dar": "Ghalat ×2 → coût ×4.",
+     "en": "Error ×2 → cost ×4."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Bol",
+     "dar": "4. Bol",
+     "en": "4. Bowl"
+    },
+    "body": {
+     "fr": "M₂ est **au fond du bol** (minimum de J), au point **(a ; b) = (1,5 ; 0)**. Toute autre droite est plus haut sur la surface.",
+     "dar": "F l-9a3 : (1,5 ; 0).",
+     "en": "At the bottom: (1.5 ; 0)."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "J(M₁) ≈ 0,33 ; J(M₂) = 0,25 ; J(M₃) = 1,5 → M₂ > M₁ > M₃ ; M₂ = fond du bol (1,5 ; 0).",
+   "dar": "M₂ a7san ; (1,5 ; 0).",
+   "en": "M₂ best; (1.5 ; 0)."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Classer avec la somme des résidus (M₂ : 0, M₁ : 0 → égalité trompeuse).",
+    "dar": "Somme résidus ma kat-sla7ch.",
+    "en": "Residual sums mislead."
+   },
+   {
+    "fr": "Croire que le minimum est en (2 ; −1).",
+    "dar": "(2 ; −1) = M₁.",
+    "en": "(2 ; −1) is M₁."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "J(M₂) = 0,25",
+     "dar": "0,25",
+     "en": "0.25"
+    },
+    "any": [
+     "0,25",
+     "0.25"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "J(M₃) = 1,5",
+     "dar": "1,5",
+     "en": "1.5"
+    },
+    "any": [
+     "1,5",
+     "1.5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "M₂ meilleur",
+     "dar": "M₂",
+     "en": "M₂"
+    },
+    "any": [
+     "m2",
+     "m₂"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "(1,5 ; 0)",
+     "dar": "(1,5 ; 0)",
+     "en": "(1.5 ; 0)"
+    },
+    "any": [
+     "1,5 ; 0",
+     "1.5, 0",
+     "1,5;0",
+     "1.5;0",
+     "b = 0",
+     "b=0"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-15",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 4.1 — Une itération de descente de gradient",
+   "dar": "Exercice 4.1 — Itération wa7da",
+   "en": "Exercise 4.1 — One gradient step"
+  },
+  "statement": {
+   "fr": "Aᵢ = Aᵢ₋₁ − α ∂J/∂A ; Bᵢ = Bᵢ₋₁ − α ∂J/∂B. Départ : A₀ = 2, B₀ = 1 ; en ce point ∂J/∂A = −4 et ∂J/∂B = 3.\n1. Avec α = 0,1 : A₁ et B₁.\n2. A a-t-il augmenté ou diminué ? Et B ? Lien avec le signe de la dérivée.\n3. Refaire avec α = 1. Comparer la taille des pas.\n4. Risque si α est trop grand ? trop petit ?",
+   "dar": "A₀ = 2, B₀ = 1, dérivées −4 w 3, α = 0,1 w 1.",
+   "en": "A₀ = 2, B₀ = 1, derivatives −4 and 3, α = 0.1 and 1."
+  },
+  "hints": [
+   {
+    "fr": "Attention au double signe moins : 2 − 0,1 × (−4).",
+    "dar": "Moins f moins = plus.",
+    "en": "Minus times minus = plus."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. α = 0,1",
+     "dar": "1. α = 0,1",
+     "en": "1. α = 0.1"
+    },
+    "body": {
+     "fr": "A₁ = 2 − 0,1 × (−4) = 2 + 0,4 = **2,4** ; B₁ = 1 − 0,1 × 3 = 1 − 0,3 = **0,7**.",
+     "dar": "A₁ = 2,4 ; B₁ = 0,7.",
+     "en": "A₁ = 2.4; B₁ = 0.7."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Sens",
+     "dar": "2. Ttijah",
+     "en": "2. Direction"
+    },
+    "body": {
+     "fr": "A **augmente** (dérivée négative : le coût baisse quand A monte, donc on monte A). B **diminue** (dérivée positive). On va toujours **à l'opposé** de la dérivée = vers le bas du bol.",
+     "dar": "Dérivée saleba → A yzid ; mojaba → B yn9es.",
+     "en": "Negative derivative → A up; positive → B down."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. α = 1",
+     "dar": "3. α = 1",
+     "en": "3. α = 1"
+    },
+    "body": {
+     "fr": "A₁ = 2 + 4 = **6** ; B₁ = 1 − 3 = **−2**. Pas de 4 et 3 au lieu de 0,4 et 0,3 : **10 fois plus grands**, même direction.",
+     "dar": "A₁ = 6 ; B₁ = −2 ; ×10.",
+     "en": "A₁ = 6; B₁ = −2; ×10."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Risques",
+     "dar": "4. Mokhatar",
+     "en": "4. Risks"
+    },
+    "body": {
+     "fr": "α **trop grand** : on saute par-dessus le minimum, on oscille, voire on **diverge**. α **trop petit** : on avance très lentement, il faut énormément d'itérations.",
+     "dar": "Kbir : ysauté ; sghir : bti2.",
+     "en": "Big: overshoot; small: slow."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "α = 0,1 : A₁ = 2,4, B₁ = 0,7 ; α = 1 : A₁ = 6, B₁ = −2 (pas ×10).",
+   "dar": "2,4 ; 0,7 ; 6 ; −2.",
+   "en": "2.4; 0.7; 6; −2."
+  },
+  "commonMistakes": [
+   {
+    "fr": "A₁ = 2 − 0,4 = 1,6 (oubli du double signe).",
+    "dar": "Signe.",
+    "en": "Sign error."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "A₁ = 2,4",
+     "dar": "2,4",
+     "en": "2.4"
+    },
+    "any": [
+     "2,4",
+     "2.4"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "B₁ = 0,7",
+     "dar": "0,7",
+     "en": "0.7"
+    },
+    "any": [
+     "0,7",
+     "0.7"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "α = 1 : 6 et −2",
+     "dar": "6, −2",
+     "en": "6, −2"
+    },
+    "any": [
+     "6 && -2",
+     "6 && −2"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "trop grand : dépasse / diverge",
+     "dar": "dépasse",
+     "en": "overshoot"
+    },
+    "any": [
+     "dépass",
+     "diverg",
+     "oscill"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-16",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 4.2 — Le rôle du taux d'apprentissage α",
+   "dar": "Exercice 4.2 — Dawr α",
+   "en": "Exercise 4.2 — The learning rate α"
+  },
+  "statement": {
+   "fr": "J(A) = (A − 5)², ∂J/∂A = 2(A − 5), A₀ = 1 (J = 16).\n1. A optimal ? J en ce point ?\n2. Compléter Aᵢ et J(Aᵢ) pour i = 1, 2, 3 avec α = 0,25 et avec α = 1.\n3. α = 0,25 : se rapproche-t-on du minimum ? Les pas grandissent-ils ou diminuent-ils ?\n4. α = 1 : que se passe-t-il ? Relier à une phrase du cours.",
+   "dar": "J = (A−5)², A₀ = 1, α = 0,25 w α = 1.",
+   "en": "J = (A−5)², A₀ = 1, α = 0.25 and 1."
+  },
+  "hints": [
+   {
+    "fr": "À chaque ligne : calcule 2(A − 5), multiplie par α, soustrais.",
+    "dar": "2(A−5) × α, na9es.",
+    "en": "2(A−5) × α, subtract."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Optimum",
+     "dar": "1. Optimum",
+     "en": "1. Optimum"
+    },
+    "body": {
+     "fr": "J ≥ 0 et J = 0 pour **A = 5** : c'est le minimum.",
+     "dar": "A = 5, J = 0.",
+     "en": "A = 5, J = 0."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. α = 0,25",
+     "dar": "2. α = 0,25",
+     "en": "2. α = 0.25"
+    },
+    "body": {
+     "fr": "A₁ = 1 − 0,25 × (−8) = **3** (J = 4) ; A₂ = 3 − 0,25 × (−4) = **4** (J = 1) ; A₃ = 4 − 0,25 × (−2) = **4,5** (J = 0,25).",
+     "dar": "3, 4, 4,5 ; J = 4, 1, 0,25.",
+     "en": "3, 4, 4.5; J = 4, 1, 0.25."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. α = 1",
+     "dar": "2. α = 1",
+     "en": "2. α = 1"
+    },
+    "body": {
+     "fr": "A₁ = 1 − 1 × (−8) = **9** (J = 16) ; A₂ = 9 − 1 × 8 = **1** (J = 16) ; A₃ = **9** (J = 16).",
+     "dar": "9, 1, 9 ; J = 16.",
+     "en": "9, 1, 9; J = 16."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Lecture α = 0,25",
+     "dar": "3. α = 0,25",
+     "en": "3. Reading α = 0.25"
+    },
+    "body": {
+     "fr": "Oui, J passe de 16 à 0,25. Pas : 2 → 1 → 0,5, **de plus en plus petits** : la pente s'aplatit près du fond, donc les pas rétrécissent tout seuls.",
+     "dar": "Pas kaysgharo.",
+     "en": "Steps shrink."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Lecture α = 1",
+     "dar": "4. α = 1",
+     "en": "4. Reading α = 1"
+    },
+    "body": {
+     "fr": "On saute de 1 à 9 et de 9 à 1 : **oscillation**, J reste à 16, aucune convergence. Cours : « si α est trop grand, on risque de **dépasser le minimum** ».",
+     "dar": "Oscillation 1 ↔ 9.",
+     "en": "Oscillation 1 ↔ 9."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "A* = 5 (J = 0) ; α = 0,25 : 3, 4, 4,5 (converge) ; α = 1 : 9, 1, 9 (oscille, J = 16).",
+   "dar": "α = 0,25 converge ; α = 1 oscille.",
+   "en": "0.25 converges; 1 oscillates."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier que 2(A − 5) est négatif quand A < 5.",
+    "dar": "Signe.",
+    "en": "Sign."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "A optimal = 5",
+     "dar": "A = 5",
+     "en": "A = 5"
+    },
+    "any": [
+     "a = 5",
+     "a=5",
+     "5"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "3, 4, 4,5",
+     "dar": "3, 4, 4,5",
+     "en": "3, 4, 4.5"
+    },
+    "any": [
+     "4,5",
+     "4.5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "9, 1, 9",
+     "dar": "9, 1, 9",
+     "en": "9, 1, 9"
+    },
+    "any": [
+     "9 && 1"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "oscille / dépasse",
+     "dar": "oscille",
+     "en": "oscillates"
+    },
+    "any": [
+     "oscill",
+     "dépass",
+     "diverg"
+    ],
+    "w": 1
+   }
+  ]
  }
 ]

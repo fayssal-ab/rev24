@@ -264,5 +264,509 @@
   "tags": [
    "sklearn"
   ]
+ },
+ {
+  "id": "mq-84",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "77 employés complets, `test_size=0.20`. Combien d'employés dans le **train** (cours) ?",
+   "dar": "77, test 20 %. Ch7al f train ?",
+   "en": "77 rows, 20 % test. Train size?"
+  },
+  "answer": 61,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Cours : **61** en train (80 %) et **16** en test (20 %) : 0,2 × 77 = 15,4 → scikit-learn arrondit le test **vers le haut** (16), le reste va au train.",
+   "dar": "61 / 16.",
+   "en": "61 / 16."
+  },
+  "wrongExplanations": {
+   "16": {
+    "fr": "Ça, c'est le test.",
+    "dar": "Hada test.",
+    "en": "That is the test."
+   },
+   "62": {
+    "fr": "scikit-learn arrondit la taille du test vers le haut : 16.",
+    "dar": "Test = 16.",
+    "en": "Test = 16."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ },
+ {
+  "id": "mq-85",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "`fit` vs `predict` :",
+   "dar": "`fit` vs `predict` :",
+   "en": "`fit` vs `predict`:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "fit = apprendre (trouver a et b) ; predict = utiliser ce qui a été appris, sans réentraîner",
+     "dar": "fit = t3allem ; predict = sta3mel",
+     "en": "fit = learn; predict = use"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "fit = afficher ; predict = apprendre",
+     "dar": "fit = affichage",
+     "en": "fit = display"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Ce sont des synonymes",
+     "dar": "Nefs l-7aja",
+     "en": "Synonyms"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "« fit = apprendre ; predict = utiliser ce qui a été appris. » Une instruction `fit` remplace le réglage manuel de a et b (la descente de gradient des sections 3–4).",
+   "dar": "fit = apprendre.",
+   "en": "fit = learn."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ },
+ {
+  "id": "mq-86",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Après `simple.fit(X_tr, y_tr)`, où lit-on **a** et **b** ?",
+   "dar": "Fin kanl9aw a w b ?",
+   "en": "Where are a and b?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "a = simple.coef_[0] ; b = simple.intercept_",
+     "dar": "coef_[0] w intercept_",
+     "en": "coef_[0] and intercept_"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "a = simple.a ; b = simple.b",
+     "dar": "simple.a",
+     "en": "simple.a"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "simple.predict(0)",
+     "dar": "predict(0)",
+     "en": "predict(0)"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`coef_` = tableau des poids (un par colonne de X) ; `intercept_` = b. Le `_` final indique un attribut **appris** par `fit`.",
+   "dar": "coef_ w intercept_.",
+   "en": "coef_ and intercept_."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "predict attend un tableau 2D.",
+    "dar": "2D.",
+    "en": "Needs 2D input."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ },
+ {
+  "id": "mq-87",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Standardisation (cours) : sur le train, μ = 9,62 ans et σ = 4,66 ans. Valeur standardisée de **5,4 ans** (2 décimales) ?",
+   "dar": "μ = 9,62, σ = 4,66. z(5,4) ?",
+   "en": "μ = 9.62, σ = 4.66. z(5.4)?"
+  },
+  "answer": -0.91,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "z = (x − μ) / σ = (5,4 − 9,62) / 4,66 = −4,22 / 4,66 ≈ **−0,91** : « 0,91 écart-type **sous** la moyenne ». Âge : (30 − 35,07) / 5,27 ≈ −0,96.",
+   "dar": "(5,4 − 9,62)/4,66.",
+   "en": "(5.4 − 9.62)/4.66."
+  },
+  "wrongExplanations": {
+   "0.91": {
+    "fr": "5,4 < 9,62 : la valeur est négative.",
+    "dar": "Saleb.",
+    "en": "Negative."
+   }
+  },
+  "tags": [
+   "standardisation"
+  ]
+ },
+ {
+  "id": "mq-88",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi `scaler.fit_transform(Xm_tr)` puis seulement `scaler.transform(Xm_te)` ?",
+   "dar": "3lach fit_transform f train w transform f test ?",
+   "en": "Why fit_transform on train, transform on test?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le test doit rester des données inconnues : on lui applique l'échelle (μ, σ) apprise sur le train",
+     "dar": "Test khasso yb9a majhoul",
+     "en": "Test must stay unseen"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "transform est plus rapide",
+     "dar": "Asra3",
+     "en": "Faster"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "fit_transform ne marche pas sur un test",
+     "dar": "Ma khddamach",
+     "en": "Does not work"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Calculer μ et σ sur le test ferait **fuiter** de l'information du test vers le modèle → score trop optimiste. Le salaire **y** reste en DHS (on ne standardise que les X). La standardisation est **facultative** pour `LinearRegression`, utile pour comparer les variables ou pour le polynôme.",
+   "dar": "Pas de fuite.",
+   "en": "No leakage."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "standardisation"
+  ]
+ },
+ {
+  "id": "mq-89",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`PolynomialFeatures(degree=2, include_bias=False)` appliqué à la colonne Expérience produit…",
+   "dar": "PolynomialFeatures(2) kay3ti…",
+   "en": "PolynomialFeatures(2) gives…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "deux colonnes : X et X²",
+     "dar": "jouj colonnes : X w X²",
+     "en": "two columns: X and X²"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une colonne X²",
+     "dar": "X² bou7dha",
+     "en": "X² only"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "trois colonnes 1, X, X²",
+     "dar": "1, X, X²",
+     "en": "1, X, X²"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`include_bias=False` supprime la colonne de 1 (b est déjà géré par `LinearRegression`). Puis `fit_transform(X_tr)` / `transform(X_te)` et un `LinearRegression` ordinaire.",
+   "dar": "X, X² (bla 1).",
+   "en": "X, X² (no 1s)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "La colonne 1 est retirée par include_bias=False.",
+    "dar": "include_bias=False.",
+    "en": "Removed by include_bias=False."
+   }
+  },
+  "tags": [
+   "polynomiale"
+  ]
+ },
+ {
+  "id": "mq-90",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Comparaison simple / multiple / polynomial : quelle règle ?",
+   "dar": "Comparaison 3 modèles : 9a3ida ?",
+   "en": "Comparing 3 models: rule?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Même jeu de test, mêmes métriques (RMSE plus faible, R² plus élevé)",
+     "dar": "Nefs test, nefs métriques",
+     "en": "Same test, same metrics"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Choisir le modèle le plus complexe",
+     "dar": "Le plus complexe",
+     "en": "The most complex"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Comparer sur le train",
+     "dar": "F train",
+     "en": "On train"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`rmse = mean_squared_error(y_te, pred) ** 0.5` (en DHS, lisible) et `r2_score(y_te, pred)`. « L'amélioration doit se constater sur les données de test » ; on n'apprécie pas un modèle à sa complexité.",
+   "dar": "Test, RMSE, R².",
+   "en": "Test, RMSE, R²."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le train favorise toujours le plus complexe.",
+    "dar": "Train kaybghi complexe.",
+    "en": "Train favours complexity."
+   }
+  },
+  "tags": [
+   "evaluation"
+  ]
+ },
+ {
+  "id": "mq-91",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans la boucle BIC du cours, on calcule le MSE sur…",
+   "dar": "F boucle BIC, MSE 3la…",
+   "en": "In the BIC loop, MSE is computed on…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le train (les données qui ont servi à ajuster)",
+     "dar": "train",
+     "en": "train"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le test",
+     "dar": "test",
+     "en": "test"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "toutes les données",
+     "dar": "kolchi",
+     "en": "all data"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "« Le BIC se calcule sur les données ayant servi à ajuster » : `n = len(y_tr)`, `mse = mean_squared_error(y_tr, m.predict(Z))`, `bic = n*np.log(mse) + d*np.log(n)` (cours : K = d ; le TP2 prend K = d + 1 en comptant b, ce qui ajoute la même constante ln(n) à tous les degrés → **même degré choisi**). Puis `bic_df['BIC'].idxmin()`.",
+   "dar": "BIC f train.",
+   "en": "BIC on train."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le test sert uniquement à la comparaison finale.",
+    "dar": "Test f lkhr.",
+    "en": "Test is for the final comparison."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "bic"
+  ]
+ },
+ {
+  "id": "mq-92",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Étapes du projet fil rouge (section 8.1) :",
+   "dar": "Marahil projet (8.1) :",
+   "en": "Project steps (8.1):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "read_csv et head / shape",
+     "dar": "read_csv",
+     "en": "read_csv"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "isna().sum() puis dropna()",
+     "dar": "dropna",
+     "en": "dropna"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "scatter : observer la tendance",
+     "dar": "scatter",
+     "en": "scatter"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "train_test_split (80/20, random_state=42)",
+     "dar": "split",
+     "en": "split"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "LinearRegression().fit sur le train",
+     "dar": "fit",
+     "en": "fit"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "predict d'un nouvel employé (8,5 ans)",
+     "dar": "predict",
+     "en": "predict"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "MSE et R² sur le test",
+     "dar": "MSE, R²",
+     "en": "MSE, R²"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6"
+  ],
+  "explanation": {
+   "fr": "Données → préparer → apprendre → prédire → évaluer : 80 lignes → 77 → 61/16 → fit → predict → MSE/R². « D'abord maîtriser un cycle complet, ensuite enrichir le modèle. »",
+   "dar": "Cycle complet.",
+   "en": "Full cycle."
+  },
+  "tags": [
+   "demarche"
+  ]
  }
 ]

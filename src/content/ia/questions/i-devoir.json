@@ -1,0 +1,190 @@
+[
+ {
+  "id": "iq-80",
+  "module": "ia",
+  "chapter": "i-devoir",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans le devoir, la partie 3 (étude de cas) doit comparer le montant de l'amende…",
+   "dar": "F partie 3, l-amende kan9arnouha b…",
+   "en": "In part 3, compare the fine to…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "au plafond de 4 % du chiffre d'affaires mondial",
+     "dar": "plafond 4 % CA mondial",
+     "en": "the 4% global-turnover cap"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "au salaire du DPO",
+     "dar": "salaire DPO",
+     "en": "the DPO's salary"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "aux amendes de la loi 09-08 uniquement",
+     "dar": "ghir 09-08",
+     "en": "Law 09-08 only"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Section 3.5 : autorité, date, montant, autres mesures (injonction, suspension), **comparaison au plafond de 4 %**, appel éventuel, situation aujourd'hui.",
+   "dar": "3.5 : 4 % CA.",
+   "en": "3.5: 4% cap."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "La loi 09-08 est traitée en 3.8.",
+    "dar": "09-08 f 3.8.",
+    "en": "Law 09-08 is in 3.8."
+   }
+  },
+  "tags": [
+   "devoir"
+  ]
+ },
+ {
+  "id": "iq-81",
+  "module": "ia",
+  "chapter": "i-devoir",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Amazon (CNPD Luxembourg, 2021, 746 M€) : que demande le devoir d'expliquer ?",
+   "dar": "Amazon 746 M€ : chno khass tfesser ?",
+   "en": "Amazon €746M: what must you explain?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Pourquoi l'amende a été annulée en appel en 2026 (motif de procédure, renvoi à l'autorité)",
+     "dar": "3lach tlghat f appel 2026",
+     "en": "why it was annulled on appeal in 2026"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Pourquoi Amazon a été interdit en Europe",
+     "dar": "mna3 Amazon",
+     "en": "why Amazon was banned"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Pourquoi l'amende a doublé",
+     "dar": "tḍa3fat",
+     "en": "why it doubled"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Cours, chap. 3 : annulée en appel en **mars 2026** pour un **motif de procédure** ; dossier renvoyé à l'autorité luxembourgeoise. Thème : publicité ciblée sans consentement valable ; piste éthique : profilage.",
+   "dar": "Appel 2026, procédure.",
+   "en": "Appeal 2026, procedure."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "devoir"
+  ]
+ },
+ {
+  "id": "iq-82",
+  "module": "ia",
+  "chapter": "i-devoir",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Pour la section 3.4 (dimension éthique), il faut :",
+   "dar": "Section 3.4 khassha :",
+   "en": "Section 3.4 needs:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "nommer l'exigence d'une IA digne de confiance en cause (équité, transparence, contrôle humain, vie privée…)",
+     "dar": "exigence en cause",
+     "en": "the requirement at stake"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "analyser l'affaire avec au moins une théorie morale (conséquentialisme, déontologisme, vertus)",
+     "dar": "théorie morale",
+     "en": "a moral theory"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "citer les articles du RGPD violés",
+     "dar": "articles RGPD",
+     "en": "GDPR articles"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "donner le chiffre d'affaires exact",
+     "dar": "CA",
+     "en": "exact turnover"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "3.3 = manquements **juridiques** (articles) ; 3.4 = dimension **éthique** (« au-delà de la loi »). Ne pas mélanger.",
+   "dar": "3.3 juridique, 3.4 éthique.",
+   "en": "3.3 legal, 3.4 ethical."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "C'est la section 3.3.",
+    "dar": "3.3.",
+    "en": "That is 3.3."
+   },
+   "d": {
+    "fr": "Pas demandé en 3.4.",
+    "dar": "Machi 3.4.",
+    "en": "Not in 3.4."
+   }
+  },
+  "tags": [
+   "devoir"
+  ]
+ }
+]

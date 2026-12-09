@@ -6,7 +6,7 @@
   "en": "Machine learning"
  },
  "subtitle": {
-  "fr": "Chap 1 : régression simple, coût, gradient, R², multiple, polynomiale, BIC · TP1, TP2 et KNN en Python",
+  "fr": "Chap 1 : régression simple, coût, gradient, R², multiple, polynomiale, BIC · TP1, TP2 et KNN en Python · série corrigée",
   "dar": "Régression, gradient, R², BIC · TP Python",
   "en": "Regression, gradient, R², BIC · Python labs"
  },
@@ -18,12 +18,13 @@
   "m-simple",
   "m-r2-bic",
   "m-tp-regression",
-  "m-knn"
+  "m-knn",
+  "m-serie"
  ],
  "upcoming": [
   {
    "id": "m-classification",
-   "order": 6,
+   "order": 7,
    "title": {
     "fr": "Chap 2 — Classification : KNN, SVM, arbres de décision",
     "dar": "Fasl 2 — Classification",
@@ -32,7 +33,7 @@
   },
   {
    "id": "m-kmeans",
-   "order": 7,
+   "order": 8,
    "title": {
     "fr": "Chap 3 — Non supervisé : k-means",
     "dar": "Fasl 3 — k-means",
@@ -46,6 +47,7 @@
   "m-simple": 5,
   "m-r2-bic": 5,
   "m-tp-regression": 4,
-  "m-knn": 3
+  "m-knn": 3,
+  "m-serie": 5
  }
 }

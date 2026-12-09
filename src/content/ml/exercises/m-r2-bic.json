@@ -1,0 +1,741 @@
+[
+ {
+  "id": "mx-17",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 5.1 — Calculer un R²",
+   "dar": "Exercice 5.1 — 7seb R²",
+   "en": "Exercise 5.1 — Compute R²"
+  },
+  "statement": {
+   "fr": "X = années d'expérience, Y = salaire (milliers de DHS). Modèle Ŷ = 20X.\n| X | 1 | 2 | 3 | 4 |\n| Y | 20 | 40 | 50 | 90 |\n1. Moyenne ȳ.\n2. SStot = Σ (yᵢ − ȳ)².\n3. Colonne Ŷ, puis SSres = Σ (yᵢ − ŷᵢ)².\n4. Erreur éliminée, puis R² (en %).\n5. Interpréter.",
+   "dar": "Y = 20, 40, 50, 90 ; ŷ = 20X : ȳ, SStot, SSres, R².",
+   "en": "Y = 20, 40, 50, 90; ŷ = 20X: ȳ, SStot, SSres, R²."
+  },
+  "hints": [
+   {
+    "fr": "R² = 1 − SSres / SStot = (SStot − SSres) / SStot.",
+    "dar": "R² = 1 − SSres/SStot.",
+    "en": "R² = 1 − SSres/SStot."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Moyenne",
+     "dar": "1. Moyenne",
+     "en": "1. Mean"
+    },
+    "body": {
+     "fr": "ȳ = (20 + 40 + 50 + 90) / 4 = 200 / 4 = **50**.",
+     "dar": "ȳ = 50.",
+     "en": "ȳ = 50."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. SStot",
+     "dar": "2. SStot",
+     "en": "2. SStot"
+    },
+    "body": {
+     "fr": "Écarts −30, −10, 0, 40 → 900 + 100 + 0 + 1 600 = **2 600**.",
+     "dar": "2 600.",
+     "en": "2,600."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. SSres",
+     "dar": "3. SSres",
+     "en": "3. SSres"
+    },
+    "body": {
+     "fr": "Ŷ = 20, 40, 60, 80 → résidus 0, 0, −10, 10 → 0 + 0 + 100 + 100 = **200**.",
+     "dar": "200.",
+     "en": "200."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. R²",
+     "dar": "4. R²",
+     "en": "4. R²"
+    },
+    "body": {
+     "fr": "Erreur éliminée = 2 600 − 200 = **2 400**. R² = 2 400 / 2 600 = 1 − 200/2 600 ≈ **0,923 = 92,3 %**.",
+     "dar": "92,3 %.",
+     "en": "92.3 %."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Interprétation",
+     "dar": "5. Tafsir",
+     "en": "5. Meaning"
+    },
+    "body": {
+     "fr": "Le modèle explique environ **92 %** de la variation des salaires autour de leur moyenne ; il reste 8 % (surtout les cas X = 3 et X = 4).",
+     "dar": "Kayfsser 92 %.",
+     "en": "Explains 92 %."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "ȳ = 50 ; SStot = 2 600 ; SSres = 200 ; R² ≈ 0,923 (92,3 %).",
+   "dar": "R² = 92,3 %.",
+   "en": "R² = 92.3 %."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Donner SSres/SStot = 7,7 % comme R².",
+    "dar": "Hada 1 − R².",
+    "en": "That is 1 − R²."
+   },
+   {
+    "fr": "Oublier de mettre au carré.",
+    "dar": "Carré.",
+    "en": "Square."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "ȳ = 50",
+     "dar": "ȳ = 50",
+     "en": "ȳ = 50"
+    },
+    "any": [
+     "50"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "SStot = 2 600",
+     "dar": "2600",
+     "en": "2600"
+    },
+    "any": [
+     "2600",
+     "2 600"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "SSres = 200",
+     "dar": "200",
+     "en": "200"
+    },
+    "any": [
+     "200"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "R² ≈ 92,3 %",
+     "dar": "92,3 %",
+     "en": "92.3 %"
+    },
+    "any": [
+     "92,3",
+     "92.3",
+     "0,923",
+     "0.923",
+     "0,92",
+     "0.92"
+    ],
+    "w": 2
+   }
+  ]
+ },
+ {
+  "id": "mx-18",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 6.1 — Lire le tableau et les notations",
+   "dar": "Exercice 6.1 — Notations",
+   "en": "Exercise 6.1 — Table and notation"
+  },
+  "statement": {
+   "fr": "| Cas | Exp. | Âge | Niveau (1 Licence, 2 Master, 3 Doctorat) | Salaire |\n| 1 | 1 | 22 | 1 | 28 000 |\n| 2 | 3 | 25 | 1 | 35 000 |\n| 3 | 5 | 28 | 2 | 48 000 |\n| 4 | 7 | 32 | 2 | 58 000 |\n| 5 | 9 | 35 | 2 | 65 000 |\n| 6 | 11 | 38 | 3 | 74 000 |\n| 7 | 13 | 42 | 3 | 82 000 |\n| 8 | 15 | 45 | 3 | 91 000 |\n1. Nombre de variables indépendantes ? Cible ?\n2. Vecteur X³.\n3. X₂⁵ et X₃⁸ : valeurs et sens.\n4. Colonne X₁ en liste.\n5. Équation du modèle avec le nom des variables.",
+   "dar": "Tableau 8 cas : variables, X³, X₂⁵, X₃⁸, X₁, équation.",
+   "en": "8-case table: features, X³, X₂⁵, X₃⁸, X₁, equation."
+  },
+  "hints": [
+   {
+    "fr": "Indice en bas = colonne ; exposant = ligne.",
+    "dar": "Taht = colonne ; fo9 = ligne.",
+    "en": "Subscript = column; superscript = row."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1.",
+     "dar": "1.",
+     "en": "1."
+    },
+    "body": {
+     "fr": "**3** variables indépendantes (Expérience, Âge, Niveau) ; cible = **Salaire**.",
+     "dar": "3 ; cible = salaire.",
+     "en": "3; target = salary."
+    }
+   },
+   {
+    "title": {
+     "fr": "2.",
+     "dar": "2.",
+     "en": "2."
+    },
+    "body": {
+     "fr": "X³ = **[5, 28, 2]** (3ᵉ cas : 5 ans, 28 ans, Master).",
+     "dar": "X³ = [5, 28, 2].",
+     "en": "X³ = [5, 28, 2]."
+    }
+   },
+   {
+    "title": {
+     "fr": "3.",
+     "dar": "3.",
+     "en": "3."
+    },
+    "body": {
+     "fr": "X₂⁵ = **35** = âge du 5ᵉ cas ; X₃⁸ = **3** = niveau (Doctorat) du 8ᵉ cas.",
+     "dar": "35 w 3.",
+     "en": "35 and 3."
+    }
+   },
+   {
+    "title": {
+     "fr": "4.",
+     "dar": "4.",
+     "en": "4."
+    },
+    "body": {
+     "fr": "X₁ = **[1, 3, 5, 7, 9, 11, 13, 15]** (toute la colonne Expérience).",
+     "dar": "[1, 3, …, 15].",
+     "en": "[1, 3, …, 15]."
+    }
+   },
+   {
+    "title": {
+     "fr": "5.",
+     "dar": "5.",
+     "en": "5."
+    },
+    "body": {
+     "fr": "**Ŷ = a₁ × Expérience + a₂ × Âge + a₃ × Niveau + b** = Xᵀ·A + b.",
+     "dar": "Ŷ = a₁ Exp + a₂ Âge + a₃ Niveau + b.",
+     "en": "Ŷ = a₁ Exp + a₂ Age + a₃ Level + b."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "3 variables, cible Salaire ; X³ = [5, 28, 2] ; X₂⁵ = 35, X₃⁸ = 3 ; X₁ = [1, 3, …, 15] ; Ŷ = a₁Exp + a₂Âge + a₃Niv + b.",
+   "dar": "Notations.",
+   "en": "Notation."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Inverser ligne et colonne (X₂⁵ = 3).",
+    "dar": "Ma t9allebch.",
+    "en": "Do not swap."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "3 variables",
+     "dar": "3",
+     "en": "3"
+    },
+    "any": [
+     "3"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "X³ = [5, 28, 2]",
+     "dar": "[5, 28, 2]",
+     "en": "[5, 28, 2]"
+    },
+    "any": [
+     "5, 28, 2",
+     "5,28,2",
+     "5 ; 28 ; 2"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "X₂⁵ = 35",
+     "dar": "35",
+     "en": "35"
+    },
+    "any": [
+     "35"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "X₁ liste",
+     "dar": "X₁",
+     "en": "X₁"
+    },
+    "any": [
+     "1, 3, 5",
+     "1,3,5"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "équation",
+     "dar": "équation",
+     "en": "equation"
+    },
+    "any": [
+     "a1",
+     "a₁"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-19",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 6.2 — Prédire avec un modèle multiple",
+   "dar": "Exercice 6.2 — Prédire multiple",
+   "en": "Exercise 6.2 — Predict with a multiple model"
+  },
+  "statement": {
+   "fr": "Ŷ = 50 000 + 2 000 × Expérience − 1 000 × Âge + 3 000 × Niveau ; A = [2 000, −1 000, 3 000], b = 50 000.\n1. X = [4, 26, 2] : calculer Ŷ.\n2. L'écrire comme Xᵀ·A + b = X₁A₁ + X₂A₂ + X₃A₃ + b.\n3. Interpréter a₃ = 3 000.\n4. Interpréter a₂ = −1 000.\n5. Nombre de paramètres à apprendre ?",
+   "dar": "X = [4, 26, 2] : Ŷ, produit scalaire, a₃, a₂, paramètres.",
+   "en": "X = [4, 26, 2]: Ŷ, dot product, a₃, a₂, parameters."
+  },
+  "hints": [
+   {
+    "fr": "Attention au signe du coefficient de l'âge.",
+    "dar": "Signe dyal âge.",
+    "en": "Mind the age sign."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1–2. Calcul",
+     "dar": "1–2. 7sab",
+     "en": "1–2. Compute"
+    },
+    "body": {
+     "fr": "Xᵀ·A + b = 4 × 2 000 + 26 × (−1 000) + 2 × 3 000 + 50 000 = 8 000 − 26 000 + 6 000 + 50 000 = **38 000 DHS**.",
+     "dar": "38 000 DHS.",
+     "en": "38,000 DHS."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. a₃",
+     "dar": "3. a₃",
+     "en": "3. a₃"
+    },
+    "body": {
+     "fr": "+1 niveau d'études (ex. Licence → Master), **expérience et âge identiques** → +3 000 DHS prédits.",
+     "dar": "+1 niveau → +3000.",
+     "en": "+1 level → +3,000."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. a₂",
+     "dar": "4. a₂",
+     "en": "4. a₂"
+    },
+    "body": {
+     "fr": "+1 an d'âge, les autres variables **inchangées** → −1 000 DHS prédits. C'est une **association** dans ces données, pas une preuve de causalité.",
+     "dar": "+1 3am → −1000 (machi sabab).",
+     "en": "+1 year → −1,000 (not causal)."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Paramètres",
+     "dar": "5. Paramètres",
+     "en": "5. Parameters"
+    },
+    "body": {
+     "fr": "a₁, a₂, a₃ et b → **4 paramètres**.",
+     "dar": "4.",
+     "en": "4."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Ŷ = 38 000 DHS ; a₃ : +3 000 par niveau ; a₂ : −1 000 par an d'âge (toutes choses égales) ; 4 paramètres.",
+   "dar": "38 000 ; 4 paramètres.",
+   "en": "38,000; 4 parameters."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Ajouter 26 000 au lieu de le soustraire (90 000).",
+    "dar": "Na9es 26 000.",
+    "en": "Subtract 26,000."
+   },
+   {
+    "fr": "Dire 3 paramètres (oubli de b).",
+    "dar": "b.",
+    "en": "Forgetting b."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Ŷ = 38 000",
+     "dar": "38 000",
+     "en": "38,000"
+    },
+    "any": [
+     "38000",
+     "38 000",
+     "38.000"
+    ],
+    "w": 3
+   },
+   {
+    "label": {
+     "fr": "toutes choses égales",
+     "dar": "lba9i tabit",
+     "en": "others fixed"
+    },
+    "any": [
+     "égales",
+     "constantes",
+     "inchang",
+     "identiques"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "4 paramètres",
+     "dar": "4",
+     "en": "4"
+    },
+    "any": [
+     "4 param",
+     "4"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-20",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 7.1 — Prédire avec un modèle polynomial",
+   "dar": "Exercice 7.1 — Polynomial",
+   "en": "Exercise 7.1 — Predict with a polynomial model"
+  },
+  "statement": {
+   "fr": "Ŷ = 2 + 0,5X − 0,5X² + 0,5X³ ; b = 2 ; A = [0,5 ; −0,5 ; 0,5] ; Z = [x, x², x³].\n1. Degré ? Nombre de coefficients appris ?\n2. x = 2 : Z puis Ŷ.\n3. x = −1, puis x = 0. Que représente Ŷ(0) ?\n4. Réécrire la question 2 comme Ŷ = Zᵀ·A + b.\n5. Pourquoi est-ce une régression linéaire alors que la courbe n'est pas une droite ?",
+   "dar": "Polynôme degré 3 : Z, Ŷ(2), Ŷ(−1), Ŷ(0), linéaire 3lach.",
+   "en": "Degree-3 polynomial: Z, Ŷ(2), Ŷ(−1), Ŷ(0), why linear."
+  },
+  "hints": [
+   {
+    "fr": "(−1)² = 1 et (−1)³ = −1.",
+    "dar": "(−1)² = 1 ; (−1)³ = −1.",
+    "en": "(−1)² = 1; (−1)³ = −1."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Degré",
+     "dar": "1. Degré",
+     "en": "1. Degree"
+    },
+    "body": {
+     "fr": "Degré **3** (plus haute puissance X³) ; 3 poids a₁, a₂, a₃ + b = **4 paramètres** appris.",
+     "dar": "Degré 3 ; 4 paramètres.",
+     "en": "Degree 3; 4 parameters."
+    }
+   },
+   {
+    "title": {
+     "fr": "2 et 4. x = 2",
+     "dar": "x = 2",
+     "en": "x = 2"
+    },
+    "body": {
+     "fr": "Z = [2, 4, 8] ; Ŷ = Zᵀ·A + b = 2 × 0,5 + 4 × (−0,5) + 8 × 0,5 + 2 = 1 − 2 + 4 + 2 = **5**.",
+     "dar": "Ŷ(2) = 5.",
+     "en": "Ŷ(2) = 5."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. x = −1 et x = 0",
+     "dar": "x = −1, 0",
+     "en": "x = −1, 0"
+    },
+    "body": {
+     "fr": "x = −1 : Z = [−1, 1, −1] → −0,5 − 0,5 − 0,5 + 2 = **0,5**. x = 0 : Z = [0, 0, 0] → Ŷ = **2 = b**, l'ordonnée à l'origine.",
+     "dar": "0,5 w 2 (= b).",
+     "en": "0.5 and 2 (= b)."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Linéaire ?",
+     "dar": "5. Linéaire ?",
+     "en": "5. Linear?"
+    },
+    "body": {
+     "fr": "Le modèle est une **combinaison linéaire des paramètres** a₁, a₂, a₃, b sur les colonnes x, x², x³. Une fois Z construit, c'est exactement une **régression multiple** (même coût, même descente de gradient, même `LinearRegression`).",
+     "dar": "Linéaire f les paramètres.",
+     "en": "Linear in the parameters."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Degré 3, 4 paramètres ; Ŷ(2) = 5 ; Ŷ(−1) = 0,5 ; Ŷ(0) = 2 = b ; linéaire en ses paramètres.",
+   "dar": "5 ; 0,5 ; 2.",
+   "en": "5; 0.5; 2."
+  },
+  "commonMistakes": [
+   {
+    "fr": "(−1)³ = +1.",
+    "dar": "(−1)³ = −1.",
+    "en": "(−1)³ = −1."
+   },
+   {
+    "fr": "Oublier b.",
+    "dar": "b.",
+    "en": "Forgetting b."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "degré 3",
+     "dar": "degré 3",
+     "en": "degree 3"
+    },
+    "any": [
+     "3"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Ŷ(2) = 5",
+     "dar": "5",
+     "en": "5"
+    },
+    "any": [
+     "5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Ŷ(−1) = 0,5",
+     "dar": "0,5",
+     "en": "0.5"
+    },
+    "any": [
+     "0,5",
+     "0.5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Ŷ(0) = 2 = b",
+     "dar": "2 = b",
+     "en": "2 = b"
+    },
+    "any": [
+     "= b",
+     "ordonnée"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "linéaire en les paramètres",
+     "dar": "paramètres",
+     "en": "parameters"
+    },
+    "any": [
+     "paramètre",
+     "coefficient"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-21",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 3,
+  "title": {
+   "fr": "Exercice 7.2 — Choisir le degré avec le BIC",
+   "dar": "Exercice 7.2 — Degré b BIC",
+   "en": "Exercise 7.2 — Choose the degree with BIC"
+  },
+  "statement": {
+   "fr": "Polynômes de degré 1 à 6 sur n = 30 observations ; ln(30) ≈ 3,40.\n| d | MSE | ln(MSE) |\n| 1 | 12,07 | 2,491 |\n| 2 | 9,01 | 2,198 |\n| 3 | 4,74 | 1,556 |\n| 4 | 4,73 | 1,554 |\n| 5 | 4,66 | 1,539 |\n| 6 | 4,31 | 1,461 |\n1. Colonne K (= degré).\n2. BIC = n ln(MSE) + K ln(n) pour chaque degré.\n3. Degré retenu ?\n4. Le plus petit MSE est pour d = 6 : pourquoi ne pas le retenir ?\n5. De d = 3 à d = 4 : gain n ln(MSE₃/MSE₄) et coût ln(n). Conclure.",
+   "dar": "BIC l d = 1…6, n = 30.",
+   "en": "BIC for d = 1…6, n = 30."
+  },
+  "hints": [
+   {
+    "fr": "Deux termes : 30 × ln(MSE) (erreur) + K × 3,40 (pénalité).",
+    "dar": "30 ln(MSE) + K × 3,40.",
+    "en": "30 ln(MSE) + K × 3.40."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1–2. Tableau",
+     "dar": "1–2. Tableau",
+     "en": "1–2. Table"
+    },
+    "body": {
+     "fr": "d = 1 : 74,73 + 3,40 = **78,13** · d = 2 : 65,94 + 6,80 = **72,74** · d = 3 : 46,68 + 10,20 = **56,88** · d = 4 : 46,62 + 13,60 = **60,22** · d = 5 : 46,17 + 17,00 = **63,17** · d = 6 : 43,83 + 20,40 = **64,23**.",
+     "dar": "78,13 ; 72,74 ; 56,88 ; 60,22 ; 63,17 ; 64,23.",
+     "en": "78.13; 72.74; 56.88; 60.22; 63.17; 64.23."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Choix",
+     "dar": "3. Ikhtiyar",
+     "en": "3. Choice"
+    },
+    "body": {
+     "fr": "BIC minimal = 56,88 → **degré 3**. La courbe du BIC **descend puis remonte**.",
+     "dar": "d = 3.",
+     "en": "d = 3."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Pourquoi pas d = 6",
+     "dar": "4. 3lach machi 6",
+     "en": "4. Why not 6"
+    },
+    "body": {
+     "fr": "Le MSE **d'entraînement** baisse toujours quand on ajoute des puissances : d = 6 colle au bruit (**sur-apprentissage**). Sa pénalité 6 × 3,40 = 20,40 dépasse son petit gain.",
+     "dar": "Sur-apprentissage.",
+     "en": "Overfitting."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. d = 3 → 4",
+     "dar": "5. 3 → 4",
+     "en": "5. 3 → 4"
+    },
+    "body": {
+     "fr": "Gain = 30 × ln(4,74/4,73) ≈ 30 × 0,0021 ≈ **0,06** ; coût = ln(30) ≈ **3,40**. 0,06 ≪ 3,40 → le 4ᵉ coefficient **n'est pas justifié**.",
+     "dar": "0,06 < 3,40.",
+     "en": "0.06 < 3.40."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "BIC : 78,13 · 72,74 · **56,88** · 60,22 · 63,17 · 64,23 → degré 3 ; d = 6 = sur-apprentissage ; gain 0,06 < coût 3,40.",
+   "dar": "d = 3.",
+   "en": "d = 3."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Choisir le plus petit MSE (d = 6).",
+    "dar": "Machi MSE.",
+    "en": "Not the smallest MSE."
+   },
+   {
+    "fr": "Oublier le terme K ln(n).",
+    "dar": "Pénalité.",
+    "en": "Penalty."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "BIC d = 3 = 56,88",
+     "dar": "56,88",
+     "en": "56.88"
+    },
+    "any": [
+     "56,88",
+     "56.88",
+     "56,9",
+     "56.9"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "degré 3 retenu",
+     "dar": "d = 3",
+     "en": "d = 3"
+    },
+    "any": [
+     "degré 3",
+     "d = 3",
+     "d=3"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "sur-apprentissage",
+     "dar": "sur-apprentissage",
+     "en": "overfitting"
+    },
+    "any": [
+     "sur-apprent",
+     "surapprent",
+     "overfit"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "gain 0,06 < 3,40",
+     "dar": "0,06",
+     "en": "0.06"
+    },
+    "any": [
+     "0,06",
+     "0.06",
+     "0,063",
+     "0.063"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

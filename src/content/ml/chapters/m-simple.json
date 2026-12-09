@@ -118,6 +118,216 @@
     "mq-15",
     "mq-16"
    ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Pas à pas : l'exemple qui sert dans tous les exercices",
+    "dar": "Pas à pas : l-mithal dyal ga3 exercices",
+    "en": "Step by step: the running example"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "X",
+     "dar": "X",
+     "en": "X"
+    },
+    {
+     "fr": "y",
+     "dar": "y",
+     "en": "y"
+    },
+    {
+     "fr": "M₁ : 2X − 1",
+     "dar": "M₁",
+     "en": "M₁"
+    },
+    {
+     "fr": "M₂ : 1,5X",
+     "dar": "M₂",
+     "en": "M₂"
+    },
+    {
+     "fr": "M₃ : 3X − 2",
+     "dar": "M₃",
+     "en": "M₃"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "ŷ 1 · r 1 · r² 1",
+     "ŷ 1,5 · r 0,5 · r² 0,25",
+     "ŷ 1 · r 1 · r² 1"
+    ],
+    [
+     "2",
+     "2",
+     "ŷ 3 · r −1 · r² 1",
+     "ŷ 3 · r −1 · r² 1",
+     "ŷ 4 · r −2 · r² 4"
+    ],
+    [
+     "3",
+     "5",
+     "ŷ 5 · r 0 · r² 0",
+     "ŷ 4,5 · r 0,5 · r² 0,25",
+     "ŷ 7 · r −2 · r² 4"
+    ],
+    [
+     {
+      "fr": "Σ r²",
+      "dar": "Σ r²",
+      "en": "Σ r²"
+     },
+     "—",
+     "2",
+     "1,5",
+     "9"
+    ],
+    [
+     {
+      "fr": "MSE = Σ r² / n",
+      "dar": "MSE",
+      "en": "MSE"
+     },
+     "—",
+     "0,67",
+     "0,5",
+     "3"
+    ],
+    [
+     {
+      "fr": "J = Σ r² / 2n",
+      "dar": "J",
+      "en": "J"
+     },
+     "—",
+     "0,33",
+     {
+      "fr": "**0,25** (minimum)",
+      "dar": "**0,25** (minimum)",
+      "en": "**0,25** (minimum)"
+     },
+     "1,5"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Méthode d'examen : toujours le même tableau **X | y | ŷ | r = y − ŷ | r²**, puis Σ r², puis ÷ n (MSE) ou ÷ 2n (J). Écrivez les unités : un MSE de salaires est en **DHS²**.",
+    "dar": "Dima nefs tableau : X, y, ŷ, r, r².",
+    "en": "Always the same table."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Descente de gradient : les deux tableaux de l'exercice 4.2",
+    "dar": "Gradient : jouj tableaux",
+    "en": "Gradient descent: the two tables"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "i",
+     "dar": "i",
+     "en": "i"
+    },
+    {
+     "fr": "Aᵢ (α = 0,25)",
+     "dar": "Aᵢ (0,25)",
+     "en": "Aᵢ (0.25)"
+    },
+    {
+     "fr": "J(Aᵢ)",
+     "dar": "J",
+     "en": "J"
+    },
+    {
+     "fr": "Aᵢ (α = 1)",
+     "dar": "Aᵢ (1)",
+     "en": "Aᵢ (1)"
+    },
+    {
+     "fr": "J(Aᵢ) ",
+     "dar": "J ",
+     "en": "J "
+    }
+   ],
+   "rows": [
+    [
+     "0",
+     "1",
+     "16",
+     "1",
+     "16"
+    ],
+    [
+     "1",
+     "3",
+     "4",
+     "9",
+     "16"
+    ],
+    [
+     "2",
+     "4",
+     "1",
+     "1",
+     "16"
+    ],
+    [
+     "3",
+     "4,5",
+     "0,25",
+     "9",
+     "16"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Rappel de dérivation** (annexe du cours) : (xⁿ)′ = n xⁿ⁻¹ ; (u²)′ = 2 u u′ ; dérivée d'une constante = 0. Pour J = (A − 5)² : J′ = 2(A − 5). Dérivée **partielle** ∂J/∂A : on dérive par rapport à A en traitant B comme une constante.",
+    "dar": "(u²)' = 2u u'. Partielle : lba9i constant.",
+    "en": "(u²)' = 2u u'. Partial: others constant."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "F darija : J howa **l-bol**. Kol (a, b) hiya droite, w l-3lou dyalha howa l-ghalat dyalha. Descente de gradient = tkoun 3la l-7afa w tnzel b khatawat l l-9a3. α = **toul dyal l-khatwa** : ila kbira bzaf katnaqqez mn jiha l jiha (1 → 9 → 1), ila sghira bzaf katwsel b ch-chwiya.",
+    "dar": "J = bol ; α = toul l-khatwa.",
+    "en": "J = bowl; α = step length."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-60",
+    "mq-61",
+    "mq-62",
+    "mq-63",
+    "mq-64",
+    "mq-65",
+    "mq-66",
+    "mq-67",
+    "mq-68",
+    "mq-69",
+    "mq-70",
+    "mq-71"
+   ]
   }
  ],
  "keyPoints": [

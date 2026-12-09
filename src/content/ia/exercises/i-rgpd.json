@@ -1,0 +1,305 @@
+[
+ {
+  "id": "ix-10",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 2,
+  "title": {
+   "fr": "Audit RGPD de « YallaFood »",
+   "dar": "Audit RGPD YallaFood",
+   "en": "GDPR audit of YallaFood"
+  },
+  "statement": {
+   "fr": "L'application de livraison YallaFood : (a) demande à l'inscription nom, adresse, téléphone, date de naissance et religion ; (b) revend les adresses à des annonceurs sans le dire ; (c) garde les comptes inactifs indéfiniment ; (d) laisse tous les livreurs consulter la base clients. Pour chaque point, nommez le principe de l'article 5 violé et proposez la correction.",
+   "dar": "YallaFood : 4 mochkil → principe + correction.",
+   "en": "YallaFood: 4 issues → principle + fix."
+  },
+  "hints": [
+   {
+    "fr": "Un principe par point ; une correction concrète par point.",
+    "dar": "Principe + correction.",
+    "en": "Principle + fix."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "(a) Minimisation",
+     "dar": "(a) Minimisation",
+     "en": "(a) Minimisation"
+    },
+    "body": {
+     "fr": "Date de naissance et religion inutiles pour livrer (et la religion est une donnée **sensible**, art. 9). Correction : ne garder que nom, adresse, téléphone.",
+     "dar": "Ghir smiya, adresse, téléphone.",
+     "en": "Keep name, address, phone only."
+    }
+   },
+   {
+    "title": {
+     "fr": "(b) Transparence et finalités",
+     "dar": "(b) Transparence w finalités",
+     "en": "(b) Transparency and purpose"
+    },
+    "body": {
+     "fr": "Revente cachée : ni loyauté/transparence, ni finalité annoncée, ni base légale. Correction : arrêter, ou demander un consentement libre et spécifique et l'indiquer dans la politique de confidentialité.",
+     "dar": "Wa9ef wla consentement.",
+     "en": "Stop or obtain consent."
+    }
+   },
+   {
+    "title": {
+     "fr": "(c) Limitation de la conservation",
+     "dar": "(c) Conservation",
+     "en": "(c) Storage limitation"
+    },
+    "body": {
+     "fr": "Correction : durée fixée (ex. suppression 3 ans après la dernière commande) puis effacement ou anonymisation.",
+     "dar": "3 snin w msa7.",
+     "en": "3 years then delete."
+    }
+   },
+   {
+    "title": {
+     "fr": "(d) Intégrité et confidentialité",
+     "dar": "(d) Sécurité",
+     "en": "(d) Security"
+    },
+    "body": {
+     "fr": "Correction : accès limité (le livreur ne voit que la commande en cours), mots de passe chiffrés, journalisation. Le registre des traitements à jour prouve le tout (**responsabilité**).",
+     "dar": "Accès limité + registre.",
+     "en": "Restricted access + records."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "(a) minimisation ; (b) transparence + finalités ; (c) conservation ; (d) intégrité et confidentialité ; le registre prouve la conformité (responsabilité).",
+   "dar": "Minimisation, transparence/finalités, conservation, sécurité.",
+   "en": "Minimisation, transparency/purpose, storage, security."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Citer « RGPD » sans nommer le principe exact.",
+    "dar": "Smmi l-principe.",
+    "en": "Name the exact principle."
+   },
+   {
+    "fr": "Oublier que la religion est une donnée sensible.",
+    "dar": "Religion sensible.",
+    "en": "Religion is special-category."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "(a) minimisation",
+     "dar": "(a) minimisation",
+     "en": "(a) minimisation"
+    },
+    "any": [
+     "minimisation"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "(b) transparence ou finalité",
+     "dar": "(b) transparence",
+     "en": "(b) transparency/purpose"
+    },
+    "any": [
+     "transparence",
+     "finalit"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "(c) conservation",
+     "dar": "(c) conservation",
+     "en": "(c) storage"
+    },
+    "any": [
+     "conservation"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "(d) sécurité / confidentialité",
+     "dar": "(d) sécurité",
+     "en": "(d) security"
+    },
+    "any": [
+     "confidentialit",
+     "sécurit",
+     "securit",
+     "intégrit"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "religion = donnée sensible (art. 9)",
+     "dar": "religion sensible",
+     "en": "religion special"
+    },
+    "any": [
+     "sensible"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "ix-11",
+  "module": "ia",
+  "chapter": "i-rgpd",
+  "difficulty": 3,
+  "title": {
+   "fr": "Violation de données : que faire et quand ?",
+   "dar": "Fuite : chno ndir w imta ?",
+   "en": "Data breach: what and when?"
+  },
+  "statement": {
+   "fr": "Lundi 10 h, un ordinateur portable **non chiffré** contenant le fichier de 12 000 clients (noms, téléphones, IBAN) est volé dans le train. (1) Est-ce une violation au sens de l'art. 4.12 ? (2) Qui notifier, avant quelle heure ? (3) Faut-il informer les clients ? (4) Quelle mesure aurait évité tout cela ?",
+   "dar": "PC volé, 12 000 clients.",
+   "en": "Stolen laptop, 12,000 clients."
+  },
+  "hints": [
+   {
+    "fr": "72 h calendaires après la découverte.",
+    "dar": "72 h.",
+    "en": "72 h."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Qualifier",
+     "dar": "Qualifier",
+     "en": "Qualify"
+    },
+    "body": {
+     "fr": "Oui : perte / accès non autorisé possible à des données personnelles (art. 4.12).",
+     "dar": "Ah, violation.",
+     "en": "Yes, a breach."
+    }
+   },
+   {
+    "title": {
+     "fr": "Notifier",
+     "dar": "Notifier",
+     "en": "Notify"
+    },
+    "body": {
+     "fr": "L'autorité de contrôle (CNIL / CNDP selon le cas) **avant jeudi 10 h** (72 h). Le DPO coordonne ; on peut compléter la notification ensuite.",
+     "dar": "Autorité 9bel khmis 10h.",
+     "en": "Authority before Thursday 10 am."
+    }
+   },
+   {
+    "title": {
+     "fr": "Informer les personnes",
+     "dar": "Informer clients",
+     "en": "Inform clients"
+    },
+    "body": {
+     "fr": "Oui : IBAN + téléphone = risque **élevé** (hameçonnage, fraude au « faux conseiller ») → art. 34, informer sans délai et conseiller la vigilance.",
+     "dar": "Ah, risque élevé.",
+     "en": "Yes, high risk."
+    }
+   },
+   {
+    "title": {
+     "fr": "Prévenir",
+     "dar": "Prévenir",
+     "en": "Prevent"
+    },
+    "body": {
+     "fr": "**Chiffrement** du disque (art. 32) : des données chiffrées volées rendent le risque improbable. Et minimisation : pourquoi ce fichier complet sur un portable ?",
+     "dar": "Chiffrement.",
+     "en": "Encryption."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Violation (art. 4.12) → autorité avant jeudi 10 h (art. 33) → informer les clients, risque élevé (art. 34) → chiffrer (art. 32) et documenter.",
+   "dar": "72 h, art. 33-34, chiffrement.",
+   "en": "72 h, arts 33-34, encryption."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Compter en jours ouvrés.",
+    "dar": "Jours ouvrés ghalat.",
+    "en": "Counting business days."
+   },
+   {
+    "fr": "Attendre qu'un client se plaigne.",
+    "dar": "Tsenna client.",
+    "en": "Waiting for complaints."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "violation art. 4.12",
+     "dar": "violation",
+     "en": "breach"
+    },
+    "any": [
+     "violation"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "72 h / jeudi 10 h",
+     "dar": "72 h",
+     "en": "72 h"
+    },
+    "any": [
+     "72",
+     "jeudi"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "autorité (CNIL/CNDP)",
+     "dar": "autorité",
+     "en": "authority"
+    },
+    "any": [
+     "autorit",
+     "cnil",
+     "cndp"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "informer les clients (risque élevé, art. 34)",
+     "dar": "informer",
+     "en": "inform"
+    },
+    "any": [
+     "informer",
+     "art. 34",
+     "article 34"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "chiffrement",
+     "dar": "chiffrement",
+     "en": "encryption"
+    },
+    "any": [
+     "chiffr"
+    ],
+    "w": 2
+   }
+  ]
+ }
+]

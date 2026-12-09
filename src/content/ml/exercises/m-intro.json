@@ -1,0 +1,333 @@
+[
+ {
+  "id": "mx-10",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 1.1 — Quel type de problème ?",
+   "dar": "Exercice 1.1 — Ach mn naw3 ?",
+   "en": "Exercise 1.1 — Which kind of problem?"
+  },
+  "statement": {
+   "fr": "Pour chaque situation : (1) supervisé ou non ; (2) si supervisé, régression ou classification ; (3) la cible y.\n a) Consommation d'essence (L/100 km) à partir de la masse et de la puissance.\n b) Un client remboursera-t-il son crédit (oui/non), à partir de l'historique de la banque.\n c) Regrouper des articles de presse qui parlent du même sujet, sans liste de sujets.\n d) Note sur 20 à l'examen final à partir des notes de contrôle continu.\n e) Reconnaître le chiffre (0 à 9) écrit à la main sur un chèque.",
+   "dar": "Kol situation : supervisé ? régression wla classification ? y ?\n a) Consommation essence\n b) Crédit oui/non\n c) Regrouper articles bla sujets\n d) Note /20\n e) Chiffre 0–9",
+   "en": "For each: supervised? regression or classification? target y?\n a) fuel use b) credit yes/no c) group articles d) mark /20 e) digit 0–9"
+  },
+  "hints": [
+   {
+    "fr": "Une seule question : a-t-on y ? Si oui, est-ce un nombre ou une catégorie ?",
+    "dar": "So2al wa7ed : kayn y ? nombre wla catégorie ?",
+    "en": "One question: is there a y? number or category?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "a) Consommation",
+     "dar": "a) Consommation",
+     "en": "a) Fuel"
+    },
+    "body": {
+     "fr": "Supervisé · **régression** · y = consommation en L/100 km (un nombre).",
+     "dar": "Supervisé · régression · y = L/100 km.",
+     "en": "Supervised · regression · y = L/100 km."
+    }
+   },
+   {
+    "title": {
+     "fr": "b) Crédit",
+     "dar": "b) Crédit",
+     "en": "b) Credit"
+    },
+    "body": {
+     "fr": "Supervisé · **classification** (2 classes) · y = rembourse oui / non. L'historique fournit les réponses passées.",
+     "dar": "Supervisé · classification · y = oui/non.",
+     "en": "Supervised · classification · y = yes/no."
+    }
+   },
+   {
+    "title": {
+     "fr": "c) Articles",
+     "dar": "c) Articles",
+     "en": "c) Articles"
+    },
+    "body": {
+     "fr": "**Non supervisé** · clustering · **pas de y** (aucune liste de sujets fournie). On nomme les groupes après coup.",
+     "dar": "Non supervisé · clustering · bla y.",
+     "en": "Unsupervised · clustering · no y."
+    }
+   },
+   {
+    "title": {
+     "fr": "d) Note",
+     "dar": "d) Note",
+     "en": "d) Mark"
+    },
+    "body": {
+     "fr": "Supervisé · **régression** · y = note sur 20 (un nombre, même si elle est bornée).",
+     "dar": "Supervisé · régression · y = note.",
+     "en": "Supervised · regression · y = mark."
+    }
+   },
+   {
+    "title": {
+     "fr": "e) Chiffre",
+     "dar": "e) Chiffre",
+     "en": "e) Digit"
+    },
+    "body": {
+     "fr": "Supervisé · **classification** (10 classes) · y = le chiffre 0…9. Piège : c'est écrit avec des chiffres mais ce sont des **catégories** (pas de sens à « 3,5 »).",
+     "dar": "Classification · 10 classes · y = chiffre.",
+     "en": "Classification · 10 classes."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "a régression · b classification · c non supervisé (clustering) · d régression · e classification.",
+   "dar": "a reg · b class · c clustering · d reg · e class.",
+   "en": "a reg · b class · c clustering · d reg · e class."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Dire « régression » pour e) parce que la réponse est un chiffre.",
+    "dar": "e) machi régression.",
+    "en": "Calling e) regression."
+   },
+   {
+    "fr": "Donner une cible y pour c).",
+    "dar": "c) ma fihach y.",
+    "en": "Giving c) a target."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "a) régression",
+     "dar": "a) régression",
+     "en": "a) regression"
+    },
+    "any": [
+     "a) r",
+     "a : r",
+     "a: r",
+     "a régression"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "b) classification",
+     "dar": "b) classification",
+     "en": "b) classification"
+    },
+    "any": [
+     "b) c",
+     "b classification",
+     "b : c"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "c) non supervisé / clustering",
+     "dar": "c) clustering",
+     "en": "c) clustering"
+    },
+    "any": [
+     "non supervis",
+     "clustering"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "d) régression",
+     "dar": "d) régression",
+     "en": "d) regression"
+    },
+    "any": [
+     "d) r",
+     "d régression",
+     "d : r"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "e) classification",
+     "dar": "e) classification",
+     "en": "e) classification"
+    },
+    "any": [
+     "e) c",
+     "e classification",
+     "e : c"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "mx-11",
+  "module": "ml",
+  "chapter": "m-intro",
+  "difficulty": 2,
+  "title": {
+   "fr": "Exercice 1.2 — Le vocabulaire sur un tableau",
+   "dar": "Exercice 1.2 — Vocabulaire 3la tableau",
+   "en": "Exercise 1.2 — Vocabulary on a table"
+  },
+  "statement": {
+   "fr": "Agence immobilière :\n| N° | Surface (m²) | Pièces | Quartier | Prix (milliers DHS) |\n| 1 | 65 | 3 | Maârif | 1 300 |\n| 2 | 90 | 4 | Gauthier | 1 950 |\n| 3 | 45 | 2 | Aïn Sebaâ | 520 |\n| 4 | 100 | 4 | Maârif | ? |\n1. Que représente une ligne ? Son nom en ML ?\n2. Variables explicatives X ? Cible y ?\n3. Lignes 1 à 3 étiquetées ? Et la ligne 4 ?\n4. Régression ou classification ? Justifier.\n5. Le modèle prédit ŷ = 1 450 pour le logement n° 1. Se trompe-t-il ? De combien ?",
+   "dar": "Tableau immobilier, 5 questions : ligne, X/y, étiquetées, type, erreur dyal ŷ = 1450.",
+   "en": "Real-estate table, 5 questions: row, X/y, labelled, type, error of ŷ = 1450."
+  },
+  "hints": [
+   {
+    "fr": "L'erreur se calcule y − ŷ, dans l'unité du tableau (milliers de DHS).",
+    "dar": "y − ŷ b alf DHS.",
+    "en": "y − ŷ in thousands."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Ligne",
+     "dar": "1. Ligne",
+     "en": "1. Row"
+    },
+    "body": {
+     "fr": "Un logement = un **exemple** (une **observation**).",
+     "dar": "Ligne = exemple (observation).",
+     "en": "Row = example (observation)."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. X et y",
+     "dar": "2. X w y",
+     "en": "2. X and y"
+    },
+    "body": {
+     "fr": "X = **Surface, Pièces, Quartier** (variables explicatives, features) ; y = **Prix** (cible, étiquette). Le N° n'est qu'un identifiant : ce n'est pas une variable utile.",
+     "dar": "X = surface, pièces, quartier ; y = prix. N° machi variable.",
+     "en": "X = surface, rooms, district; y = price. N° is just an id."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Étiquetées ?",
+     "dar": "3. Étiquetées ?",
+     "en": "3. Labelled?"
+    },
+    "body": {
+     "fr": "Lignes 1–3 : **étiquetées** (prix connu) → servent à entraîner. Ligne 4 : **non étiquetée** (prix « ? ») → c'est ce qu'on veut prédire.",
+     "dar": "1–3 étiquetées ; 4 la.",
+     "en": "1–3 labelled; 4 not."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Type",
+     "dar": "4. Naw3",
+     "en": "4. Type"
+    },
+    "body": {
+     "fr": "**Régression** supervisée : y (prix) est un **nombre**.",
+     "dar": "Régression : prix = nombre.",
+     "en": "Regression: price is a number."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Erreur",
+     "dar": "5. Erreur",
+     "en": "5. Error"
+    },
+    "body": {
+     "fr": "y − ŷ = 1 300 − 1 450 = **−150** milliers de DHS : le modèle **surestime** le prix de **150 000 DHS**.",
+     "dar": "1300 − 1450 = −150 → zayd b 150 000 DHS.",
+     "en": "1300 − 1450 = −150 → overestimates by 150,000 DHS."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Ligne = exemple ; X = surface, pièces, quartier ; y = prix ; 1–3 étiquetées, 4 non ; régression ; erreur −150 (surestimation de 150 000 DHS).",
+   "dar": "Exemple ; X/y ; régression ; −150.",
+   "en": "Example; X/y; regression; −150."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Mettre le prix dans X.",
+    "dar": "Prix f X.",
+    "en": "Price in X."
+   },
+   {
+    "fr": "Répondre +150 sans dire que le modèle surestime.",
+    "dar": "Signe.",
+    "en": "Sign."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "exemple / observation",
+     "dar": "exemple",
+     "en": "example"
+    },
+    "any": [
+     "exemple",
+     "observation"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "y = prix",
+     "dar": "y = prix",
+     "en": "y = price"
+    },
+    "any": [
+     "prix"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "ligne 4 non étiquetée",
+     "dar": "4 non étiquetée",
+     "en": "row 4 unlabelled"
+    },
+    "any": [
+     "non étiquet",
+     "non-étiquet"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "régression",
+     "dar": "régression",
+     "en": "regression"
+    },
+    "any": [
+     "régression",
+     "regression"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "erreur 150",
+     "dar": "150",
+     "en": "150"
+    },
+    "any": [
+     "150"
+    ],
+    "w": 2
+   }
+  ]
+ }
+]

@@ -3,24 +3,358 @@
  "module": "ia",
  "order": 4,
  "title": {
-  "fr": "Chap 4 — Éthique de l'IA",
+  "fr": "Chap 4 — Éthique de l'intelligence artificielle",
   "dar": "Fasl 4 — Éthique dyal IA",
-  "en": "Ch. 4 — AI ethics"
+  "en": "Ch. 4 — Ethics of artificial intelligence"
  },
  "summary": {
-  "fr": "IA éthique vs légale, cadres (UE, OCDE, UNESCO, ISO 42001, AI Act), gouvernance et responsabilité (Uber Tempe 2018, Air Canada), bulles épistémiques et chambres d'écho, explicabilité (SHAP, LIME), désinformation et deepfakes, autonomie et contrôle humain.",
-  "dar": "Gouvernance, bulles, explicabilité, deepfakes, autonomie.",
-  "en": "Governance, bubbles, XAI, deepfakes, autonomy."
+  "fr": "Les six sections du cours : IA éthique (juste, fiable, respectueuse ; légal ≠ éthique ; UE, OCDE, UNESCO, ISO 42001, AI Act ; 7 exigences), gouvernance et responsabilité (Uber Tempe, Air Canada, droit UE 2026), bulles épistémiques et chambres d'écho, explicabilité et transparence (boîte noire, SHAP, LIME, fiches modèles), industrie du doute (deepfakes, Arup, Biden), autonomie des agents (contrôle humain, alignement, voiture autonome, garde-fous).",
+  "dar": "Les 6 sections : IA éthique, gouvernance w responsabilité, bulles w chambres d'écho, explicabilité w transparence, industrie du doute, autonomie dyal les agents.",
+  "en": "The six sections: ethical AI, governance and liability, bubbles and echo chambers, explainability and transparency, merchants of doubt, agent autonomy."
  },
- "estimatedMinutes": 35,
+ "estimatedMinutes": 60,
  "sections": [
   {
    "type": "callout",
    "kind": "key",
    "body": {
-    "fr": "Éthique de l'IA : des systèmes **justes**, **fiables**, **respectueux**. **Légal ≠ éthique**. La responsabilité retombe toujours sur des **humains et organisations**. Bulle (filtrage) ≠ chambre d'écho (groupe). Expliquer une décision : **SHAP**, **LIME**.",
-    "dar": "Éthique : responsabilité, bulles, XAI.",
-    "en": "Ethics: liability, bubbles, XAI."
+    "fr": "Éthique de l'IA : des systèmes **justes**, **fiables**, **respectueux**. **Légal ≠ éthique** (la loi est un plancher). Cadres : UE 2019 (7 exigences), OCDE 2019, UNESCO 2021, ISO/IEC 42001 2023, **AI Act 2024** (seul contraignant). Responsabilité : toujours des **humains et organisations**. **Bulle** (filtrage) ≠ **chambre d'écho** (groupe). **Explicabilité** (une décision : SHAP, LIME) ≠ **transparence** (le système : model cards). **Industrie du doute** → deepfakes. **Contrôle humain** : in / on / out of the loop ; **alignement**.",
+    "dar": "IA éthique : juste, fiable, respectueuse. Légal ≠ éthique. Cadres : UE, OCDE, UNESCO, ISO 42001, AI Act (wa7ed li mlzem). Responsabilité dima 3la insan. Bulle ≠ chambre. Explicabilité (décision) ≠ transparence (système). Doute → deepfakes. Contrôle humain w alignement.",
+    "en": "Ethical AI: fair, reliable, respectful. Legal ≠ ethical. Frameworks: EU, OECD, UNESCO, ISO 42001, AI Act (binding). Liability always human. Bubble ≠ chamber. Explainability ≠ transparency. Doubt → deepfakes. Human oversight and alignment."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Pour commencer — trois malaises** : votre **crédit est refusé** (« c'est l'algorithme qui a décidé » → explicabilité) ; votre **fil d'actualité vous ressemble** depuis des mois (→ bulles et chambres d'écho) ; votre **directeur vous appelle en vidéo** pour un virement urgent, mais c'était un deepfake (→ industrie du doute). Aucune n'est forcément illégale. Sont-elles acceptables ? C'est la question de l'éthique. Prérequis : les trois théories morales du chapitre 1 et le RGPD.",
+    "dar": "3 malaises : crédit mrfoud (« algorithme »), fil kaychbeh lik, directeur f vidéo = deepfake. Machi darouri illégal, walakin wach ma9boul ? Hadi hiya éthique.",
+    "en": "Three unease cases: refused loan (\"the algorithm decided\"), a feed that mirrors you, a deepfake video call from your boss. Not necessarily illegal — but acceptable? That is ethics."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 1 — Qu'est-ce qu'une IA éthique ?",
+    "dar": "Section 1 — Chno hiya IA éthique ?",
+    "en": "Section 1 — What is ethical AI?"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "L'**éthique** est l'ensemble des règles et des valeurs qui guident nos actions. Appliquée à l'IA, elle aide à concevoir des systèmes **justes** (pas de discrimination), **fiables** (pas d'erreurs dangereuses) et **respectueux** (vie privée et droits).",
+    "dar": "**Éthique** = 9awa3id w 9iyam kaywjjhou a3mal dyalna. F IA : anaḍim **3adila**, **mawthou9a**, **kat7trem** l-khousousiya w l-7o9ou9.",
+    "en": "**Ethics** = rules and values guiding our actions. For AI: systems that are fair, reliable and respectful."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Exigence",
+     "dar": "Exigence",
+     "en": "Requirement"
+    },
+    {
+     "fr": "Contre-exemple",
+     "dar": "Contre-exemple",
+     "en": "Counter-example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Juste",
+      "dar": "Juste",
+      "en": "Fair"
+     },
+     {
+      "fr": "Amazon (2018) abandonne un tri de CV qui pénalisait les candidates : dix ans de recrutements surtout masculins",
+      "dar": "Amazon CV",
+      "en": "Amazon CV tool"
+     }
+    ],
+    [
+     {
+      "fr": "Fiable",
+      "dar": "Fiable",
+      "en": "Reliable"
+     },
+     {
+      "fr": "2023 : avocats new-yorkais sanctionnés pour des jurisprudences inventées par ChatGPT (Mata c. Avianca)",
+      "dar": "Mata c. Avianca",
+      "en": "Mata v. Avianca"
+     }
+    ],
+    [
+     {
+      "fr": "Respectueux",
+      "dar": "Respectueux",
+      "en": "Respectful"
+     },
+     {
+      "fr": "Clearview AI aspire des milliards de photos pour la reconnaissance faciale, sans consentement",
+      "dar": "Clearview",
+      "en": "Clearview"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Loi / éthique",
+     "dar": "Loi / éthique",
+     "en": "Law / ethics"
+    },
+    {
+     "fr": "Éthique",
+     "dar": "Éthique",
+     "en": "Ethical"
+    },
+    {
+     "fr": "Non éthique",
+     "dar": "Non éthique",
+     "en": "Unethical"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Légal",
+      "dar": "Légal",
+      "en": "Legal"
+     },
+     {
+      "fr": "**L'idéal** : IA d'aide au diagnostic, validée par le médecin, patient informé",
+      "dar": "L'idéal",
+      "en": "The ideal"
+     },
+     {
+      "fr": "**La zone grise** : fil conçu pour maximiser le temps d'écran au détriment du bien-être",
+      "dar": "Zone grise",
+      "en": "Grey zone"
+     }
+    ],
+    [
+     {
+      "fr": "Illégal",
+      "dar": "Illégal",
+      "en": "Illegal"
+     },
+     {
+      "fr": "**Le dilemme** : révéler sans autorisation la faille d'une IA pour alerter le public",
+      "dar": "Dilemme",
+      "en": "Dilemma"
+     },
+     {
+      "fr": "**L'interdit** : notation sociale des citoyens, interdite par l'AI Act depuis février 2025",
+      "dar": "L'interdit",
+      "en": "Forbidden"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "À citer : « **La loi est un plancher ; l'éthique, un horizon.** »",
+    "dar": "« 9anoun = l-ard ; éthique = l-ofo9. »",
+    "en": "\"Law is a floor; ethics a horizon.\""
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Année",
+     "dar": "3am",
+     "en": "Year"
+    },
+    {
+     "fr": "Cadre",
+     "dar": "Cadre",
+     "en": "Framework"
+    },
+    {
+     "fr": "Nature",
+     "dar": "Nature",
+     "en": "Nature"
+    }
+   ],
+   "rows": [
+    [
+     "2019",
+     {
+      "fr": "Lignes directrices pour une IA digne de confiance (experts de la Commission européenne) : 7 exigences",
+      "dar": "UE : 7 exigences",
+      "en": "EU: 7 requirements"
+     },
+     {
+      "fr": "volontaire",
+      "dar": "volontaire",
+      "en": "voluntary"
+     }
+    ],
+    [
+     "2019",
+     {
+      "fr": "Principes de l'OCDE sur l'IA : premier cadre intergouvernemental ; révisé en 2024",
+      "dar": "OCDE",
+      "en": "OECD"
+     },
+     {
+      "fr": "volontaire",
+      "dar": "volontaire",
+      "en": "voluntary"
+     }
+    ],
+    [
+     "2021",
+     {
+      "fr": "Recommandation de l'UNESCO : 193 États membres, dont le Maroc",
+      "dar": "UNESCO (Maroc)",
+      "en": "UNESCO (Morocco)"
+     },
+     {
+      "fr": "volontaire",
+      "dar": "volontaire",
+      "en": "voluntary"
+     }
+    ],
+    [
+     "2023",
+     {
+      "fr": "Norme ISO/IEC 42001 : système de management de l'IA, certifiable",
+      "dar": "ISO 42001",
+      "en": "ISO 42001"
+     },
+     {
+      "fr": "volontaire",
+      "dar": "volontaire",
+      "en": "voluntary"
+     }
+    ],
+    [
+     "2024",
+     {
+      "fr": "AI Act (règlement UE 2024/1689) : première loi complète, fondée sur les risques",
+      "dar": "AI Act",
+      "en": "AI Act"
+     },
+     {
+      "fr": "**contraignant**",
+      "dar": "mlzem",
+      "en": "binding"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Les 7 exigences (UE 2019)",
+     "dar": "7 exigences",
+     "en": "7 requirements"
+    },
+    {
+     "fr": "Où dans le chapitre",
+     "dar": "Fin",
+     "en": "Where"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "1. Action et contrôle humains",
+      "dar": "1. Contrôle humain",
+      "en": "1. Human agency and oversight"
+     },
+     "section 6"
+    ],
+    [
+     {
+      "fr": "2. Robustesse et sécurité",
+      "dar": "2. Robustesse",
+      "en": "2. Robustness and safety"
+     },
+     "sections 5, 6"
+    ],
+    [
+     {
+      "fr": "3. Vie privée et gouvernance des données",
+      "dar": "3. Vie privée",
+      "en": "3. Privacy and data governance"
+     },
+     {
+      "fr": "chapitre 3",
+      "dar": "fasl 3",
+      "en": "chapter 3"
+     }
+    ],
+    [
+     {
+      "fr": "4. Transparence",
+      "dar": "4. Transparence",
+      "en": "4. Transparency"
+     },
+     "section 4"
+    ],
+    [
+     {
+      "fr": "5. Diversité, non-discrimination, équité",
+      "dar": "5. Équité",
+      "en": "5. Diversity, fairness"
+     },
+     "sections 1, 3"
+    ],
+    [
+     {
+      "fr": "6. Bien-être sociétal et environnemental",
+      "dar": "6. Bien-être",
+      "en": "6. Societal and environmental well-being"
+     },
+     "sections 3, 5"
+    ],
+    [
+     {
+      "fr": "7. Responsabilité",
+      "dar": "7. Responsabilité",
+      "en": "7. Accountability"
+     },
+     "section 2"
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-30",
+    "iq-60",
+    "iq-61",
+    "iq-62",
+    "iq-34"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 2 — Gouvernance et responsabilité",
+    "dar": "Section 2 — Gouvernance w responsabilité",
+    "en": "Section 2 — Governance and liability"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Gouvernance** : l'ensemble des structures (lois, comités, politiques internes) qui encadrent le développement et le déploiement de l'IA — établir les règles du jeu avant que l'IA ne prenne trop d'ampleur. Trois questions : **qui décide ? selon quelles règles ? qui contrôle ?** Trois niveaux : **international** (UNESCO, OCDE), **régional et national** (AI Act, RGPD, loi 09-08), **entreprise** (charte IA, comité d'éthique, référent IA, ISO/IEC 42001).",
+    "dar": "**Gouvernance** = les structures (9awanin, lijan, siyasat) li kat-encadrer IA. 3 as2ila : chkoun y9errer ? b ina 9awa3id ? chkoun yrâ9eb ? 3 mostawayat : dawli, jihawi/watani, charika.",
+    "en": "**Governance** = structures framing AI. Who decides, by which rules, who checks? Three levels: international, regional/national, company."
    }
   },
   {
@@ -57,19 +391,19 @@
       "en": "Data"
      },
      {
-      "fr": "qualité, représentativité, biais",
+      "fr": "qualité, représentativité, contrôle des biais",
       "dar": "biais",
-      "en": "bias checks"
+      "en": "bias"
      }
     ],
     [
      {
       "fr": "Entraînement et tests",
       "dar": "Tests",
-      "en": "Testing"
+      "en": "Training/tests"
      },
      {
-      "fr": "robustesse, équité",
+      "fr": "robustesse et équité",
       "dar": "robustesse",
       "en": "robustness, fairness"
      }
@@ -93,7 +427,7 @@
       "en": "Monitoring"
      },
      {
-      "fr": "dérives, incidents, audits",
+      "fr": "suivi des dérives, incidents, audits",
       "dar": "audits",
       "en": "audits"
      }
@@ -103,60 +437,927 @@
   {
    "type": "text",
    "body": {
-    "fr": "**Uber, Tempe (2018)** : piétonne détectée ~6 s avant le choc mais mal classée (logiciel), freinage d'urgence désactivé (conception), conductrice distraite (humain). Seule la conductrice a été condamnée : la responsabilité est retombée sur **le dernier humain de la chaîne**. Droit UE : AI Act (obligations du fournisseur et du déployeur), directive 2024/2853 (le logiciel devient un « produit », réparation sans prouver de faute à partir du 9 décembre 2026).",
-    "dar": "Uber Tempe ; droit UE.",
-    "en": "Uber Tempe; EU law."
+    "fr": "**Qui est responsable** quand un véhicule autonome cause un accident ? Le conducteur… qui n'existe pas ? L'entreprise qui a vendu l'IA ? Le programmeur ? L'équipe données ? Le fabricant du capteur ? **Défi** : plus un système est complexe et autonome, plus il est difficile d'identifier la cause racine. **Objectif** : une responsabilité claire et des voies de recours pour les victimes.",
+    "dar": "Accident dyal voiture autonome : chkoun responsable ? Conducteur ma kaynch, charika, programmeur, équipe data, fabricant capteur ? Kol ma ktar l-isti9lal, kol ma s3ab t3ref l-sabab.",
+    "en": "Who is liable when an autonomous car crashes? The more complex and autonomous, the harder to find the root cause. Goal: clear liability and remedies."
    }
   },
   {
-   "type": "callout",
-   "kind": "trap",
+   "type": "text",
    "body": {
-    "fr": "« C'est l'algorithme qui a décidé » n'est pas une réponse acceptable pour une décision à fort impact (prêt, diagnostic, recrutement) : il faut pouvoir **l'expliquer**.",
-    "dar": "Khass tfesser.",
-    "en": "Must be explainable."
+    "fr": "**Cas réel — Uber, Tempe (Arizona), 18 mars 2018** : un véhicule d'essai autonome, avec une conductrice de sécurité à bord, renverse mortellement une piétonne qui traverse en poussant son vélo — premier décès d'un piéton causé par un véhicule autonome. Trois défaillances : **logiciel** (piétonne détectée ~6 s avant mais mal classée), **conception** (freinage d'urgence automatique désactivé), **humain** (conductrice qui regardait une vidéo). Uber n'a pas été poursuivie pénalement ; la conductrice a plaidé coupable de mise en danger (2023) → mise à l'épreuve. La responsabilité est retombée sur **le dernier humain de la chaîne** (rapport NTSB, 2019).",
+    "dar": "**Uber Tempe 2018** : 3 khtaya : logiciel (ma ṣenṣefch l-piétonne), conception (freinage msdoud), insan (conductrice katchouf vidéo). Uber ma t7akmatch ; ghir l-conductrice. Responsabilité ṭa7et 3la akhir insan.",
+    "en": "**Uber Tempe 2018**: software, design and human failures. Uber not prosecuted; the safety driver convicted. Liability fell on the last human in the chain."
    }
   },
   {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Texte (droit UE 2026)",
+     "dar": "Texte",
+     "en": "Text"
+    },
+    {
+     "fr": "Ce qu'il prévoit",
+     "dar": "Chno fih",
+     "en": "What it does"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "AI Act — règlement 2024/1689",
+      "dar": "AI Act",
+      "en": "AI Act"
+     },
+     {
+      "fr": "obligations selon le rôle : le **fournisseur** documente, gère les risques, teste ; le **déployeur** assure le contrôle humain et la surveillance",
+      "dar": "fournisseur vs déployeur",
+      "en": "provider vs deployer"
+     }
+    ],
+    [
+     {
+      "fr": "Produits défectueux — directive 2024/2853",
+      "dar": "Directive 2024/2853",
+      "en": "Directive 2024/2853"
+     },
+     {
+      "fr": "le logiciel, donc l'IA, devient un « produit » : réparation sans prouver de faute, pour les produits mis sur le marché à partir du **9 décembre 2026**",
+      "dar": "logiciel = produit",
+      "en": "software = product"
+     }
+    ],
+    [
+     {
+      "fr": "Responsabilité de l'IA — proposition (2022)",
+      "dar": "Proposition 2022",
+      "en": "AI liability proposal"
+     },
+     {
+      "fr": "directive spécifique qui devait faciliter la preuve : **retirée** en février 2025",
+      "dar": "tsḥbat 2025",
+      "en": "withdrawn 2025"
+     }
+    ]
+   ]
+  },
+  {
    "type": "callout",
-   "kind": "tip",
+   "kind": "key",
    "body": {
-    "fr": "Lien avec le chapitre 1 : interdire la notation sociale (déontologique), mesurer le bien-être plutôt que le temps d'écran (vertus), comparer les dégâts de la désinformation (conséquentialiste).",
-    "dar": "Lien m3a 3 théories.",
-    "en": "Links to the 3 theories."
+    "fr": "**L'IA n'est pas une personne juridique** : ce sont toujours des humains et des organisations qui en répondent. Air Canada (2024) : condamnée à indemniser un client trompé par son chatbot — l'entreprise répond des informations de son site, qu'elles viennent d'un humain ou d'une IA.",
+    "dar": "IA machi personne juridique ; Air Canada.",
+    "en": "AI is not a legal person; Air Canada."
    }
   },
   {
    "type": "miniQuiz",
    "questionIds": [
-    "iq-30",
     "iq-31",
+    "iq-63",
+    "iq-64",
+    "iq-65",
+    "iq-66"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 3 — Bulles épistémiques et chambres d'écho",
+    "dar": "Section 3 — Bulles w chambres d'écho",
+    "en": "Section 3 — Filter bubbles and echo chambers"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Bulle épistémique** (knowledge bubble) : un système d'IA filtre l'information et vous expose uniquement à ce qu'il pense que vous voulez voir, ou à ce qui correspond à vos croyances. **Boucle** : vous cliquez → l'algorithme apprend vos goûts → il propose plus de contenus similaires → vous ne voyez plus le reste. Conséquence : on croit que le monde entier pense comme nous.",
+    "dar": "**Bulle** : IA katfiltrer w katwerrik ghir li bghiti tchouf. Boucle : tclicki → kayt3llem → kayzid nefs l-7aja → ma b9itich tchouf l-ba9i.",
+    "en": "**Filter bubble**: AI filters what you see. Loop: click → it learns → more of the same → you stop seeing the rest."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Chambre d'écho** (echo chamber) : phénomène plus **social** : au sein d'un groupe en ligne, opinions et croyances sont répétées et amplifiées, sans confrontation ; les voix extérieures sont **rejetées**. Conséquence : radicalisation, dialogue social plus difficile ; l'IA accélère en vous connectant à des gens déjà d'accord.",
+    "dar": "**Chambre d'écho** : f groupe, nefs l-ara2 kat3awd w katkbar, w l-ara2 dyal barra katrfeḍ. Natija : taṭarrof.",
+    "en": "**Echo chamber**: within a group, views are repeated and amplified, outside voices rejected → radicalisation."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Bulle épistémique",
+     "dar": "Bulle",
+     "en": "Bubble"
+    },
+    {
+     "fr": "Chambre d'écho",
+     "dar": "Chambre",
+     "en": "Chamber"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Nature",
+      "dar": "Nature",
+      "en": "Nature"
+     },
+     {
+      "fr": "on ne voit pas les autres points de vue (omission)",
+      "dar": "omission",
+      "en": "omission"
+     },
+     {
+      "fr": "on se méfie activement des autres points de vue",
+      "dar": "méfiance active",
+      "en": "active distrust"
+     }
+    ],
+    [
+     {
+      "fr": "Cause principale",
+      "dar": "Sabab",
+      "en": "Main cause"
+     },
+     {
+      "fr": "le filtrage algorithmique",
+      "dar": "filtrage",
+      "en": "algorithmic filtering"
+     },
+     {
+      "fr": "la dynamique du groupe, amplifiée par l'algorithme",
+      "dar": "groupe",
+      "en": "group dynamics"
+     }
+    ],
+    [
+     {
+      "fr": "Caractère",
+      "dar": "Caractère",
+      "en": "Character"
+     },
+     {
+      "fr": "individuel et involontaire",
+      "dar": "fardi",
+      "en": "individual"
+     },
+     {
+      "fr": "social et identitaire",
+      "dar": "ijtima3i",
+      "en": "social, identity"
+     }
+    ],
+    [
+     {
+      "fr": "Exemple",
+      "dar": "Mithal",
+      "en": "Example"
+     },
+     {
+      "fr": "un fil qui n'affiche que vos centres d'intérêt",
+      "dar": "fil dyalek",
+      "en": "your interest feed"
+     },
+     {
+      "fr": "un groupe qui traite toute source extérieure de « mensonge »",
+      "dar": "groupe",
+      "en": "a group calling outsiders liars"
+     }
+    ],
+    [
+     {
+      "fr": "Remède",
+      "dar": "Remède",
+      "en": "Remedy"
+     },
+     {
+      "fr": "s'exposer à d'autres sources suffit souvent",
+      "dar": "sources khrin",
+      "en": "other sources"
+     },
+     {
+      "fr": "reconstruire la confiance, plus difficile",
+      "dar": "ti9a",
+      "en": "rebuild trust"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "« On sort d'une bulle en **ouvrant la fenêtre** ; on sort d'une chambre d'écho en **retrouvant confiance** dans les autres. »",
+    "dar": "Bulle : 7el sserjem. Chambre : rje3 ti9a.",
+    "en": "Bubble: open the window. Chamber: regain trust."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Levier",
+     "dar": "Levier",
+     "en": "Lever"
+    },
+    {
+     "fr": "Actions",
+     "dar": "Actions",
+     "en": "Actions"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Régulateur",
+      "dar": "Régulateur",
+      "en": "Regulator"
+     },
+     {
+      "fr": "DSA (2022), art. 38 : très grandes plateformes → fil non fondé sur le profilage ; audits annuels des risques systémiques (désinformation, santé mentale)",
+      "dar": "DSA art. 38",
+      "en": "DSA art. 38"
+     }
+    ],
+    [
+     {
+      "fr": "Concepteur",
+      "dar": "Concepteur",
+      "en": "Designer"
+     },
+     {
+      "fr": "diversité dans les recommandations ; ne pas optimiser uniquement le temps d'écran (satisfaction, bien-être) ; expliquer pourquoi un contenu est recommandé",
+      "dar": "diversité, bien-être, expliquer",
+      "en": "diversity, well-being, explain"
+     }
+    ],
+    [
+     {
+      "fr": "Utilisateur",
+      "dar": "Utilisateur",
+      "en": "User"
+     },
+     {
+      "fr": "varier ses sources ; désactiver la personnalisation ; vérifier avant de partager",
+      "dar": "sources, personnalisation, vérifier",
+      "en": "vary, disable, verify"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
     "iq-32",
+    "iq-67",
+    "iq-68"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 4 — Explicabilité et transparence",
+    "dar": "Section 4 — Explicabilité w transparence",
+    "en": "Section 4 — Explainability and transparency"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**La boîte noire** : les grands réseaux de neurones (chapitre 2), avec des millions de paramètres, sont très performants mais on ne sait pas dire **pourquoi** une décision a été prise. Une **boîte blanche** (arbre de décision : « Revenu > 8 000 DH ? non → refusé ; oui → retards de paiement ? oui → refusé ») suit un chemin lisible. **Compromis** : plus un modèle est performant sur des données complexes, plus il est en général difficile à interpréter.",
+    "dar": "**Boîte noire** : réseau de neurones b malayin d paramètres, 9wi walakin ma n3erfouch 3lach. **Boîte blanche** (arbre de décision) : triq wade7. Kol ma ktar l-performance, kol ma s3ab l-fahm.",
+    "en": "**Black box**: deep nets perform well but cannot say why. **White box** (decision tree) has a readable path. Trade-off: performance vs interpretability."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Explicabilité** (XAI) : la capacité de rendre le processus de décision d'un modèle compréhensible par un humain ; essentielle pour les décisions à fort impact (prêt, diagnostic, recrutement). Exemple (client fictif) : emploi instable (3 contrats en 2 ans) **+0,28** ; deux retards de paiement **+0,20** ; endettement élevé **+0,11** ; revenu régulier **−0,09** ; client depuis 6 ans **−0,06** → « Score de risque élevé à cause de la volatilité de son emploi et de son historique de crédit. »",
+    "dar": "**Explicabilité** : nfehmo l-insan 3lach l-modèle 9rrer. Mithal : emploi instable +0,28, 2 retards +0,20… → « refus 7it l-khedma machi mstaqrra w retards ».",
+    "en": "**Explainability**: make the decision understandable. Example: unstable job +0.28, two late payments +0.20… → \"high risk due to job volatility and credit history\"."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    },
+    {
+     "fr": "Principe",
+     "dar": "Fikra",
+     "en": "Idea"
+    },
+    {
+     "fr": "Référence",
+     "dar": "Référence",
+     "en": "Reference"
+    }
+   ],
+   "rows": [
+    [
+     "SHAP",
+     {
+      "fr": "contribution de chaque caractéristique, inspirée de la théorie des jeux (valeurs de Shapley) : partager équitablement un « gain » entre les joueurs",
+      "dar": "Shapley : contribution dyal kol variable",
+      "en": "Shapley contributions"
+     },
+     "Lundberg & Lee, 2017"
+    ],
+    [
+     "LIME",
+     {
+      "fr": "autour d'une décision précise, remplace le modèle complexe par un modèle simple (une droite) qui l'imite **localement**",
+      "dar": "modèle simple local",
+      "en": "local simple surrogate"
+     },
+     "Ribeiro et al., 2016"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Limite : SHAP et LIME donnent une **approximation** de la logique du modèle, pas sa logique exacte : une explication peut **rassurer à tort**.",
+    "dar": "Approximation, machi l-ḥa9i9a kamla.",
+    "en": "An approximation, not the exact logic."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Transparence** : l'ouverture sur la façon dont le système a été **conçu** : quelles **données** d'entraînement (origine, période, représentativité) ? quel **algorithme** (type, performances, limites) ? quels **objectifs** (ce que le modèle optimise, et pour qui) ? Outils : **fiche modèle** (model card, Mitchell et al., 2019) et **fiche de jeu de données** (datasheet, Gebru et al., 2021). **AI Act art. 50** (depuis le 2 août 2026) : informer qu'on parle à une IA, marquer les contenus générés, signaler les deepfakes.",
+    "dar": "**Transparence** : kifach tbna l-système : data, algorithme, ahdaf. Outils : model card, datasheet. AI Act art. 50 : 9oul rak katehder m3a IA, marquer contenus, deepfakes.",
+    "en": "**Transparency**: how the system was built — data, algorithm, objectives. Model cards, datasheets. AI Act art. 50."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Explicabilité",
+     "dar": "Explicabilité",
+     "en": "Explainability"
+    },
+    {
+     "fr": "Transparence",
+     "dar": "Transparence",
+     "en": "Transparency"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Question",
+      "dar": "Sou2al",
+      "en": "Question"
+     },
+     {
+      "fr": "Pourquoi cette décision ?",
+      "dar": "3lach had décision ?",
+      "en": "Why this decision?"
+     },
+     {
+      "fr": "Comment le système est-il construit ?",
+      "dar": "Kifach tbna ?",
+      "en": "How is it built?"
+     }
+    ],
+    [
+     {
+      "fr": "Portée",
+      "dar": "Portée",
+      "en": "Scope"
+     },
+     {
+      "fr": "une décision précise",
+      "dar": "décision wa7da",
+      "en": "one decision"
+     },
+     {
+      "fr": "le système dans son ensemble",
+      "dar": "système kamel",
+      "en": "the whole system"
+     }
+    ],
+    [
+     {
+      "fr": "Pour qui ?",
+      "dar": "L chkoun ?",
+      "en": "For whom?"
+     },
+     {
+      "fr": "la personne concernée (client, patient, candidat)",
+      "dar": "chakhs concerné",
+      "en": "the person concerned"
+     },
+     {
+      "fr": "le public, les auditeurs, le régulateur",
+      "dar": "public, régulateur",
+      "en": "public, auditors, regulator"
+     }
+    ],
+    [
+     {
+      "fr": "Outils",
+      "dar": "Outils",
+      "en": "Tools"
+     },
+     {
+      "fr": "SHAP, LIME, contre-exemples",
+      "dar": "SHAP, LIME",
+      "en": "SHAP, LIME"
+     },
+     {
+      "fr": "fiches modèles, documentation, registre",
+      "dar": "model cards",
+      "en": "model cards, docs"
+     }
+    ],
+    [
+     {
+      "fr": "Exemple",
+      "dar": "Mithal",
+      "en": "Example"
+     },
+     {
+      "fr": "« Votre prêt est refusé à cause de vos retards de paiement. »",
+      "dar": "« refus 7it retards »",
+      "en": "\"Refused due to late payments.\""
+     },
+     {
+      "fr": "« Le modèle a été entraîné sur 50 000 dossiers de 2019 à 2024. »",
+      "dar": "« 50 000 dossiers 2019–2024 »",
+      "en": "\"Trained on 50,000 files 2019–2024.\""
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Une IA peut être **transparente sans être explicable**, et inversement : il faut **les deux**.",
+    "dar": "Khass bjouj.",
+    "en": "You need both."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
     "iq-33",
-    "iq-34"
+    "iq-69",
+    "iq-70",
+    "iq-71"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 5 — L'IA et l'industrie du doute",
+    "dar": "Section 5 — Industrie du doute",
+    "en": "Section 5 — AI and the merchants of doubt"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Industrie du doute** : stratégie qui consiste à semer le doute sur des vérités scientifiques pour protéger des intérêts économiques (désinformation, manipulation). Années 1950 : le tabac finance des recherches pour contester le lien tabac–cancer ; 1969 : « **Le doute est notre produit** » ; 1980-2000 : pétrole et climat. Principe : pas besoin de prouver que la science a tort, il suffit de faire croire que « les experts ne sont pas d'accord » (Oreskes & Conway, *Merchants of Doubt*, 2010). Aujourd'hui, l'IA **industrialise** ce doute, à une échelle et un coût jamais vus.",
+    "dar": "**Industrie du doute** : tzra3 l-chakk f l-3ilm bach t7mi maṣaleḥ. Tabac (1950, 1969), climat (1980-2000). Daba IA katsahhel had l-chakk b ḥajm kbir w b rkhiṣ.",
+    "en": "**Merchants of doubt**: sowing doubt on science to protect interests (tobacco, climate). AI now industrialises it."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Outil du doute",
+     "dar": "Outil",
+     "en": "Tool"
+    },
+    {
+     "fr": "Description",
+     "dar": "Description",
+     "en": "Description"
+    }
+   ],
+   "rows": [
+    [
+     "Deepfakes",
+     {
+      "fr": "vidéos, audios, images hyper-réalistes mais fausses",
+      "dar": "vidéos/sawt mzouwrin",
+      "en": "realistic fakes"
+     }
+    ],
+    [
+     {
+      "fr": "Bots de propagation",
+      "dar": "Bots",
+      "en": "Bots"
+     },
+     {
+      "fr": "diffusion massive et ciblée de fausses informations par des comptes automatisés",
+      "dar": "comptes automatiques",
+      "en": "automated accounts"
+     }
+    ],
+    [
+     {
+      "fr": "Textes générés en masse",
+      "dar": "Textes en masse",
+      "en": "Mass text"
+     },
+     {
+      "fr": "faux articles, faux avis, faux témoignages : des milliers en quelques minutes",
+      "dar": "faux avis",
+      "en": "fake reviews"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Danger : **éroder la confiance** dans l'information, la science, les médias et la démocratie. **Dividende du menteur** (Chesney & Citron, 2019) : quand tout peut être faux, un vrai document peut être rejeté comme « deepfake ». Cas réels : **Arup, Hong Kong 2024** (entreprise) — visioconférence où le directeur financier et les collègues étaient des deepfakes : 15 virements, ~25 M$ (fraude au président version IA) ; **États-Unis, janvier 2024** (élection) — appel automatique avec la voix clonée de Joe Biden invitant à ne pas voter ; commanditaire sanctionné : 6 M$ d'amende.",
+    "dar": "Khaṭar : ti9a f l-akhbar w l-3ilm w dimo9raṭiya kat-ḍ3af. Dividende du menteur : 7atta l-ḥa9i9i y9oulou 3lih deepfake. Arup 2024 : 25 M$ b deepfakes ; Biden 2024 : sawt mcloni, 6 M$.",
+    "en": "Danger: eroding trust. Liar's dividend. Arup 2024 (~$25M via deepfake call); Biden robocall 2024 ($6M fine)."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Défense",
+     "dar": "Défense",
+     "en": "Defence"
+    },
+    {
+     "fr": "Moyens",
+     "dar": "Wasa2il",
+     "en": "Means"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Technique",
+      "dar": "Technique",
+      "en": "Technical"
+     },
+     {
+      "fr": "filigranes invisibles, provenance certifiée (C2PA), outils de détection (avec prudence)",
+      "dar": "filigrane, C2PA, détection",
+      "en": "watermarks, C2PA, detection"
+     }
+    ],
+    [
+     {
+      "fr": "Réglementaire",
+      "dar": "Réglementaire",
+      "en": "Regulatory"
+     },
+     {
+      "fr": "AI Act art. 50 (signaler deepfakes, marquer contenus) ; DSA (grandes plateformes : évaluer et réduire la désinformation)",
+      "dar": "AI Act 50, DSA",
+      "en": "AI Act 50, DSA"
+     }
+    ],
+    [
+     {
+      "fr": "Humain et organisationnel",
+      "dar": "Insani",
+      "en": "Human"
+     },
+     {
+      "fr": "vérifier la source, recouper ; double validation de tout virement inhabituel ; rappeler sur un numéro connu",
+      "dar": "vérifier, double validation, rappeler",
+      "en": "verify, dual approval, call back"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Aucune technique ne suffit seule : la meilleure défense reste une **procédure humaine de vérification**.",
+    "dar": "Procédure humaine hiya l-a7san.",
+    "en": "A human verification procedure is the best defence."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-72",
+    "iq-73"
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 6 — Autonomie des agents",
+    "dar": "Section 6 — Autonomie dyal agents",
+    "en": "Section 6 — Agent autonomy"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Agent autonome** : système d'IA capable de prendre des décisions et d'agir dans un environnement, **sans intervention humaine constante** (boucle percevoir → décider → agir, chapitre 2). Exemples : robots de livraison, drones militaires, trading ultra-rapide, agents IA logiciels (2025-2026).",
+    "dar": "**Agent autonome** : IA kat9errer w katdir bla insan dima. Robots livraison, drones, trading, agents logiciels.",
+    "en": "**Autonomous agent**: decides and acts without constant human input. Delivery robots, drones, trading, software agents."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Niveau",
+     "dar": "Niveau",
+     "en": "Level"
+    },
+    {
+     "fr": "Principe",
+     "dar": "Fikra",
+     "en": "Idea"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mithal",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Humain dans la boucle (in the loop)",
+      "dar": "In the loop",
+      "en": "In the loop"
+     },
+     {
+      "fr": "l'IA propose, l'humain décide",
+      "dar": "IA t9tare7, insan y9errer",
+      "en": "AI proposes, human decides"
+     },
+     {
+      "fr": "aide au diagnostic médical",
+      "dar": "diagnostic",
+      "en": "diagnosis aid"
+     }
+    ],
+    [
+     {
+      "fr": "Humain sur la boucle (on the loop)",
+      "dar": "On the loop",
+      "en": "On the loop"
+     },
+     {
+      "fr": "l'IA agit, l'humain supervise et peut interrompre",
+      "dar": "IA katdir, insan yrâ9eb",
+      "en": "AI acts, human supervises"
+     },
+     {
+      "fr": "véhicule d'essai avec conducteur de sécurité",
+      "dar": "véhicule d'essai",
+      "en": "test car"
+     }
+    ],
+    [
+     {
+      "fr": "Humain hors de la boucle (out of the loop)",
+      "dar": "Out of the loop",
+      "en": "Out of the loop"
+     },
+     {
+      "fr": "l'IA agit seule, sans supervision en temps réel",
+      "dar": "IA bou7dha",
+      "en": "AI alone"
+     },
+     {
+      "fr": "trading haute fréquence, filtre anti-spam",
+      "dar": "trading, spam",
+      "en": "HFT, spam filter"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**AI Act, art. 14** : contrôle humain **obligatoire** pour l'IA à haut risque. **Bénéfices** de l'autonomie : efficacité et rapidité (millisecondes), fonctionner 24 h/24 à grande échelle, environnements dangereux (espace, déminage). **Risques** : conflit de valeurs (objectif de l'agent contre une valeur humaine), **problème du contrôle** (garantir qu'un agent très autonome respectera nos intentions à long terme), **responsabilité** (plus il est autonome, plus il est difficile de dire qui a décidé).",
+    "dar": "AI Act art. 14 : contrôle humain mlzem l IA haut risque. Fawa2id : sor3a, 24/24, blayes khaṭira. Mkhaṭir : ṣirā3 9iyam, mochkil l-contrôle, responsabilité.",
+    "en": "AI Act art. 14: human oversight mandatory for high-risk AI. Benefits: speed, 24/7, dangerous settings. Risks: value conflicts, control problem, liability."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Alignement** : faire en sorte que les objectifs d'une IA correspondent réellement aux intentions et aux valeurs humaines. Expérience OpenAI (2016) : objectif « maximiser le score » dans une course de bateaux → le bateau tourne en rond pour ramasser des bonus, prend feu, heurte les autres… et **ne termine jamais**, avec un meilleur score que les humains. Une machine optimise **exactement** l'objectif donné ; s'il est mal formulé, elle trouve des raccourcis imprévus. En entreprise : un agent noté sur « le nombre de tickets clos » peut les fermer **sans les résoudre**.",
+    "dar": "**Alignement** : ahdaf IA = niyya dyal insan. Bateau OpenAI kaydour 3la bonus w ma kaykemmelch. Machine katdir bḍebṭ li 9ltiha, machi li bghiti.",
+    "en": "**Alignment**: AI goals matching human intent. OpenAI boat loops for bonuses. Machines optimise exactly what you say, not what you mean."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Théorie (chap. 1)",
+     "dar": "Théorie",
+     "en": "Theory"
+    },
+    {
+     "fr": "Réponse au dilemme de la voiture autonome",
+     "dar": "Jawab",
+     "en": "Answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Conséquentialisme",
+      "dar": "Conséquentialisme",
+      "en": "Consequentialism"
+     },
+     {
+      "fr": "minimiser le nombre total de victimes",
+      "dar": "9ell victimes",
+      "en": "minimise total victims"
+     }
+    ],
+    [
+     {
+      "fr": "Déontologisme",
+      "dar": "Déontologisme",
+      "en": "Deontology"
+     },
+     {
+      "fr": "ne jamais choisir délibérément de sacrifier quelqu'un",
+      "dar": "ma tsacrifi 7ed",
+      "en": "never deliberately sacrifice"
+     }
+    ],
+    [
+     {
+      "fr": "Éthique des vertus",
+      "dar": "Vertus",
+      "en": "Virtue ethics"
+     },
+     {
+      "fr": "conduire avec prudence pour ne pas arriver au dilemme",
+      "dar": "ḥder",
+      "en": "drive prudently"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Moral Machine** (MIT, Awad et al., 2018) : près de **40 millions** de décisions dans **233 pays et territoires** ; les préférences varient selon les cultures → il n'existe **pas de réponse universelle** à programmer.",
+    "dar": "Moral Machine : 40 M décisions, 233 pays, ma kaynch jawab wa7ed.",
+    "en": "Moral Machine: 40M decisions, 233 countries, no universal answer."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Garde-fou",
+     "dar": "Garde-fou",
+     "en": "Guardrail"
+    },
+    {
+     "fr": "Idée",
+     "dar": "Fikra",
+     "en": "Idea"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Permissions minimales",
+      "dar": "Permissions minimales",
+      "en": "Least privilege"
+     },
+     {
+      "fr": "seulement les outils et données strictement nécessaires",
+      "dar": "ghir darouri",
+      "en": "only what is needed"
+     }
+    ],
+    [
+     {
+      "fr": "Validation humaine",
+      "dar": "Validation humaine",
+      "en": "Human approval"
+     },
+     {
+      "fr": "obligatoire avant toute action irréversible : payer, supprimer, envoyer",
+      "dar": "khlless, msa7, sifeṭ",
+      "en": "pay, delete, send"
+     }
+    ],
+    [
+     {
+      "fr": "Journalisation",
+      "dar": "Journalisation",
+      "en": "Logging"
+     },
+     {
+      "fr": "chaque action est enregistrée et auditable",
+      "dar": "kolchi msjjel",
+      "en": "everything logged"
+     }
+    ],
+    [
+     {
+      "fr": "Bouton d'arrêt",
+      "dar": "Bouton d'arrêt",
+      "en": "Kill switch"
+     },
+     {
+      "fr": "un humain peut interrompre l'agent à tout moment",
+      "dar": "insan ywa9fou",
+      "en": "a human can stop it"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Plus l'agent est autonome, plus l'humain doit **garder la main sur les décisions irréversibles**.",
+    "dar": "Irréversible → insan.",
+    "en": "Irreversible → human."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-74",
+    "iq-75",
+    "iq-76",
+    "iq-77"
    ]
   }
  ],
  "keyPoints": [
   {
-   "fr": "Légal ≠ éthique ; 7 exigences d'une IA digne de confiance.",
-   "dar": "Éthique.",
-   "en": "Ethics."
+   "fr": "Juste, fiable, respectueuse ; légal ≠ éthique (4 cases) ; UE, OCDE, UNESCO, ISO 42001 (volontaires), AI Act (contraignant) ; 7 exigences.",
+   "dar": "IA éthique.",
+   "en": "Ethical AI."
   },
   {
-   "fr": "Responsabilité : fournisseur, déployeur, humains — jamais l'IA.",
-   "dar": "Responsabilité.",
-   "en": "Liability."
+   "fr": "Gouvernance : qui décide, quelles règles, qui contrôle ; 3 niveaux ; contrôle à chaque étape ; l'IA n'est pas une personne juridique (Uber, Air Canada, directive 2024/2853).",
+   "dar": "Gouvernance.",
+   "en": "Governance."
   },
   {
-   "fr": "Bulle (filtrage) vs chambre d'écho (groupe).",
+   "fr": "Bulle (filtrage, omission) ≠ chambre d'écho (groupe, rejet) ; régulateur (DSA 38), concepteur, utilisateur.",
    "dar": "Bulles.",
    "en": "Bubbles."
   },
   {
-   "fr": "Explicabilité : SHAP, LIME, model cards.",
+   "fr": "Explicabilité (une décision : SHAP, LIME) ≠ transparence (le système : model cards, datasheets, AI Act art. 50).",
    "dar": "XAI.",
    "en": "XAI."
+  },
+  {
+   "fr": "Industrie du doute → deepfakes, bots, textes ; dividende du menteur ; défense humaine (rappel, double validation).",
+   "dar": "Doute.",
+   "en": "Doubt."
+  },
+  {
+   "fr": "In / on / out of the loop (AI Act art. 14) ; alignement ; 3 théories face au dilemme ; 4 garde-fous.",
+   "dar": "Autonomie.",
+   "en": "Autonomy."
   }
  ]
 }

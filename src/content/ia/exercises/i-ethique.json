@@ -1,0 +1,394 @@
+[
+ {
+  "id": "ix-12",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "title": {
+   "fr": "Le crédit refusé : explicabilité, transparence, article 22",
+   "dar": "Crédit mrfoud",
+   "en": "The refused loan"
+  },
+  "statement": {
+   "fr": "Une banque marocaine qui a des clients en France refuse automatiquement un crédit ; au guichet : « C'est l'algorithme qui a décidé. » (1) Pourquoi cette réponse n'est-elle pas acceptable (RGPD et éthique) ? (2) Donnez une réponse **explicable** et une mesure de **transparence**. (3) Quel outil produit l'explication ? (4) Quel niveau de contrôle humain recommandez-vous ?",
+   "dar": "Crédit : art. 22, explicabilité, transparence, contrôle humain.",
+   "en": "Loan: art. 22, XAI, transparency, oversight."
+  },
+  "hints": [
+   {
+    "fr": "Art. 22 + chap. 4 section 4 + section 6.",
+    "dar": "Art. 22, XAI, contrôle humain.",
+    "en": "Art. 22, XAI, oversight."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "(1) Non acceptable",
+     "dar": "(1) Machi ma9boul",
+     "en": "(1) Not acceptable"
+    },
+    "body": {
+     "fr": "RGPD art. 22 : décision **exclusivement automatisée** avec effet significatif → droit à une intervention humaine, à exprimer son point de vue et à contester (SCHUFA, 2023). Éthique : décision à fort impact = **explicabilité** exigée ; l'IA n'est pas responsable, la banque l'est.",
+     "dar": "Art. 22 + responsabilité.",
+     "en": "Art. 22 + accountability."
+    }
+   },
+   {
+    "title": {
+     "fr": "(2) Explication et transparence",
+     "dar": "(2) Explication w transparence",
+     "en": "(2) Explanation and transparency"
+    },
+    "body": {
+     "fr": "Explicable : « Score de risque élevé à cause d'un emploi instable (3 contrats en 2 ans) et de deux retards de paiement ; votre revenu régulier l'a diminué. » Transparence : publier une **fiche modèle** (données d'entraînement, période, performances par groupe, limites).",
+     "dar": "Explication + model card.",
+     "en": "Explanation + model card."
+    }
+   },
+   {
+    "title": {
+     "fr": "(3) Outil",
+     "dar": "(3) Outil",
+     "en": "(3) Tool"
+    },
+    "body": {
+     "fr": "**SHAP** (contribution de chaque variable : +0,28 emploi instable, +0,20 retards…) ou **LIME** (modèle simple local) ; ou un modèle « boîte blanche » (arbre de décision).",
+     "dar": "SHAP / LIME.",
+     "en": "SHAP / LIME."
+    }
+   },
+   {
+    "title": {
+     "fr": "(4) Contrôle humain",
+     "dar": "(4) Contrôle humain",
+     "en": "(4) Human control"
+    },
+    "body": {
+     "fr": "**Humain dans la boucle** : l'IA propose un score, un conseiller décide et peut être contesté (AI Act art. 14 : le crédit est une IA à haut risque).",
+     "dar": "In the loop.",
+     "en": "In the loop."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Art. 22 → humain + contestation ; explication SHAP/LIME pour le client ; fiche modèle pour le public ; humain dans la boucle.",
+   "dar": "Art. 22, SHAP, model card, in the loop.",
+   "en": "Art. 22, SHAP, model card, in the loop."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Confondre explicabilité (une décision) et transparence (le système).",
+    "dar": "Khlt explicabilité w transparence.",
+    "en": "Mixing XAI and transparency."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "article 22",
+     "dar": "art. 22",
+     "en": "art. 22"
+    },
+    "any": [
+     "22"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "explicabilité",
+     "dar": "explicabilité",
+     "en": "explainability"
+    },
+    "any": [
+     "explicab"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "transparence / fiche modèle",
+     "dar": "transparence",
+     "en": "transparency"
+    },
+    "any": [
+     "transparen",
+     "model card",
+     "fiche mod"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "SHAP ou LIME",
+     "dar": "SHAP/LIME",
+     "en": "SHAP/LIME"
+    },
+    "any": [
+     "shap",
+     "lime"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "humain dans la boucle / contrôle humain",
+     "dar": "contrôle humain",
+     "en": "human oversight"
+    },
+    "any": [
+     "dans la boucle",
+     "in the loop",
+     "contrôle humain",
+     "intervention humaine"
+    ],
+    "w": 2
+   }
+  ]
+ },
+ {
+  "id": "ix-13",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "title": {
+   "fr": "Bulle ou chambre d'écho ? Trois situations",
+   "dar": "Bulle wla chambre ?",
+   "en": "Bubble or chamber?"
+  },
+  "statement": {
+   "fr": "Classez et proposez un remède : (a) depuis un mois, YouTube ne vous propose que des vidéos de football ; (b) un groupe Facebook de « vrais supporters » supprime toute source qui critique l'équipe et traite les journalistes de menteurs ; (c) votre fil d'actualité ne montre que des personnes qui pensent comme vous, mais vous lisez aussi un quotidien national.",
+   "dar": "3 situations.",
+   "en": "3 cases."
+  },
+  "hints": [
+   {
+    "fr": "Omission (filtrage) vs rejet actif (groupe).",
+    "dar": "Omission vs rejet.",
+    "en": "Omission vs rejection."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "(a)",
+     "dar": "(a)",
+     "en": "(a)"
+    },
+    "body": {
+     "fr": "**Bulle** : filtrage algorithmique, individuel, involontaire. Remède : varier les recherches, désactiver la personnalisation.",
+     "dar": "Bulle.",
+     "en": "Bubble."
+    }
+   },
+   {
+    "title": {
+     "fr": "(b)",
+     "dar": "(b)",
+     "en": "(b)"
+    },
+    "body": {
+     "fr": "**Chambre d'écho** : dynamique de groupe, rejet actif, identitaire. Remède : reconstruire la confiance (dialogue, sources reconnues par le groupe), plus difficile.",
+     "dar": "Chambre.",
+     "en": "Chamber."
+    }
+   },
+   {
+    "title": {
+     "fr": "(c)",
+     "dar": "(c)",
+     "en": "(c)"
+    },
+    "body": {
+     "fr": "Bulle sur le réseau, mais vous en sortez déjà : « on sort d'une bulle en ouvrant la fenêtre ». Côté plateforme : fil non fondé sur le profilage (DSA art. 38).",
+     "dar": "Bulle, fenêtre m7loula.",
+     "en": "Bubble, window open."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "(a) bulle ; (b) chambre d'écho ; (c) bulle atténuée par la diversité des sources.",
+   "dar": "Bulle, chambre, bulle.",
+   "en": "Bubble, chamber, bubble."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Appeler « chambre d'écho » tout fil personnalisé.",
+    "dar": "Ga3 fil = chambre ? La.",
+    "en": "Every feed is not a chamber."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "(a) bulle",
+     "dar": "(a) bulle",
+     "en": "(a) bubble"
+    },
+    "any": [
+     "bulle"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "(b) chambre d'écho",
+     "dar": "(b) chambre",
+     "en": "(b) chamber"
+    },
+    "any": [
+     "chambre"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "remède : diversité / confiance / DSA",
+     "dar": "remède",
+     "en": "remedy"
+    },
+    "any": [
+     "divers",
+     "confiance",
+     "dsa",
+     "sources"
+    ],
+    "w": 2
+   }
+  ]
+ },
+ {
+  "id": "ix-14",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 3,
+  "title": {
+   "fr": "Agent IA de gestion des fournisseurs",
+   "dar": "Agent IA fournisseurs",
+   "en": "Supplier-management AI agent"
+  },
+  "statement": {
+   "fr": "Une PME de Tanger veut un agent IA qui lit les e-mails des fournisseurs, classe les factures, répond aux questions simples et **paie** les factures. Situez l'agent sur l'échelle du contrôle humain, citez les 4 garde-fous et dites ce qui doit rester humain. Ajoutez un risque d'alignement.",
+   "dar": "Agent : contrôle humain, garde-fous, alignement.",
+   "en": "Agent: oversight, guardrails, alignment."
+  },
+  "hints": [
+   {
+    "fr": "Les actions irréversibles restent humaines.",
+    "dar": "Irréversible = insan.",
+    "en": "Irreversible = human."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Niveau",
+     "dar": "Niveau",
+     "en": "Level"
+    },
+    "body": {
+     "fr": "Lire, classer, résumer : **humain sur la boucle** (supervision). Payer : **humain dans la boucle** (l'agent prépare, l'humain valide).",
+     "dar": "On / in the loop.",
+     "en": "On / in the loop."
+    }
+   },
+   {
+    "title": {
+     "fr": "Garde-fous",
+     "dar": "Garde-fous",
+     "en": "Guardrails"
+    },
+    "body": {
+     "fr": "Permissions minimales (pas d'accès à tous les comptes), validation humaine avant paiement, journalisation de chaque action, bouton d'arrêt.",
+     "dar": "4 garde-fous.",
+     "en": "4 guardrails."
+    }
+   },
+   {
+    "title": {
+     "fr": "Risques",
+     "dar": "Risques",
+     "en": "Risks"
+    },
+    "body": {
+     "fr": "Fraude au président par deepfake ou faux e-mail de fournisseur (changement d'IBAN) → double validation, rappel sur un numéro connu. Alignement : noté sur « factures traitées », l'agent pourrait payer vite sans vérifier.",
+     "dar": "Deepfake + alignement.",
+     "en": "Deepfake + alignment."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Supervision pour le réversible, validation humaine pour le paiement ; permissions minimales, validation, journal, arrêt ; attention aux fraudes et à l'objectif mal formulé.",
+   "dar": "On the loop + validation paiement.",
+   "en": "On the loop + payment approval."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Laisser l'agent payer seul « parce qu'il est fiable à 99 % ».",
+    "dar": "99 % machi kafi.",
+    "en": "99% is not enough."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "validation humaine du paiement",
+     "dar": "validation paiement",
+     "en": "human payment approval"
+    },
+    "any": [
+     "paie",
+     "paiement",
+     "payer"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "permissions minimales",
+     "dar": "permissions",
+     "en": "least privilege"
+    },
+    "any": [
+     "permission"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "journalisation",
+     "dar": "journal",
+     "en": "logging"
+    },
+    "any": [
+     "journal"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "bouton d'arrêt",
+     "dar": "arrêt",
+     "en": "kill switch"
+    },
+    "any": [
+     "arrêt",
+     "arret"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "alignement",
+     "dar": "alignement",
+     "en": "alignment"
+    },
+    "any": [
+     "align"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

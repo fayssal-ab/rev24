@@ -160,5 +160,133 @@
     "en": "transform on test."
    }
   ]
+ },
+ {
+  "id": "mx-22",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 2,
+  "title": {
+   "fr": "Section 8 — Exercice flash et standardisation",
+   "dar": "Section 8 — Exercice flash",
+   "en": "Section 8 — Flash exercise"
+  },
+  "statement": {
+   "fr": "1. Exercice flash du cours : pourquoi ne faut-il **ni entraîner le modèle ni calculer les moyennes** sur le jeu de test ?\n2. Premier employé du train : 5,4 ans d'expérience, 30 ans. Sur le train : expérience μ = 9,62, σ = 4,66 ; âge μ = 35,07, σ = 5,27. Calculer les valeurs standardisées et les interpréter.\n3. Écrire les 3 lignes Python qui standardisent train et test correctement.",
+   "dar": "Flash : 3lach machi f test ? Standardiser 5,4 ans w 30 ans. Code.",
+   "en": "Flash: why not on test? Standardise 5.4 years and age 30. Code."
+  },
+  "hints": [
+   {
+    "fr": "z = (x − μ) / σ.",
+    "dar": "z = (x − μ)/σ.",
+    "en": "z = (x − μ)/σ."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Flash",
+     "dar": "1. Flash",
+     "en": "1. Flash"
+    },
+    "body": {
+     "fr": "Le test simule des **données jamais vues**. Si le modèle (ou la moyenne μ du scaler) voit le test, l'information **fuit** : la note finale devient trop optimiste et ne mesure plus la **généralisation**. Le test sert **une seule fois**, à la fin.",
+     "dar": "Test = majhoul ; sinon fuite w note kdab.",
+     "en": "Test = unseen; otherwise leakage."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Calcul",
+     "dar": "2. 7sab",
+     "en": "2. Compute"
+    },
+    "body": {
+     "fr": "Expérience : (5,4 − 9,62) / 4,66 ≈ **−0,91** ; âge : (30 − 35,07) / 5,27 ≈ **−0,96**. Les deux sont un peu moins d'un écart-type **sous** la moyenne : les variables sont maintenant sur la même échelle.",
+     "dar": "−0,91 w −0,96.",
+     "en": "−0.91 and −0.96."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Code",
+     "dar": "3. Code",
+     "en": "3. Code"
+    },
+    "body": {
+     "fr": "`fit_transform` sur le train, `transform` sur le test.",
+     "dar": "fit_transform / transform.",
+     "en": "fit_transform / transform."
+    },
+    "code": "from sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nXm_tr_s = scaler.fit_transform(Xm_tr)   # apprend mu et sigma sur le train\nXm_te_s = scaler.transform(Xm_te)       # réutilise la même échelle\nprint(round(scaler.mean_[0], 2), round(scaler.scale_[0], 2))   # 9.62 4.66"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Pas de fuite d'information du test ; z(5,4) ≈ −0,91 ; z(30) ≈ −0,96 ; fit_transform(train) puis transform(test).",
+   "dar": "−0,91 ; −0,96.",
+   "en": "−0.91; −0.96."
+  },
+  "commonMistakes": [
+   {
+    "fr": "scaler.fit_transform(Xm_te) : nouvelle échelle sur le test = fuite.",
+    "dar": "fit_transform f test = ghalat.",
+    "en": "fit_transform on test is wrong."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "fuite / données jamais vues",
+     "dar": "fuite",
+     "en": "leakage"
+    },
+    "any": [
+     "fuite",
+     "jamais vu",
+     "inconnu",
+     "leak",
+     "optimiste"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "−0,91",
+     "dar": "−0,91",
+     "en": "−0.91"
+    },
+    "any": [
+     "0,91",
+     "0.91"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "−0,96",
+     "dar": "−0,96",
+     "en": "−0.96"
+    },
+    "any": [
+     "0,96",
+     "0.96"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "transform sur le test",
+     "dar": "transform",
+     "en": "transform"
+    },
+    "any": [
+     "transform(xm_te",
+     "transform(x_te",
+     "transform(x_test"
+    ],
+    "w": 2
+   }
+  ]
  }
 ]

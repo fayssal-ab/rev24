@@ -142,6 +142,263 @@
     "mq-33",
     "mq-34"
    ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Section 8 du cours : le projet fil rouge pas à pas",
+    "dar": "Section 8 : projet pas à pas",
+    "en": "Section 8: the running project"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Étape",
+     "dar": "Marhala",
+     "en": "Step"
+    },
+    {
+     "fr": "Code",
+     "dar": "Code",
+     "en": "Code"
+    },
+    {
+     "fr": "Ce qu'on retient",
+     "dar": "Chno ntfakro",
+     "en": "Takeaway"
+    }
+   ],
+   "rows": [
+    [
+     "1 · Charger",
+     {
+      "fr": "`pd.read_csv(\"employes_ml_demo.csv\")`, `head()`, `shape`",
+      "dar": "`pd.read_csv(\"employes_ml_demo.csv\")`, `head()`, `shape`",
+      "en": "`pd.read_csv(\"employes_ml_demo.csv\")`, `head()`, `shape`"
+     },
+     {
+      "fr": "80 employés fictifs",
+      "dar": "80 employé",
+      "en": "80 employees"
+     }
+    ],
+    [
+     "2 · Colonnes",
+     {
+      "fr": "`df.columns.tolist()`",
+      "dar": "`df.columns.tolist()`",
+      "en": "`df.columns.tolist()`"
+     },
+     {
+      "fr": "X : YearsExperience, Age, Level (1/2/3) ; y : Salary",
+      "dar": "X w y",
+      "en": "X and y"
+     }
+    ],
+    [
+     "3 · Manquants",
+     {
+      "fr": "`df.isna().sum()`, `df.dropna().copy()`",
+      "dar": "`df.isna().sum()`, `df.dropna().copy()`",
+      "en": "`df.isna().sum()`, `df.dropna().copy()`"
+     },
+     {
+      "fr": "80 → 77 ; dans un vrai projet on étudie aussi l'imputation",
+      "dar": "80 → 77",
+      "en": "80 → 77"
+     }
+    ],
+    [
+     "4 · Observer",
+     {
+      "fr": "`plt.scatter(df[\"YearsExperience\"], df[\"Salary\"]/1000)`",
+      "dar": "`plt.scatter(df[\"YearsExperience\"], df[\"Salary\"]/1000)`",
+      "en": "`plt.scatter(df[\"YearsExperience\"], df[\"Salary\"]/1000)`"
+     },
+     {
+      "fr": "nuage montant : une droite est plausible",
+      "dar": "nuage tal3",
+      "en": "rising cloud"
+     }
+    ],
+    [
+     "5 · Séparer",
+     {
+      "fr": "`train_test_split(X, y, test_size=0.20, random_state=42)`",
+      "dar": "`train_test_split(X, y, test_size=0.20, random_state=42)`",
+      "en": "`train_test_split(X, y, test_size=0.20, random_state=42)`"
+     },
+     {
+      "fr": "61 train / 16 test ; random_state = même tirage reproductible",
+      "dar": "61 / 16",
+      "en": "61 / 16"
+     }
+    ],
+    [
+     "6 · Apprendre",
+     {
+      "fr": "`LinearRegression().fit(X_tr, y_tr)`, `coef_[0]`, `intercept_`",
+      "dar": "`LinearRegression().fit(X_tr, y_tr)`, `coef_[0]`, `intercept_`",
+      "en": "`LinearRegression().fit(X_tr, y_tr)`, `coef_[0]`, `intercept_`"
+     },
+     {
+      "fr": "fit trouve a, b qui minimisent les erreurs carrées sur le train",
+      "dar": "fit = a, b",
+      "en": "fit = a, b"
+     }
+    ],
+    [
+     "7 · Prédire",
+     {
+      "fr": "`simple.predict(pd.DataFrame({\"YearsExperience\": [8.5]}))[0]`",
+      "dar": "`simple.predict(pd.DataFrame({\"YearsExperience\": [8.5]}))[0]`",
+      "en": "`simple.predict(pd.DataFrame({\"YearsExperience\": [8.5]}))[0]`"
+     },
+     {
+      "fr": "une estimation, pas un salaire garanti",
+      "dar": "ta9dir",
+      "en": "an estimate"
+     }
+    ],
+    [
+     "8 · Évaluer",
+     {
+      "fr": "`mean_squared_error(y_te, pred)`, `r2_score(y_te, pred)`",
+      "dar": "`mean_squared_error(y_te, pred)`, `r2_score(y_te, pred)`",
+      "en": "`mean_squared_error(y_te, pred)`, `r2_score(y_te, pred)`"
+     },
+     {
+      "fr": "enfin, on utilise le test",
+      "dar": "f lkhr test",
+      "en": "test at last"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "import pandas as pd, numpy as np, matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import StandardScaler, PolynomialFeatures\nfrom sklearn.metrics import mean_squared_error, r2_score\n\ndf = pd.read_csv(\"employes_ml_demo.csv\").dropna().copy()      # 80 -> 77\ny = df[\"Salary\"]\n\n# 8.1 Régression simple\nX = df[[\"YearsExperience\"]]\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.20, random_state=42)\nsimple = LinearRegression().fit(X_tr, y_tr)\npred_simple = simple.predict(X_te)\n\n# 8.2 Variante 1 : régression multiple (même split grâce à random_state=42)\nXm = df[[\"YearsExperience\", \"Age\", \"Level\"]]\nXm_tr, Xm_te, ym_tr, ym_te = train_test_split(Xm, y, test_size=0.20, random_state=42)\nmulti = LinearRegression().fit(Xm_tr, ym_tr)\npred_multi = multi.predict(Xm_te)\n\n# 8.2 Variante 2 : polynôme de degré 2\npoly = PolynomialFeatures(degree=2, include_bias=False)\npoly_model = LinearRegression().fit(poly.fit_transform(X_tr), y_tr)\npred_poly = poly_model.predict(poly.transform(X_te))\n\n# 8.3 Comparer sur le même test\nfor nom, pred in {\"Simple\": pred_simple, \"Multiple\": pred_multi, \"Polynomial\": pred_poly}.items():\n    print(nom, round(mean_squared_error(y_te, pred) ** 0.5), round(r2_score(y_te, pred), 3))\n\n# 8.3 Choisir le degré avec le BIC (sur le train)\nsc = StandardScaler().fit(X_tr); n = len(y_tr); res = []\nfor d in range(1, 7):\n    Z = PolynomialFeatures(d, include_bias=False).fit_transform(sc.transform(X_tr))\n    m = LinearRegression().fit(Z, y_tr)\n    mse = mean_squared_error(y_tr, m.predict(Z))\n    res.append([d, n * np.log(mse) + d * np.log(n)])\nbic_df = pd.DataFrame(res, columns=[\"degre\", \"BIC\"])\nprint(\"Meilleur degré :\", bic_df.loc[bic_df[\"BIC\"].idxmin(), \"degre\"])",
+   "caption": {
+    "fr": "Le projet complet de la section 8 en un seul script",
+    "dar": "Projet kaml f script wa7ed",
+    "en": "The whole section 8 project in one script"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Trois fautes qui coûtent des points : (1) `df[\"YearsExperience\"]` (Series 1D) au lieu de `df[[\"YearsExperience\"]]` (DataFrame 2D) pour X ; (2) `fit_transform` sur le test ; (3) choisir le degré ou le modèle en regardant le test pendant la mise au point.",
+    "dar": "3 akhta2 : 1D, fit_transform f test, ikhtiyar b test.",
+    "en": "Three mistakes: 1D X, fit_transform on test, selecting on test."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Où ?",
+     "dar": "Fin ?",
+     "en": "Where?"
+    },
+    {
+     "fr": "Train",
+     "dar": "Train",
+     "en": "Train"
+    },
+    {
+     "fr": "Test",
+     "dar": "Test",
+     "en": "Test"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Apprendre a, b (fit)",
+      "dar": "fit",
+      "en": "fit"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "jamais",
+      "dar": "abadan",
+      "en": "never"
+     }
+    ],
+    [
+     {
+      "fr": "Calculer μ, σ (StandardScaler)",
+      "dar": "μ, σ",
+      "en": "μ, σ"
+     },
+     {
+      "fr": "oui (fit_transform)",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "non : transform seulement",
+      "dar": "ghir transform",
+      "en": "transform only"
+     }
+    ],
+    [
+     {
+      "fr": "BIC (choix du degré)",
+      "dar": "BIC",
+      "en": "BIC"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "MSE / RMSE / R² finaux",
+      "dar": "Métriques",
+      "en": "Final metrics"
+     },
+     {
+      "fr": "non (trop optimiste)",
+      "dar": "la",
+      "en": "no"
+     },
+     {
+      "fr": "oui, une seule fois",
+      "dar": "ah, marra wa7da",
+      "en": "yes, once"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-84",
+    "mq-85",
+    "mq-86",
+    "mq-87",
+    "mq-88",
+    "mq-89",
+    "mq-90",
+    "mq-91",
+    "mq-92"
+   ]
   }
  ],
  "keyPoints": [

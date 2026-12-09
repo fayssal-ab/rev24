@@ -323,5 +323,610 @@
   "tags": [
    "gradient"
   ]
+ },
+ {
+  "id": "mq-60",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "On remplace b = 30 000 par **35 000** dans Salaire = 6 000X + 30 000 (a inchangé). La droite…",
+   "dar": "b = 35 000 (a nefsou). Droite…",
+   "en": "b → 35,000 (same a). The line…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "monte de 5 000, parallèle à l'ancienne",
+     "dar": "katṭla3 b 5000, parallèle",
+     "en": "shifts up 5,000, parallel"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "devient plus pentue",
+     "dar": "katwelli mayla kter",
+     "en": "gets steeper"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "devient horizontale",
+     "dar": "katwelli ofo9iya",
+     "en": "becomes flat"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "b = **translation verticale** : même pente, toute la droite monte de 5 000. Si a = 0 : droite **horizontale** ŷ = 30 000, l'expérience n'a plus d'effet.",
+   "dar": "b = tal3a/hbta ; a = 0 → ofo9iya.",
+   "en": "b shifts; a = 0 → flat."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est a qui règle l'inclinaison.",
+    "dar": "a hiya l-mayl.",
+    "en": "a sets the slope."
+   },
+   "c": {
+    "fr": "Ce serait a = 0.",
+    "dar": "a = 0.",
+    "en": "That is a = 0."
+   }
+  },
+  "tags": [
+   "parametres"
+  ]
+ },
+ {
+  "id": "mq-61",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "« Pour chaque année d'expérience supplémentaire, le modèle Salaire = 6 000X + 30 000 prédit… »",
+   "dar": "« Kol 3am zayda, l-modèle kayprédi… »",
+   "en": "« Each extra year, the model predicts… »"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "6 000 DHS de plus",
+     "dar": "6000 DHS zayda",
+     "en": "6,000 DHS more"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "30 000 DHS de plus",
+     "dar": "30 000 zayda",
+     "en": "30,000 more"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "36 000 DHS",
+     "dar": "36 000",
+     "en": "36,000"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "a = 6 000 = **pente** = gain par unité de X. b = 30 000 = salaire prédit pour 0 an (embauche).",
+   "dar": "a = 6000/3am.",
+   "en": "a = 6,000/year."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "30 000, c'est b.",
+    "dar": "Hadak b.",
+    "en": "That is b."
+   },
+   "c": {
+    "fr": "6 000 + 30 000 n'a pas de sens ici.",
+    "dar": "Ma 3andhach ma3na.",
+    "en": "Meaningless."
+   }
+  },
+  "tags": [
+   "parametres"
+  ]
+ },
+ {
+  "id": "mq-62",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Laquelle de ces droites **descend** ?",
+   "dar": "Ina droite kat-hbet ?",
+   "en": "Which line goes **down**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ŷ = −3 000X + 110 000",
+     "dar": "ŷ = −3000X + 110000",
+     "en": "ŷ = −3000X + 110000"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ŷ = 5 000X + 40 000",
+     "dar": "ŷ = 5000X + 40000",
+     "en": "ŷ = 5000X + 40000"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ŷ = 7 000X + 31 000",
+     "dar": "ŷ = 7000X + 31000",
+     "en": "ŷ = 7000X + 31000"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le **signe de a** décide : a < 0 → la droite descend. Elle ne convient pas aux salaires du cours qui **augmentent** avec l'expérience (exercice 2.2, question 5).",
+   "dar": "a < 0 → kat-hbet.",
+   "en": "a < 0 → goes down."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "a > 0 : monte.",
+    "dar": "a > 0.",
+    "en": "a > 0."
+   },
+   "c": {
+    "fr": "a > 0 : monte.",
+    "dar": "a > 0.",
+    "en": "a > 0."
+   }
+  },
+  "tags": [
+   "parametres"
+  ]
+ },
+ {
+  "id": "mq-63",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Exercice 3.2 : points (1 ; 2), (2 ; 2), (3 ; 5). Calcule **J(a, b)** pour **M₂ : ŷ = 1,5X** (2 décimales).",
+   "dar": "J pour M₂ = 1,5X ?",
+   "en": "J for M₂ = 1.5X?"
+  },
+  "answer": 0.25,
+  "tolerance": 0.005,
+  "explanation": {
+   "fr": "ŷ = 1,5 ; 3 ; 4,5 → résidus 0,5 ; −1 ; 0,5 → carrés 0,25 + 1 + 0,25 = 1,5. J = 1,5 / (2 × 3) = **0,25**.",
+   "dar": "Carrés = 1,5 ; J = 1,5/6.",
+   "en": "Squares = 1.5; J = 1.5/6."
+  },
+  "wrongExplanations": {
+   "0.5": {
+    "fr": "Ça, c'est le MSE (1,5/3). J = MSE / 2.",
+    "dar": "Hada MSE ; J = MSE/2.",
+    "en": "That is MSE; J = MSE/2."
+   },
+   "1.5": {
+    "fr": "Il faut diviser par 2n = 6.",
+    "dar": "9ssem 3la 6.",
+    "en": "Divide by 2n = 6."
+   }
+  },
+  "tags": [
+   "cout"
+  ]
+ },
+ {
+  "id": "mq-64",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Mêmes points, **M₃ : ŷ = 3X − 2**. Calcule **J** (2 décimales).",
+   "dar": "J pour M₃ = 3X − 2 ?",
+   "en": "J for M₃ = 3X − 2?"
+  },
+  "answer": 1.5,
+  "tolerance": 0.005,
+  "explanation": {
+   "fr": "ŷ = 1 ; 4 ; 7 → résidus 1 ; −2 ; −2 → carrés 1 + 4 + 4 = 9 → J = 9/6 = **1,5**. Classement : M₂ (0,25) < M₁ (0,33) < M₃ (1,5).",
+   "dar": "Carrés 9 ; J = 9/6.",
+   "en": "Squares 9; J = 9/6."
+  },
+  "wrongExplanations": {
+   "3": {
+    "fr": "Ça, c'est le MSE (9/3).",
+    "dar": "Hada MSE.",
+    "en": "That is MSE."
+   },
+   "9": {
+    "fr": "Diviser par 2n = 6.",
+    "dar": "9ssem 3la 6.",
+    "en": "Divide by 6."
+   }
+  },
+  "tags": [
+   "cout"
+  ]
+ },
+ {
+  "id": "mq-65",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pour M₃, les résidus sont 1, −2, −2. Pourquoi dit-on que le MSE « pénalise fortement les grandes erreurs » ?",
+   "dar": "3lach MSE kay3a9eb l-akhta2 l-kbar ?",
+   "en": "Why does MSE punish big errors?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Une erreur de 2 compte 4 fois plus qu'une erreur de 1 (carré)",
+     "dar": "Ghalat 2 = 4 marrat ghalat 1",
+     "en": "An error of 2 counts 4× an error of 1"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Parce qu'on divise par n",
+     "dar": "7it kan9ssmo 3la n",
+     "en": "Because we divide by n"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Parce que les erreurs négatives comptent double",
+     "dar": "Saleb mdoubla",
+     "en": "Negatives count double"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Carrés : 1, **4, 4**. Les deux points (2 ; 2) et (3 ; 5) apportent 8 des 9 unités du coût. Doubler une erreur **quadruple** sa contribution.",
+   "dar": "Carré : 2 → 4.",
+   "en": "Square: 2 → 4."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le carré rend tout positif, sans double compte.",
+    "dar": "Carré = positif.",
+    "en": "Squares are positive."
+   }
+  },
+  "tags": [
+   "cout"
+  ]
+ },
+ {
+  "id": "mq-66",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "On admet que **M₂ (ŷ = 1,5X)** donne le plus petit coût possible pour ces 3 points. Où est-il sur la surface J(a, b) ?",
+   "dar": "M₂ fin kayn f l-bol ?",
+   "en": "Where is M₂ on the bowl?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Au fond du bol, au point (a ; b) = (1,5 ; 0)",
+     "dar": "F l-9a3 dyal l-bol, (1,5 ; 0)",
+     "en": "At the bottom, (1.5 ; 0)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Sur le bord du bol",
+     "dar": "F l-7afa",
+     "en": "On the rim"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Au point (2 ; −1)",
+     "dar": "F (2 ; −1)",
+     "en": "At (2 ; −1)"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "J(a, b) est un **bol** : chaque point (a, b) est une droite, la hauteur est son coût. Le **minimum** = la meilleure droite : a = 1,5 et b = 0 (on le retrouve par moindres carrés : pente = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)² = 3/2, b = ȳ − a x̄ = 3 − 3 = 0).",
+   "dar": "Minimum = (1,5 ; 0).",
+   "en": "Minimum = (1.5 ; 0)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le bord = coût élevé.",
+    "dar": "L-7afa = coût kbir.",
+    "en": "Rim = high cost."
+   },
+   "c": {
+    "fr": "(2 ; −1) = M₁, coût 0,33 > 0,25.",
+    "dar": "M₁.",
+    "en": "That is M₁."
+   }
+  },
+  "tags": [
+   "cout"
+  ]
+ },
+ {
+  "id": "mq-67",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Exercice 4.1 : A₀ = 2, B₀ = 1, ∂J/∂A = −4, **∂J/∂B = 3**, α = 0,1. Calcule **B₁**.",
+   "dar": "B₀ = 1, ∂J/∂B = 3, α = 0,1. B₁ ?",
+   "en": "B₀ = 1, dJ/dB = 3, α = 0.1. B₁?"
+  },
+  "answer": 0.7,
+  "tolerance": 0.001,
+  "explanation": {
+   "fr": "B₁ = B₀ − α ∂J/∂B = 1 − 0,1 × 3 = **0,7**. B **diminue** car la dérivée est **positive** (le coût monte quand B monte). A₁ = 2 − 0,1 × (−4) = 2,4 : A **augmente** car sa dérivée est négative.",
+   "dar": "1 − 0,3 = 0,7.",
+   "en": "1 − 0.3 = 0.7."
+  },
+  "wrongExplanations": {
+   "1.3": {
+    "fr": "On soustrait α × dérivée (signe moins de la formule).",
+    "dar": "Na9es, machi zayed.",
+    "en": "Subtract, do not add."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
+ },
+ {
+  "id": "mq-68",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Même exercice avec **α = 1** : A₁ = 6 et B₁ = −2. Comparé à α = 0,1…",
+   "dar": "α = 1 : A₁ = 6, B₁ = −2. Mo9arana m3a 0,1…",
+   "en": "With α = 1 vs 0.1…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "les pas sont 10 fois plus grands (4 et 3 au lieu de 0,4 et 0,3)",
+     "dar": "Les pas kbar b 10 marrat",
+     "en": "steps are 10× larger"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "les pas sont identiques",
+     "dar": "nefs les pas",
+     "en": "same steps"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "on va dans le sens inverse",
+     "dar": "l3eks",
+     "en": "opposite direction"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "La **direction** vient du signe de la dérivée (identique) ; α règle la **taille du pas**. Trop grand : on risque de **dépasser** le minimum (oscillation, divergence). Trop petit : convergence **très lente**.",
+   "dar": "Direction = signe ; α = taille.",
+   "en": "Direction = sign; α = size."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le sens dépend du signe de la dérivée, pas de α.",
+    "dar": "Sens = signe.",
+    "en": "Direction = sign."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
+ },
+ {
+  "id": "mq-69",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Exercice 4.2 : J(A) = (A − 5)², A₀ = 1, **α = 0,25**. Calcule **A₂**.",
+   "dar": "J = (A−5)², A₀ = 1, α = 0,25. A₂ ?",
+   "en": "J = (A−5)², A₀ = 1, α = 0.25. A₂?"
+  },
+  "answer": 4,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "∂J/∂A = 2(A − 5). A₁ = 1 − 0,25 × 2(1 − 5) = 1 + 2 = 3 (J = 4). A₂ = 3 − 0,25 × 2(3 − 5) = 3 + 1 = **4** (J = 1). A₃ = 4,5 (J = 0,25). Pas : 2, 1, 0,5 → **de plus en plus petits** car la pente diminue près du minimum.",
+   "dar": "1 → 3 → 4.",
+   "en": "1 → 3 → 4."
+  },
+  "wrongExplanations": {
+   "3": {
+    "fr": "Ça, c'est A₁ ; refais une itération.",
+    "dar": "Hadi A₁.",
+    "en": "That is A₁."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
+ },
+ {
+  "id": "mq-70",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Vrai sur la **descente de gradient** :",
+   "dar": "S7i7 3la descente de gradient :",
+   "en": "True about gradient descent:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Elle cherche le minimum de la fonction coût J(a, b)",
+     "dar": "Katl9a minimum dyal J",
+     "en": "Finds the minimum of J"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "On se déplace dans le sens opposé à la dérivée",
+     "dar": "Kanmchiw 3eks dérivée",
+     "en": "Move against the derivative"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Au minimum, la dérivée vaut 0 et les paramètres ne bougent plus",
+     "dar": "F minimum dérivée = 0",
+     "en": "At the minimum the derivative is 0"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Plus α est grand, plus on converge vite, toujours",
+     "dar": "α kbir dima a7san",
+     "en": "Larger α is always faster"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "A ← A − α ∂J/∂A : si la pente est positive on recule, si elle est négative on avance. Au fond du bol la pente est nulle → A ne change plus : **convergence**. α trop grand → on saute par-dessus (exercice 4.2 avec α = 1 : 1 → 9 → 1 → 9…).",
+   "dar": "Kanmchiw l-taht ; α kbir bzaf kaysauté.",
+   "en": "Go downhill; too large α overshoots."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Avec α = 1 sur J = (A−5)², A oscille 1, 9, 1, 9 sans jamais converger.",
+    "dar": "α = 1 : 1, 9, 1, 9.",
+    "en": "α = 1 oscillates."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
+ },
+ {
+  "id": "mq-71",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pour J(a, b) = 1/(2n) Σ (yᵢ − (a xᵢ + b))², la dérivée **∂J/∂b** vaut…",
+   "dar": "∂J/∂b = ?",
+   "en": "∂J/∂b = ?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "−(1/n) Σ (yᵢ − ŷᵢ)",
+     "dar": "−(1/n) Σ (yᵢ − ŷᵢ)",
+     "en": "−(1/n) Σ (yᵢ − ŷᵢ)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "−(1/n) Σ (yᵢ − ŷᵢ) xᵢ",
+     "dar": "−(1/n) Σ (yᵢ − ŷᵢ) xᵢ",
+     "en": "−(1/n) Σ (yᵢ − ŷᵢ) xᵢ"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "(1/n) Σ (yᵢ − ŷᵢ)²",
+     "dar": "(1/n) Σ (…)²",
+     "en": "(1/n) Σ (…)²"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Dérivée de u² = 2u u′ (rappel de dérivation) ; le 2 s'annule avec le 1/2 de J ; u′ par rapport à b vaut −1 → **∂J/∂b = −(1/n) Σ (yᵢ − ŷᵢ)**. Par rapport à a, u′ = −xᵢ → ∂J/∂a = −(1/n) Σ (yᵢ − ŷᵢ) xᵢ. C'est pour cela qu'on met 1/(2n) : la dérivée est plus simple.",
+   "dar": "(u²)' = 2u u' ; 2 m3a 1/2 kaytme7aw.",
+   "en": "(u²)' = 2u u'; the 2 cancels the 1/2."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est ∂J/∂a (facteur xᵢ).",
+    "dar": "Hadi ∂J/∂a.",
+    "en": "That is ∂J/∂a."
+   },
+   "c": {
+    "fr": "Ça, c'est le MSE, pas une dérivée.",
+    "dar": "Hada MSE.",
+    "en": "That is MSE."
+   }
+  },
+  "tags": [
+   "gradient"
+  ]
  }
 ]

@@ -1,5 +1,6 @@
-import { setCtx, L, h, p, def, tip, trap, exam, key, table, code, steps, quiz, single, multi, num, order, ex, ref } from '../lib';
+import { setCtx, L, h, p, def, tip, trap, key, table, code, steps, quiz, single, multi, num, order, ex, ref } from '../lib';
 import type { Module, Chapter, Question, Exercise, RefEntry } from '../../src/lib/schema';
+import { rgpdChapter, ethiqueChapter, devoirChapter, rgpdQuestions, ethiqueQuestions, devoirQuestions, rgpdExercises, ethiqueExercises, devoirExercises } from './ethique';
 
 /**
  * Introduction et éthique de l'IA — rewritten from cours/ia/: Chap 1 (définitions, AI Act, histoire, tendances,
@@ -194,30 +195,6 @@ const q3: Question[] = [
     [['la CNDP (loi 09-08 de 2009)', 'CNDP', 'CNDP'], ['la CNIL', 'CNIL', 'CNIL'], ['l\'ANRT', 'ANRT', 'ANRT']], 0,
     ['**Loi 09-08** (18 février 2009) et **CNDP** ; formalités préalables (déclaration/autorisation), pas de DPO prévu. La CNIL est l\'autorité française.', 'CNDP.', 'CNDP.'], [['France.', 'Fransa.', 'France.'], ['Télécoms.', 'Télécoms.', 'Telecoms.']], ['maroc'])
 ];
-const c3 = chap('i-rgpd', 3, ['Chap 3 — Le RGPD : protéger les données', 'Fasl 3 — RGPD', 'Ch. 3 — GDPR'],
-  ['Pourquoi un règlement, objectifs, champ d\'application (établissement, ciblage), traitement, loi 09-08 et CNDP, donnée personnelle / sensible / pseudonymisée / anonyme, risques (profilage, discrimination, IA), 7 principes, bases légales, droits, rôles, AIPD, notification 72 h, sanctions.', 'Cadre, données, principes, droits, sanctions.', 'Scope, data, principles, rights, fines.'], 40, [
-    key(['**RGPD** (UE 2016/679, appliqué le 25/05/2018) : règlement directement applicable. S\'applique si l\'organisation est **établie** dans l\'UE ou **cible** des personnes dans l\'UE. **Donnée personnelle** = permet d\'identifier, même par recoupement. **7 principes**, **6 bases légales**, droits des personnes, **72 h** pour notifier une fuite, jusqu\'à **4 % du CA**.', 'RGPD essentiel.', 'GDPR essentials.']),
-    table([['Objectif', 'Objectif', 'Goal'], ['Exemple', 'Mithal', 'Example']], [
-      [['Renforcer les droits', 'Droits', 'Rights'], ['effacement, portabilité', 'effacement', 'erasure, portability']], [['Responsabiliser', 'Responsabiliser', 'Accountability'], ['prouver sa conformité', 'prouver', 'prove compliance']],
-      [['Harmoniser', 'Harmoniser', 'Harmonise'], ['un seul texte pour 27 pays', 'texte wa7ed', 'one text']], [['Sécuriser', 'Sécuriser', 'Secure'], ['notifier toute fuite en 72 h', '72 h', '72 h']]
-    ]),
-    def(['**Traitement** : toute opération sur des données personnelles (collecte, conservation, consultation, transmission, effacement…) — un simple fichier Excel des inscrits d\'un club en est un.\n**Donnée personnelle** (art. 4.1) : toute information sur une personne identifiée ou **identifiable**, directement ou indirectement (nom, e-mail, IP, voix, géolocalisation…).', 'Traitement, donnée personnelle.', 'Processing, personal data.']),
-    trap(['Une donnée « professionnelle » reste personnelle (e-mail nominatif, badge, horaires de connexion). `contact@entreprise.ma` ou une statistique agrégée ne le sont pas.', 'Pro = personnelle.', 'Work data is personal.']),
-    table([['Critère', 'Critère', 'Criterion'], ['RGPD', 'RGPD', 'GDPR'], ['Loi 09-08 (Maroc)', '09-08', 'Law 09-08']], [
-      [['Autorité', 'Autorité', 'Authority'], ['une par pays (CNIL…)', 'CNIL…', 'one per country'], 'CNDP'], [['Logique', 'Logique', 'Approach'], ['responsabilisation', 'accountability', 'accountability'], ['formalités préalables', 'déclaration', 'prior formalities']],
-      ['DPO', ['obligatoire dans certains cas', 'parfois', 'sometimes'], ['non prévu', 'la', 'none']], [['Fuite', 'Fuite', 'Breach'], ['notification sous 72 h', '72 h', '72 h'], ['pas de délai fixé', 'bla délai', 'no deadline']],
-      [['Sanctions', 'Sanctions', 'Fines'], ['20 M€ ou 4 % du CA mondial', '4 %', '4 %'], ['10 000 à 300 000 DH, voire prison', '10k–300k DH', '10k–300k MAD']]
-    ]),
-    p(['**Risques** : profilage (Kosinski), Cambridge Analytica (87 M de comptes), recrutement Amazon biaisé, ciblage des vulnérables, usurpation d\'identité, data brokers. **IA** : scraping (Clearview AI, 20 M€), réutilisation de finalité (ChatGPT suspendu en Italie en 2023, 15 M€), mémorisation par le modèle, fuites via les prompts.', 'Risques + IA.', 'Risks + AI.']),
-    exam(['Règle d\'or pour l\'ingénieur : ne jamais coller de données clients dans un outil d\'IA non validé par l\'entreprise. Entraîner un modèle sur des données pseudonymisées reste un traitement soumis au RGPD.', 'Ma tcollich data clients.', 'Never paste customer data.']),
-    quiz('iq-20', 'iq-21', 'iq-22', 'iq-23', 'iq-24', 'iq-25', 'iq-26')
-  ], [
-    ['Règlement UE 2016/679, appliqué le 25 mai 2018 ; établissement ou ciblage.', 'Cadre.', 'Scope.'],
-    ['Personnelle (identifiable) ; sensible (art. 9) ; pseudonymisée ≠ anonyme.', 'Données.', 'Data.'],
-    ['7 principes (art. 5) ; notification 72 h ; 4 % du CA.', 'Principes.', 'Principles.'],
-    ['Maroc : loi 09-08 et CNDP.', 'Maroc.', 'Morocco.']
-  ]);
-
 // =====================================================================================
 // 4. Éthique de l'IA
 // =====================================================================================
@@ -240,41 +217,22 @@ const q4: Question[] = [
     [['Action et contrôle humains', 'Contrôle humain', 'Human oversight'], ['Robustesse et sécurité', 'Robustesse', 'Robustness'], ['Transparence', 'Transparence', 'Transparency'], ['Diversité, non-discrimination, équité', 'Équité', 'Fairness'], ['Rentabilité maximale', 'Rentabilité', 'Max profit']], [0, 1, 2, 3],
     ['+ vie privée et gouvernance des données, bien-être sociétal et environnemental, responsabilité. Autres cadres : OCDE (2019, révisé 2024), UNESCO (2021, 193 États dont le Maroc), ISO/IEC 42001 (2023), AI Act (2024).', '7 exigences.', '7 requirements.'], [['Pas une exigence éthique.', 'Machi exigence.', 'Not a requirement.']], ['cadres'])
 ];
-const c4 = chap('i-ethique', 4, ['Chap 4 — Éthique de l\'IA', 'Fasl 4 — Éthique dyal IA', 'Ch. 4 — AI ethics'],
-  ['IA éthique vs légale, cadres (UE, OCDE, UNESCO, ISO 42001, AI Act), gouvernance et responsabilité (Uber Tempe 2018, Air Canada), bulles épistémiques et chambres d\'écho, explicabilité (SHAP, LIME), désinformation et deepfakes, autonomie et contrôle humain.', 'Gouvernance, bulles, explicabilité, deepfakes, autonomie.', 'Governance, bubbles, XAI, deepfakes, autonomy.'], 35, [
-    key(['Éthique de l\'IA : des systèmes **justes**, **fiables**, **respectueux**. **Légal ≠ éthique**. La responsabilité retombe toujours sur des **humains et organisations**. Bulle (filtrage) ≠ chambre d\'écho (groupe). Expliquer une décision : **SHAP**, **LIME**.', 'Éthique : responsabilité, bulles, XAI.', 'Ethics: liability, bubbles, XAI.']),
-    table([['Étape', 'Marhala', 'Stage'], ['Contrôle', 'Contrôle', 'Control']], [
-      [['Conception', 'Conception', 'Design'], ['analyse de risques et d\'impact (AIPD)', 'AIPD', 'impact assessment']], [['Données', 'Données', 'Data'], ['qualité, représentativité, biais', 'biais', 'bias checks']],
-      [['Entraînement et tests', 'Tests', 'Testing'], ['robustesse, équité', 'robustesse', 'robustness, fairness']], [['Déploiement', 'Déploiement', 'Deployment'], ['validation par un comité, information des utilisateurs', 'comité', 'committee']],
-      [['Surveillance', 'Surveillance', 'Monitoring'], ['dérives, incidents, audits', 'audits', 'audits']]
-    ]),
-    p(['**Uber, Tempe (2018)** : piétonne détectée ~6 s avant le choc mais mal classée (logiciel), freinage d\'urgence désactivé (conception), conductrice distraite (humain). Seule la conductrice a été condamnée : la responsabilité est retombée sur **le dernier humain de la chaîne**. Droit UE : AI Act (obligations du fournisseur et du déployeur), directive 2024/2853 (le logiciel devient un « produit », réparation sans prouver de faute à partir du 9 décembre 2026).', 'Uber Tempe ; droit UE.', 'Uber Tempe; EU law.']),
-    trap(['« C\'est l\'algorithme qui a décidé » n\'est pas une réponse acceptable pour une décision à fort impact (prêt, diagnostic, recrutement) : il faut pouvoir **l\'expliquer**.', 'Khass tfesser.', 'Must be explainable.']),
-    tip(['Lien avec le chapitre 1 : interdire la notation sociale (déontologique), mesurer le bien-être plutôt que le temps d\'écran (vertus), comparer les dégâts de la désinformation (conséquentialiste).', 'Lien m3a 3 théories.', 'Links to the 3 theories.']),
-    quiz('iq-30', 'iq-31', 'iq-32', 'iq-33', 'iq-34')
-  ], [
-    ['Légal ≠ éthique ; 7 exigences d\'une IA digne de confiance.', 'Éthique.', 'Ethics.'],
-    ['Responsabilité : fournisseur, déployeur, humains — jamais l\'IA.', 'Responsabilité.', 'Liability.'],
-    ['Bulle (filtrage) vs chambre d\'écho (groupe).', 'Bulles.', 'Bubbles.'],
-    ['Explicabilité : SHAP, LIME, model cards.', 'XAI.', 'XAI.']
-  ]);
-
 // =====================================================================================
 export const module: Module = {
   id: 'ia',
   title: L(['Introduction et éthique de l\'IA', 'Introduction w éthique dyal IA', 'Introduction to AI and ethics']),
-  subtitle: L(['Définitions et AI Act · recherche (BFS, DFS, A*) et métaheuristiques · RGPD · éthique de l\'IA', 'AI Act · BFS, A* · RGPD · éthique', 'AI Act · BFS, A* · GDPR · ethics']),
+  subtitle: L(['Définitions et AI Act · recherche (BFS, DFS, A*) et métaheuristiques · RGPD · éthique de l\'IA · devoir (études de cas)', 'AI Act · BFS, A* · RGPD · éthique · devoir', 'AI Act · BFS, A* · GDPR · ethics · case studies']),
   color: '#6b4c9a',
   icon: 'scale',
   theme: 'violet',
-  chapters: ['i-intro', 'i-recherche', 'i-rgpd', 'i-ethique'],
+  chapters: ['i-intro', 'i-recherche', 'i-rgpd', 'i-ethique', 'i-devoir'],
   upcoming: [],
   annales: [],
-  weights: { 'i-intro': 5, 'i-recherche': 5, 'i-rgpd': 4, 'i-ethique': 4 }
+  weights: { 'i-intro': 5, 'i-recherche': 5, 'i-rgpd': 5, 'i-ethique': 5, 'i-devoir': 3 }
 };
-export const chapters = [c1, c2, c3, c4];
-export const questions = [...q1, ...q2, ...q3, ...q4];
-export const exercises = [...e1, ...e2];
+export const chapters = [c1, c2, rgpdChapter, ethiqueChapter, devoirChapter];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...rgpdQuestions, ...ethiqueQuestions, ...devoirQuestions];
+export const exercises = [...e1, ...e2, ...rgpdExercises, ...ethiqueExercises, ...devoirExercises];
 export const flashcards = [];
 setCtx('ia', 'i-recherche');
 const r1 = [ref('r-iq-1', 'f(n) = g(n) + h(n) · d_M = |Δx| + |Δy| · TSP : (n−1)!/2', ['A*, Manhattan, TSP', 'A*, TSP', 'A*, TSP'])];

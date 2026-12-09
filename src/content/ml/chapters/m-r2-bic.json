@@ -146,6 +146,256 @@
     "mq-24",
     "mq-25"
    ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "R² : la recette en 4 lignes",
+    "dar": "R² : 4 str",
+    "en": "R²: the 4-line recipe"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "1 · Moyenne",
+      "dar": "1 · Moyenne",
+      "en": "1 · Mean"
+     },
+     "body": {
+      "fr": "ȳ = Σ yᵢ / n.",
+      "dar": "ȳ.",
+      "en": "ȳ."
+     }
+    },
+    {
+     "title": {
+      "fr": "2 · Erreur totale",
+      "dar": "2 · SStot",
+      "en": "2 · SStot"
+     },
+     "body": {
+      "fr": "SStot = Σ (yᵢ − ȳ)² : l'erreur si l'on prédisait toujours ȳ.",
+      "dar": "SStot.",
+      "en": "SStot."
+     }
+    },
+    {
+     "title": {
+      "fr": "3 · Erreur du modèle",
+      "dar": "3 · SSres",
+      "en": "3 · SSres"
+     },
+     "body": {
+      "fr": "SSres = Σ (yᵢ − ŷᵢ)².",
+      "dar": "SSres.",
+      "en": "SSres."
+     }
+    },
+    {
+     "title": {
+      "fr": "4 · R²",
+      "dar": "4 · R²",
+      "en": "4 · R²"
+     },
+     "body": {
+      "fr": "R² = 1 − SSres / SStot = part de l'erreur **éliminée** par le modèle.",
+      "dar": "R² = 1 − SSres/SStot.",
+      "en": "R² = 1 − SSres/SStot."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "R²",
+     "dar": "R²",
+     "en": "R²"
+    },
+    {
+     "fr": "Lecture",
+     "dar": "9raya",
+     "en": "Reading"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     {
+      "fr": "parfait : SSres = 0, toutes les prédictions exactes",
+      "dar": "parfait",
+      "en": "perfect"
+     }
+    ],
+    [
+     "0,84 – 0,92",
+     {
+      "fr": "bon : le modèle explique 84 à 92 % de la variation (exemples du cours)",
+      "dar": "mzyan",
+      "en": "good"
+     }
+    ],
+    [
+     "0",
+     {
+      "fr": "pas mieux que prédire la moyenne",
+      "dar": "b7al l-moyenne",
+      "en": "same as the mean"
+     }
+    ],
+    [
+     {
+      "fr": "< 0 (sur le test)",
+      "dar": "< 0",
+      "en": "< 0"
+     },
+     {
+      "fr": "pire que la moyenne : modèle inadapté ou sur-appris",
+      "dar": "khayb",
+      "en": "worse than the mean"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Régression multiple : forme vectorielle",
+    "dar": "Multiple : forme vectorielle",
+    "en": "Multiple regression: vector form"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "Ŷ = **Xᵀ · A + b** = X₁A₁ + X₂A₂ + … + XₚAₚ + b. X = [X₁, …, Xₚ] (une ligne du tableau), A = vecteur des poids. Avec 1 variable : une droite ; 2 variables : un **plan** ; plus : un **hyperplan**. Même fonction coût J, même descente de gradient (une dérivée partielle par paramètre).",
+    "dar": "Ŷ = Xᵀ·A + b ; plan/hyperplan.",
+    "en": "Ŷ = Xᵀ·A + b; plane/hyperplane."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Régression polynomiale et BIC",
+    "dar": "Polynomiale w BIC",
+    "en": "Polynomial regression and BIC"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "Degré d : Ŷ = b + a₁X + a₂X² + … + a_dX^d = **Zᵀ·A + b** avec Z = [x, x², …, x^d]. Plus d est grand, plus la courbe est souple… et plus le risque de **sur-apprentissage** est grand. **BIC = n ln(MSE) + K ln(n)** : n ln(MSE) récompense l'ajustement, K ln(n) **pénalise** chaque paramètre. On retient le degré au **BIC minimal**.",
+    "dar": "Z = [x, …, x^d] ; BIC min.",
+    "en": "Z = [x, …, x^d]; min BIC."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "d",
+     "dar": "d",
+     "en": "d"
+    },
+    {
+     "fr": "30 ln(MSE)",
+     "dar": "30 ln(MSE)",
+     "en": "30 ln(MSE)"
+    },
+    {
+     "fr": "K ln(n)",
+     "dar": "K ln(n)",
+     "en": "K ln(n)"
+    },
+    {
+     "fr": "BIC",
+     "dar": "BIC",
+     "en": "BIC"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "74,73",
+     "3,40",
+     "78,13"
+    ],
+    [
+     "2",
+     "65,94",
+     "6,80",
+     "72,74"
+    ],
+    [
+     "3",
+     "46,68",
+     "10,20",
+     {
+      "fr": "**56,88** (min)",
+      "dar": "**56,88** (min)",
+      "en": "**56,88** (min)"
+     }
+    ],
+    [
+     "4",
+     "46,62",
+     "13,60",
+     "60,22"
+    ],
+    [
+     "5",
+     "46,17",
+     "17,00",
+     "63,17"
+    ],
+    [
+     "6",
+     "43,83",
+     "20,40",
+     "64,23"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Effet de n : avec le même MSE = 4, n ln(MSE) vaut 13,86 pour n = 10 et 138,6 pour n = 100. Le BIC compare des modèles **sur les mêmes données** ; sa valeur absolue n'a pas de sens.",
+    "dar": "BIC kay9arn ghir 3la nefs data.",
+    "en": "Compare BIC on the same data only."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "F darija : **R²** = ch7al mn l-ghalat 7iyyedti mo9arana m3a « ngoul dima l-moyenne ». **BIC** = l-ghalat + thaman dyal kol paramètre zayed. Paramètre jdid khasso yrbe7 ktar mn ln(n), sinon ma yeswach.",
+    "dar": "R² = ghalat li t7ayed ; BIC = ghalat + thaman.",
+    "en": "R² = error removed; BIC = error + price."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-72",
+    "mq-73",
+    "mq-74",
+    "mq-75",
+    "mq-76",
+    "mq-77",
+    "mq-78",
+    "mq-79",
+    "mq-80",
+    "mq-81",
+    "mq-82",
+    "mq-83"
+   ]
   }
  ],
  "keyPoints": [

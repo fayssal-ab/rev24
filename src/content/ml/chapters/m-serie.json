@@ -1,0 +1,445 @@
+{
+ "id": "m-serie",
+ "module": "ml",
+ "order": 6,
+ "title": {
+  "fr": "Série corrigée du chapitre 1 et synthèse",
+  "dar": "Série corrigée w synthèse dyal fasl 1",
+  "en": "Chapter 1 worked exercises and summary"
+ },
+ "summary": {
+  "fr": "Tous les exercices des diapos (1.1 à 7.2 et l'exercice flash) avec les résultats à retrouver, la fiche des formules, le processus du ML en 5 étapes, la méthode de rédaction et un examen blanc.",
+  "dar": "Ga3 exercices m-corrigin, formules, processus, examen blanc.",
+  "en": "All slide exercises with answers, formula sheet, 5-step process, mock exam."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Cette page rassemble **toutes les réponses chiffrées** des exercices du chapitre 1. Faites d'abord chaque exercice dans son chapitre (bouton « Exercices », correction pas à pas et barème), puis vérifiez ici. Tous les nombres ont été recalculés.",
+    "dar": "Dir l-exercice f chapitre dyalo, w verifi hna.",
+    "en": "Solve in each chapter, check here."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Fiche formules",
+    "dar": "Fiche formules",
+    "en": "Formula sheet"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Notion",
+     "dar": "Notion",
+     "en": "Concept"
+    },
+    {
+     "fr": "Formule",
+     "dar": "Formule",
+     "en": "Formula"
+    },
+    {
+     "fr": "À retenir",
+     "dar": "Ntfakro",
+     "en": "Remember"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Régression simple",
+      "dar": "Simple",
+      "en": "Simple"
+     },
+     "ŷ = aX + b",
+     {
+      "fr": "a = pente, b = valeur en X = 0",
+      "dar": "a pente, b X = 0",
+      "en": "a slope, b intercept"
+     }
+    ],
+    [
+     {
+      "fr": "Résidu",
+      "dar": "Résidu",
+      "en": "Residual"
+     },
+     "rᵢ = yᵢ − ŷᵢ",
+     {
+      "fr": "réel − prédit ; la somme peut être 0 et tromper",
+      "dar": "y − ŷ",
+      "en": "y − ŷ"
+     }
+    ],
+    [
+     "MSE",
+     "(1/n) Σ (yᵢ − ŷᵢ)²",
+     {
+      "fr": "en unité² (DHS²) ; RMSE = √MSE en DHS",
+      "dar": "unité²",
+      "en": "unit²"
+     }
+    ],
+    [
+     {
+      "fr": "Coût",
+      "dar": "Coût",
+      "en": "Cost"
+     },
+     "J(a, b) = 1/(2n) Σ (yᵢ − (a xᵢ + b))²",
+     {
+      "fr": "J = MSE / 2 ; forme de bol",
+      "dar": "J = MSE/2",
+      "en": "J = MSE/2"
+     }
+    ],
+    [
+     {
+      "fr": "Gradient",
+      "dar": "Gradient",
+      "en": "Gradient"
+     },
+     "A ← A − α ∂J/∂A ; B ← B − α ∂J/∂B",
+     {
+      "fr": "opposé à la dérivée ; α = taille du pas",
+      "dar": "3eks dérivée",
+      "en": "against the derivative"
+     }
+    ],
+    [
+     "R²",
+     "1 − SSres / SStot",
+     {
+      "fr": "SStot = Σ (yᵢ − ȳ)² ; SSres = Σ (yᵢ − ŷᵢ)²",
+      "dar": "1 − SSres/SStot",
+      "en": "1 − SSres/SStot"
+     }
+    ],
+    [
+     {
+      "fr": "Multiple",
+      "dar": "Multiple",
+      "en": "Multiple"
+     },
+     "ŷ = Xᵀ·A + b",
+     {
+      "fr": "p variables → p + 1 paramètres",
+      "dar": "p + 1",
+      "en": "p + 1"
+     }
+    ],
+    [
+     {
+      "fr": "Polynomiale",
+      "dar": "Polynomiale",
+      "en": "Polynomial"
+     },
+     "ŷ = Zᵀ·A + b, Z = [x, x², …, x^d]",
+     {
+      "fr": "linéaire en ses paramètres",
+      "dar": "linéaire f paramètres",
+      "en": "linear in parameters"
+     }
+    ],
+    [
+     "BIC",
+     "n ln(MSE) + K ln(n)",
+     {
+      "fr": "minimiser ; sur le train",
+      "dar": "min, train",
+      "en": "minimise, on train"
+     }
+    ],
+    [
+     {
+      "fr": "Standardisation",
+      "dar": "Standardisation",
+      "en": "Standardisation"
+     },
+     "z = (x − μ) / σ",
+     {
+      "fr": "μ, σ appris sur le train",
+      "dar": "μ, σ mn train",
+      "en": "μ, σ from train"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Réponses des exercices 1.1 à 4.2",
+    "dar": "Ajwiba 1.1 → 4.2",
+    "en": "Answers 1.1 to 4.2"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Exercice",
+     "dar": "Exercice",
+     "en": "Exercise"
+    },
+    {
+     "fr": "Résultat",
+     "dar": "Natija",
+     "en": "Result"
+    }
+   ],
+   "rows": [
+    [
+     "1.1",
+     {
+      "fr": "a régression · b classification · c non supervisé · d régression · e classification",
+      "dar": "a reg, b class, c clustering, d reg, e class",
+      "en": "a reg, b class, c clustering, d reg, e class"
+     }
+    ],
+    [
+     "1.2",
+     {
+      "fr": "ligne = exemple ; X = surface, pièces, quartier ; y = prix ; 1–3 étiquetées, 4 non ; régression ; y − ŷ = −150 (surestimation de 150 000 DHS)",
+      "dar": "exemple ; régression ; −150",
+      "en": "example; regression; −150"
+     }
+    ],
+    [
+     "2.1",
+     {
+      "fr": "a = 6 000, b = 30 000 ; 57 000 DHS (4,5 ans) et 90 000 DHS (10 ans) ; b = 35 000 → +5 000 parallèle ; a = 0 → horizontale",
+      "dar": "57 000 ; 90 000",
+      "en": "57,000; 90,000"
+     }
+    ],
+    [
+     "2.2",
+     {
+      "fr": "D₁ : 45 500 et 91 500 ; D₂ : 38 700 et 103 100 → D₂ plus proche ; D₁ coupe l'axe plus haut",
+      "dar": "D₂",
+      "en": "D₂"
+     }
+    ],
+    [
+     "3.1",
+     {
+      "fr": "résidus 1, −1, 0 (somme 0) ; Σ² = 2 ; MSE ≈ 0,67 ; J = 0,33 = MSE/2",
+      "dar": "MSE 0,67 ; J 0,33",
+      "en": "MSE 0.67; J 0.33"
+     }
+    ],
+    [
+     "3.2",
+     {
+      "fr": "J(M₂) = 0,25 ; J(M₁) ≈ 0,33 ; J(M₃) = 1,5 → M₂ > M₁ > M₃ ; minimum (1,5 ; 0)",
+      "dar": "M₂ ; (1,5 ; 0)",
+      "en": "M₂; (1.5 ; 0)"
+     }
+    ],
+    [
+     "4.1",
+     {
+      "fr": "α = 0,1 : A₁ = 2,4, B₁ = 0,7 ; α = 1 : A₁ = 6, B₁ = −2",
+      "dar": "2,4 ; 0,7 ; 6 ; −2",
+      "en": "2.4; 0.7; 6; −2"
+     }
+    ],
+    [
+     "4.2",
+     {
+      "fr": "A* = 5 ; α = 0,25 : 3, 4, 4,5 (J = 4, 1, 0,25) ; α = 1 : 9, 1, 9 (J = 16, oscillation)",
+      "dar": "converge / oscille",
+      "en": "converges / oscillates"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Réponses des exercices 5.1 à 7.2 et flash",
+    "dar": "Ajwiba 5.1 → 7.2",
+    "en": "Answers 5.1 to 7.2"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Exercice",
+     "dar": "Exercice",
+     "en": "Exercise"
+    },
+    {
+     "fr": "Résultat",
+     "dar": "Natija",
+     "en": "Result"
+    }
+   ],
+   "rows": [
+    [
+     "5.1",
+     {
+      "fr": "ȳ = 50 ; SStot = 2 600 ; SSres = 200 ; erreur éliminée 2 400 ; R² ≈ 92,3 %",
+      "dar": "92,3 %",
+      "en": "92.3 %"
+     }
+    ],
+    [
+     "6.1",
+     {
+      "fr": "3 variables, cible Salaire ; X³ = [5, 28, 2] ; X₂⁵ = 35 ; X₃⁸ = 3 ; X₁ = [1, 3, 5, …, 15]",
+      "dar": "X³ = [5, 28, 2]",
+      "en": "X³ = [5, 28, 2]"
+     }
+    ],
+    [
+     "6.2",
+     {
+      "fr": "Ŷ = 38 000 DHS ; a₃ : +3 000 par niveau ; a₂ : −1 000 par an d'âge, autres variables fixes ; 4 paramètres",
+      "dar": "38 000",
+      "en": "38,000"
+     }
+    ],
+    [
+     "7.1",
+     {
+      "fr": "degré 3, 4 paramètres ; Ŷ(2) = 5 ; Ŷ(−1) = 0,5 ; Ŷ(0) = 2 = b ; linéaire en ses paramètres",
+      "dar": "5 ; 0,5 ; 2",
+      "en": "5; 0.5; 2"
+     }
+    ],
+    [
+     "7.2",
+     {
+      "fr": "BIC 78,13 · 72,74 · 56,88 · 60,22 · 63,17 · 64,23 → degré 3 ; gain 3 → 4 ≈ 0,06 < 3,40",
+      "dar": "d = 3",
+      "en": "d = 3"
+     }
+    ],
+    [
+     "Flash (8)",
+     {
+      "fr": "le test doit rester inconnu : sinon fuite d'information et score trop optimiste",
+      "dar": "test majhoul",
+      "en": "test stays unseen"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Méthode de rédaction à l'examen",
+    "dar": "Kifach tktb f l-examen",
+    "en": "How to write it up in the exam"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "1 · Formule",
+      "dar": "1 · Formule",
+      "en": "1 · Formula"
+     },
+     "body": {
+      "fr": "Écrire la formule générale (ex. R² = 1 − SSres / SStot) avant tout chiffre.",
+      "dar": "Kteb l-formule lwla.",
+      "en": "Write the formula first."
+     }
+    },
+    {
+     "title": {
+      "fr": "2 · Tableau",
+      "dar": "2 · Tableau",
+      "en": "2 · Table"
+     },
+     "body": {
+      "fr": "Poser le tableau X | y | ŷ | r | r² : les points de méthode sont souvent donnés même si le calcul final est faux.",
+      "dar": "Tableau.",
+      "en": "Table."
+     }
+    },
+    {
+     "title": {
+      "fr": "3 · Résultat",
+      "dar": "3 · Natija",
+      "en": "3 · Result"
+     },
+     "body": {
+      "fr": "Encadrer le résultat avec son unité (DHS, DHS², %, sans unité pour R²).",
+      "dar": "Unité.",
+      "en": "Unit."
+     }
+    },
+    {
+     "title": {
+      "fr": "4 · Phrase",
+      "dar": "4 · Jomla",
+      "en": "4 · Sentence"
+     },
+     "body": {
+      "fr": "Une phrase d'interprétation : « le modèle explique 92 % de la variation », « α trop grand → oscillation ».",
+      "dar": "Jomla dyal tafsir.",
+      "en": "One interpreting sentence."
+     }
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Examen blanc (questions mélangées)",
+    "dar": "Examen blanc",
+    "en": "Mock exam"
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-02",
+    "mq-56",
+    "mq-13",
+    "mq-64",
+    "mq-67",
+    "mq-69",
+    "mq-73",
+    "mq-75",
+    "mq-22",
+    "mq-80",
+    "mq-82",
+    "mq-87",
+    "mq-91",
+    "mq-93",
+    "mq-97",
+    "mq-98",
+    "mq-99"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Toujours : formule → tableau → résultat avec unité → interprétation.",
+   "dar": "Formule, tableau, natija, tafsir.",
+   "en": "Formula, table, result, interpretation."
+  },
+  {
+   "fr": "Résultats clés : MSE 0,67 / J 0,33 (3.1), M₂ meilleur (3.2), R² 92,3 % (5.1), Ŷ 38 000 (6.2), degré 3 (7.2).",
+   "dar": "Natayij mouhimma.",
+   "en": "Key results."
+  },
+  {
+   "fr": "Train pour apprendre et choisir ; test une seule fois pour noter.",
+   "dar": "Train / test.",
+   "en": "Train / test."
+  }
+ ]
+}

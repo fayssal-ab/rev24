@@ -262,5 +262,551 @@
   "tags": [
    "bic"
   ]
+ },
+ {
+  "id": "mq-72",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Exercice 5.1 : Y = 20, 40, 50, 90. Calcule **SStot** = Σ (yᵢ − ȳ)².",
+   "dar": "Y = 20, 40, 50, 90. SStot ?",
+   "en": "Y = 20, 40, 50, 90. SStot?"
+  },
+  "answer": 2600,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "ȳ = 200 / 4 = 50 ; écarts −30, −10, 0, +40 ; carrés 900 + 100 + 0 + 1 600 = **2 600**. SStot = l'erreur si l'on prédisait **toujours la moyenne**.",
+   "dar": "ȳ = 50 ; 900 + 100 + 0 + 1600.",
+   "en": "ȳ = 50; 900 + 100 + 0 + 1600."
+  },
+  "wrongExplanations": {
+   "200": {
+    "fr": "Ça, c'est SSres pour ŷ = 20X.",
+    "dar": "Hada SSres.",
+    "en": "That is SSres."
+   }
+  },
+  "tags": [
+   "r2"
+  ]
+ },
+ {
+  "id": "mq-73",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Même exercice, ŷ = 20X (X = 1…4). Calcule **SSres** = Σ (yᵢ − ŷᵢ)².",
+   "dar": "ŷ = 20X. SSres ?",
+   "en": "ŷ = 20X. SSres?"
+  },
+  "answer": 200,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "ŷ = 20, 40, 60, 80 ; résidus 0, 0, −10, +10 ; SSres = 0 + 0 + 100 + 100 = **200**. Erreur éliminée = 2 600 − 200 = 2 400 → R² = 2 400/2 600 ≈ 0,923.",
+   "dar": "0 + 0 + 100 + 100.",
+   "en": "0 + 0 + 100 + 100."
+  },
+  "wrongExplanations": {
+   "0": {
+    "fr": "Les résidus −10 et +10 s'annulent en somme, pas en carrés.",
+    "dar": "Carrés.",
+    "en": "Squares."
+   }
+  },
+  "tags": [
+   "r2"
+  ]
+ },
+ {
+  "id": "mq-74",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un modèle a **R² = 0,84**. Interprétation correcte :",
+   "dar": "R² = 0,84 ma3nah…",
+   "en": "R² = 0.84 means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il explique 84 % de la variation de y autour de sa moyenne",
+     "dar": "kayfsser 84 % mn variation dyal y",
+     "en": "explains 84 % of y's variation"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "84 % des prédictions sont exactes",
+     "dar": "84 % s7a7",
+     "en": "84 % of predictions are exact"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'erreur moyenne est de 16 DHS",
+     "dar": "ghalat 16 DHS",
+     "en": "mean error is 16 DHS"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "R² = (SStot − SSres) / SStot = **part de l'erreur éliminée** par rapport à « prédire la moyenne ». Exemple du cours : (1 400 − 225) / 1 400 = 0,84. Ce n'est **pas** un taux de bonnes réponses (ça, c'est l'accuracy de la classification).",
+   "dar": "R² = l-ghalat li t7ayed.",
+   "en": "R² = share of error removed."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "R² n'est pas un taux d'exactitude.",
+    "dar": "Machi accuracy.",
+    "en": "Not accuracy."
+   },
+   "c": {
+    "fr": "R² n'a pas d'unité.",
+    "dar": "R² bla unité.",
+    "en": "R² has no unit."
+   }
+  },
+  "tags": [
+   "r2"
+  ]
+ },
+ {
+  "id": "mq-75",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Sur le **test**, un modèle obtient **R² = −0,2**. C'est possible ?",
+   "dar": "R² = −0,2 f test : momkin ?",
+   "en": "R² = −0.2 on test: possible?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Oui : le modèle fait pire que prédire la moyenne (SSres > SStot)",
+     "dar": "Ah : kaydir khayb mn l-moyenne",
+     "en": "Yes: worse than predicting the mean"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Non, R² est toujours entre 0 et 1",
+     "dar": "La, dima bin 0 w 1",
+     "en": "No, always in [0, 1]"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Oui, c'est un excellent modèle",
+     "dar": "Ah, mzyan bzaf",
+     "en": "Yes, excellent"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "R² = 1 − SSres/SStot. Si SSres > SStot, R² < 0. Sur le **train** d'une régression linéaire avec b, R² ≥ 0 ; sur des **données nouvelles**, un mauvais modèle (souvent sur-appris) peut descendre sous 0.",
+   "dar": "SSres > SStot → R² < 0.",
+   "en": "SSres > SStot → negative."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Sur de nouvelles données, rien ne l'empêche d'être négatif.",
+    "dar": "F test ymken saleb.",
+    "en": "On test it can be negative."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "r2"
+  ]
+ },
+ {
+  "id": "mq-76",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Tableau de l'exercice 6.1 (8 cas, Expérience, Âge, Niveau → Salaire). Combien de **variables indépendantes** ?",
+   "dar": "Tableau 6.1 : ch7al variable mosta9illa ?",
+   "en": "Table 6.1: how many features?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "3 (Expérience, Âge, Niveau)",
+     "dar": "3",
+     "en": "3"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "4",
+     "dar": "4",
+     "en": "4"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "8",
+     "dar": "8",
+     "en": "8"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "X₁ = Expérience, X₂ = Âge, X₃ = Niveau ; la **cible** est le Salaire. 8 = nombre de **cas** (lignes), pas de variables.",
+   "dar": "3 variables, 8 cas.",
+   "en": "3 features, 8 cases."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le salaire est la cible, pas une variable explicative.",
+    "dar": "Salaire = cible.",
+    "en": "Salary is the target."
+   },
+   "c": {
+    "fr": "8 = nombre de lignes.",
+    "dar": "8 = lignes.",
+    "en": "8 = rows."
+   }
+  },
+  "tags": [
+   "multiple"
+  ]
+ },
+ {
+  "id": "mq-77",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Avec la notation du cours, que vaut **X₂⁵** dans le tableau 6.1 (cas 5 : 9 ans, 35 ans, Master, 65 000) ?",
+   "dar": "X₂⁵ = ?",
+   "en": "X₂⁵ = ?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "35 (l'âge du 5ᵉ cas)",
+     "dar": "35 (3omr dyal cas 5)",
+     "en": "35 (age of case 5)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "9",
+     "dar": "9",
+     "en": "9"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "2",
+     "dar": "2",
+     "en": "2"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "65 000",
+     "dar": "65 000",
+     "en": "65,000"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Indice en bas = colonne (variable)**, **exposant = ligne (cas)**. X₂ = Âge, cas 5 → **35**. De même X₃⁸ = 3 (Doctorat du cas 8) et X³ = [5, 28, 2].",
+   "dar": "Taht = colonne ; fo9 = ligne.",
+   "en": "Subscript = column; superscript = row."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "9 = X₁⁵ (expérience).",
+    "dar": "X₁⁵.",
+    "en": "That is X₁⁵."
+   },
+   "c": {
+    "fr": "2 = X₃⁵ (niveau).",
+    "dar": "X₃⁵.",
+    "en": "That is X₃⁵."
+   },
+   "d": {
+    "fr": "65 000 = y⁵, la cible.",
+    "dar": "y.",
+    "en": "That is y."
+   }
+  },
+  "tags": [
+   "multiple"
+  ]
+ },
+ {
+  "id": "mq-78",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Modèle multiple, A = [2 000, −1 000, 3 000], b = 50 000. Combien de **paramètres** le modèle apprend-il ?",
+   "dar": "Ch7al paramètre ?",
+   "en": "How many parameters?"
+  },
+  "answer": 4,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "3 poids a₁, a₂, a₃ (un par variable) **+ b** = **4 paramètres**. En général : p variables → p + 1 paramètres.",
+   "dar": "3 + b = 4.",
+   "en": "3 + b = 4."
+  },
+  "wrongExplanations": {
+   "3": {
+    "fr": "N'oublie pas b.",
+    "dar": "Nsiti b.",
+    "en": "Do not forget b."
+   }
+  },
+  "tags": [
+   "multiple"
+  ]
+ },
+ {
+  "id": "mq-79",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Exercice 7.1 : Ŷ = 2 + 0,5X − 0,5X² + 0,5X³. Calcule **Ŷ pour x = 2**.",
+   "dar": "Ŷ = 2 + 0,5X − 0,5X² + 0,5X³. x = 2 ?",
+   "en": "Ŷ = 2 + 0.5X − 0.5X² + 0.5X³. x = 2?"
+  },
+  "answer": 5,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Z = [x, x², x³] = [2, 4, 8]. Ŷ = Zᵀ·A + b = 2 × 0,5 + 4 × (−0,5) + 8 × 0,5 + 2 = 1 − 2 + 4 + 2 = **5**.",
+   "dar": "1 − 2 + 4 + 2 = 5.",
+   "en": "1 − 2 + 4 + 2 = 5."
+  },
+  "wrongExplanations": {
+   "3": {
+    "fr": "Tu as oublié b = 2.",
+    "dar": "Nsiti b.",
+    "en": "You forgot b."
+   }
+  },
+  "tags": [
+   "polynomiale"
+  ]
+ },
+ {
+  "id": "mq-80",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Même modèle polynomial : Ŷ pour **x = −1** ?",
+   "dar": "Nefs modèle : x = −1 ?",
+   "en": "Same model: x = −1?"
+  },
+  "answer": 0.5,
+  "tolerance": 0.001,
+  "explanation": {
+   "fr": "Z = [−1, 1, −1]. Ŷ = −0,5 − 0,5 − 0,5 + 2 = **0,5**. Et pour x = 0 : Z = [0, 0, 0] → Ŷ = **2 = b** (l'ordonnée à l'origine).",
+   "dar": "−0,5 − 0,5 − 0,5 + 2.",
+   "en": "−0.5 − 0.5 − 0.5 + 2."
+  },
+  "wrongExplanations": {
+   "3.5": {
+    "fr": "(−1)² = +1 et (−1)³ = −1 : attention aux signes.",
+    "dar": "Signes.",
+    "en": "Mind the signs."
+   },
+   "1.5": {
+    "fr": "(−1)³ = −1, donc 0,5 × (−1) = −0,5.",
+    "dar": "(−1)³ = −1.",
+    "en": "(−1)³ = −1."
+   }
+  },
+  "tags": [
+   "polynomiale"
+  ]
+ },
+ {
+  "id": "mq-81",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Ŷ = 2 + 0,5X − 0,5X² + 0,5X³ trace une **courbe**. Pourquoi parle-t-on quand même de régression **linéaire** ?",
+   "dar": "Courbe walakin « linéaire » : 3lach ?",
+   "en": "A curve, yet « linear »: why?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le modèle est linéaire par rapport à ses paramètres : c'est Zᵀ·A + b avec Z = [x, x², x³]",
+     "dar": "Linéaire f les paramètres : Zᵀ·A + b",
+     "en": "Linear in its parameters: Zᵀ·A + b"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Parce que le degré est impair",
+     "dar": "Degré fard",
+     "en": "Odd degree"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "C'est une erreur de vocabulaire",
+     "dar": "Ghalat f l-kelma",
+     "en": "A naming mistake"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On crée de nouvelles colonnes x², x³ (`PolynomialFeatures`) puis on fait une régression **multiple** ordinaire : même fonction coût, même `LinearRegression`. « Linéaire » qualifie les **coefficients**, pas la forme de la courbe.",
+   "dar": "Colonnes jdad x², x³ → régression multiple.",
+   "en": "New columns → multiple regression."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "polynomiale"
+  ]
+ },
+ {
+  "id": "mq-82",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 3,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Exercice 7.2 (n = 30, ln 30 ≈ 3,40) : degré **d = 3**, ln(MSE) = 1,556, K = 3. Calcule le **BIC** (2 décimales).",
+   "dar": "n = 30, ln(MSE) = 1,556, K = 3. BIC ?",
+   "en": "n = 30, ln(MSE) = 1.556, K = 3. BIC?"
+  },
+  "answer": 56.88,
+  "tolerance": 0.02,
+  "explanation": {
+   "fr": "BIC = n ln(MSE) + K ln(n) = 30 × 1,556 + 3 × 3,40 = 46,68 + 10,20 = **56,88**. C'est le **minimum** du tableau (d = 1 : 78,13 ; 2 : 72,74 ; 3 : 56,88 ; 4 : 60,22 ; 5 : 63,17 ; 6 : 64,23) → degré retenu : **3**.",
+   "dar": "46,68 + 10,20.",
+   "en": "46.68 + 10.20."
+  },
+  "wrongExplanations": {
+   "46.68": {
+    "fr": "Il manque la pénalité K ln(n) = 10,20.",
+    "dar": "Nsiti pénalité.",
+    "en": "Missing penalty."
+   }
+  },
+  "tags": [
+   "bic"
+  ]
+ },
+ {
+  "id": "mq-83",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Exercice 7.2 : passer de d = 3 à d = 4 fait gagner n ln(MSE₃/MSE₄) = 30 ln(4,74/4,73) ≈ **0,06** mais coûte ln(n) ≈ **3,40**. Conclusion ?",
+   "dar": "Gain 0,06, coût 3,40. Conclusion ?",
+   "en": "Gain 0.06, cost 3.40. Conclusion?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le degré 4 n'en vaut pas la peine : le gain d'ajustement est bien plus petit que la pénalité",
+     "dar": "d = 4 ma yeswach : gain sghir bzaf",
+     "en": "Not worth it: gain ≪ penalty"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Il faut prendre d = 4 car son MSE est plus petit",
+     "dar": "d = 4 7it MSE sghir",
+     "en": "Take d = 4, smaller MSE"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il faut prendre d = 6, MSE minimal",
+     "dar": "d = 6",
+     "en": "Take d = 6"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Chaque coefficient en plus doit **gagner** au moins ln(n) en ajustement. Ici 0,06 ≪ 3,40 → on garde **d = 3**. Le MSE le plus petit (d = 6 : 4,31) vient du **sur-apprentissage** : la pénalité 6 × 3,40 = 20,4 fait remonter le BIC à 64,23.",
+   "dar": "Gain < ln(n) → la.",
+   "en": "Gain < ln(n) → no."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le MSE train baisse toujours avec d : ce n'est pas un critère.",
+    "dar": "MSE train dima kaynzel.",
+    "en": "Train MSE always falls."
+   },
+   "c": {
+    "fr": "d = 6 est le sur-apprentissage.",
+    "dar": "Sur-apprentissage.",
+    "en": "Overfitting."
+   }
+  },
+  "tags": [
+   "bic"
+  ]
  }
 ]

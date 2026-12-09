@@ -1,0 +1,135 @@
+[
+ {
+  "id": "mx-23",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "title": {
+   "fr": "KNN à la main : 5 voisins",
+   "dar": "KNN b l-yed",
+   "en": "KNN by hand"
+  },
+  "statement": {
+   "fr": "Iris mystère : longueur 2,5 cm, largeur 0,75 cm. Cinq iris connus :\nA (1,4 ; 0,2) setosa · B (1,9 ; 0,4) setosa · C (3,0 ; 1,1) versicolor · D (1,7 ; 0,5) setosa · E (3,3 ; 1,0) versicolor.\n1. Calculer la distance du mystère à chaque point.\n2. Prédire l'espèce avec k = 1, k = 3 et k = 5.",
+   "dar": "5 iris, distances, k = 1, 3, 5.",
+   "en": "5 irises, distances, k = 1, 3, 5."
+  },
+  "hints": [
+   {
+    "fr": "d = √((Δlongueur)² + (Δlargeur)²).",
+    "dar": "Pythagore.",
+    "en": "Pythagoras."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Distances",
+     "dar": "1. Distances",
+     "en": "1. Distances"
+    },
+    "body": {
+     "fr": "A : √(1,21 + 0,3025) ≈ **1,23** · B : √(0,36 + 0,1225) ≈ **0,69** · C : √(0,25 + 0,1225) ≈ **0,61** · D : √(0,64 + 0,0625) ≈ **0,84** · E : √(0,64 + 0,0625) ≈ **0,84**.",
+     "dar": "C 0,61 < B 0,69 < D = E 0,84 < A 1,23.",
+     "en": "C < B < D = E < A."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. k = 1",
+     "dar": "k = 1",
+     "en": "k = 1"
+    },
+    "body": {
+     "fr": "Plus proche : C → **versicolor**.",
+     "dar": "versicolor.",
+     "en": "versicolor."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. k = 3",
+     "dar": "k = 3",
+     "en": "k = 3"
+    },
+    "body": {
+     "fr": "C, B, puis D ou E à égalité (0,84) : le résultat dépend du départage → 2 setosa / 1 versicolor si D, 1 / 2 si E. Exemple concret d'**égalité** : il faut une règle (scikit-learn garde l'ordre des données).",
+     "dar": "Égalité D/E.",
+     "en": "D/E tie."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. k = 5",
+     "dar": "k = 5",
+     "en": "k = 5"
+    },
+    "body": {
+     "fr": "Tous : 3 setosa (A, B, D) contre 2 versicolor → **setosa**.",
+     "dar": "setosa.",
+     "en": "setosa."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Distances 1,23 ; 0,69 ; 0,61 ; 0,84 ; 0,84 ; k = 1 → versicolor ; k = 5 → setosa ; k = 3 dépend du départage D/E.",
+   "dar": "k change la réponse.",
+   "en": "k changes the answer."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier la racine (les classements restent justes, mais les distances sont fausses).",
+    "dar": "Jidr.",
+    "en": "Square root."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "distance C ≈ 0,61",
+     "dar": "0,61",
+     "en": "0.61"
+    },
+    "any": [
+     "0,61",
+     "0.61"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "distance A ≈ 1,23",
+     "dar": "1,23",
+     "en": "1.23"
+    },
+    "any": [
+     "1,23",
+     "1.23"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "k = 1 versicolor",
+     "dar": "k = 1",
+     "en": "k = 1"
+    },
+    "any": [
+     "versicolor"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "k = 5 setosa",
+     "dar": "k = 5",
+     "en": "k = 5"
+    },
+    "any": [
+     "setosa"
+    ],
+    "w": 2
+   }
+  ]
+ }
+]

@@ -309,6 +309,251 @@
     "mq-05",
     "mq-06"
    ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Les données : deux questions pour les classer",
+    "dar": "Les données : jouj as2ila",
+    "en": "Data: two questions"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Oui",
+     "dar": "Ah",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "dar": "La",
+     "en": "No"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Rangées dans un tableau ?",
+      "dar": "F tableau ?",
+      "en": "In a table?"
+     },
+     {
+      "fr": "**Structurées** : tableur, base de données, CSV",
+      "dar": "Structurées",
+      "en": "Structured"
+     },
+     {
+      "fr": "**Non structurées** : textes, images, sons, vidéos",
+      "dar": "Non structurées",
+      "en": "Unstructured"
+     }
+    ],
+    [
+     {
+      "fr": "Connaît-on la réponse y ?",
+      "dar": "Kayn y ?",
+      "en": "Is y known?"
+     },
+     {
+      "fr": "**Étiquetées** → apprentissage supervisé",
+      "dar": "Étiquetées → supervisé",
+      "en": "Labelled → supervised"
+     },
+     {
+      "fr": "**Non étiquetées** → non supervisé",
+      "dar": "Non étiquetées → non supervisé",
+      "en": "Unlabelled → unsupervised"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Les trois tâches sur des données réelles",
+    "dar": "3 taches 3la data 7a9i9iya",
+    "en": "Three tasks on real data"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Tâche",
+     "dar": "Tâche",
+     "en": "Task"
+    },
+    {
+     "fr": "Données du cours",
+     "dar": "Data dyal cours",
+     "en": "Course data"
+    },
+    {
+     "fr": "Résultat",
+     "dar": "Natija",
+     "en": "Result"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Régression",
+      "dar": "Régression",
+      "en": "Regression"
+     },
+     {
+      "fr": "292 ingénieurs : expérience X → salaire y",
+      "dar": "292 ingénieur",
+      "en": "292 engineers"
+     },
+     "ŷ ≈ 8 784X + 134 338"
+    ],
+    [
+     "Classification",
+     {
+      "fr": "569 tumeurs du sein : taille des noyaux, texture → bénigne (357) / maligne (212)",
+      "dar": "569 tumeur",
+      "en": "569 tumours"
+     },
+     {
+      "fr": "89 % de bonnes réponses",
+      "dar": "89 %",
+      "en": "89 % correct"
+     }
+    ],
+    [
+     "Clustering (k-means)",
+     {
+      "fr": "les mêmes 569 tumeurs, diagnostic caché",
+      "dar": "nefs tumeurs bla diagnostic",
+      "en": "same tumours, no labels"
+     },
+     {
+      "fr": "2 groupes qui coïncident à 86 % avec le diagnostic",
+      "dar": "86 %",
+      "en": "86 % match"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "F darija : **supervisé** = 3ndek l-jawab (y) dyal kol exemple, b7al talib kayt-entraîna m3a corrigé. **Non supervisé** = ma 3ndekch y, l-machine katjme3 ghir li kaytchabho, w nta li katsemmi l-groupes mn b3d.",
+    "dar": "Supervisé = m3a corrigé ; non supervisé = bla corrigé.",
+    "en": "Supervised = with the answer key; unsupervised = without."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Généralisation",
+    "dar": "Généralisation",
+    "en": "Generalisation"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Étudiant",
+     "dar": "Talib",
+     "en": "Student"
+    },
+    {
+     "fr": "Entraînement",
+     "dar": "Entraînement",
+     "en": "Training"
+    },
+    {
+     "fr": "Nouveaux exercices",
+     "dar": "Exercices jdad",
+     "en": "New exercises"
+    },
+    {
+     "fr": "Conclusion",
+     "dar": "Conclusion",
+     "en": "Verdict"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "qui comprend",
+      "dar": "fahem",
+      "en": "who understands"
+     },
+     {
+      "fr": "se trompe un peu",
+      "dar": "kayghlat chwiya",
+      "en": "a few errors"
+     },
+     {
+      "fr": "réussit",
+      "dar": "kayn-jah",
+      "en": "succeeds"
+     },
+     {
+      "fr": "bonne généralisation",
+      "dar": "généralisation mzyana",
+      "en": "good generalisation"
+     }
+    ],
+    [
+     {
+      "fr": "qui apprend par cœur",
+      "dar": "7afed",
+      "en": "who memorises"
+     },
+     {
+      "fr": "0 erreur",
+      "dar": "0 ghalat",
+      "en": "0 errors"
+     },
+     {
+      "fr": "échoue dès que l'énoncé change",
+      "dar": "kaysa9et",
+      "en": "fails"
+     },
+     {
+      "fr": "sur-apprentissage",
+      "dar": "sur-apprentissage",
+      "en": "overfitting"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question de cours fréquente : « régression ou classification ? » → regardez **le type de y**, jamais le type de X. Et un **chiffre** (0–9, code postal, n° de classe) peut être une **catégorie**.",
+    "dar": "Chouf naw3 dyal y. Chiffre ymken ykoun catégorie.",
+    "en": "Look at y's type; a digit can be a category."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-50",
+    "mq-51",
+    "mq-52",
+    "mq-53",
+    "mq-54",
+    "mq-55",
+    "mq-56",
+    "mq-57",
+    "mq-58",
+    "mq-59"
+   ]
   }
  ],
  "keyPoints": [

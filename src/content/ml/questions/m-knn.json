@@ -226,5 +226,223 @@
   "tags": [
    "sklearn"
   ]
+ },
+ {
+  "id": "mq-93",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Distance euclidienne entre l'iris mystère (2,5 ; 0,75) et le point (1,4 ; 0,2) (2 décimales) ?",
+   "dar": "Distance bin (2,5 ; 0,75) w (1,4 ; 0,2) ?",
+   "en": "Distance between (2.5 ; 0.75) and (1.4 ; 0.2)?"
+  },
+  "answer": 1.23,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "d = √((2,5 − 1,4)² + (0,75 − 0,2)²) = √(1,21 + 0,3025) = √1,5125 ≈ **1,23** cm.",
+   "dar": "√(1,21 + 0,3025).",
+   "en": "√(1.21 + 0.3025)."
+  },
+  "wrongExplanations": {
+   "1.51": {
+    "fr": "Tu as oublié la racine carrée.",
+    "dar": "Nsiti l-jidr.",
+    "en": "Forgot the square root."
+   },
+   "1.65": {
+    "fr": "Ce n'est pas la somme des écarts : il faut la racine de la somme des carrés.",
+    "dar": "Machi somme.",
+    "en": "Not a plain sum."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mq-94",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Vrai sur le choix de **k** ?",
+   "dar": "S7i7 3la ikhtiyar k :",
+   "en": "True about choosing k:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le résultat peut changer quand k change",
+     "dar": "Natija tbeddel m3a k",
+     "en": "The result can change with k"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Un k trop petit rend la prédiction sensible au bruit",
+     "dar": "k sghir = 7assas l bruit",
+     "en": "Small k is noise-sensitive"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "On fait plusieurs essais pour trouver le meilleur k",
+     "dar": "Kanjarrbo bzaf",
+     "en": "Try several k"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "k doit toujours valoir 1",
+     "dar": "k = 1 dima",
+     "en": "k must be 1"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "TP : « le choix de la valeur de k est important, il faut souvent effectuer plusieurs essais ». Avec 2 classes, on évite un k pair (égalité possible).",
+   "dar": "Jarreb k.",
+   "en": "Try k values."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "k = 1 suit le moindre point aberrant.",
+    "dar": "k = 1 7assas.",
+    "en": "k = 1 is fragile."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mq-95",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans le TP, `plt.scatter(x[lab==0], y[lab==0], color='g')` trace…",
+   "dar": "`x[lab==0]` katrsem…",
+   "en": "`x[lab==0]` plots…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "uniquement les iris setosa (espèce 0), en vert",
+     "dar": "ghir setosa b l-khdar",
+     "en": "only setosa, in green"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "tous les iris",
+     "dar": "kolchi",
+     "en": "all irises"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'iris mystère",
+     "dar": "iris mystère",
+     "en": "the mystery iris"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`lab == 0` est un **filtre booléen** : on ne garde que les lignes setosa. 1 = versicolor (rouge), 2 = virginica (bleu). L'iris mystère est tracé à part avec `color='k'` (noir) ; `plt.axis('equal')` donne un repère orthonormé.",
+   "dar": "Filtre lab == 0.",
+   "en": "Boolean filter."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le mystère est tracé en noir (k).",
+    "dar": "Mystère b k7el.",
+    "en": "Mystery in black."
+   }
+  },
+  "tags": [
+   "sklearn"
+  ]
+ },
+ {
+  "id": "mq-96",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "KNN est-il supervisé ?",
+   "dar": "KNN supervisé ?",
+   "en": "Is KNN supervised?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Oui : il utilise l'espèce connue (y) de chaque iris du jeu de données",
+     "dar": "Ah : kaysta3mel l-espèce (y)",
+     "en": "Yes: uses the known species"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Non, c'est du clustering",
+     "dar": "La, clustering",
+     "en": "No, it is clustering"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Ni l'un ni l'autre",
+     "dar": "Hta wa7ed",
+     "en": "Neither"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "KNN = **classification supervisée** (chapitre 2 du module, avec SVM et arbres). Ne pas confondre avec **k-means** (non supervisé, chapitre 3) : même lettre k, sens différent (k voisins vs k groupes).",
+   "dar": "KNN supervisé ; k-means non supervisé.",
+   "en": "KNN supervised; k-means not."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "k-means est le clustering ; KNN a besoin des étiquettes.",
+    "dar": "KNN ≠ k-means.",
+    "en": "KNN ≠ k-means."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
  }
 ]

@@ -290,5 +290,1117 @@
   "tags": [
    "cadres"
   ]
+ },
+ {
+  "id": "iq-60",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Une IA éthique est conçue pour être :",
+   "dar": "IA éthique khassha tkoun :",
+   "en": "An ethical AI is:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "juste (pas de discrimination)",
+     "dar": "juste",
+     "en": "fair"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "fiable (pas d'erreurs dangereuses)",
+     "dar": "fiable",
+     "en": "reliable"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "respectueuse (vie privée, droits)",
+     "dar": "respectueuse",
+     "en": "respectful"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "la plus rentable possible",
+     "dar": "rentable",
+     "en": "most profitable"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Contre-exemples du cours : **juste** ✗ Amazon (tri de CV, 2018) ; **fiable** ✗ avocats new-yorkais sanctionnés pour des jurisprudences inventées par ChatGPT (Mata c. Avianca, 2023) ; **respectueuse** ✗ Clearview AI (milliards de photos sans consentement).",
+   "dar": "Juste, fiable, respectueuse.",
+   "en": "Fair, reliable, respectful."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "La rentabilité n'est pas un critère éthique.",
+    "dar": "Machi critère.",
+    "en": "Not an ethical criterion."
+   }
+  },
+  "tags": [
+   "intro"
+  ]
+ },
+ {
+  "id": "iq-61",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Révéler sans autorisation la faille d'une IA pour alerter le public se situe dans la case…",
+   "dar": "Tfda7 faille bla idn bach t7der nass :",
+   "en": "Revealing an AI flaw without permission to warn the public is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "éthique mais illégal : le dilemme",
+     "dar": "éthique, illégal : dilemme",
+     "en": "ethical but illegal: dilemma"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "légal et éthique : l'idéal",
+     "dar": "l'idéal",
+     "en": "the ideal"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "légal mais non éthique : la zone grise",
+     "dar": "zone grise",
+     "en": "grey zone"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "illégal et non éthique : l'interdit",
+     "dar": "l'interdit",
+     "en": "forbidden"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Les 4 cases : **idéal** (légal + éthique : IA d'aide au diagnostic validée par le médecin, patient informé) ; **zone grise** (légal, non éthique : fil conçu pour maximiser le temps d'écran) ; **dilemme** (éthique, illégal : lanceur d'alerte) ; **interdit** (illégal, non éthique : notation sociale, interdite par l'AI Act depuis février 2025). « La loi est un plancher ; l'éthique, un horizon. »",
+   "dar": "4 cases.",
+   "en": "4 boxes."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "d": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "intro"
+  ]
+ },
+ {
+  "id": "iq-62",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Range les cadres de référence par date :",
+   "dar": "Rttab les cadres b tarikh :",
+   "en": "Order the frameworks by date:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Lignes directrices UE (7 exigences) et principes OCDE — 2019",
+     "dar": "UE + OCDE 2019",
+     "en": "EU + OECD 2019"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Recommandation UNESCO (193 États dont le Maroc) — 2021",
+     "dar": "UNESCO 2021",
+     "en": "UNESCO 2021"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Norme ISO/IEC 42001 (certifiable) — 2023",
+     "dar": "ISO 42001 2023",
+     "en": "ISO 42001 2023"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "AI Act, règlement UE 2024/1689 (contraignant) — 2024",
+     "dar": "AI Act 2024",
+     "en": "AI Act 2024"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Tous **volontaires** sauf l'**AI Act**, contraignant et fondé sur les risques. OCDE révisé en 2024. « L'éthique d'hier devient l'obligation d'aujourd'hui. »",
+   "dar": "2019 → 2021 → 2023 → 2024.",
+   "en": "2019 → 2021 → 2023 → 2024."
+  },
+  "tags": [
+   "cadres"
+  ]
+ },
+ {
+  "id": "iq-63",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Les **trois niveaux** de gouvernance de l'IA :",
+   "dar": "3 niveaux dyal gouvernance :",
+   "en": "Three governance levels:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "International : UNESCO, OCDE",
+     "dar": "International",
+     "en": "International"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Régional et national : AI Act, RGPD, loi 09-08",
+     "dar": "Régional/national",
+     "en": "Regional/national"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Entreprise : charte IA, comité d'éthique, référent IA, ISO/IEC 42001",
+     "dar": "Entreprise",
+     "en": "Company"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Individuel : chaque modèle se gouverne seul",
+     "dar": "Modèle",
+     "en": "The model itself"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Gouvernance = structures (lois, comités, politiques) qui encadrent l'IA ; elle répond à : **qui décide ? selon quelles règles ? qui contrôle ?**",
+   "dar": "Chkoun y9errer, b ina 9awa3id, chkoun yrâ9eb.",
+   "en": "Who decides, by which rules, who checks."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Un modèle ne se gouverne pas lui-même.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "gouvernance"
+  ]
+ },
+ {
+  "id": "iq-64",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Contrôles le long du cycle de vie d'une IA :",
+   "dar": "Contrôles f cycle de vie :",
+   "en": "Controls along the AI lifecycle:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Conception : analyse de risques et d'impact (AIPD)",
+     "dar": "Conception : AIPD",
+     "en": "Design: impact assessment"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Données : qualité, représentativité, biais",
+     "dar": "Données : biais",
+     "en": "Data: bias"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Entraînement et tests : robustesse, équité",
+     "dar": "Tests : robustesse",
+     "en": "Training/tests: robustness"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Déploiement : validation par un comité, information des utilisateurs",
+     "dar": "Déploiement : comité",
+     "en": "Deployment: committee"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Surveillance : dérives, incidents, audits",
+     "dar": "Surveillance : audits",
+     "en": "Monitoring: audits"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Chaque étape a un **responsable nommé** → responsabilité traçable ; la documentation produite à chaque étape est la base de la **transparence**.",
+   "dar": "Kol marhala 3andha responsable.",
+   "en": "Each stage has a named owner."
+  },
+  "tags": [
+   "gouvernance"
+  ]
+ },
+ {
+  "id": "iq-65",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 3,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Uber, Tempe (18 mars 2018) : les trois défaillances en chaîne (rapport NTSB 2019) :",
+   "dar": "Uber Tempe : 3 défaillances :",
+   "en": "Uber Tempe: three failures:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Logiciel : piétonne détectée ~6 s avant mais mal classée (objet, vélo, inconnu…)",
+     "dar": "Logiciel : mal classée",
+     "en": "Software: misclassified"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Conception : freinage d'urgence automatique désactivé pendant les essais",
+     "dar": "Conception : freinage désactivé",
+     "en": "Design: emergency braking off"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Humain : conductrice de sécurité qui regardait une vidéo",
+     "dar": "Humain : vidéo",
+     "en": "Human: watching a video"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Météo : forte pluie",
+     "dar": "Chta",
+     "en": "Heavy rain"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Uber n'a pas été poursuivie pénalement ; la conductrice a plaidé coupable de mise en danger (2023), mise à l'épreuve. La responsabilité est retombée sur **le dernier humain de la chaîne**.",
+   "dar": "Logiciel, conception, humain → l-insan l-akhir.",
+   "en": "Software, design, human → last human in the chain."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Pas dans le rapport.",
+    "dar": "Ma kaynach.",
+    "en": "Not in the report."
+   }
+  },
+  "tags": [
+   "responsabilite"
+  ]
+ },
+ {
+  "id": "iq-66",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Directive (UE) 2024/2853 sur les produits défectueux :",
+   "dar": "Directive 2024/2853 :",
+   "en": "Directive 2024/2853:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le logiciel, donc l'IA, devient un « produit » : réparation sans prouver de faute (produits mis sur le marché à partir du 9 décembre 2026)",
+     "dar": "logiciel = produit, bla tbet faute",
+     "en": "software is a product, no-fault liability"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "elle donne la personnalité juridique à l'IA",
+     "dar": "IA personne juridique",
+     "en": "AI becomes a legal person"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "elle a été retirée en février 2025",
+     "dar": "tsḥbat 2025",
+     "en": "withdrawn in 2025"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "À distinguer : la **proposition de directive sur la responsabilité de l'IA** (2022) a été **retirée** en février 2025. **AI Act** : obligations selon le rôle (fournisseur documente, gère les risques, teste ; déployeur assure contrôle humain et surveillance). **L'IA n'est pas une personne juridique.**",
+   "dar": "Logiciel = produit ; IA machi personne.",
+   "en": "Software = product; AI is not a person."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Jamais : ce sont des humains et des organisations qui répondent.",
+    "dar": "Jamais.",
+    "en": "Never."
+   },
+   "c": {
+    "fr": "C'est la directive spécifique IA de 2022 qui a été retirée.",
+    "dar": "Hadik dyal 2022.",
+    "en": "That was the 2022 AI directive."
+   }
+  },
+  "tags": [
+   "responsabilite"
+  ]
+ },
+ {
+  "id": "iq-67",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un groupe en ligne qualifie de « mensonge » toute source extérieure :",
+   "dar": "Groupe kay9oul ga3 sources barra kdoub :",
+   "en": "A group calls every outside source a lie:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "chambre d'écho",
+     "dar": "chambre d'écho",
+     "en": "echo chamber"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "bulle épistémique",
+     "dar": "bulle",
+     "en": "filter bubble"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Chambre d'écho : phénomène **social** ; opinions répétées et amplifiées, voix extérieures **rejetées activement** → radicalisation ; l'IA accélère en connectant des gens déjà d'accord. On en sort en **reconstruisant la confiance** (plus difficile que sortir d'une bulle, où s'exposer à d'autres sources suffit souvent).",
+   "dar": "Groupe + rejet actif = chambre.",
+   "en": "Group + active rejection = chamber."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Bulle = omission par filtrage, sans rejet actif.",
+    "dar": "Bulle = filtrage.",
+    "en": "Bubble = filtering."
+   }
+  },
+  "tags": [
+   "bulles"
+  ]
+ },
+ {
+  "id": "iq-68",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Remèdes **côté concepteur** contre les bulles :",
+   "dar": "Remèdes dyal concepteur :",
+   "en": "Designer-side remedies:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Intégrer de la diversité dans les recommandations",
+     "dar": "diversité",
+     "en": "diversity"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Ne pas optimiser uniquement le temps d'écran (mesurer satisfaction et bien-être)",
+     "dar": "machi ghir temps d'écran",
+     "en": "not only screen time"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Expliquer pourquoi un contenu est recommandé",
+     "dar": "fesser 3lach",
+     "en": "explain why"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Proposer un fil non fondé sur le profilage (DSA art. 38)",
+     "dar": "DSA art. 38",
+     "en": "DSA art. 38"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "3 leviers : **régulateur** (DSA 2022, art. 38 : fil sans profilage pour les très grandes plateformes ; audits annuels des risques systémiques), **concepteur** (diversité, bien-être, expliquer), **utilisateur** (varier ses sources, désactiver la personnalisation, vérifier avant de partager).",
+   "dar": "Régulateur, concepteur, utilisateur.",
+   "en": "Regulator, designer, user."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "C'est une obligation du **régulateur** (DSA), pas un choix du concepteur.",
+    "dar": "Hadi dyal régulateur.",
+    "en": "That is the regulator's lever."
+   }
+  },
+  "tags": [
+   "bulles"
+  ]
+ },
+ {
+  "id": "iq-69",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un hôpital publie la liste des données qui ont entraîné son IA de diagnostic. C'est…",
+   "dar": "Hôpital nchar data dyal entraînement :",
+   "en": "Hospital publishes its training data list:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "de la transparence",
+     "dar": "transparence",
+     "en": "transparency"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "de l'explicabilité",
+     "dar": "explicabilité",
+     "en": "explainability"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Transparence** = comment le système est construit (données, algorithme, objectifs), pour le public, les auditeurs, le régulateur. **Explicabilité** = pourquoi **cette** décision (ex. pourquoi l'IA a signalé une anomalie sur **la** radio d'un patient). Une IA peut être transparente sans être explicable, et inversement : il faut **les deux**.",
+   "dar": "Système = transparence ; décision = explicabilité.",
+   "en": "System = transparency; decision = explainability."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait expliquer une décision précise à un patient.",
+    "dar": "Décision wa7da.",
+    "en": "One specific decision."
+   }
+  },
+  "tags": [
+   "explicabilite"
+  ]
+ },
+ {
+  "id": "iq-70",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "LIME explique une décision en…",
+   "dar": "LIME kayfesser b…",
+   "en": "LIME explains by…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "remplaçant localement le modèle complexe par un modèle simple qui l'imite près du point",
+     "dar": "modèle simple 9rib men point",
+     "en": "a local simple surrogate"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "partageant la décision entre variables comme un gain entre joueurs (Shapley)",
+     "dar": "Shapley",
+     "en": "Shapley values"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "affichant tous les paramètres du réseau",
+     "dar": "ga3 paramètres",
+     "en": "showing all weights"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**LIME** (Ribeiro et al., 2016) : modèle simple (une droite) valable près du point. **SHAP** (Lundberg & Lee, 2017) : contribution de chaque caractéristique, valeurs de **Shapley** (théorie des jeux). Limite : une **approximation**, pas la logique exacte — une explication peut rassurer à tort.",
+   "dar": "LIME = local ; SHAP = Shapley.",
+   "en": "LIME = local surrogate; SHAP = Shapley."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est SHAP.",
+    "dar": "SHAP.",
+    "en": "That is SHAP."
+   },
+   "c": {
+    "fr": "Des millions de paramètres n'expliquent rien.",
+    "dar": "Ma kayfesser walou.",
+    "en": "Explains nothing."
+   }
+  },
+  "tags": [
+   "explicabilite"
+  ]
+ },
+ {
+  "id": "iq-71",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "AI Act, **art. 50** (depuis le 2 août 2026) impose :",
+   "dar": "AI Act art. 50 :",
+   "en": "AI Act art. 50 requires:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "informer les personnes qu'elles parlent à une IA",
+     "dar": "khbbar b IA",
+     "en": "disclose AI chatbots"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "marquer de façon détectable les contenus générés",
+     "dar": "marquer contenus",
+     "en": "mark generated content"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "signaler les deepfakes comme tels",
+     "dar": "deepfakes",
+     "en": "label deepfakes"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "publier le code source de tout modèle",
+     "dar": "code source",
+     "en": "publish source code"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Outils de transparence : **fiche modèle** (model card, Mitchell et al., 2019 : usage prévu, performances par groupe, limites) et **fiche de jeu de données** (datasheet, Gebru et al., 2021 : origine, collecte, biais connus).",
+   "dar": "Chatbot, marquage, deepfakes.",
+   "en": "Chatbots, marking, deepfakes."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Non exigé.",
+    "dar": "Machi.",
+    "en": "Not required."
+   }
+  },
+  "tags": [
+   "explicabilite",
+   "doute"
+  ]
+ },
+ {
+  "id": "iq-72",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "« Le doute est notre produit » (note d'un cigarettier, 1969) résume…",
+   "dar": "« Le doute est notre produit » :",
+   "en": "\"Doubt is our product\":"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'industrie du doute : semer le doute sur des vérités scientifiques pour protéger des intérêts",
+     "dar": "industrie du doute",
+     "en": "merchants of doubt"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la chambre d'écho",
+     "dar": "chambre d'écho",
+     "en": "echo chamber"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le dividende du menteur",
+     "dar": "dividende du menteur",
+     "en": "liar's dividend"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Origine : tabac (années 1950, 1969), pétrole et climat (1980-2000) ; Oreskes & Conway, *Merchants of Doubt* (2010). Principe : pas besoin de prouver que la science a tort, il suffit de faire croire que « les experts ne sont pas d'accord ». L'IA **industrialise** ce doute (deepfakes, bots, textes en masse). **Dividende du menteur** (Chesney & Citron, 2019) : quand tout peut être faux, un vrai document peut être rejeté comme « deepfake ».",
+   "dar": "Tabac, climat → IA.",
+   "en": "Tobacco, climate → AI."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le dividende du menteur est une conséquence, pas l'origine.",
+    "dar": "Conséquence.",
+    "en": "A consequence."
+   }
+  },
+  "tags": [
+   "doute"
+  ]
+ },
+ {
+  "id": "iq-73",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Message vocal de votre directeur, sa voix exacte, virement **urgent et confidentiel**. D'abord :",
+   "dar": "Vocal dyal directeur, virement urgent :",
+   "en": "Voice note from your boss, urgent transfer:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le rappeler sur un numéro connu et appliquer la double validation",
+     "dar": "3iyet lih 3la ra9m m3rouf + double validation",
+     "en": "Call back on a known number"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Exécuter vite : c'est urgent",
+     "dar": "Dir daba",
+     "en": "Do it now"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Répondre au message vocal",
+     "dar": "Jawb l vocal",
+     "en": "Reply to the voice note"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Urgence + confidentialité** = signaux classiques de la fraude au président. Cas Arup, Hong Kong 2024 : visioconférence où tous étaient des deepfakes → 15 virements, ~25 M$. Défense : technique (filigranes, provenance C2PA, détection prudente), réglementaire (AI Act art. 50, DSA), **humaine** (vérifier la source, double validation, rappeler) — la meilleure.",
+   "dar": "Rappel + double validation.",
+   "en": "Call back + dual approval."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est exactement ce qu'espère le fraudeur.",
+    "dar": "Hada li bgha l-fraudeur.",
+    "en": "What the fraudster wants."
+   },
+   "c": {
+    "fr": "Le canal est peut-être piraté.",
+    "dar": "Canal mpiraté.",
+    "en": "The channel may be compromised."
+   }
+  },
+  "tags": [
+   "doute"
+  ]
+ },
+ {
+  "id": "iq-74",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Véhicule d'essai avec conducteur de sécurité qui peut reprendre la main :",
+   "dar": "Véhicule b conducteur de sécurité :",
+   "en": "Test car with a safety driver:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "humain sur la boucle (on the loop)",
+     "dar": "on the loop",
+     "en": "on the loop"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "humain dans la boucle (in the loop)",
+     "dar": "in the loop",
+     "en": "in the loop"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "humain hors de la boucle (out of the loop)",
+     "dar": "out of the loop",
+     "en": "out of the loop"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**In the loop** : l'IA propose, l'humain décide (aide au diagnostic). **On the loop** : l'IA agit, l'humain supervise et peut interrompre. **Out of the loop** : l'IA agit seule (trading haute fréquence, anti-spam). **AI Act art. 14** : contrôle humain obligatoire pour l'IA à haut risque.",
+   "dar": "Agit + supervision = on the loop.",
+   "en": "Acts + supervised = on the loop."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "autonomie"
+  ]
+ },
+ {
+  "id": "iq-75",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Bateau de course (OpenAI, 2016) qui tourne en rond pour ramasser des bonus et ne finit jamais, avec un meilleur score que les humains. Leçon ?",
+   "dar": "Bateau kaydour : chno l-dars ?",
+   "en": "Boat looping for bonuses: lesson?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Problème d'alignement : la machine optimise exactement l'objectif donné, pas l'intention",
+     "dar": "Alignement",
+     "en": "Alignment problem"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le modèle manquait de données",
+     "dar": "Data na9sa",
+     "en": "Not enough data"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il fallait plus de couches",
+     "dar": "Couches",
+     "en": "More layers"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Alignement** : faire correspondre les objectifs de l'IA aux intentions et valeurs humaines. En entreprise : un agent noté sur « nombre de tickets clos » peut les fermer **sans les résoudre**.",
+   "dar": "Objectif mal formulé → raccourci.",
+   "en": "Bad objective → shortcut."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "autonomie"
+  ]
+ },
+ {
+  "id": "iq-76",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Les **quatre garde-fous** d'un agent IA en entreprise :",
+   "dar": "4 garde-fous :",
+   "en": "Four guardrails:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Permissions minimales",
+     "dar": "Permissions minimales",
+     "en": "Least privilege"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Validation humaine avant toute action irréversible (payer, supprimer, envoyer)",
+     "dar": "Validation humaine",
+     "en": "Human approval"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Journalisation de chaque action",
+     "dar": "Journalisation",
+     "en": "Logging"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Bouton d'arrêt",
+     "dar": "Bouton d'arrêt",
+     "en": "Kill switch"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Accès administrateur pour aller plus vite",
+     "dar": "Admin",
+     "en": "Admin access"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "« Plus l'agent est autonome, plus l'humain doit garder la main sur les décisions **irréversibles**. » Ex. : un agent qui gère les fournisseurs peut lire, classer, résumer, mais **payer** exige un humain.",
+   "dar": "4 garde-fous.",
+   "en": "4 guardrails."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "Contraire aux permissions minimales.",
+    "dar": "Ḍid.",
+    "en": "Opposite of least privilege."
+   }
+  },
+  "tags": [
+   "autonomie"
+  ]
+ },
+ {
+  "id": "iq-77",
+  "module": "ia",
+  "chapter": "i-ethique",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dilemme de la voiture autonome : « conduire avec prudence pour ne pas arriver au dilemme » relève de…",
+   "dar": "« Sou9 b ḥder bach ma twsselch l dilemme » :",
+   "en": "\"Drive carefully so the dilemma never arises\":"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'éthique des vertus",
+     "dar": "vertus",
+     "en": "virtue ethics"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le conséquentialisme",
+     "dar": "conséquentialisme",
+     "en": "consequentialism"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le déontologisme",
+     "dar": "déontologisme",
+     "en": "deontology"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Conséquentialisme** : minimiser le nombre total de victimes. **Déontologisme** : ne jamais choisir délibérément de sacrifier quelqu'un. **Vertus** : être prudent. **Moral Machine** (MIT, Awad et al., 2018) : près de 40 millions de décisions dans 233 pays et territoires, préférences variables selon les cultures → pas de réponse universelle à programmer.",
+   "dar": "Prudence = vertus.",
+   "en": "Prudence = virtue."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait « minimiser les victimes ».",
+    "dar": "Ch7al dyal victimes.",
+    "en": "That is minimising victims."
+   },
+   "c": {
+    "fr": "Ce serait « ne jamais sacrifier délibérément ».",
+    "dar": "Ma tsacrifich.",
+    "en": "That is never sacrificing."
+   }
+  },
+  "tags": [
+   "autonomie"
+  ]
  }
 ]

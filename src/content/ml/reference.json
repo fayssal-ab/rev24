@@ -28,5 +28,55 @@
    "dar": "sklearn",
    "en": "scikit-learn"
   }
+ },
+ {
+  "id": "r-mq-4",
+  "chapter": "m-r2-bic",
+  "syntax": "ŷ = Xᵀ·A + b · Z = [x, x², …, x^d] · p variables → p + 1 paramètres",
+  "desc": {
+   "fr": "Multiple et polynomiale",
+   "dar": "Multiple, polynomiale",
+   "en": "Multiple and polynomial"
+  }
+ },
+ {
+  "id": "r-mq-5",
+  "chapter": "m-tp-regression",
+  "syntax": "StandardScaler().fit_transform(X_tr) · .transform(X_te) · z = (x − μ)/σ",
+  "desc": {
+   "fr": "Standardisation",
+   "dar": "Standardisation",
+   "en": "Standardisation"
+  }
+ },
+ {
+  "id": "r-mq-6",
+  "chapter": "m-tp-regression",
+  "syntax": "PolynomialFeatures(degree=d, include_bias=False).fit_transform(X_tr)",
+  "desc": {
+   "fr": "Colonnes X, X², …",
+   "dar": "X, X²",
+   "en": "X, X² columns"
+  }
+ },
+ {
+  "id": "r-mq-7",
+  "chapter": "m-tp-regression",
+  "syntax": "mean_squared_error(y_te, pred) ** 0.5 · r2_score(y_te, pred)",
+  "desc": {
+   "fr": "RMSE et R² sur test",
+   "dar": "RMSE, R²",
+   "en": "RMSE and R² on test"
+  }
+ },
+ {
+  "id": "r-mq-8",
+  "chapter": "m-knn",
+  "syntax": "KNeighborsClassifier(n_neighbors=k).fit(list(zip(x, y)), lab).predict([[l, w]])[0]",
+  "desc": {
+   "fr": "KNN scikit-learn",
+   "dar": "KNN",
+   "en": "KNN"
+  }
  }
 ]

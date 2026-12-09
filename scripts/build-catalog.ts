@@ -31,6 +31,7 @@ const DRIVE_DATES: Record<string, string> = {
   'nosql/06 - TP - TP4 - Base clé-valeur (Redis).pdf': '2026-10-12',
   'nosql/07 - TP - Mini-projet.pdf': '2026-11-02',
   'nosql/08 - Annexe - Modèle du cahier de conception (mini-projet).pdf': '2026-11-10',
+  "ia/06 - Annexe - Devoir de contrôle RGPD et éthique de l'IA.pdf": '2026-10-22',
   'dotnet/06 - TP - Atelier 3 (suite).pdf': '2026-11-15',
   'dotnet/07 - TP - Atelier 4 - Application MVC avec Entity Framework Core.pdf': '2026-11-26',
   'dotnet/08 - TP - Atelier 5 - ASP.NET Core, inscription et connexion.pdf': '2026-12-03',

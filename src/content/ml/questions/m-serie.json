@@ -1,0 +1,205 @@
+[
+ {
+  "id": "mq-97",
+  "module": "ml",
+  "chapter": "m-serie",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Processus du ML (diapo de synthèse) :",
+   "dar": "Processus ML (synthèse) :",
+   "en": "ML process (summary slide):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Les données : cible y, variables X, séparer train (80 %) / test (20 %)",
+     "dar": "Données",
+     "en": "Data"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le modèle : choisir une forme, ex. ŷ = aX + b",
+     "dar": "Modèle",
+     "en": "Model"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "La fonction coût : mesurer l'erreur (MSE)",
+     "dar": "Coût",
+     "en": "Cost"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "L'entraînement : optimiser (descente de gradient)",
+     "dar": "Entraînement",
+     "en": "Training"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "L'évaluation : R² ou MSE sur le test",
+     "dar": "Évaluation",
+     "en": "Evaluation"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Données → modèle → coût → optimisation → évaluation. Image du cours : le train sert à « **cuire** » le modèle, le test à « **goûter** » le résultat final.",
+   "dar": "Train = cuire ; test = goûter.",
+   "en": "Train = cook; test = taste."
+  },
+  "tags": [
+   "synthese"
+  ]
+ },
+ {
+  "id": "mq-98",
+  "module": "ml",
+  "chapter": "m-serie",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quelles formules sont **justes** ?",
+   "dar": "Ina formules s7a7 ?",
+   "en": "Which formulas are **correct**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "MSE = (1/n) Σ (yᵢ − ŷᵢ)²",
+     "dar": "MSE",
+     "en": "MSE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "J(a, b) = 1/(2n) Σ (yᵢ − (a xᵢ + b))²",
+     "dar": "J",
+     "en": "J"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "A ← A − α ∂J/∂A",
+     "dar": "Mise à jour",
+     "en": "Update"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "R² = SSres / SStot",
+     "dar": "R² = SSres/SStot",
+     "en": "R² = SSres/SStot"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "BIC = n ln(MSE) + K ln(n)",
+     "dar": "BIC",
+     "en": "BIC"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "e"
+  ],
+  "explanation": {
+   "fr": "R² = **1 −** SSres / SStot. Les quatre autres sont celles du cours, à connaître par cœur.",
+   "dar": "R² = 1 − SSres/SStot.",
+   "en": "R² = 1 − SSres/SStot."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Il manque « 1 − ».",
+    "dar": "Na9es 1 −.",
+    "en": "Missing 1 −."
+   }
+  },
+  "tags": [
+   "synthese"
+  ]
+ },
+ {
+  "id": "mq-99",
+  "module": "ml",
+  "chapter": "m-serie",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un camarade obtient MSE train = 0 et R² test = 0,35 avec un polynôme de degré 6. Diagnostic et remède ?",
+   "dar": "MSE train = 0, R² test = 0,35 (degré 6) :",
+   "en": "Train MSE 0, test R² 0.35 (degree 6):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Sur-apprentissage : réduire le degré en choisissant celui qui minimise le BIC sur le train",
+     "dar": "Sur-apprentissage : n9ess degré b BIC",
+     "en": "Overfitting: lower the degree via BIC"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Sous-apprentissage : augmenter le degré",
+     "dar": "Zid degré",
+     "en": "Underfitting: raise degree"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Tout va bien",
+     "dar": "Kolchi mzyan",
+     "en": "All fine"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Erreur nulle sur ce qu'il a vu, mauvais sur le nouveau = l'étudiant qui **apprend par cœur**. Le BIC pénalise les coefficients en trop ; la décision finale se vérifie sur le test.",
+   "dar": "Sur-apprentissage → BIC.",
+   "en": "Overfitting → BIC."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le train est parfait : ce n'est pas du sous-apprentissage.",
+    "dar": "Machi sous.",
+    "en": "Not underfitting."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "synthese"
+  ]
+ }
+]

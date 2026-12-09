@@ -1,0 +1,184 @@
+[
+ {
+  "id": "ix-15",
+  "module": "ia",
+  "chapter": "i-devoir",
+  "difficulty": 3,
+  "title": {
+   "fr": "Étude de cas rédigée : Clearview AI",
+   "dar": "Étude de cas : Clearview AI",
+   "en": "Worked case: Clearview AI"
+  },
+  "statement": {
+   "fr": "En suivant les sections 3.3 à 3.8 du devoir, analysez la sanction de **Clearview AI** par la CNIL (2022, 20 M€) : aspiration de photos de visages en ligne pour une base de reconnaissance faciale vendue notamment à des forces de l'ordre.",
+   "dar": "Clearview : 3.3 → 3.8.",
+   "en": "Clearview: 3.3 → 3.8."
+  },
+  "hints": [
+   {
+    "fr": "Données biométriques = art. 9 ; pas de base légale = art. 6.",
+    "dar": "Art. 6 + art. 9.",
+    "en": "Arts 6 and 9."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "3.3 Manquements au RGPD",
+     "dar": "3.3 Manquements",
+     "en": "3.3 GDPR breaches"
+    },
+    "body": {
+     "fr": "**Art. 6** : aucune base légale (ni consentement, ni intérêt légitime : les personnes ne peuvent pas s'attendre à ce que leurs photos publiques alimentent une base policière). **Art. 9** : visages traités pour **identifier** = biométrie, donnée sensible. **Art. 5** : finalités détournées, minimisation (des milliards de photos), transparence. **Droits** (accès, effacement) mal respectés. Critère d'application : **ciblage** (art. 3.2), l'entreprise étant hors UE.",
+     "dar": "Art. 6, 9, 5, droits, 3.2.",
+     "en": "Arts 6, 9, 5, rights, 3.2."
+    }
+   },
+   {
+    "title": {
+     "fr": "3.4 Dimension éthique",
+     "dar": "3.4 Éthique",
+     "en": "3.4 Ethics"
+    },
+    "body": {
+     "fr": "Exigences en cause : **vie privée**, **contrôle humain** (identification de masse), **équité** (erreurs de reconnaissance plus fréquentes sur certains groupes). **Déontologisme** : traiter les personnes comme de simples moyens, sans leur consentement, est inacceptable quel que soit le bénéfice. **Conséquentialisme** : surveillance de masse et effet dissuasif sur les libertés > gains pour les enquêtes.",
+     "dar": "Vie privée ; Kant ; conséquences.",
+     "en": "Privacy; Kant; consequences."
+    }
+   },
+   {
+    "title": {
+     "fr": "3.5 La sanction",
+     "dar": "3.5 Sanction",
+     "en": "3.5 Sanction"
+    },
+    "body": {
+     "fr": "CNIL, 2022 : **20 M€**, soit le **plafond fixe** de la tranche haute (« 20 M€ ou 4 % du CA, le plus élevé ») — l'autorité a appliqué le maximum. Injonction de cesser la collecte en France et de supprimer les données. Sanctions aussi aux Pays-Bas, en Italie… À vérifier dans la décision officielle (cnil.fr) : suites, astreinte éventuelle, situation actuelle.",
+     "dar": "20 M€ = maximum fixe.",
+     "en": "€20M = fixed maximum."
+    }
+   },
+   {
+    "title": {
+     "fr": "3.6 – 3.7 Conséquences et recommandations",
+     "dar": "3.6 – 3.7",
+     "en": "3.6 – 3.7"
+    },
+    "body": {
+     "fr": "Conséquences : réputation, sanctions multiples en Europe, symbole des dérives du scraping. Recommandations : **AIPD** avant tout traitement biométrique, **minimisation** (pas d'aspiration massive), **base légale** valide, **protection dès la conception**, **information** des personnes et réponse aux droits, **contrôle humain** sur toute identification.",
+     "dar": "AIPD, minimisation, base légale, by design.",
+     "en": "DPIA, minimisation, legal basis, by design."
+    }
+   },
+   {
+    "title": {
+     "fr": "3.8 Et au Maroc ?",
+     "dar": "3.8 F Maghrib ?",
+     "en": "3.8 In Morocco?"
+    },
+    "body": {
+     "fr": "Loi 09-08 : données biométriques soumises à **autorisation préalable** de la CNDP ; une collecte déloyale, sans information ni consentement, serait sanctionnable (amendes de 10 000 à 300 000 DH, doublées pour une personne morale). Leçon : une entreprise marocaine avec des clients européens doit respecter **les deux** textes (ciblage art. 3.2).",
+     "dar": "09-08 + CNDP + les deux textes.",
+     "en": "Law 09-08 + CNDP + both laws."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Art. 6 (pas de base légale), art. 9 (biométrie), art. 5 ; vie privée et dignité (déontologisme) ; 20 M€ = plafond fixe ; AIPD, minimisation, by design ; au Maroc : CNDP + loi 09-08.",
+   "dar": "Art. 6/9/5, 20 M€ max, AIPD, CNDP.",
+   "en": "Arts 6/9/5, €20M max, DPIA, CNDP."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Mélanger 3.3 (droit) et 3.4 (éthique).",
+    "dar": "Khlt droit w éthique.",
+    "en": "Mixing law and ethics."
+   },
+   {
+    "fr": "Inventer des chiffres sans vérifier la décision officielle (pénalisé).",
+    "dar": "Ma tkhtare3ch ar9am.",
+    "en": "Inventing figures is penalised."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "art. 6 (base légale)",
+     "dar": "art. 6",
+     "en": "art. 6"
+    },
+    "any": [
+     "art. 6",
+     "article 6",
+     "base légale"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "art. 9 (biométrie / sensible)",
+     "dar": "art. 9",
+     "en": "art. 9"
+    },
+    "any": [
+     "art. 9",
+     "article 9",
+     "biom"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "une théorie morale",
+     "dar": "théorie morale",
+     "en": "moral theory"
+    },
+    "any": [
+     "déontolog",
+     "conséquential",
+     "vertu",
+     "kant"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "plafond 20 M€ / 4 %",
+     "dar": "plafond",
+     "en": "cap"
+    },
+    "any": [
+     "4 %",
+     "4%",
+     "plafond"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "AIPD / minimisation / by design",
+     "dar": "recommandations",
+     "en": "recommendations"
+    },
+    "any": [
+     "aipd",
+     "minimis",
+     "conception"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Maroc : CNDP / 09-08",
+     "dar": "Maroc",
+     "en": "Morocco"
+    },
+    "any": [
+     "cndp",
+     "09-08"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

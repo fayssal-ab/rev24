@@ -1,0 +1,703 @@
+{
+ "id": "i-devoir",
+ "module": "ia",
+ "order": 5,
+ "title": {
+  "fr": "Devoir de contrôle — RGPD et éthique : études de cas",
+  "dar": "Devoir — RGPD w éthique : études de cas",
+  "en": "Graded assignment — GDPR and ethics case studies"
+ },
+ "summary": {
+  "fr": "Le devoir de contrôle des chapitres 3 et 4 : objectifs, consignes (groupes, livrable, soutenance, règles), structure imposée de la présentation (introduction, RGPD, éthique, étude de cas, conclusion), les 12 entreprises sanctionnées proposées, la méthode d'analyse d'une affaire et un exemple rédigé (Clearview AI).",
+  "dar": "Devoir dyal fasl 3 w 4 : ahdaf, consignes, structure dyal présentation, 12 charikat m3a3a9bin, méthode d'analyse w mithal mktoub (Clearview AI).",
+  "en": "The assignment for chapters 3–4: goals, rules, required slide structure, 12 sanctioned companies, analysis method and a worked example (Clearview AI)."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Devoir en groupe (4 à 5) : **PowerPoint de 20 à 25 diapositives** nommé `DC_Groupe[n°]_[Entreprise].pptx`, **15 min** de présentation + **5 min** de questions, **tous** les membres parlent ; soutenance la semaine du **26-10-2026**. Cœur du devoir : **l'étude d'une entreprise sanctionnée**, en reliant manquements juridiques et enjeux éthiques, avec des recommandations d'ingénieur.",
+    "dar": "Devoir f groupe (4–5) : PPT 20–25 slides, 15 min + 5 min as2ila, ga3 kayhedro. L-asas : charika m3a39ba, droit + éthique + recommandations.",
+    "en": "Group work (4–5): 20–25 slides, 15 + 5 min, everyone speaks. Core: one sanctioned company, law + ethics + engineer's recommendations."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Règles : ne pas recopier le cours (reformuler, ses propres exemples) ; IA générative **autorisée** si on le signale sur la dernière diapositive et qu'on **vérifie chaque fait, montant et date** — un chiffre faux ou une source inventée est **pénalisé** ; une diapositive = une idée ; préférer schémas et tableaux.",
+    "dar": "Ma tnse5ch ; IA msmou7 b chart t9oulha w tvérifier kolchi ; slide = fikra.",
+    "en": "No copying; AI allowed if disclosed and every fact checked; one idea per slide."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Structure imposée",
+    "dar": "Structure mfrouḍa",
+    "en": "Required structure"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Partie",
+     "dar": "Partie",
+     "en": "Part"
+    },
+    {
+     "fr": "Contenu attendu",
+     "dar": "Contenu",
+     "en": "Expected content"
+    },
+    {
+     "fr": "Où réviser",
+     "dar": "Fin",
+     "en": "Where"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Introduction (1–2)",
+      "dar": "Introduction",
+      "en": "Introduction"
+     },
+     {
+      "fr": "titre, membres, entreprise ; plan ; problématique : « En quoi l'affaire [entreprise] illustre-t-elle les enjeux juridiques et éthiques de l'usage des données et de l'IA ? »",
+      "dar": "problématique",
+      "en": "research question"
+     },
+     "—"
+    ],
+    [
+     {
+      "fr": "1.1 Le cadre",
+      "dar": "1.1 Cadre",
+      "en": "1.1 Framework"
+     },
+     {
+      "fr": "définition, date d'application, objectifs, champ (établissement, ciblage), loi 09-08 et CNDP",
+      "dar": "RGPD cadre",
+      "en": "GDPR scope"
+     },
+     {
+      "fr": "chap. 3, section 1",
+      "dar": "fasl 3 s1",
+      "en": "ch. 3 s1"
+     }
+    ],
+    [
+     {
+      "fr": "1.2 Les données",
+      "dar": "1.2 Données",
+      "en": "1.2 Data"
+     },
+     {
+      "fr": "donnée personnelle (directe/indirecte), sensibles (art. 9), pseudonymisation vs anonymisation",
+      "dar": "données",
+      "en": "data"
+     },
+     {
+      "fr": "chap. 3, section 2",
+      "dar": "fasl 3 s2",
+      "en": "ch. 3 s2"
+     }
+    ],
+    [
+     {
+      "fr": "1.3 Les risques",
+      "dar": "1.3 Risques",
+      "en": "1.3 Risks"
+     },
+     {
+      "fr": "profilage, manipulation, discrimination, usurpation ; risques de l'IA (collecte massive, inférence, mémorisation)",
+      "dar": "risques",
+      "en": "risks"
+     },
+     {
+      "fr": "chap. 3, section 3",
+      "dar": "fasl 3 s3",
+      "en": "ch. 3 s3"
+     }
+    ],
+    [
+     {
+      "fr": "1.4 Les principes",
+      "dar": "1.4 Principes",
+      "en": "1.4 Principles"
+     },
+     {
+      "fr": "7 principes (art. 5), 6 bases légales (art. 6), by design / by default",
+      "dar": "principes",
+      "en": "principles"
+     },
+     {
+      "fr": "chap. 3, section 4",
+      "dar": "fasl 3 s4",
+      "en": "ch. 3 s4"
+     }
+    ],
+    [
+     {
+      "fr": "1.5 Les droits",
+      "dar": "1.5 Droits",
+      "en": "1.5 Rights"
+     },
+     {
+      "fr": "information, accès, rectification, effacement, limitation, portabilité, opposition, art. 22",
+      "dar": "droits",
+      "en": "rights"
+     },
+     {
+      "fr": "chap. 3, section 5",
+      "dar": "fasl 3 s5",
+      "en": "ch. 3 s5"
+     }
+    ],
+    [
+     {
+      "fr": "1.6 Responsabilités et sanctions",
+      "dar": "1.6 Responsabilités",
+      "en": "1.6 Responsibilities"
+     },
+     {
+      "fr": "responsable, sous-traitant, DPO, autorité ; registre, AIPD, 72 h ; 2 % et 4 %",
+      "dar": "acteurs, sanctions",
+      "en": "actors, fines"
+     },
+     {
+      "fr": "chap. 3, section 6",
+      "dar": "fasl 3 s6",
+      "en": "ch. 3 s6"
+     }
+    ],
+    [
+     {
+      "fr": "2.1 IA éthique",
+      "dar": "2.1 IA éthique",
+      "en": "2.1 Ethical AI"
+     },
+     {
+      "fr": "justes, fiables, respectueuses ; légal vs éthique ; UE, OCDE, UNESCO, ISO 42001, AI Act",
+      "dar": "IA éthique",
+      "en": "ethical AI"
+     },
+     {
+      "fr": "chap. 4, section 1",
+      "dar": "fasl 4 s1",
+      "en": "ch. 4 s1"
+     }
+    ],
+    [
+     {
+      "fr": "2.2 Gouvernance",
+      "dar": "2.2 Gouvernance",
+      "en": "2.2 Governance"
+     },
+     {
+      "fr": "niveaux, contrôles le long du cycle de vie, responsabilité en cas de dommage",
+      "dar": "gouvernance",
+      "en": "governance"
+     },
+     {
+      "fr": "chap. 4, section 2",
+      "dar": "fasl 4 s2",
+      "en": "ch. 4 s2"
+     }
+    ],
+    [
+     {
+      "fr": "2.3 Bulles et chambres d'écho",
+      "dar": "2.3 Bulles",
+      "en": "2.3 Bubbles"
+     },
+     {
+      "fr": "définitions, boucle de recommandation, différence, remèdes",
+      "dar": "bulles",
+      "en": "bubbles"
+     },
+     {
+      "fr": "chap. 4, section 3",
+      "dar": "fasl 4 s3",
+      "en": "ch. 4 s3"
+     }
+    ],
+    [
+     {
+      "fr": "2.4 Explicabilité",
+      "dar": "2.4 XAI",
+      "en": "2.4 XAI"
+     },
+     {
+      "fr": "boîte noire, SHAP, LIME, transparence, différence",
+      "dar": "XAI",
+      "en": "XAI"
+     },
+     {
+      "fr": "chap. 4, section 4",
+      "dar": "fasl 4 s4",
+      "en": "ch. 4 s4"
+     }
+    ],
+    [
+     {
+      "fr": "2.5 Industrie du doute",
+      "dar": "2.5 Doute",
+      "en": "2.5 Doubt"
+     },
+     {
+      "fr": "origine, deepfakes, bots, défense",
+      "dar": "doute",
+      "en": "doubt"
+     },
+     {
+      "fr": "chap. 4, section 5",
+      "dar": "fasl 4 s5",
+      "en": "ch. 4 s5"
+     }
+    ],
+    [
+     {
+      "fr": "2.6 Autonomie",
+      "dar": "2.6 Autonomie",
+      "en": "2.6 Autonomy"
+     },
+     {
+      "fr": "agent autonome, niveaux de contrôle, contrôle et alignement, garde-fous",
+      "dar": "autonomie",
+      "en": "autonomy"
+     },
+     {
+      "fr": "chap. 4, section 6",
+      "dar": "fasl 4 s6",
+      "en": "ch. 4 s6"
+     }
+    ],
+    [
+     {
+      "fr": "3. Étude de cas (8–10)",
+      "dar": "3. Étude de cas",
+      "en": "3. Case study"
+     },
+     {
+      "fr": "3.1 entreprise · 3.2 faits + frise · 3.3 manquements RGPD (articles) · 3.4 éthique (+ une théorie morale) · 3.5 sanction (vs 4 %, appel) · 3.6 conséquences · 3.7 au moins 3 recommandations · 3.8 et au Maroc (loi 09-08) ?",
+      "dar": "3.1 → 3.8",
+      "en": "3.1 → 3.8"
+     },
+     {
+      "fr": "ci-dessous",
+      "dar": "lta7t",
+      "en": "below"
+     }
+    ],
+    [
+     {
+      "fr": "Conclusion (1–2)",
+      "dar": "Conclusion",
+      "en": "Conclusion"
+     },
+     {
+      "fr": "réponse à la problématique, 3 messages clés, références APA, mention de l'IA générative",
+      "dar": "3 messages, APA",
+      "en": "3 messages, APA"
+     },
+     "—"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Les 12 études de cas proposées",
+    "dar": "12 études de cas",
+    "en": "The 12 proposed cases"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "N°",
+     "dar": "N°",
+     "en": "No."
+    },
+    {
+     "fr": "Entreprise",
+     "dar": "Charika",
+     "en": "Company"
+    },
+    {
+     "fr": "Autorité · année",
+     "dar": "Autorité",
+     "en": "Authority"
+    },
+    {
+     "fr": "Amende",
+     "dar": "Amende",
+     "en": "Fine"
+    },
+    {
+     "fr": "Thème RGPD",
+     "dar": "Thème RGPD",
+     "en": "GDPR theme"
+    },
+    {
+     "fr": "Piste éthique",
+     "dar": "Éthique",
+     "en": "Ethics angle"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "Meta (Facebook)",
+     "DPC (Irlande) · 2023",
+     "1,2 Md€",
+     {
+      "fr": "transferts de données vers les États-Unis",
+      "dar": "transferts USA",
+      "en": "transfers to the US"
+     },
+     {
+      "fr": "surveillance de masse, souveraineté des données",
+      "dar": "surveillance",
+      "en": "mass surveillance"
+     }
+    ],
+    [
+     "2",
+     "TikTok",
+     "DPC (Irlande) · 2025",
+     "530 M€",
+     {
+      "fr": "transferts vers la Chine, transparence",
+      "dar": "transferts Chine",
+      "en": "transfers to China"
+     },
+     {
+      "fr": "protection des mineurs (amende de 345 M€ en 2023)",
+      "dar": "mineurs",
+      "en": "minors"
+     }
+    ],
+    [
+     "3",
+     "Amazon",
+     "CNPD (Luxembourg) · 2021",
+     "746 M€",
+     {
+      "fr": "publicité ciblée sans consentement valable",
+      "dar": "pub sans consentement",
+      "en": "ads without consent"
+     },
+     {
+      "fr": "profilage ; amende annulée en appel en 2026 : pourquoi ?",
+      "dar": "profilage, appel",
+      "en": "profiling, appeal"
+     }
+    ],
+    [
+     "4",
+     "Instagram (Meta)",
+     "DPC (Irlande) · 2022",
+     "405 M€",
+     {
+      "fr": "données des mineurs rendues publiques",
+      "dar": "mineurs publics",
+      "en": "minors' data public"
+     },
+     {
+      "fr": "vulnérabilité des enfants, paramètres par défaut",
+      "dar": "by default",
+      "en": "defaults"
+     }
+    ],
+    [
+     "5",
+     "LinkedIn",
+     "DPC (Irlande) · 2024",
+     "310 M€",
+     {
+      "fr": "analyse comportementale et publicité ciblée",
+      "dar": "analyse comportementale",
+      "en": "behavioural analysis"
+     },
+     {
+      "fr": "profilage professionnel, bulles",
+      "dar": "profilage, bulles",
+      "en": "profiling, bubbles"
+     }
+    ],
+    [
+     "6",
+     "Uber",
+     "AP (Pays-Bas) · 2024",
+     "290 M€",
+     {
+      "fr": "transferts de données de chauffeurs",
+      "dar": "transferts chauffeurs",
+      "en": "driver data transfers"
+     },
+     {
+      "fr": "travailleurs des plateformes",
+      "dar": "travailleurs",
+      "en": "platform workers"
+     }
+    ],
+    [
+     "7",
+     "Google",
+     "CNIL (France) · 2019",
+     "50 M€",
+     {
+      "fr": "transparence et consentement publicitaire",
+      "dar": "transparence, consentement",
+      "en": "transparency, consent"
+     },
+     {
+      "fr": "consentement éclairé",
+      "dar": "éclairé",
+      "en": "informed consent"
+     }
+    ],
+    [
+     "8",
+     "H&M",
+     {
+      "fr": "Autorité de Hambourg · 2020",
+      "dar": "Hambourg 2020",
+      "en": "Hamburg 2020"
+     },
+     "35,3 M€",
+     {
+      "fr": "surveillance détaillée de salariés",
+      "dar": "surveillance salariés",
+      "en": "employee surveillance"
+     },
+     {
+      "fr": "dignité au travail, déontologie",
+      "dar": "dignité",
+      "en": "dignity"
+     }
+    ],
+    [
+     "9",
+     "Clearview AI",
+     "CNIL (France) · 2022",
+     "20 M€",
+     {
+      "fr": "reconnaissance faciale, aspiration de photos",
+      "dar": "reconnaissance faciale",
+      "en": "facial recognition"
+     },
+     {
+      "fr": "biométrie, surveillance (sanctions aussi aux Pays-Bas, en Italie…)",
+      "dar": "biométrie",
+      "en": "biometrics"
+     }
+    ],
+    [
+     "10",
+     "OpenAI (ChatGPT)",
+     "Garante (Italie) · 2024",
+     "15 M€",
+     {
+      "fr": "base légale de l'entraînement, information, âge",
+      "dar": "base légale, âge",
+      "en": "legal basis, age"
+     },
+     {
+      "fr": "IA générative, hallucinations, mineurs",
+      "dar": "hallucinations",
+      "en": "hallucinations"
+     }
+    ],
+    [
+     "11",
+     "Replika (Luka Inc.)",
+     "Garante (Italie) · 2025",
+     "5 M€",
+     {
+      "fr": "absence de base légale, pas de vérification d'âge",
+      "dar": "bla base légale",
+      "en": "no legal basis"
+     },
+     {
+      "fr": "chatbot « compagnon », personnes vulnérables",
+      "dar": "vulnérables",
+      "en": "vulnerable users"
+     }
+    ],
+    [
+     "12",
+     "Deliveroo",
+     "Garante (Italie) · 2021",
+     "2,5 M€",
+     {
+      "fr": "gestion des livreurs par algorithme",
+      "dar": "algorithme livreurs",
+      "en": "algorithmic management"
+     },
+     {
+      "fr": "explicabilité, contrôle humain, discrimination",
+      "dar": "XAI, contrôle humain",
+      "en": "XAI, oversight"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Sources : décisions et communiqués des autorités (cnil.fr, dataprotection.ie, garanteprivacy.it, edpb.europa.eu), CMS GDPR Enforcement Tracker (enforcementtracker.com), textes (RGPD 2016/679, AI Act 2024/1689, loi 09-08, cndp.ma). Toujours vérifier une information de presse dans la **décision officielle**.",
+    "dar": "Sources : sites des autorités, enforcementtracker, textes. Vérifier f décision officielle.",
+    "en": "Use authorities' decisions; verify press claims."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Méthode : analyser une affaire en 8 étapes",
+    "dar": "Méthode f 8 marahil",
+    "en": "Method: 8 steps"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "3.1 L'entreprise",
+      "dar": "3.1 Charika",
+      "en": "3.1 Company"
+     },
+     "body": {
+      "fr": "activité, taille, modèle économique ; **pourquoi les données sont au cœur** de son activité (publicité, recommandation, biométrie…)",
+      "dar": "nachat w 3lach data mohimma",
+      "en": "why data matters"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.2 Les faits",
+      "dar": "3.2 Faits",
+      "en": "3.2 Facts"
+     },
+     "body": {
+      "fr": "quoi, quand, découvert comment (plainte, enquête, fuite, presse) ; **frise chronologique**",
+      "dar": "frise",
+      "en": "timeline"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.3 Manquements RGPD",
+      "dar": "3.3 Manquements",
+      "en": "3.3 Breaches"
+     },
+     "body": {
+      "fr": "principes (art. 5), base légale (art. 6), sensibles (art. 9), droits (art. 12 à 22), transferts, sécurité (art. 32) : **citer les articles**",
+      "dar": "articles",
+      "en": "cite articles"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.4 Dimension éthique",
+      "dar": "3.4 Éthique",
+      "en": "3.4 Ethics"
+     },
+     "body": {
+      "fr": "exigence en cause (équité, transparence, contrôle humain, vie privée…) + **au moins une théorie morale**",
+      "dar": "exigence + théorie",
+      "en": "requirement + theory"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.5 La sanction",
+      "dar": "3.5 Sanction",
+      "en": "3.5 Sanction"
+     },
+     "body": {
+      "fr": "autorité, date, montant, autres mesures ; **comparer au plafond de 4 %** ; appel ? situation actuelle ?",
+      "dar": "amende vs 4 %",
+      "en": "fine vs 4%"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.6 Conséquences",
+      "dar": "3.6 Conséquences",
+      "en": "3.6 Consequences"
+     },
+     "body": {
+      "fr": "réputation, clients, mesures correctives, évolution de la réglementation",
+      "dar": "réputation",
+      "en": "reputation"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.7 Recommandations",
+      "dar": "3.7 Recommandations",
+      "en": "3.7 Recommendations"
+     },
+     "body": {
+      "fr": "**au moins trois** mesures concrètes : protection dès la conception, AIPD, minimisation, contrôle humain, information des utilisateurs…",
+      "dar": "3 mesures",
+      "en": "3 measures"
+     }
+    },
+    {
+     "title": {
+      "fr": "3.8 Et au Maroc ?",
+      "dar": "3.8 Maghrib",
+      "en": "3.8 Morocco"
+     },
+     "body": {
+      "fr": "sanctionnable par la loi 09-08 ? leçons pour une entreprise marocaine qui a des clients européens (ciblage, sous-traitance)",
+      "dar": "09-08 + clients UE",
+      "en": "Law 09-08 + EU clients"
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Formule pour 3.5 : « Amende de X M€, soit environ Y % du CA mondial (CA à vérifier dans le rapport annuel), contre un plafond de 4 %. » Si le CA est petit, le plafond est **20 M€** (montant le plus élevé des deux).",
+    "dar": "X M€ = Y % CA, vs 4 %.",
+    "en": "X M€ = Y% of turnover vs 4%."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "iq-80",
+    "iq-81",
+    "iq-82"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Groupe de 4–5, 20–25 diapositives, 15 + 5 min, tous parlent ; IA générative déclarée et faits vérifiés.",
+   "dar": "Consignes.",
+   "en": "Rules."
+  },
+  {
+   "fr": "Partie 1 = chap. 3 (1.1 à 1.6) ; partie 2 = chap. 4 (2.1 à 2.6) ; partie 3 = étude de cas (3.1 à 3.8).",
+   "dar": "Structure.",
+   "en": "Structure."
+  },
+  {
+   "fr": "3.3 droit (articles) ≠ 3.4 éthique (exigence + théorie morale) ; 3.5 comparer au plafond de 4 %.",
+   "dar": "Méthode.",
+   "en": "Method."
+  }
+ ]
+}

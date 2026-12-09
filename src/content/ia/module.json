@@ -6,9 +6,9 @@
   "en": "Introduction to AI and ethics"
  },
  "subtitle": {
-  "fr": "Définitions et AI Act · recherche (BFS, DFS, A*) et métaheuristiques · RGPD · éthique de l'IA",
-  "dar": "AI Act · BFS, A* · RGPD · éthique",
-  "en": "AI Act · BFS, A* · GDPR · ethics"
+  "fr": "Définitions et AI Act · recherche (BFS, DFS, A*) et métaheuristiques · RGPD · éthique de l'IA · devoir (études de cas)",
+  "dar": "AI Act · BFS, A* · RGPD · éthique · devoir",
+  "en": "AI Act · BFS, A* · GDPR · ethics · case studies"
  },
  "color": "#6b4c9a",
  "icon": "scale",
@@ -17,14 +17,16 @@
   "i-intro",
   "i-recherche",
   "i-rgpd",
-  "i-ethique"
+  "i-ethique",
+  "i-devoir"
  ],
  "upcoming": [],
  "annales": [],
  "weights": {
   "i-intro": 5,
   "i-recherche": 5,
-  "i-rgpd": 4,
-  "i-ethique": 4
+  "i-rgpd": 5,
+  "i-ethique": 5,
+  "i-devoir": 3
  }
 }

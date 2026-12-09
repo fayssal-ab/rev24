@@ -6,9 +6,9 @@
   "en": "Oracle Administration 1 (DBA1)"
  },
  "subtitle": {
-  "fr": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1",
-  "dar": "Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1",
-  "en": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1"
+  "fr": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, TP3 paramètres (PFILE/SPFILE)",
+  "dar": "Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1, TP3 paramètres",
+  "en": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1, lab 3 parameters (PFILE/SPFILE)"
  },
  "color": "#163460",
  "icon": "layers",
@@ -16,7 +16,8 @@
  "chapters": [
   "architecture",
   "instance",
-  "tp1"
+  "tp1",
+  "tp3"
  ],
  "upcoming": [
   {
@@ -26,15 +27,6 @@
     "fr": "Chap 1 — Introduction et installation",
     "dar": "Fasl 1 — Installation",
     "en": "Ch. 1 — Introduction and installation"
-   }
-  },
-  {
-   "id": "o-params",
-   "order": 4,
-   "title": {
-    "fr": "Chap 4 — Paramètres et fichiers de paramètres",
-    "dar": "Fasl 4 — Paramètres",
-    "en": "Ch. 4 — Parameters and parameter files"
    }
   },
   {
@@ -78,6 +70,7 @@
  "weights": {
   "instance": 5,
   "architecture": 4,
-  "tp1": 3
+  "tp1": 3,
+  "tp3": 4
  }
 }

@@ -1,0 +1,511 @@
+{
+ "id": "tp3",
+ "module": "oracle",
+ "order": 4,
+ "title": {
+  "fr": "TP3 — Paramètres d'initialisation : PFILE, SPFILE et SCOPE (corrigé)",
+  "dar": "TP3 — Paramètres : PFILE, SPFILE w SCOPE (corrigé)",
+  "en": "Lab 3 — Initialization parameters: PFILE, SPFILE and SCOPE (solved)"
+ },
+ "summary": {
+  "fr": "Processus d'arrière-plan (v$bgprocess), lecture des paramètres (SHOW PARAMETER, v$parameter), PFILE et SPFILE, paramètres statiques et dynamiques, ALTER SYSTEM avec SCOPE=MEMORY / SPFILE / BOTH, et réparation d'une instance qui ne démarre plus.",
+  "dar": "Processus d'arrière-plan, SHOW PARAMETER w v$parameter, PFILE w SPFILE, statique w dynamique, ALTER SYSTEM b SCOPE, w kifach nsel7o instance li ma bghatch tnod.",
+  "en": "Background processes (v$bgprocess), reading parameters (SHOW PARAMETER, v$parameter), PFILE and SPFILE, static vs dynamic parameters, ALTER SYSTEM with SCOPE=MEMORY / SPFILE / BOTH, and repairing an instance that no longer starts."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Au démarrage (NOMOUNT), Oracle lit un **fichier de paramètres** : d'abord **spfile<SID>.ora** (binaire), sinon **init<SID>.ora** (PFILE, texte). On modifie avec `ALTER SYSTEM SET param=valeur SCOPE=MEMORY|SPFILE|BOTH`. Paramètre **statique** (ISSYS_MODIFIABLE = FALSE) → SCOPE=SPFILE + redémarrage.",
+    "dar": "F NOMOUNT, Oracle kayqra **fichier de paramètres** : spfile<SID>.ora (binaire) wla init<SID>.ora (texte). Kanbeddlo b `ALTER SYSTEM SET … SCOPE=MEMORY|SPFILE|BOTH`. Statique → SCOPE=SPFILE + restart.",
+    "en": "At NOMOUNT, Oracle reads a **parameter file**: spfile<SID>.ora (binary), else init<SID>.ora (text PFILE). Change values with `ALTER SYSTEM SET … SCOPE=MEMORY|SPFILE|BOTH`. **Static** parameters → SCOPE=SPFILE + restart."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Prérequis : `sqlplus / as sysdba`, puis `SET LINESIZE 200` et `SET PAGESIZE 1000` pour des résultats lisibles ; `COLUMN name FORMAT A35` et `COLUMN value FORMAT A45` élargissent les colonnes.",
+    "dar": "sqlplus / as sysdba + SET LINESIZE / PAGESIZE / COLUMN.",
+    "en": "sqlplus / as sysdba + SET LINESIZE / PAGESIZE / COLUMN."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Exercice 1 — Processus d'arrière-plan",
+    "dar": "Exercice 1 — Processus",
+    "en": "Exercise 1 — Background processes"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "SELECT paddr, name, description\nFROM v$bgprocess\nWHERE paddr <> HEXTORAW('00');",
+   "caption": {
+    "fr": "Processus démarrés",
+    "dar": "Processus khddamin",
+    "en": "Running processes"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**v$bgprocess** contient tous les processus possibles ; ceux qui tournent ont une adresse (PADDR) différente de 00. On retrouve ceux du cours : **PMON**, **SMON**, **DBW0**, **LGWR**, **CKPT**, **MMON**, **RECO**…",
+    "dar": "PADDR <> 00 = khddam : PMON, SMON, DBW0, LGWR, CKPT…",
+    "en": "PADDR <> 00 = running: PMON, SMON, DBW0, LGWR, CKPT…"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Exercice 2 — Lire les paramètres",
+    "dar": "Exercice 2 — Qra paramètres",
+    "en": "Exercise 2 — Reading parameters"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "Sou2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Commande",
+     "dar": "Commande",
+     "en": "Command"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Tous les paramètres",
+      "dar": "Ga3 paramètres",
+      "en": "All parameters"
+     },
+     {
+      "fr": "`SHOW PARAMETERS`",
+      "dar": "`SHOW PARAMETERS`",
+      "en": "`SHOW PARAMETERS`"
+     }
+    ],
+    [
+     {
+      "fr": "Description de la vue",
+      "dar": "Description",
+      "en": "View description"
+     },
+     {
+      "fr": "`DESC v$parameter`",
+      "dar": "`DESC v$parameter`",
+      "en": "`DESC v$parameter`"
+     }
+    ],
+    [
+     {
+      "fr": "Paramètres de base",
+      "dar": "Paramètres de base",
+      "en": "Basic parameters"
+     },
+     {
+      "fr": "`SELECT num, name, type, value, isdefault, isses_modifiable, issys_modifiable, isinstance_modifiable, isbasic FROM v$parameter WHERE isbasic = 'TRUE';`",
+      "dar": "`SELECT num, name, type, value, isdefault, isses_modifiable, issys_modifiable, isinstance_modifiable, isbasic FROM v$parameter WHERE isbasic = 'TRUE';`",
+      "en": "`SELECT num, name, type, value, isdefault, isses_modifiable, issys_modifiable, isinstance_modifiable, isbasic FROM v$parameter WHERE isbasic = 'TRUE';`"
+     }
+    ],
+    [
+     {
+      "fr": "control_files, db_block_size, db_cache_size, shared_pool_size, memory, log_buffer, processes",
+      "dar": "Paramètres demandés",
+      "en": "Requested parameters"
+     },
+     {
+      "fr": "`SHOW PARAMETER control_files` (une commande par paramètre ; `SHOW PARAMETER memory` affiche memory_target et memory_max_target)",
+      "dar": "`SHOW PARAMETER x`",
+      "en": "`SHOW PARAMETER x`"
+     }
+    ],
+    [
+     {
+      "fr": "Emplacement du SPFILE",
+      "dar": "Fin SPFILE",
+      "en": "SPFILE location"
+     },
+     {
+      "fr": "`SHOW PARAMETER spfile`",
+      "dar": "`SHOW PARAMETER spfile`",
+      "en": "`SHOW PARAMETER spfile`"
+     }
+    ],
+    [
+     {
+      "fr": "PFILE à partir du SPFILE",
+      "dar": "PFILE mn SPFILE",
+      "en": "PFILE from SPFILE"
+     },
+     {
+      "fr": "`CREATE PFILE FROM SPFILE;`",
+      "dar": "`CREATE PFILE FROM SPFILE;`",
+      "en": "`CREATE PFILE FROM SPFILE;`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Colonne de v$parameter",
+     "dar": "Colonne",
+     "en": "v$parameter column"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     "ISDEFAULT",
+     {
+      "fr": "TRUE = valeur par défaut, jamais modifiée",
+      "dar": "TRUE = par défaut",
+      "en": "TRUE = default value"
+     }
+    ],
+    [
+     "ISSES_MODIFIABLE",
+     {
+      "fr": "TRUE = modifiable par `ALTER SESSION`",
+      "dar": "ALTER SESSION",
+      "en": "ALTER SESSION allowed"
+     }
+    ],
+    [
+     "ISSYS_MODIFIABLE",
+     {
+      "fr": "**IMMEDIATE** (dynamique, effet immédiat), **DEFERRED** (dynamique, nouvelles sessions), **FALSE** (statique, redémarrage)",
+      "dar": "IMMEDIATE / DEFERRED / FALSE",
+      "en": "IMMEDIATE / DEFERRED / FALSE"
+     }
+    ],
+    [
+     "ISBASIC",
+     {
+      "fr": "TRUE = l'un des ~30 paramètres de base qu'un DBA règle",
+      "dar": "Paramètre de base",
+      "en": "Basic parameter"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "-- Q8 : statiques\nSELECT name, value FROM v$parameter WHERE issys_modifiable = 'FALSE';\n-- Q9 : statiques sga / pga / memory\nSELECT name, value FROM v$parameter\nWHERE issys_modifiable = 'FALSE' AND (name LIKE '%sga%' OR name LIKE '%pga%' OR name LIKE '%memory%');\n-- Q10 : dynamiques\nSELECT name, value FROM v$parameter WHERE issys_modifiable <> 'FALSE';\n-- Q11 : dynamiques sga / pga / memory\nSELECT name, value FROM v$parameter\nWHERE issys_modifiable <> 'FALSE' AND (name LIKE '%sga%' OR name LIKE '%pga%' OR name LIKE '%memory%');\n-- Q12 : tailles\nSHOW PARAMETER sga_target\nSHOW PARAMETER sga_max_size\nSHOW PARAMETER pga_aggregate_target\nSHOW PARAMETER memory_target\nSHOW PARAMETER memory_max_target",
+   "caption": {
+    "fr": "Questions 8 à 12",
+    "dar": "Q8 → Q12",
+    "en": "Questions 8 to 12"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**PFILE** (`init<SID>.ora`) : fichier **texte**, on l'édite à la main, Oracle ne le modifie jamais. **SPFILE** (`spfile<SID>.ora`) : fichier **binaire** côté serveur, modifié par `ALTER SYSTEM`. Ordre de recherche au STARTUP : spfile<SID>.ora → spfile.ora → init<SID>.ora.",
+    "dar": "PFILE texte ; SPFILE binaire ; STARTUP kaychouf spfile lowel.",
+    "en": "PFILE text; SPFILE binary; STARTUP looks for the spfile first."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Exercice 3 — Modifier les paramètres",
+    "dar": "Exercice 3 — Beddel paramètres",
+    "en": "Exercise 3 — Changing parameters"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "SCOPE",
+     "dar": "SCOPE",
+     "en": "SCOPE"
+    },
+    {
+     "fr": "Instance en cours",
+     "dar": "Daba",
+     "en": "Running instance"
+    },
+    {
+     "fr": "Après redémarrage",
+     "dar": "Ba3d restart",
+     "en": "After restart"
+    },
+    {
+     "fr": "Statique ?",
+     "dar": "Statique ?",
+     "en": "Static?"
+    }
+   ],
+   "rows": [
+    [
+     "MEMORY",
+     {
+      "fr": "oui, tout de suite",
+      "dar": "ah",
+      "en": "yes, at once"
+     },
+     {
+      "fr": "non, perdu",
+      "dar": "la, kaymchi",
+      "en": "no, lost"
+     },
+     {
+      "fr": "refusé (ORA-02095)",
+      "dar": "ORA-02095",
+      "en": "refused (ORA-02095)"
+     }
+    ],
+    [
+     "SPFILE",
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "**seul choix possible**",
+      "dar": "ghir hada",
+      "en": "**only option**"
+     }
+    ],
+    [
+     {
+      "fr": "BOTH (défaut avec spfile)",
+      "dar": "BOTH",
+      "en": "BOTH (default with spfile)"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "refusé (ORA-02095)",
+      "dar": "ORA-02095",
+      "en": "refused (ORA-02095)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Questions 1 à 3",
+    "dar": "Q1 → Q3",
+    "en": "Questions 1 to 3"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Afficher",
+      "dar": "Werri",
+      "en": "Show"
+     },
+     "body": {
+      "fr": "`SHOW PARAMETER pga_aggregate_target` et `SHOW PARAMETER sga_target`.",
+      "dar": "SHOW PARAMETER.",
+      "en": "SHOW PARAMETER."
+     }
+    },
+    {
+     "title": {
+      "fr": "Mettre à zéro",
+      "dar": "Dir 0",
+      "en": "Set to zero"
+     },
+     "body": {
+      "fr": "Avec la gestion automatique de la mémoire (**AMM**, memory_target ≠ 0), sga_target et pga_aggregate_target sont des **minimums** ; à 0, Oracle répartit librement memory_target entre SGA et PGA.",
+      "dar": "AMM kayparta2 memory_target.",
+      "en": "AMM splits memory_target freely."
+     },
+     "code": "ALTER SYSTEM SET pga_aggregate_target=0 SCOPE=SPFILE;\nALTER SYSTEM SET sga_target=0 SCOPE=SPFILE;"
+    },
+    {
+     "title": {
+      "fr": "Redémarrer",
+      "dar": "Restart",
+      "en": "Restart"
+     },
+     "body": {
+      "fr": "`STARTUP FORCE` (l'énoncé écrit « froce ») = SHUTDOWN ABORT + STARTUP.",
+      "dar": "STARTUP FORCE = ABORT + STARTUP.",
+      "en": "STARTUP FORCE = ABORT + STARTUP."
+     }
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "-- Q4 : SCOPE=MEMORY\nSHOW PARAMETER memory\nALTER SYSTEM SET memory_target=600m SCOPE=MEMORY;\nSHOW PARAMETER memory          -- 600M tout de suite\nSHUTDOWN IMMEDIATE\nSTARTUP\nSHOW PARAMETER memory          -- revenu à l'ancienne valeur\n\n-- Q5 : SCOPE=SPFILE\nALTER SYSTEM SET memory_target=600m SCOPE=SPFILE;\nSHOW PARAMETER memory          -- encore l'ancienne valeur\nSHUTDOWN IMMEDIATE\nSTARTUP\nSHOW PARAMETER memory          -- 600M",
+   "caption": {
+    "fr": "Questions 4 et 5",
+    "dar": "Q4 w Q5",
+    "en": "Questions 4 and 5"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Question 6 : `memory_target=500` **sans M** = 500 **octets**. Le spfile est accepté, mais au STARTUP l'instance refuse de démarrer : **ORA-01078: failure in processing system parameters** et **ORA-00838: Specified value of MEMORY_TARGET is too small**. L'instance n'existe pas encore, donc impossible d'utiliser ALTER SYSTEM : il faut un PFILE.",
+    "dar": "500 bla M = 500 octets → ORA-01078 + ORA-00838.",
+    "en": "500 without M = 500 bytes → ORA-01078 + ORA-00838."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Question 8 — réparer avec le PFILE",
+    "dar": "Q8 — sla7 b PFILE",
+    "en": "Question 8 — repair with the PFILE"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Corriger le PFILE",
+      "dar": "Sla7 PFILE",
+      "en": "Fix the PFILE"
+     },
+     "body": {
+      "fr": "Dans initorcl.ora (créé à l'exercice 2), mettre `*.memory_target=990000000`.",
+      "dar": "*.memory_target=990000000.",
+      "en": "*.memory_target=990000000."
+     }
+    },
+    {
+     "title": {
+      "fr": "Démarrer sur le PFILE",
+      "dar": "Nod b PFILE",
+      "en": "Start on the PFILE"
+     },
+     "body": {
+      "fr": "`SHUTDOWN IMMEDIATE` puis :",
+      "dar": "STARTUP PFILE.",
+      "en": "STARTUP PFILE."
+     },
+     "code": "STARTUP PFILE=%ORACLE_HOME%\\dbs\\initorcl.ora"
+    },
+    {
+     "title": {
+      "fr": "Recréer le SPFILE",
+      "dar": "Dir SPFILE",
+      "en": "Recreate the SPFILE"
+     },
+     "body": {
+      "fr": "Remplacer le spfile cassé par le contenu du PFILE :",
+      "dar": "SPFILE mn PFILE.",
+      "en": "SPFILE from PFILE."
+     },
+     "code": "CREATE SPFILE='%ORACLE_HOME%\\database\\spfileorcl.ora' FROM PFILE='%ORACLE_HOME%\\dbs\\initorcl.ora';"
+    },
+    {
+     "title": {
+      "fr": "Redémarrer normalement",
+      "dar": "Restart 3adi",
+      "en": "Restart normally"
+     },
+     "body": {
+      "fr": "`SHUTDOWN IMMEDIATE` puis `STARTUP` : Oracle relit le spfile réparé.",
+      "dar": "STARTUP.",
+      "en": "STARTUP."
+     }
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "CONNECT / AS SYSDBA\nSELECT name, value FROM v$parameter WHERE name = 'processes';\nALTER SYSTEM SET processes=300 SCOPE=SPFILE;\nSELECT name, value FROM v$parameter WHERE name = 'processes';   -- ancienne valeur\nSHUTDOWN IMMEDIATE\nSTARTUP\nSELECT name, value FROM v$parameter WHERE name = 'processes';   -- 300",
+   "caption": {
+    "fr": "Question 9 : processes (statique)",
+    "dar": "Q9 : processes",
+    "en": "Question 9: processes (static)"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Réflexe de DBA : `CREATE PFILE FROM SPFILE;` **avant** toute modification risquée ; c'est la copie de secours qui permet de redémarrer.",
+    "dar": "PFILE de secours 9bel ay modification.",
+    "en": "Make a backup PFILE before risky changes."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "À savoir écrire sans aide : la différence PFILE / SPFILE, les 3 SCOPE, comment reconnaître un paramètre statique (ISSYS_MODIFIABLE = FALSE) et la procédure de réparation (PFILE → STARTUP PFILE= → CREATE SPFILE FROM PFILE → STARTUP).",
+    "dar": "PFILE/SPFILE, SCOPE, statique, réparation.",
+    "en": "PFILE/SPFILE, SCOPE, static, repair."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-80",
+    "or-81",
+    "or-82",
+    "or-83",
+    "or-84",
+    "or-85",
+    "or-86",
+    "or-87",
+    "or-88",
+    "or-89",
+    "or-90"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "SPFILE binaire (ALTER SYSTEM) ; PFILE texte (à la main) ; CREATE PFILE FROM SPFILE et l'inverse.",
+   "dar": "SPFILE binaire, PFILE texte.",
+   "en": "SPFILE binary, PFILE text."
+  },
+  {
+   "fr": "SCOPE=MEMORY : maintenant ; SPFILE : au redémarrage ; BOTH : les deux.",
+   "dar": "MEMORY, SPFILE, BOTH.",
+   "en": "MEMORY, SPFILE, BOTH."
+  },
+  {
+   "fr": "Statique = ISSYS_MODIFIABLE FALSE → SCOPE=SPFILE + redémarrage (sinon ORA-02095).",
+   "dar": "Statique → SPFILE.",
+   "en": "Static → SPFILE."
+  },
+  {
+   "fr": "Valeur sans unité = octets ; spfile cassé → STARTUP PFILE=… puis CREATE SPFILE FROM PFILE.",
+   "dar": "Octets ; réparation b PFILE.",
+   "en": "Bytes; repair with a PFILE."
+  }
+ ]
+}

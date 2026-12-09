@@ -29,7 +29,16 @@ const DRIVE_DATES: Record<string, string> = {
   'nosql/04 - TP - TP2 - Base orientée graphe (Neo4j).pdf': '2026-10-12',
   'nosql/05 - TP - TP3 - Bases orientées colonnes (HBase et Cassandra).pdf': '2026-10-12',
   'nosql/06 - TP - TP4 - Base clé-valeur (Redis).pdf': '2026-10-12',
-  'nosql/07 - TP - Mini-projet.pdf': '2026-11-02'
+  'nosql/07 - TP - Mini-projet.pdf': '2026-11-02',
+  'nosql/08 - Annexe - Modèle du cahier de conception (mini-projet).pdf': '2026-11-10',
+  'dotnet/06 - TP - Atelier 3 (suite).pdf': '2026-11-15',
+  'dotnet/07 - TP - Atelier 4 - Application MVC avec Entity Framework Core.pdf': '2026-11-26',
+  'dotnet/08 - TP - Atelier 5 - ASP.NET Core, inscription et connexion.pdf': '2026-12-03',
+  'oracle/08 - TP - TP3 - Fichier de paramètres (PFILE et SPFILE).pdf': '2026-12-04',
+  'mobile/05 - Annexe - Préparation au contrôle Android.pdf': '2026-11-21',
+  'mobile/06 - Contrôle - Contrôle Mobile 2025.pdf': '2026-11-21',
+  'mobile/07 - Contrôle - Contrôle de rattrapage Mobile 2025.pdf': '2026-11-21',
+  'ro/05 - Contrôle - Contrôle continu RO 2025.pdf': '2025-11-28'
 };
 
 const root = 'cours';

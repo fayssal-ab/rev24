@@ -80,6 +80,46 @@
   }
  },
  {
+  "id": "r-or-10",
+  "chapter": "tp3",
+  "syntax": "ALTER SYSTEM SET param=valeur SCOPE=MEMORY|SPFILE|BOTH;",
+  "desc": {
+   "fr": "Modifier un paramètre",
+   "dar": "Beddel paramètre",
+   "en": "Change a parameter"
+  }
+ },
+ {
+  "id": "r-or-11",
+  "chapter": "tp3",
+  "syntax": "CREATE PFILE FROM SPFILE; · CREATE SPFILE FROM PFILE='…';",
+  "desc": {
+   "fr": "PFILE ↔ SPFILE",
+   "dar": "PFILE ↔ SPFILE",
+   "en": "PFILE ↔ SPFILE"
+  }
+ },
+ {
+  "id": "r-or-12",
+  "chapter": "tp3",
+  "syntax": "STARTUP PFILE=%ORACLE_HOME%\\dbs\\initorcl.ora",
+  "desc": {
+   "fr": "Démarrer sur un PFILE",
+   "dar": "Nod b PFILE",
+   "en": "Start on a PFILE"
+  }
+ },
+ {
+  "id": "r-or-13",
+  "chapter": "tp3",
+  "syntax": "SELECT name, value FROM v$parameter WHERE issys_modifiable = 'FALSE';",
+  "desc": {
+   "fr": "Paramètres statiques",
+   "dar": "Statiques",
+   "en": "Static parameters"
+  }
+ },
+ {
   "id": "r-or-9",
   "chapter": "architecture",
   "syntax": "v$session · v$sgainfo · v$sgastat · v$instance · v$pdbs · dba_users",

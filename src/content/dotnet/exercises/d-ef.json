@@ -1,0 +1,83 @@
+[
+ {
+  "id": "dx-4",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 2,
+  "title": {
+   "fr": "Code First : App_School",
+   "dar": "Code First : App_School",
+   "en": "Code First: App_School"
+  },
+  "statement": {
+   "fr": "Atelier 3 (suite) : écrire le contexte `Model1` et les entités `Student` (StudentID, StudentName, Grade) et `Grade` (GradeId, GradeName, Section, Students), régler la base `BD_school`, puis générer les contrôleurs.",
+   "dar": "Contexte + Student + Grade + BD_school.",
+   "en": "Context + Student + Grade + BD_school."
+  },
+  "hints": [
+   {
+    "fr": "Un DbSet par table, une navigation de chaque côté.",
+    "dar": "DbSet l kol table.",
+    "en": "One DbSet per table."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Contexte",
+     "dar": "Contexte",
+     "en": "Context"
+    },
+    "body": {
+     "fr": "Dans Models/Model1.cs (modèle « Code First vide »).",
+     "dar": "Models/Model1.cs.",
+     "en": "Models/Model1.cs."
+    },
+    "code": "public class Model1 : DbContext\n{\n    public Model1() : base(\"name=Model1\") { }\n    public DbSet<Student> Students { get; set; }\n    public DbSet<Grade> Grades { get; set; }\n}"
+   },
+   {
+    "title": {
+     "fr": "Entités",
+     "dar": "Entités",
+     "en": "Entities"
+    },
+    "body": {
+     "fr": "Relation 1 Grade – * Student.",
+     "dar": "1 – *.",
+     "en": "1 – *."
+    },
+    "code": "public class Student\n{\n    public int StudentID { get; set; }\n    public string StudentName { get; set; }\n    public Grade Grade { get; set; }\n}\npublic class Grade\n{\n    public int GradeId { get; set; }\n    public string GradeName { get; set; }\n    public string Section { get; set; }\n    public ICollection<Student> Students { get; set; }\n}"
+   },
+   {
+    "title": {
+     "fr": "Base et contrôleurs",
+     "dar": "Base w contrôleurs",
+     "en": "Database and controllers"
+    },
+    "body": {
+     "fr": "Web.config : `data source=(localdb)\\MSSQLLocalDB`, `initial catalog=BD_school`. Puis Controllers → Ajouter → Contrôleur → « MVC Controller with views, using Entity Framework » (Student, Model1) ; idem pour Grade. La base est créée au premier accès à /Students.",
+     "dar": "Web.config + scaffolding.",
+     "en": "Web.config + scaffolding."
+    },
+    "code": "<connectionStrings>\n  <add name=\"Model1\"\n       connectionString=\"data source=(localdb)\\MSSQLLocalDB;initial catalog=BD_school;integrated security=True;MultipleActiveResultSets=True\"\n       providerName=\"System.Data.SqlClient\" />\n</connectionStrings>"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "DbContext + 2 DbSet, entités liées 1–*, BD_school dans Web.config, StudentsController et GradesController générés.",
+   "dar": "Contexte, entités, Web.config, contrôleurs.",
+   "en": "Context, entities, Web.config, controllers."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier de changer `initial catalog` : la base garde le nom par défaut.",
+    "dar": "Initial catalog.",
+    "en": "Forgetting initial catalog."
+   },
+   {
+    "fr": "Écrire `List<Student>` sans navigation côté Student : pas de clé étrangère claire.",
+    "dar": "Navigation na9sa.",
+    "en": "Missing navigation."
+   }
+  ]
+ }
+]

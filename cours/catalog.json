@@ -64,6 +64,21 @@
   "date": "2026-11-01",
   "size": 552882
  },
+ "dotnet/06 - TP - Atelier 3 (suite).pdf": {
+  "pages": 8,
+  "date": "2026-11-15",
+  "size": 226515
+ },
+ "dotnet/07 - TP - Atelier 4 - Application MVC avec Entity Framework Core.pdf": {
+  "pages": 8,
+  "date": "2026-11-26",
+  "size": 803611
+ },
+ "dotnet/08 - TP - Atelier 5 - ASP.NET Core, inscription et connexion.pdf": {
+  "pages": 7,
+  "date": "2026-12-03",
+  "size": 1859891
+ },
  "ia/01 - Cours - Chapitre 1 - Introduction à l'intelligence artificielle.pdf": {
   "pages": 40,
   "date": "2026-10-07",
@@ -184,6 +199,21 @@
   "date": "2026-11-14",
   "size": 7496
  },
+ "mobile/05 - Annexe - Préparation au contrôle Android.pdf": {
+  "pages": 10,
+  "date": "2026-11-21",
+  "size": 231461
+ },
+ "mobile/06 - Contrôle - Contrôle Mobile 2025.pdf": {
+  "pages": 7,
+  "date": "2026-11-21",
+  "size": 216960
+ },
+ "mobile/07 - Contrôle - Contrôle de rattrapage Mobile 2025.pdf": {
+  "pages": 5,
+  "date": "2026-11-21",
+  "size": 208304
+ },
  "nosql/01 - Cours - Introduction au NoSQL.pdf": {
   "pages": 47,
   "date": "2026-10-05",
@@ -219,6 +249,11 @@
   "date": "2026-11-02",
   "size": 156451
  },
+ "nosql/08 - Annexe - Modèle du cahier de conception (mini-projet).pdf": {
+  "pages": 5,
+  "date": "2026-11-10",
+  "size": 91737
+ },
  "oracle/01 - Cours - Chapitres 1 et 2 - Introduction, DBA et architecture (cours ABD partie 1).pdf": {
   "pages": 59,
   "date": "2026-11-26",
@@ -244,6 +279,11 @@
   "date": "2026-11-14",
   "size": 90924
  },
+ "oracle/08 - TP - TP3 - Fichier de paramètres (PFILE et SPFILE).pdf": {
+  "pages": 5,
+  "date": "2026-12-04",
+  "size": 725329
+ },
  "ro/01 - Cours - Graphes - définitions et terminologie.pdf": {
   "pages": 16,
   "date": "2026-10-03",
@@ -263,6 +303,11 @@
   "pages": 1,
   "date": "2026-11-15",
   "size": 6360101
+ },
+ "ro/05 - Contrôle - Contrôle continu RO 2025.pdf": {
+  "pages": 2,
+  "date": "2025-11-28",
+  "size": 162199
  },
  "virtualisation/01 - Cours - Chapitre 1 - Introduction à la virtualisation.pdf": {
   "pages": 45,

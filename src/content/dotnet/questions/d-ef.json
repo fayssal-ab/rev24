@@ -1,0 +1,454 @@
+[
+ {
+  "id": "dq-40",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans l'approche **Model First** :",
+   "dar": "F **Model First** :",
+   "en": "In the **Model First** approach:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "on dessine le modèle (.edmx) et EF génère la base et les entités",
+     "dar": "kanrsmo modèle (.edmx) w EF kaydir base w entités",
+     "en": "you draw the model (.edmx) and EF generates the database and entities"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "on crée d'abord la base, EF génère les classes",
+     "dar": "base lowla, EF kaydir classes",
+     "en": "you create the database first"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "on écrit les classes C#, EF génère la base",
+     "dar": "classes C# lowla",
+     "en": "you write C# classes first"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Database First** : base → entités. **Model First** : diagramme (modèle graphique) → base + entités. **Code First** : classes C# → base.",
+   "dar": "DB First : base → classes. Model First : diagramme → base. Code First : classes → base.",
+   "en": "DB First: DB → classes. Model First: diagram → DB. Code First: classes → DB."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est Database First.",
+    "dar": "Hadi Database First.",
+    "en": "That is Database First."
+   },
+   "c": {
+    "fr": "Ça, c'est Code First.",
+    "dar": "Hadi Code First.",
+    "en": "That is Code First."
+   }
+  },
+  "tags": [
+   "ef-approches"
+  ]
+ },
+ {
+  "id": "dq-41",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Assistant « ADO.NET Entity Data Model » : quelle option pour **Model First** ?",
+   "dar": "Ina option dyal **Model First** ?",
+   "en": "Which wizard option is **Model First**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Modèle vide EF Designer (Empty EF Designer model)",
+     "dar": "Empty EF Designer model",
+     "en": "Empty EF Designer model"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "EF Designer à partir de la base",
+     "dar": "EF Designer from database",
+     "en": "EF Designer from database"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Modèle Code First vide",
+     "dar": "Empty Code First model",
+     "en": "Empty Code First model"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "4 options : **EF Designer from database** (Database First), **Empty EF Designer model** (Model First), **Empty Code First model** et **Code First from database** (Code First).",
+   "dar": "4 options ; Model First = Empty EF Designer.",
+   "en": "4 options; Model First = Empty EF Designer."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Database First.",
+    "dar": "Database First.",
+    "en": "Database First."
+   },
+   "c": {
+    "fr": "Code First.",
+    "dar": "Code First.",
+    "en": "Code First."
+   }
+  },
+  "tags": [
+   "ef-approches"
+  ]
+ },
+ {
+  "id": "dq-42",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Association Client – Commande dans le .edmx : multiplicités ?",
+   "dar": "Multiplicités Client – Commande ?",
+   "en": "Client – Commande multiplicities?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Client 1 — Commande * (un client, plusieurs commandes)",
+     "dar": "Client 1 — Commande *",
+     "en": "Client 1 — Commande *"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Client * — Commande *",
+     "dar": "* — *",
+     "en": "* — *"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Client 1 — Commande 1",
+     "dar": "1 — 1",
+     "en": "1 — 1"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un client passe **plusieurs** commandes, une commande appartient à **un** client. Navigation : `Client.Commandes` et `Commande.Client` ; on coche « Ajouter les propriétés de clé étrangère » → `Commande.numcli`.",
+   "dar": "1 client → bzaf commandes.",
+   "en": "One client → many orders."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Plusieurs-à-plusieurs demanderait une table de liaison.",
+    "dar": "*–* = table de liaison.",
+    "en": "Many-to-many needs a join table."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "ef-model-first"
+  ]
+ },
+ {
+  "id": "dq-43",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Model First : remets les étapes dans l'ordre.",
+   "dar": "Rttab Model First.",
+   "en": "Order the Model First steps."
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Créer le projet ASP.NET MVC (App_ACHAT)",
+     "dar": "Projet App_ACHAT",
+     "en": "Create the project"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Installer Entity Framework (NuGet)",
+     "dar": "NuGet EF",
+     "en": "Install EF"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Ajouter un ADO.NET Entity Data Model vide (EF Designer)",
+     "dar": "Entity Data Model vide",
+     "en": "Add empty EDM"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Créer les entités Client et Commande",
+     "dar": "Entités",
+     "en": "Create entities"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Créer l'association numcli",
+     "dar": "Association",
+     "en": "Create the association"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Générer la base à partir du modèle et exécuter le script SQL",
+     "dar": "Générer base",
+     "en": "Generate the database"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "Ajouter les contrôleurs avec vues (Entity Framework)",
+     "dar": "Contrôleurs",
+     "en": "Add controllers"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6"
+  ],
+  "explanation": {
+   "fr": "Projet → EF → modèle vide → entités → association → base → contrôleurs (scaffolding) → exécution.",
+   "dar": "Projet → … → contrôleurs.",
+   "en": "Project → … → controllers."
+  },
+  "tags": [
+   "ef-model-first"
+  ]
+ },
+ {
+  "id": "dq-44",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Code First : à quoi sert `public DbSet<Student> Students { get; set; }` dans `Model1 : DbContext` ?",
+   "dar": "DbSet<Student> 3lach ?",
+   "en": "What is `DbSet<Student> Students` for?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Il représente la table Students et permet de l'interroger et la modifier",
+     "dar": "table Students",
+     "en": "it maps the Students table"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Il crée un contrôleur",
+     "dar": "contrôleur",
+     "en": "creates a controller"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il définit la chaîne de connexion",
+     "dar": "connexion",
+     "en": "defines the connection string"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le **DbContext** représente la base ; chaque **DbSet<T>** représente une table. La connexion vient de `base(\"name=Model1\")` → balise `connectionStrings` de **Web.config**.",
+   "dar": "DbContext = base, DbSet = table.",
+   "en": "DbContext = database, DbSet = table."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "La connexion est dans Web.config (name=Model1).",
+    "dar": "Connexion f Web.config.",
+    "en": "Connection is in Web.config."
+   }
+  },
+  "tags": [
+   "ef-code-first"
+  ]
+ },
+ {
+  "id": "dq-45",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Code First : relation Grade – Student. Quelles propriétés de navigation ?",
+   "dar": "Navigation Grade – Student ?",
+   "en": "Grade – Student navigation properties?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Student.Grade (de type Grade)",
+     "dar": "Student.Grade",
+     "en": "Student.Grade"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Grade.Students (ICollection<Student>)",
+     "dar": "Grade.Students",
+     "en": "Grade.Students"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Grade.Student (de type Student)",
+     "dar": "Grade.Student",
+     "en": "Grade.Student"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Student.Grades (ICollection<Grade>)",
+     "dar": "Student.Grades",
+     "en": "Student.Grades"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "Un étudiant a **un** niveau (`public Grade Grade`), un niveau a **plusieurs** étudiants (`public ICollection<Student> Students`) : relation 1–*. EF crée la clé étrangère `Grade_GradeId` dans Students.",
+   "dar": "1 Grade → bzaf Students.",
+   "en": "1 Grade → many Students."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Un niveau a plusieurs étudiants, pas un seul.",
+    "dar": "Bzaf machi wa7ed.",
+    "en": "Many, not one."
+   },
+   "d": {
+    "fr": "Un étudiant n'a qu'un niveau.",
+    "dar": "Niveau wa7ed.",
+    "en": "Only one grade."
+   }
+  },
+  "tags": [
+   "ef-code-first"
+  ]
+ },
+ {
+  "id": "dq-46",
+  "module": "dotnet",
+  "chapter": "d-ef",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Clé primaire en Code First : `StudentID` et `GradeId` deviennent clés car…",
+   "dar": "Clé primaire 3lach ?",
+   "en": "Why are StudentID / GradeId keys?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "convention : une propriété nommée Id ou <Classe>Id est la clé",
+     "dar": "convention Id / ClasseId",
+     "en": "convention Id / <Class>Id"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ils sont de type int",
+     "dar": "int",
+     "en": "they are int"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ils sont en premier",
+     "dar": "lowlin",
+     "en": "they come first"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Convention EF : `Id` ou `NomClasseId` (casse ignorée) = clé primaire, en `int` → auto-incrémentée.",
+   "dar": "Convention Id.",
+   "en": "Id convention."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le type ne suffit pas.",
+    "dar": "Type ma kafich.",
+    "en": "Type is not enough."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "ef-code-first"
+  ]
+ }
+]

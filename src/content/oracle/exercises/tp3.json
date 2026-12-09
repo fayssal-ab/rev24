@@ -1,0 +1,177 @@
+[
+ {
+  "id": "or-x-9",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "title": {
+   "fr": "TP3, exercice 2 : interroger v$parameter",
+   "dar": "TP3 ex. 2 : v$parameter",
+   "en": "Lab 3 ex. 2: query v$parameter"
+  },
+  "statement": {
+   "fr": "Écris les requêtes des questions 8 à 12 : paramètres statiques, statiques contenant sga/pga/memory, dynamiques, dynamiques contenant sga/pga/memory, puis les tailles SGA, PGA, SGA max, MEMORY et MEMORY max.",
+   "dar": "Requêtes 8 → 12.",
+   "en": "Queries 8 to 12."
+  },
+  "hints": [
+   {
+    "fr": "La colonne clé est ISSYS_MODIFIABLE.",
+    "dar": "ISSYS_MODIFIABLE.",
+    "en": "Use ISSYS_MODIFIABLE."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Statiques (Q8, Q9)",
+     "dar": "Statiques",
+     "en": "Static"
+    },
+    "body": {
+     "fr": "FALSE = redémarrage nécessaire.",
+     "dar": "FALSE.",
+     "en": "FALSE."
+    },
+    "code": "SELECT name, value FROM v$parameter WHERE issys_modifiable = 'FALSE';\n\nSELECT name, value FROM v$parameter\nWHERE issys_modifiable = 'FALSE'\n  AND (name LIKE '%sga%' OR name LIKE '%pga%' OR name LIKE '%memory%');"
+   },
+   {
+    "title": {
+     "fr": "Dynamiques (Q10, Q11)",
+     "dar": "Dynamiques",
+     "en": "Dynamic"
+    },
+    "body": {
+     "fr": "IMMEDIATE ou DEFERRED.",
+     "dar": "IMMEDIATE/DEFERRED.",
+     "en": "IMMEDIATE/DEFERRED."
+    },
+    "code": "SELECT name, value, issys_modifiable FROM v$parameter WHERE issys_modifiable <> 'FALSE';\n\nSELECT name, value FROM v$parameter\nWHERE issys_modifiable <> 'FALSE'\n  AND (name LIKE '%sga%' OR name LIKE '%pga%' OR name LIKE '%memory%');"
+   },
+   {
+    "title": {
+     "fr": "Tailles (Q12)",
+     "dar": "Tailles",
+     "en": "Sizes"
+    },
+    "body": {
+     "fr": "SHOW PARAMETER fait une recherche par sous-chaîne.",
+     "dar": "SHOW PARAMETER.",
+     "en": "SHOW PARAMETER."
+    },
+    "code": "SHOW PARAMETER sga_target\nSHOW PARAMETER sga_max_size\nSHOW PARAMETER pga_aggregate_target\nSHOW PARAMETER memory_target\nSHOW PARAMETER memory_max_target\nSHOW SGA"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Statique : ISSYS_MODIFIABLE = 'FALSE' ; dynamique : <> 'FALSE' ; tailles avec SHOW PARAMETER / SHOW SGA.",
+   "dar": "FALSE vs <> FALSE.",
+   "en": "FALSE vs <> FALSE."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Écrire `= 'TRUE'` : ISSYS_MODIFIABLE vaut IMMEDIATE, DEFERRED ou FALSE, jamais TRUE.",
+    "dar": "Ma kaynch TRUE.",
+    "en": "Never TRUE."
+   },
+   {
+    "fr": "Oublier les parenthèses autour des OR.",
+    "dar": "Parenthèses.",
+    "en": "Missing parentheses."
+   }
+  ]
+ },
+ {
+  "id": "or-x-10",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 3,
+  "title": {
+   "fr": "TP3, exercice 3 : SCOPE et panne de démarrage",
+   "dar": "TP3 ex. 3 : SCOPE w panne",
+   "en": "Lab 3 ex. 3: SCOPE and startup failure"
+  },
+  "statement": {
+   "fr": "Montre la différence entre SCOPE=MEMORY et SCOPE=SPFILE sur memory_target=600M, puis explique et répare la panne provoquée par memory_target=500 (sans M).",
+   "dar": "MEMORY vs SPFILE + panne 500.",
+   "en": "MEMORY vs SPFILE + the 500 failure."
+  },
+  "hints": [
+   {
+    "fr": "Fais d'abord une copie de secours : CREATE PFILE FROM SPFILE.",
+    "dar": "PFILE de secours.",
+    "en": "Backup PFILE first."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "SCOPE=MEMORY",
+     "dar": "SCOPE=MEMORY",
+     "en": "SCOPE=MEMORY"
+    },
+    "body": {
+     "fr": "600M tout de suite, **perdu** après redémarrage.",
+     "dar": "Daba w kaymchi.",
+     "en": "Now, lost on restart."
+    },
+    "code": "SHOW PARAMETER memory\nALTER SYSTEM SET memory_target=600m SCOPE=MEMORY;\nSHOW PARAMETER memory          -- 600M\nSHUTDOWN IMMEDIATE\nSTARTUP\nSHOW PARAMETER memory          -- ancienne valeur"
+   },
+   {
+    "title": {
+     "fr": "SCOPE=SPFILE",
+     "dar": "SCOPE=SPFILE",
+     "en": "SCOPE=SPFILE"
+    },
+    "body": {
+     "fr": "Rien ne change avant le redémarrage, puis 600M.",
+     "dar": "Ba3d restart.",
+     "en": "After restart."
+    },
+    "code": "ALTER SYSTEM SET memory_target=600m SCOPE=SPFILE;\nSHOW PARAMETER memory          -- ancienne valeur\nSHUTDOWN IMMEDIATE\nSTARTUP\nSHOW PARAMETER memory          -- 600M"
+   },
+   {
+    "title": {
+     "fr": "La panne",
+     "dar": "Panne",
+     "en": "The failure"
+    },
+    "body": {
+     "fr": "500 sans unité = 500 **octets**. Au STARTUP : ORA-01078 (échec du traitement des paramètres) + ORA-00838 (MEMORY_TARGET trop petit). L'instance ne démarre pas, même en NOMOUNT.",
+     "dar": "500 octets → ORA-00838.",
+     "en": "500 bytes → ORA-00838."
+    },
+    "code": "ALTER SYSTEM SET memory_target=500 SCOPE=SPFILE;\nSHUTDOWN IMMEDIATE\nSTARTUP\n-- ORA-01078: failure in processing system parameters\n-- ORA-00838: Specified value of MEMORY_TARGET is too small"
+   },
+   {
+    "title": {
+     "fr": "Réparation",
+     "dar": "Réparation",
+     "en": "Repair"
+    },
+    "body": {
+     "fr": "Dans initorcl.ora : `*.memory_target=990000000`, puis :",
+     "dar": "Sla7 PFILE w :",
+     "en": "Fix the PFILE, then:"
+    },
+    "code": "STARTUP PFILE=%ORACLE_HOME%\\dbs\\initorcl.ora\nCREATE SPFILE='%ORACLE_HOME%\\database\\spfileorcl.ora' FROM PFILE='%ORACLE_HOME%\\dbs\\initorcl.ora';\nSHUTDOWN IMMEDIATE\nSTARTUP"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "MEMORY = instance courante ; SPFILE = prochain démarrage ; spfile invalide → démarrer sur un PFILE corrigé et recréer le SPFILE.",
+   "dar": "MEMORY, SPFILE, réparation b PFILE.",
+   "en": "MEMORY, SPFILE, repair with a PFILE."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Croire qu'on peut corriger avec ALTER SYSTEM alors que l'instance est arrêtée.",
+    "dar": "ALTER SYSTEM ma ymknch.",
+    "en": "ALTER SYSTEM is impossible while down."
+   },
+   {
+    "fr": "Recréer le SPFILE sans avoir démarré sur le PFILE (ORA-32002 si le spfile est en cours d'utilisation).",
+    "dar": "ORA-32002.",
+    "en": "ORA-32002."
+   }
+  ]
+ }
+]

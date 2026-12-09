@@ -1,0 +1,656 @@
+[
+ {
+  "id": "dq-50",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Atelier 4 : packages NuGet EF Core à installer (version 10) :",
+   "dar": "Packages EF Core ?",
+   "en": "EF Core NuGet packages:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Microsoft.EntityFrameworkCore",
+     "dar": "EntityFrameworkCore",
+     "en": "EntityFrameworkCore"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Microsoft.EntityFrameworkCore.SqlServer",
+     "dar": ".SqlServer",
+     "en": ".SqlServer"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Microsoft.EntityFrameworkCore.Tools",
+     "dar": ".Tools",
+     "en": ".Tools"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Microsoft.EntityFrameworkCore.Design",
+     "dar": ".Design",
+     "en": ".Design"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "EntityFramework (EF6)",
+     "dar": "EF6",
+     "en": "EF6"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Les 4 packages EF Core : le cœur, le fournisseur **SqlServer**, **Tools** (commandes Scaffold-DbContext, Add-Migration dans la console) et **Design**. EF6 (`EntityFramework`) est pour .NET Framework (Atelier 3).",
+   "dar": "4 packages EF Core.",
+   "en": "4 EF Core packages."
+  },
+  "wrongExplanations": {
+   "e": {
+    "fr": "EF6 = .NET Framework, pas Core.",
+    "dar": "EF6 machi Core.",
+    "en": "EF6 is not Core."
+   }
+  },
+  "tags": [
+   "efcore"
+  ]
+ },
+ {
+  "id": "dq-51",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Console du Gestionnaire de package : génère contexte et entités dans le dossier Models depuis la base BD_Aeroport sur le serveur `.` (connexion Windows).",
+   "dar": "Scaffold-DbContext BD_Aeroport → Models.",
+   "en": "Scaffold BD_Aeroport into Models."
+  },
+  "answer": [
+   "Scaffold-DbContext \"Server=.;Database=BD_Aeroport;Trusted_Connection=True;TrustServerCertificate=True;\" Microsoft.EntityFrameworkCore.SqlServer -O Models -f",
+   "Scaffold-DbContext \"Server=.;Database=BD_Aeroport;Trusted_Connection=True;TrustServerCertificate=True\" Microsoft.EntityFrameworkCore.SqlServer -O Models -f",
+   "Scaffold-DbContext \"Server=.; Database=BD_Aeroport; Trusted_Connection=True; TrustServerCertificate=True;\" Microsoft.EntityFrameworkCore.SqlServer -O Models -f"
+  ],
+  "explanation": {
+   "fr": "Chaîne de connexion + fournisseur + `-O Models` (dossier de sortie) + `-f` (écraser). Résultat : le contexte (ex. BdAeroportContext.cs) et Pilote.cs, Avion.cs, Vol.cs.",
+   "dar": "Connexion + provider + -O Models -f.",
+   "en": "Connection + provider + -O Models -f."
+  },
+  "wrongExplanations": {
+   "Scaffold-DbContext Microsoft.EntityFrameworkCore.SqlServer -O Models": {
+    "fr": "Il manque la chaîne de connexion (1ᵉʳ argument).",
+    "dar": "Connexion na9sa.",
+    "en": "Missing the connection string."
+   }
+  },
+  "tags": [
+   "efcore"
+  ]
+ },
+ {
+  "id": "dq-52",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Où placer `builder.Services.AddDbContext<…>(…)` dans Program.cs ?",
+   "dar": "AddDbContext fin ?",
+   "en": "Where does AddDbContext go?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Avant `var app = builder.Build();`",
+     "dar": "9bel builder.Build()",
+     "en": "before builder.Build()"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Après `app.Run();`",
+     "dar": "mn b3d app.Run()",
+     "en": "after app.Run()"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Dans appsettings.json",
+     "dar": "f appsettings.json",
+     "en": "in appsettings.json"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Les **services** s'enregistrent avant `Build()` ; après, le conteneur est figé. Ne pas oublier `using Microsoft.EntityFrameworkCore;` pour `UseSqlServer`.",
+   "dar": "Services 9bel Build().",
+   "en": "Services before Build()."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Après Run() le code ne s'exécute plus.",
+    "dar": "Ba3d Run walou.",
+    "en": "Nothing runs after Run()."
+   },
+   "c": {
+    "fr": "appsettings.json contient seulement la chaîne de connexion.",
+    "dar": "JSON = connexion.",
+    "en": "JSON holds the connection string only."
+   }
+  },
+  "tags": [
+   "efcore"
+  ]
+ },
+ {
+  "id": "dq-53",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`GetConnectionString(\"gestionAeroportContextConnection\")` lit…",
+   "dar": "GetConnectionString kayqra…",
+   "en": "GetConnectionString reads…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la section \"ConnectionStrings\" de appsettings.json",
+     "dar": "ConnectionStrings f appsettings.json",
+     "en": "appsettings.json ConnectionStrings"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Web.config",
+     "dar": "Web.config",
+     "en": "Web.config"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le fichier .csproj",
+     "dar": ".csproj",
+     "en": "the .csproj"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ASP.NET **Core** : configuration dans **appsettings.json** (Web.config, c'est .NET Framework). Le nom passé doit être exactement la clé de `ConnectionStrings`.",
+   "dar": "Core = appsettings.json.",
+   "en": "Core = appsettings.json."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Web.config = .NET Framework (Atelier 3).",
+    "dar": "Web.config = Framework.",
+    "en": "Web.config = Framework."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "efcore"
+  ]
+ },
+ {
+  "id": "dq-54",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Atelier 4 : ordre des étapes.",
+   "dar": "Rttab Atelier 4.",
+   "en": "Order Workshop 4."
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Créer BD_Aeroport (Pilote, Avion, Vol) dans SSMS",
+     "dar": "Base f SSMS",
+     "en": "Create BD_Aeroport in SSMS"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Créer le projet ASP.NET Core MVC App_Voyage (.NET 10)",
+     "dar": "Projet App_Voyage",
+     "en": "Create App_Voyage"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Installer les 4 packages EF Core",
+     "dar": "Packages EF Core",
+     "en": "Install EF Core packages"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Scaffold-DbContext → Models",
+     "dar": "Scaffold-DbContext",
+     "en": "Scaffold-DbContext"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Chaîne de connexion dans appsettings.json",
+     "dar": "appsettings.json",
+     "en": "appsettings.json"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "AddDbContext dans Program.cs",
+     "dar": "Program.cs",
+     "en": "Program.cs"
+    }
+   },
+   {
+    "id": "s6",
+    "text": {
+     "fr": "dotnet aspnet-codegenerator controller … (CRUD)",
+     "dar": "codegenerator",
+     "en": "codegenerator"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "s6"
+  ],
+  "explanation": {
+   "fr": "Base → projet → packages → modèles → connexion → service → contrôleurs générés → /Pilotes, /Avions, /Vols.",
+   "dar": "Base → … → contrôleurs.",
+   "en": "DB → … → controllers."
+  },
+  "tags": [
+   "efcore"
+  ]
+ },
+ {
+  "id": "dq-55",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans `dotnet aspnet-codegenerator controller -name PilotesController -m Pilote -dc AtelierContext …`, `-dc` désigne…",
+   "dar": "-dc chno ?",
+   "en": "What is `-dc`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la classe DbContext à utiliser",
+     "dar": "DbContext",
+     "en": "the DbContext class"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le dossier de destination",
+     "dar": "dossier",
+     "en": "the output folder"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la classe modèle",
+     "dar": "modèle",
+     "en": "the model class"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`-name` = nom du contrôleur, `-m` = classe modèle (entité), `-dc` = **DbContext**, `--relativeFolderPath Controllers` = dossier, `--useDefaultLayout` = _Layout, `--referenceScriptLibraries` = scripts de validation.",
+   "dar": "-name, -m, -dc.",
+   "en": "-name, -m, -dc."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est --relativeFolderPath.",
+    "dar": "--relativeFolderPath.",
+    "en": "That is --relativeFolderPath."
+   },
+   "c": {
+    "fr": "C'est -m.",
+    "dar": "-m.",
+    "en": "That is -m."
+   }
+  },
+  "tags": [
+   "efcore"
+  ]
+ },
+ {
+  "id": "dq-56",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Atelier 5 : packages pour l'inscription et la connexion :",
+   "dar": "Packages Identity ?",
+   "en": "Identity packages:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+     "dar": "Identity.EntityFrameworkCore",
+     "en": "Identity.EntityFrameworkCore"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Microsoft.AspNetCore.Identity.UI",
+     "dar": "Identity.UI",
+     "en": "Identity.UI"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Microsoft.AspNetCore.Authentication.Google",
+     "dar": "Authentication.Google",
+     "en": "Authentication.Google"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "**Identity.EntityFrameworkCore** stocke utilisateurs et rôles dans la base (AspNetUsers, AspNetRoles…) ; **Identity.UI** fournit les pages Register, Login, Logout, Manage.",
+   "dar": "Identity EF + UI.",
+   "en": "Identity EF + UI."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Non utilisé dans l'atelier.",
+    "dar": "Machi f atelier.",
+    "en": "Not used."
+   }
+  },
+  "tags": [
+   "identity"
+  ]
+ },
+ {
+  "id": "dq-57",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Program.cs : pour activer les Razor Pages d'Identity, on ajoute…",
+   "dar": "Razor Pages : chno nzidou ?",
+   "en": "To enable Identity Razor Pages, add…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "builder.Services.AddRazorPages();",
+     "dar": "AddRazorPages()",
+     "en": "AddRazorPages()"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "app.MapRazorPages();",
+     "dar": "MapRazorPages()",
+     "en": "MapRazorPages()"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "app.UseRazor();",
+     "dar": "UseRazor()",
+     "en": "UseRazor()"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "Les pages d'Identity (Areas/Identity/Pages/Account/…) sont des **Razor Pages** : il faut le service (`AddRazorPages`, avant Build) et le routage (`MapRazorPages`, après Build).",
+   "dar": "AddRazorPages + MapRazorPages.",
+   "en": "AddRazorPages + MapRazorPages."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "N'existe pas.",
+    "dar": "Ma kaynach.",
+    "en": "Does not exist."
+   }
+  },
+  "tags": [
+   "identity"
+  ]
+ },
+ {
+  "id": "dq-58",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Synchroniser la base avec Identity (console du Gestionnaire de package) :",
+   "dar": "Migration Identity :",
+   "en": "Sync the database with Identity:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "add-migration -context BdAeroportContext",
+     "dar": "add-migration",
+     "en": "add-migration"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "update-database -context BdAeroportContext",
+     "dar": "update-database",
+     "en": "update-database"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Vérifier les tables AspNetUsers, AspNetRoles… dans SQL Server",
+     "dar": "Vérifier tables",
+     "en": "Check the tables"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "**add-migration** écrit la migration (code C# des tables à créer) ; **update-database** l'applique à la base. `-context` choisit le contexte quand il y en a plusieurs.",
+   "dar": "add-migration puis update-database.",
+   "en": "add-migration then update-database."
+  },
+  "tags": [
+   "identity"
+  ]
+ },
+ {
+  "id": "dq-59",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi réutiliser la même chaîne de connexion pour Identity ?",
+   "dar": "Nefs connexion 3lach ?",
+   "en": "Why reuse the same connection string?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Pour que les tables AspNet* et les tables métier (Pilote, Avion, Vol) soient dans la même base BD_Aeroport",
+     "dar": "Ga3 tables f BD_Aeroport",
+     "en": "all tables in BD_Aeroport"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Parce qu'Identity ne supporte pas SQL Server",
+     "dar": "Identity bla SQL Server",
+     "en": "Identity lacks SQL Server"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Pour chiffrer les mots de passe",
+     "dar": "chiffrement",
+     "en": "to hash passwords"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une seule base contient la connexion (AspNetUsers, AspNetRoles…) et le métier (vols, pilotes, avions).",
+   "dar": "Base wa7da.",
+   "en": "One database."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le hachage est fait par Identity, quelle que soit la base.",
+    "dar": "Identity kayhachi.",
+    "en": "Identity hashes anyway."
+   }
+  },
+  "tags": [
+   "identity"
+  ]
+ },
+ {
+  "id": "dq-60",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans _LoginPartial.cshtml, `SignInManager.IsSignedIn(User)` sert à…",
+   "dar": "IsSignedIn chno kaydir ?",
+   "en": "What does IsSignedIn do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "afficher « Bonjour … / Déconnexion » si l'utilisateur est connecté, sinon « Inscription / Connexion »",
+     "dar": "mconnecti → Bonjour, sinon Inscription",
+     "en": "signed in → Hello, else Register"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "créer un compte",
+     "dar": "compte",
+     "en": "create an account"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "supprimer le cookie",
+     "dar": "cookie",
+     "en": "delete the cookie"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`@inject SignInManager<ApplicationUser>` et `UserManager<ApplicationUser>` ; `UserManager.GetUserName(User)` donne le nom. La vue partielle est ajoutée dans **_Layout.cshtml** avec `<partial name=\"_LoginPartial\" />` pour apparaître sur tout le site.",
+   "dar": "Test connexion f navbar.",
+   "en": "Sign-in test in the navbar."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "identity"
+  ]
+ }
+]

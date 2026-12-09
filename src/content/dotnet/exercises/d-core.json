@@ -1,0 +1,176 @@
+[
+ {
+  "id": "dx-5",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "title": {
+   "fr": "Brancher EF Core sur BD_Aeroport",
+   "dar": "EF Core + BD_Aeroport",
+   "en": "Wire EF Core to BD_Aeroport"
+  },
+  "statement": {
+   "fr": "Atelier 4 : après Scaffold-DbContext, écris la chaîne de connexion dans appsettings.json et l'enregistrement du contexte `BdAeroportContext` dans Program.cs, puis génère PilotesController.",
+   "dar": "appsettings.json + Program.cs + contrôleur.",
+   "en": "appsettings.json + Program.cs + controller."
+  },
+  "hints": [
+   {
+    "fr": "Le nom de la clé doit être identique dans les deux fichiers.",
+    "dar": "Nefs smiya.",
+    "en": "Same key name."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "appsettings.json",
+     "dar": "appsettings.json",
+     "en": "appsettings.json"
+    },
+    "body": {
+     "fr": "Ajouter la section à côté de \"Logging\".",
+     "dar": "Zid ConnectionStrings.",
+     "en": "Add ConnectionStrings."
+    },
+    "code": "\"ConnectionStrings\": {\n  \"gestionAeroportContextConnection\": \"Server=.;Database=BD_Aeroport;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True\"\n}"
+   },
+   {
+    "title": {
+     "fr": "Program.cs",
+     "dar": "Program.cs",
+     "en": "Program.cs"
+    },
+    "body": {
+     "fr": "Avant `builder.Build()`.",
+     "dar": "9bel Build().",
+     "en": "Before Build()."
+    },
+    "code": "using Microsoft.EntityFrameworkCore;\nusing App_Voyage.Models;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddControllersWithViews();\nbuilder.Services.AddDbContext<BdAeroportContext>(options =>\n    options.UseSqlServer(builder.Configuration.GetConnectionString(\"gestionAeroportContextConnection\")));\n\nvar app = builder.Build();"
+   },
+   {
+    "title": {
+     "fr": "Contrôleur",
+     "dar": "Contrôleur",
+     "en": "Controller"
+    },
+    "body": {
+     "fr": "Package Microsoft.VisualStudio.Web.CodeGeneration.Design, puis dans le dossier du .csproj :",
+     "dar": "codegenerator.",
+     "en": "codegenerator."
+    },
+    "code": "dotnet tool install -g dotnet-aspnet-codegenerator --version 10.0.3\ndotnet restore\ndotnet build\ndotnet aspnet-codegenerator controller -name PilotesController -m Pilote -dc BdAeroportContext --relativeFolderPath Controllers --useDefaultLayout --referenceScriptLibraries"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Clé identique dans appsettings.json et GetConnectionString, AddDbContext avant Build(), puis /Pilotes affiche le CRUD.",
+   "dar": "Connexion + service + codegenerator.",
+   "en": "Connection + service + codegenerator."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Mettre AddDbContext après Build() : erreur au démarrage.",
+    "dar": "Ba3d Build = erreur.",
+    "en": "After Build = error."
+   },
+   {
+    "fr": "Lancer codegenerator hors du dossier du .csproj.",
+    "dar": "Dossier ghalat.",
+    "en": "Wrong folder."
+   }
+  ]
+ },
+ {
+  "id": "dx-6",
+  "module": "dotnet",
+  "chapter": "d-core",
+  "difficulty": 2,
+  "title": {
+   "fr": "Inscription et connexion avec Identity",
+   "dar": "Inscription w connexion",
+   "en": "Register and login with Identity"
+  },
+  "statement": {
+   "fr": "Atelier 5 : ajoute Identity à App_Voyage (même base), crée les tables et affiche les liens Inscription / Connexion dans la barre de navigation.",
+   "dar": "Identity f App_Voyage.",
+   "en": "Identity in App_Voyage."
+  },
+  "hints": [
+   {
+    "fr": "Scaffold Identity, puis migration, puis _LoginPartial.",
+    "dar": "Scaffold → migration → partial.",
+    "en": "Scaffold → migration → partial."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Scaffold Identity",
+     "dar": "Scaffold Identity",
+     "en": "Scaffold Identity"
+    },
+    "body": {
+     "fr": "Packages Identity.EntityFrameworkCore et Identity.UI (10.0.0). Clic droit projet → Ajouter → Nouvel élément généré automatiquement → **Identity** → cocher « Remplacer tous les fichiers » → choisir le DbContext.",
+     "dar": "Ajouter → Identity.",
+     "en": "Add → Identity."
+    }
+   },
+   {
+    "title": {
+     "fr": "Program.cs",
+     "dar": "Program.cs",
+     "en": "Program.cs"
+    },
+    "body": {
+     "fr": "Razor Pages + même connexion.",
+     "dar": "Razor Pages.",
+     "en": "Razor Pages."
+    },
+    "code": "builder.Services.AddDbContext<BdAeroportContext>(options =>\n    options.UseSqlServer(builder.Configuration.GetConnectionString(\"gestionAeroportContextConnection\")));\nbuilder.Services.AddRazorPages();\n\nvar app = builder.Build();\n// ...\napp.MapRazorPages();"
+   },
+   {
+    "title": {
+     "fr": "Migration",
+     "dar": "Migration",
+     "en": "Migration"
+    },
+    "body": {
+     "fr": "Console du Gestionnaire de package.",
+     "dar": "Console.",
+     "en": "Console."
+    },
+    "code": "add-migration -context BdAeroportContext\nupdate-database -context BdAeroportContext"
+   },
+   {
+    "title": {
+     "fr": "Barre de navigation",
+     "dar": "Navbar",
+     "en": "Navbar"
+    },
+    "body": {
+     "fr": "Créer Views/Shared/_LoginPartial.cshtml (test `SignInManager.IsSignedIn(User)`) puis, dans _Layout.cshtml :",
+     "dar": "_LoginPartial f _Layout.",
+     "en": "_LoginPartial in _Layout."
+    },
+    "code": "<partial name=\"_LoginPartial\" />"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Tables AspNetUsers, AspNetRoles… dans BD_Aeroport ; un nouvel utilisateur inscrit apparaît dans AspNetUsers.",
+   "dar": "AspNetUsers fiha user jdid.",
+   "en": "New user in AspNetUsers."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier MapRazorPages : les pages /Identity/Account/Login renvoient 404.",
+    "dar": "Bla MapRazorPages = 404.",
+    "en": "No MapRazorPages = 404."
+   },
+   {
+    "fr": "Erreur à add-migration : installer NuGet.Packaging et NuGet.Protocol puis relancer.",
+    "dar": "NuGet.Packaging.",
+    "en": "Install NuGet.Packaging."
+   }
+  ]
+ }
+]

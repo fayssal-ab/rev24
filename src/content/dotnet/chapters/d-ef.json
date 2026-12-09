@@ -1,0 +1,313 @@
+{
+ "id": "d-ef",
+ "module": "dotnet",
+ "order": 4,
+ "title": {
+  "fr": "Entity Framework : Database First, Model First, Code First (Atelier 3)",
+  "dar": "Entity Framework : 3 approches (Atelier 3)",
+  "en": "Entity Framework: Database, Model and Code First (Workshop 3)"
+ },
+ "summary": {
+  "fr": "Les trois approches d'Entity Framework (ORM), Model First pas à pas (App_ACHAT : Client, Commande, association, génération de la base, contrôleurs générés) et Code First (App_School : DbContext, DbSet, Student, Grade, Web.config).",
+  "dar": "EF : 3 approches, Model First (App_ACHAT) w Code First (App_School).",
+  "en": "EF's 3 approaches, Model First (App_ACHAT) and Code First (App_School)."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Entity Framework** = ORM de Microsoft : il fait le lien entre les **classes C#** (entités) et les **tables** SQL Server. **Database First** : base → classes. **Model First** : diagramme .edmx → base + classes. **Code First** : classes → base. Ensuite, un contrôleur « avec vues, using Entity Framework » génère le CRUD complet.",
+    "dar": "EF = ORM ; DB First, Model First, Code First ; scaffolding = CRUD.",
+    "en": "EF = ORM; DB/Model/Code First; scaffolding gives CRUD."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**ORM** (Object-Relational Mapping) : outil qui traduit les objets en lignes de tables et inversement, pour ne pas écrire le SQL à la main. **Entité** = classe qui représente une table. **Contexte** (`DbContext`) = classe qui représente la base.",
+    "dar": "ORM : objets ↔ tables. Entité = table, contexte = base.",
+    "en": "ORM: objects ↔ tables. Entity = table, context = database."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Approche",
+     "dar": "Approche",
+     "en": "Approach"
+    },
+    {
+     "fr": "On commence par…",
+     "dar": "Kanbdaw b…",
+     "en": "Start with…"
+    },
+    {
+     "fr": "EF génère…",
+     "dar": "EF kaydir…",
+     "en": "EF generates…"
+    },
+    {
+     "fr": "Option de l'assistant",
+     "dar": "Option",
+     "en": "Wizard option"
+    }
+   ],
+   "rows": [
+    [
+     "Database First",
+     {
+      "fr": "la base (SQL Server)",
+      "dar": "base",
+      "en": "the database"
+     },
+     {
+      "fr": "les entités + le contexte",
+      "dar": "entités + contexte",
+      "en": "entities + context"
+     },
+     "EF Designer from database"
+    ],
+    [
+     "Model First",
+     {
+      "fr": "le diagramme .edmx",
+      "dar": "diagramme",
+      "en": "the .edmx diagram"
+     },
+     {
+      "fr": "le script SQL de la base + les entités",
+      "dar": "script SQL + entités",
+      "en": "SQL script + entities"
+     },
+     "Empty EF Designer model"
+    ],
+    [
+     "Code First",
+     {
+      "fr": "les classes C#",
+      "dar": "classes C#",
+      "en": "C# classes"
+     },
+     {
+      "fr": "la base",
+      "dar": "base",
+      "en": "the database"
+     },
+     {
+      "fr": "Empty Code First model / Code First from database",
+      "dar": "Empty Code First",
+      "en": "Empty Code First"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Model First : App_ACHAT",
+    "dar": "1. Model First : App_ACHAT",
+    "en": "1. Model First: App_ACHAT"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Étapes",
+    "dar": "Les étapes",
+    "en": "Steps"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Projet et EF",
+      "dar": "Projet w EF",
+      "en": "Project and EF"
+     },
+     "body": {
+      "fr": "Fichier → Nouveau → Projet → ASP.NET Web App → MVC, nom **App_ACHAT**. Outils → Gestionnaire de package NuGet → **EntityFramework** (dernière version).",
+      "dar": "Projet App_ACHAT + NuGet EntityFramework.",
+      "en": "App_ACHAT project + EntityFramework NuGet."
+     }
+    },
+    {
+     "title": {
+      "fr": "Modèle vide",
+      "dar": "Modèle khawi",
+      "en": "Empty model"
+     },
+     "body": {
+      "fr": "Clic droit sur **Models** → Ajouter → Nouvel élément → **ADO.NET Entity Data Model**, nom Model1 → **Modèle vide EF Designer** → Terminer.",
+      "dar": "Models → ADO.NET Entity Data Model → Empty EF Designer.",
+      "en": "Models → ADO.NET Entity Data Model → Empty EF Designer."
+     }
+    },
+    {
+     "title": {
+      "fr": "Entité Client",
+      "dar": "Entité Client",
+      "en": "Client entity"
+     },
+     "body": {
+      "fr": "Clic droit dans le diagramme → Ajouter une entité : nom **Client**, jeu d'entités **ClientSet**, clé **numcli** (Int32). Puis Ajouter → Propriété scalaire : nomcli, ville, categorie (string), Compte (double). Le type par défaut est String : le changer dans Propriétés.",
+      "dar": "Client : numcli + nomcli, ville, categorie, Compte.",
+      "en": "Client: numcli + nomcli, ville, categorie, Compte."
+     }
+    },
+    {
+     "title": {
+      "fr": "Entité Commande",
+      "dar": "Entité Commande",
+      "en": "Commande entity"
+     },
+     "body": {
+      "fr": "Même démarche : **nucom** (Int32, clé), **datecom** (DateTime).",
+      "dar": "nucom, datecom.",
+      "en": "nucom, datecom."
+     }
+    },
+    {
+     "title": {
+      "fr": "Association",
+      "dar": "Association",
+      "en": "Association"
+     },
+     "body": {
+      "fr": "Ajouter → Association, nom **numcli** : Client multiplicité **1**, navigation **Commandes** ; Commande multiplicité **plusieurs (*)**, navigation **Client** ; cocher « Ajouter les propriétés de clé étrangère à l'entité Commande ».",
+      "dar": "Client 1 — * Commande.",
+      "en": "Client 1 — * Commande."
+     }
+    },
+    {
+     "title": {
+      "fr": "Générer la base",
+      "dar": "Générer base",
+      "en": "Generate the database"
+     },
+     "body": {
+      "fr": "Clic droit sur le diagramme → **Générer la base de données à partir du modèle** → Nouvelle connexion → Microsoft SQL Server, serveur `(localdb)\\MSSQLLocalDB`, Chiffrer = False, base **mFirst** → le script SQL s'ouvre → l'exécuter dans l'Explorateur d'objets SQL Server.",
+      "dar": "Générer → mFirst → exécuter script.",
+      "en": "Generate → mFirst → run the script."
+     }
+    },
+    {
+     "title": {
+      "fr": "Vérifier",
+      "dar": "Vérifier",
+      "en": "Check"
+     },
+     "body": {
+      "fr": "Tables Client et Commande dans SQL Server ; fichiers **Client.cs**, **Commande.cs** et **Model1.Context.cs** (contexte `Model1Container`) dans l'Explorateur de solutions.",
+      "dar": "Tables + Client.cs, Commande.cs, Model1.Context.cs.",
+      "en": "Tables + Client.cs, Commande.cs, Model1.Context.cs."
+     }
+    },
+    {
+     "title": {
+      "fr": "Contrôleurs",
+      "dar": "Contrôleurs",
+      "en": "Controllers"
+     },
+     "body": {
+      "fr": "Controllers → Ajouter → Contrôleur → **MVC Controller with views, using Entity Framework** : modèle Client, DbContext Model1Container, nom **ClientsController**. Idem **CommandesController**. Tester `/Clients` et `/Commandes`.",
+      "dar": "Scaffolding ClientsController, CommandesController.",
+      "en": "Scaffold ClientsController, CommandesController."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Le scaffolding génère le contrôleur **et** les 5 vues Razor : **Index, Create, Edit, Details, Delete** = CRUD complet sans écrire de code.",
+    "dar": "Scaffolding = contrôleur + 5 vues.",
+    "en": "Scaffolding = controller + 5 views."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Code First : App_School",
+    "dar": "2. Code First : App_School",
+    "en": "2. Code First: App_School"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Même début (projet **App_School**, NuGet EntityFramework, ADO.NET Entity Data Model) mais on choisit **Modèle Code First vide**. On écrit ensuite le contexte et les classes à la main ; la base est créée par EF.",
+    "dar": "Nefs bdaya, walakin Empty Code First ; kanktbo contexte w classes.",
+    "en": "Same start, but Empty Code First; write context and classes by hand."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "public class Model1 : DbContext\n{\n    public Model1() : base(\"name=Model1\") { }   // nom de la chaîne dans Web.config\n    public DbSet<Student> Students { get; set; }  // table Students\n    public DbSet<Grade> Grades { get; set; }      // table Grades\n}\n\npublic class Student\n{\n    public int StudentID { get; set; }            // clé (convention <Classe>ID)\n    public string StudentName { get; set; }\n    public Grade Grade { get; set; }              // un étudiant → un niveau\n}\n\npublic class Grade\n{\n    public int GradeId { get; set; }\n    public string GradeName { get; set; }\n    public string Section { get; set; }\n    public ICollection<Student> Students { get; set; }  // un niveau → plusieurs étudiants\n}",
+   "caption": {
+    "fr": "Contexte et entités Code First",
+    "dar": "Contexte w entités",
+    "en": "Code First context and entities"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Dans **Web.config**, balise `connectionStrings` : vérifier `data source=(localdb)\\MSSQLLocalDB` et mettre `initial catalog=BD_school`. Générer ensuite **StudentsController** (modèle Student, contexte Model1) et **GradesController**, lancer `/Students` et `/Grades`, et vérifier les tables dans l'Explorateur d'objets SQL Server.",
+    "dar": "Web.config : BD_school ; contrôleurs ; /Students, /Grades.",
+    "en": "Web.config: BD_school; controllers; /Students, /Grades."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "L'énoncé écrit « Nom du contrôleur : ClientsController » pour Student : c'est une coquille, le contrôleur généré s'appelle **StudentsController**.",
+    "dar": "Smiya s7i7a StudentsController.",
+    "en": "The right name is StudentsController."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question type : « Comparez Database First, Model First et Code First » → dire **par quoi on commence** et **ce qu'EF génère** pour chacune (tableau ci-dessus).",
+    "dar": "9arn 3 approches.",
+    "en": "Compare the 3 approaches."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dq-40",
+    "dq-41",
+    "dq-42",
+    "dq-43",
+    "dq-44",
+    "dq-45",
+    "dq-46"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "EF = ORM : entités = tables, DbContext = base, DbSet = table.",
+   "dar": "EF = ORM.",
+   "en": "EF = ORM."
+  },
+  {
+   "fr": "Database First : base → classes ; Model First : .edmx → base ; Code First : classes → base.",
+   "dar": "3 approches.",
+   "en": "3 approaches."
+  },
+  {
+   "fr": "Scaffolding « with views, using Entity Framework » = contrôleur + Index/Create/Edit/Details/Delete.",
+   "dar": "Scaffolding = CRUD.",
+   "en": "Scaffolding = CRUD."
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "d-core",
+ "module": "dotnet",
+ "order": 5,
+ "title": {
+  "fr": "ASP.NET Core MVC et EF Core, inscription et connexion (Ateliers 4 et 5)",
+  "dar": "ASP.NET Core + EF Core, Identity (Ateliers 4 w 5)",
+  "en": "ASP.NET Core MVC with EF Core, register and login (Workshops 4 and 5)"
+ },
+ "summary": {
+  "fr": "Atelier 4 : base BD_Aeroport (Pilote, Avion, Vol), projet App_Voyage en .NET 10, packages EF Core, Scaffold-DbContext, appsettings.json, AddDbContext, contrôleurs générés avec aspnet-codegenerator. Atelier 5 : ASP.NET Core Identity (packages, scaffolding, Razor Pages, migrations, _LoginPartial).",
+  "dar": "App_Voyage : EF Core + Identity.",
+  "en": "App_Voyage: EF Core + Identity."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**ASP.NET Core** + **EF Core** : on part d'une base existante (BD_Aeroport), **Scaffold-DbContext** génère le contexte et les entités, la connexion va dans **appsettings.json**, le contexte s'enregistre dans **Program.cs** (`AddDbContext`, avant `Build()`), puis **aspnet-codegenerator** crée les contrôleurs CRUD. **Identity** ajoute inscription/connexion : packages, scaffold Identity, `AddRazorPages` + `MapRazorPages`, **add-migration** + **update-database**, `_LoginPartial`.",
+    "dar": "Scaffold → appsettings → AddDbContext → codegenerator ; Identity → migrations → _LoginPartial.",
+    "en": "Scaffold → appsettings → AddDbContext → codegenerator; Identity → migrations → _LoginPartial."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. La base BD_Aeroport",
+    "dar": "1. Base BD_Aeroport",
+    "en": "1. The BD_Aeroport database"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Table",
+     "dar": "Table",
+     "en": "Table"
+    },
+    {
+     "fr": "Colonnes",
+     "dar": "Colonnes",
+     "en": "Columns"
+    }
+   ],
+   "rows": [
+    [
+     "Pilote",
+     "Num_Pil, Nom_Pil, Prenom_Pil, Ville_Domicile, Num_tel, Email, Salaire"
+    ],
+    [
+     "Avion",
+     "Num_Av, Nom_Av, Capacite, Localisation"
+    ],
+    [
+     "Vol",
+     {
+      "fr": "Num_Vol, **Num_Pil** (→ Pilote), **Num_Av** (→ Avion), Ville_Depart, Ville_Arrivee, Date_depart, Date_arrivee",
+      "dar": "Num_Vol, Num_Pil, Num_Av, villes, dates",
+      "en": "Num_Vol, Num_Pil (FK), Num_Av (FK), cities, dates"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Créer la base dans **SSMS** et saisir les données de l'énoncé (5 pilotes, 4 avions, 4 vols, ex. vol 1 : pilote 2, avion 4, Agadir → Rome le 2017-11-03 de 11:00 à 15:00). Vol porte deux clés étrangères : un pilote et un avion par vol.",
+    "dar": "SSMS : base + données ; Vol 3ndha 2 clés étrangères.",
+    "en": "SSMS: DB + data; Vol has two foreign keys."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Projet et EF Core",
+    "dar": "2. Projet w EF Core",
+    "en": "2. Project and EF Core"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Atelier 4",
+    "dar": "Atelier 4",
+    "en": "Workshop 4"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Projet",
+      "dar": "Projet",
+      "en": "Project"
+     },
+     "body": {
+      "fr": "Nouveau projet → **ASP.NET Core Web App (Model-View-Controller)**, nom **App_Voyage**, framework **.NET 10**. Si .NET 10 n'apparaît pas : installer le SDK .NET 10, puis Projet → Modifier le fichier projet → `<TargetFramework>net10.0</TargetFramework>` et Regénérer.",
+      "dar": "App_Voyage .NET 10.",
+      "en": "App_Voyage on .NET 10."
+     }
+    },
+    {
+     "title": {
+      "fr": "Packages",
+      "dar": "Packages",
+      "en": "Packages"
+     },
+     "body": {
+      "fr": "Version 10 de Microsoft.EntityFrameworkCore, .SqlServer, .Tools, .Design ; vérifier qu'ils sont dans App_Voyage.csproj.",
+      "dar": "4 packages.",
+      "en": "4 packages."
+     }
+    },
+    {
+     "title": {
+      "fr": "Scaffold-DbContext",
+      "dar": "Scaffold-DbContext",
+      "en": "Scaffold-DbContext"
+     },
+     "body": {
+      "fr": "Affichage → Autres fenêtres → Console du Gestionnaire de package. Génère le contexte (ex. BdAeroportContext.cs) et Pilote.cs, Avion.cs, Vol.cs. En cas d'erreur de cryptographie : `dotnet add package System.Security.Cryptography.Pkcs --version 10.0.13`, puis restore, clean, build.",
+      "dar": "Contexte + 3 entités.",
+      "en": "Context + 3 entities."
+     },
+     "code": "Scaffold-DbContext \"Server=.;Database=BD_Aeroport;Trusted_Connection=True;TrustServerCertificate=True;\" Microsoft.EntityFrameworkCore.SqlServer -O Models -f"
+    },
+    {
+     "title": {
+      "fr": "Connexion",
+      "dar": "Connexion",
+      "en": "Connection"
+     },
+     "body": {
+      "fr": "appsettings.json :",
+      "dar": "appsettings.json :",
+      "en": "appsettings.json:"
+     },
+     "code": "\"ConnectionStrings\": {\n  \"gestionAeroportContextConnection\": \"Server=.;Database=BD_Aeroport;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True\"\n}"
+    },
+    {
+     "title": {
+      "fr": "Program.cs",
+      "dar": "Program.cs",
+      "en": "Program.cs"
+     },
+     "body": {
+      "fr": "**Avant** `var app = builder.Build();`, avec `using Microsoft.EntityFrameworkCore;` :",
+      "dar": "9bel Build().",
+      "en": "Before Build()."
+     },
+     "code": "builder.Services.AddDbContext<BdAeroportContext>(options =>\n    options.UseSqlServer(builder.Configuration.GetConnectionString(\"gestionAeroportContextConnection\")));"
+    },
+    {
+     "title": {
+      "fr": "Contrôleurs",
+      "dar": "Contrôleurs",
+      "en": "Controllers"
+     },
+     "body": {
+      "fr": "Package Microsoft.VisualStudio.Web.CodeGeneration.Design (10), puis `cd` dans le dossier du .csproj :",
+      "dar": "codegenerator.",
+      "en": "codegenerator."
+     },
+     "code": "dotnet tool uninstall -g dotnet-aspnet-codegenerator\ndotnet tool install -g dotnet-aspnet-codegenerator --version 10.0.3\ndotnet restore\ndotnet build\ndotnet aspnet-codegenerator controller -name PilotesController -m Pilote -dc BdAeroportContext --relativeFolderPath Controllers --useDefaultLayout --referenceScriptLibraries\n# idem : -name AvionsController -m Avion ; -name VolsController -m Vol"
+    },
+    {
+     "title": {
+      "fr": "Tester",
+      "dar": "Tester",
+      "en": "Test"
+     },
+     "body": {
+      "fr": "`https://localhost:xxxx/Pilotes`, `/Avions`, `/Vols` : listes avec CRUD complet.",
+      "dar": "/Pilotes, /Avions, /Vols.",
+      "en": "/Pilotes, /Avions, /Vols."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": ".NET Framework (Atelier 3)",
+     "dar": ".NET Framework",
+     "en": ".NET Framework (Workshop 3)"
+    },
+    {
+     "fr": "ASP.NET Core (Atelier 4)",
+     "dar": "ASP.NET Core",
+     "en": "ASP.NET Core (Workshop 4)"
+    }
+   ],
+   "rows": [
+    [
+     "EntityFramework (EF6)",
+     "EF Core (4 packages)"
+    ],
+    [
+     "Web.config",
+     "appsettings.json"
+    ],
+    [
+     "Global.asax + App_Start",
+     "Program.cs"
+    ],
+    [
+     {
+      "fr": "Assistant .edmx / Code First",
+      "dar": "Assistant",
+      "en": "Wizard"
+     },
+     "Scaffold-DbContext"
+    ],
+    [
+     {
+      "fr": "Clic droit → Contrôleur (EF)",
+      "dar": "Clic droit",
+      "en": "Right-click"
+     },
+     "dotnet aspnet-codegenerator"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Inscription et connexion (Atelier 5)",
+    "dar": "3. Inscription w connexion",
+    "en": "3. Register and login (Workshop 5)"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Atelier 5",
+    "dar": "Atelier 5",
+    "en": "Workshop 5"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Packages",
+      "dar": "Packages",
+      "en": "Packages"
+     },
+     "body": {
+      "fr": "Version 10.0.0 de **Microsoft.AspNetCore.Identity.EntityFrameworkCore** et **Microsoft.AspNetCore.Identity.UI**.",
+      "dar": "Identity EF + UI.",
+      "en": "Identity EF + UI."
+     }
+    },
+    {
+     "title": {
+      "fr": "Scaffold Identity",
+      "dar": "Scaffold Identity",
+      "en": "Scaffold Identity"
+     },
+     "body": {
+      "fr": "Clic droit sur le projet → Ajouter → **Nouvel élément généré automatiquement** → Identity → cocher **Remplacer tous les fichiers** → choisir le DbContext généré. Ajuster ensuite les versions des packages dans le .csproj et Regénérer.",
+      "dar": "Ajouter → Identity.",
+      "en": "Add → Identity."
+     }
+    },
+    {
+     "title": {
+      "fr": "Program.cs",
+      "dar": "Program.cs",
+      "en": "Program.cs"
+     },
+     "body": {
+      "fr": "Même chaîne de connexion que le métier, et support des Razor Pages :",
+      "dar": "Razor Pages.",
+      "en": "Razor Pages."
+     },
+     "code": "builder.Services.AddRazorPages();   // avant Build()\n// ...\napp.MapRazorPages();                // après Build()"
+    },
+    {
+     "title": {
+      "fr": "Migrations",
+      "dar": "Migrations",
+      "en": "Migrations"
+     },
+     "body": {
+      "fr": "Console du Gestionnaire de package. Si add-migration échoue : installer NuGet.Packaging et NuGet.Protocol puis relancer.",
+      "dar": "add-migration, update-database.",
+      "en": "add-migration, update-database."
+     },
+     "code": "add-migration -context BdAeroportContext\nupdate-database -context BdAeroportContext"
+    },
+    {
+     "title": {
+      "fr": "Vérifier",
+      "dar": "Vérifier",
+      "en": "Check"
+     },
+     "body": {
+      "fr": "Dans SQL Server : tables **AspNetUsers**, **AspNetRoles**, AspNetUserRoles, AspNetUserClaims, AspNetUserLogins, AspNetUserTokens, AspNetRoleClaims, à côté de Pilote, Avion, Vol.",
+      "dar": "Tables AspNet*.",
+      "en": "AspNet* tables."
+     }
+    },
+    {
+     "title": {
+      "fr": "_LoginPartial",
+      "dar": "_LoginPartial",
+      "en": "_LoginPartial"
+     },
+     "body": {
+      "fr": "Views/Shared/_LoginPartial.cshtml puis `<partial name=\"_LoginPartial\" />` dans _Layout.cshtml. Regénérer, s'inscrire, vérifier la ligne dans AspNetUsers.",
+      "dar": "Partial f _Layout.",
+      "en": "Partial in _Layout."
+     }
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "xml",
+   "code": "@using Microsoft.AspNetCore.Identity\n@inject SignInManager<ApplicationUser> SignInManager\n@inject UserManager<ApplicationUser> UserManager\n<ul class=\"navbar-nav\">\n@if (SignInManager.IsSignedIn(User))\n{\n    <li class=\"nav-item\">\n        <a class=\"nav-link text-dark\" asp-area=\"Identity\" asp-page=\"/Account/Manage/Index\">Bonjour @UserManager.GetUserName(User) !</a>\n    </li>\n    <li class=\"nav-item\">\n        <form asp-area=\"Identity\" asp-page=\"/Account/Logout\" method=\"post\">\n            <button type=\"submit\" class=\"nav-link btn btn-link text-dark\">Déconnexion</button>\n        </form>\n    </li>\n}\nelse\n{\n    <li class=\"nav-item\"><a class=\"nav-link text-dark\" asp-area=\"Identity\" asp-page=\"/Account/Register\">Inscription</a></li>\n    <li class=\"nav-item\"><a class=\"nav-link text-dark\" asp-area=\"Identity\" asp-page=\"/Account/Login\">Connexion</a></li>\n}\n</ul>",
+   "caption": {
+    "fr": "Views/Shared/_LoginPartial.cshtml",
+    "dar": "_LoginPartial",
+    "en": "_LoginPartial"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "La déconnexion est un **formulaire POST** (pas un lien GET) : une simple image ou un lien piégé ne peut pas déconnecter l'utilisateur à son insu.",
+    "dar": "Logout = POST.",
+    "en": "Logout is a POST."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`asp-area=\"Identity\"` est obligatoire : les pages Login/Register sont dans **Areas/Identity/Pages/Account**, pas dans Views.",
+    "dar": "asp-area=\"Identity\" darouri.",
+    "en": "asp-area=\"Identity\" is required."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dq-50",
+    "dq-51",
+    "dq-52",
+    "dq-53",
+    "dq-54",
+    "dq-55",
+    "dq-56",
+    "dq-57",
+    "dq-58",
+    "dq-59",
+    "dq-60"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "EF Core : 4 packages, Scaffold-DbContext -O Models -f.",
+   "dar": "EF Core.",
+   "en": "EF Core."
+  },
+  {
+   "fr": "Connexion dans appsettings.json, AddDbContext avant Build().",
+   "dar": "appsettings + AddDbContext.",
+   "en": "appsettings + AddDbContext."
+  },
+  {
+   "fr": "codegenerator : -name, -m, -dc → contrôleur + 5 vues.",
+   "dar": "codegenerator.",
+   "en": "codegenerator."
+  },
+  {
+   "fr": "Identity : AddRazorPages/MapRazorPages, add-migration + update-database, _LoginPartial dans _Layout.",
+   "dar": "Identity.",
+   "en": "Identity."
+  }
+ ]
+}

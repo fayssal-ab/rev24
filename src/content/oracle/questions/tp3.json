@@ -1,0 +1,545 @@
+[
+ {
+  "id": "or-80",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le **SPFILE** est…",
+   "dar": "**SPFILE** howa…",
+   "en": "The **SPFILE** is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le fichier de paramètres serveur, binaire, modifié par ALTER SYSTEM",
+     "dar": "fichier binaire, kaytbeddel b ALTER SYSTEM",
+     "en": "the binary server parameter file, changed by ALTER SYSTEM"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un fichier texte qu'on édite avec le Bloc-notes",
+     "dar": "fichier texte",
+     "en": "a text file edited by hand"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "un fichier de la base, comme un datafile",
+     "dar": "fichier dyal base",
+     "en": "a database file like a datafile"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**SPFILE** (spfileorcl.ora) : binaire, lu au démarrage, mis à jour par `ALTER SYSTEM … SCOPE=SPFILE|BOTH`. **PFILE** (initorcl.ora) : texte, modifiable à la main, Oracle ne l'écrit jamais lui-même.",
+   "dar": "SPFILE binaire ; PFILE texte.",
+   "en": "SPFILE binary; PFILE text."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est le PFILE (init<SID>.ora).",
+    "dar": "Hadak PFILE.",
+    "en": "That is the PFILE."
+   },
+   "c": {
+    "fr": "C'est un fichier **associé**, pas un fichier de la base.",
+    "dar": "Fichier associé.",
+    "en": "An associated file."
+   }
+  },
+  "tags": [
+   "spfile"
+  ]
+ },
+ {
+  "id": "or-81",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`ALTER SYSTEM SET memory_target=600M SCOPE=MEMORY;` puis redémarrage : la valeur après STARTUP est…",
+   "dar": "SCOPE=MEMORY w restart ?",
+   "en": "SCOPE=MEMORY then restart: the value is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'ancienne valeur : SCOPE=MEMORY ne touche que l'instance en cours",
+     "dar": "l9dima",
+     "en": "the old one"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "600M",
+     "dar": "600M",
+     "en": "600M"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "0",
+     "dar": "0",
+     "en": "0"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**MEMORY** : immédiat, perdu au redémarrage. **SPFILE** : écrit dans le spfile, pris en compte au prochain démarrage. **BOTH** (défaut si l'instance a démarré avec un spfile) : les deux.",
+   "dar": "MEMORY = daba ghir ; SPFILE = restart ; BOTH = bjouj.",
+   "en": "MEMORY = now only; SPFILE = next start; BOTH = both."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il aurait fallu SCOPE=SPFILE ou BOTH.",
+    "dar": "Khass SPFILE wla BOTH.",
+    "en": "Needs SPFILE or BOTH."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "scope"
+  ]
+ },
+ {
+  "id": "or-82",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`ALTER SYSTEM SET memory_target=600M SCOPE=SPFILE;` : `SHOW PARAMETER memory` **juste après** affiche…",
+   "dar": "SCOPE=SPFILE : SHOW PARAMETER daba ?",
+   "en": "SCOPE=SPFILE: SHOW PARAMETER right after shows…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'ancienne valeur ; 600M n'apparaît qu'après le redémarrage",
+     "dar": "l9dima ; 600M ghir ba3d restart",
+     "en": "the old value; 600M only after restart"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "600M immédiatement",
+     "dar": "600M daba",
+     "en": "600M at once"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une erreur",
+     "dar": "erreur",
+     "en": "an error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`SHOW PARAMETER` lit **v$parameter** = valeurs de l'instance en cours. Le spfile est relu au prochain `STARTUP` (`v$spparameter` montre déjà la nouvelle valeur).",
+   "dar": "v$parameter = instance ; spfile = restart.",
+   "en": "v$parameter = running instance."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait le cas avec MEMORY ou BOTH.",
+    "dar": "MEMORY wla BOTH.",
+    "en": "With MEMORY or BOTH."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "scope"
+  ]
+ },
+ {
+  "id": "or-83",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un paramètre **statique** (ex. `processes`) se modifie avec…",
+   "dar": "Paramètre statique ?",
+   "en": "A **static** parameter is changed with…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "SCOPE=SPFILE puis redémarrage",
+     "dar": "SCOPE=SPFILE + restart",
+     "en": "SCOPE=SPFILE then restart"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "SCOPE=MEMORY",
+     "dar": "SCOPE=MEMORY",
+     "en": "SCOPE=MEMORY"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ALTER SESSION",
+     "dar": "ALTER SESSION",
+     "en": "ALTER SESSION"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Statique = `ISSYS_MODIFIABLE = 'FALSE'` dans v$parameter : seulement SCOPE=SPFILE. Avec MEMORY ou BOTH → **ORA-02095: specified initialization parameter cannot be modified**.",
+   "dar": "Statique → SPFILE + restart.",
+   "en": "Static → SPFILE + restart."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "ORA-02095 pour un paramètre statique.",
+    "dar": "ORA-02095.",
+    "en": "ORA-02095."
+   },
+   "c": {
+    "fr": "ALTER SESSION ne concerne que les paramètres ISSES_MODIFIABLE = TRUE.",
+    "dar": "Session ghir.",
+    "en": "Session-level only."
+   }
+  },
+  "tags": [
+   "statique"
+  ]
+ },
+ {
+  "id": "or-84",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Crée un PFILE à partir du SPFILE (emplacement par défaut).",
+   "dar": "Dir PFILE mn SPFILE.",
+   "en": "Create a PFILE from the SPFILE."
+  },
+  "answer": [
+   "CREATE PFILE FROM SPFILE;",
+   "create pfile from spfile;"
+  ],
+  "explanation": {
+   "fr": "Écrit init<SID>.ora (ici initorcl.ora) dans le dossier par défaut. Avec un chemin : `CREATE PFILE='C:\\…\\initorcl.ora' FROM SPFILE;`.",
+   "dar": "initorcl.ora.",
+   "en": "Writes initorcl.ora."
+  },
+  "wrongExplanations": {
+   "CREATE SPFILE FROM PFILE;": {
+    "fr": "C'est le sens inverse.",
+    "dar": "L3eks.",
+    "en": "That is the reverse."
+   }
+  },
+  "tags": [
+   "spfile"
+  ]
+ },
+ {
+  "id": "or-85",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Affiche l'emplacement du SPFILE utilisé.",
+   "dar": "Fin SPFILE ?",
+   "en": "Show the SPFILE location."
+  },
+  "answer": [
+   "SHOW PARAMETER spfile",
+   "show parameter spfile",
+   "SHOW PARAMETER SPFILE"
+  ],
+  "explanation": {
+   "fr": "VALUE vide → l'instance a démarré avec un **PFILE**.",
+   "dar": "Khawi = PFILE.",
+   "en": "Empty → started with a PFILE."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "spfile"
+  ]
+ },
+ {
+  "id": "or-86",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "`ALTER SYSTEM SET memory_target=500 SCOPE=SPFILE;` puis `STARTUP` : que se passe-t-il ?",
+   "dar": "memory_target=500 bla M ?",
+   "en": "memory_target=500 without M?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "L'instance ne démarre pas : 500 = 500 **octets**, valeur trop petite (ORA-00838, avec ORA-01078)",
+     "dar": "Ma katnodch : 500 octets",
+     "en": "The instance fails: 500 bytes is too small"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Rien : Oracle comprend 500 Mo",
+     "dar": "Oracle kayfhem 500M",
+     "en": "Nothing, Oracle reads 500M"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "L'instance démarre en MOUNT seulement",
+     "dar": "MOUNT ghir",
+     "en": "Starts in MOUNT only"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Sans unité, la valeur est en **octets**. Au STARTUP, Oracle lit le spfile, refuse MEMORY_TARGET (**ORA-00838: Specified value of MEMORY_TARGET is too small**) et ne peut même pas aller en NOMOUNT (**ORA-01078: failure in processing system parameters**). Comme l'instance est arrêtée, `ALTER SYSTEM` est impossible : on corrige via un **PFILE**.",
+   "dar": "Octets → ORA-00838 → PFILE.",
+   "en": "Bytes → ORA-00838 → fix with a PFILE."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Sans K/M/G, Oracle compte en octets.",
+    "dar": "Octets.",
+    "en": "Bytes."
+   },
+   "c": {
+    "fr": "L'erreur arrive à la lecture des paramètres, avant NOMOUNT.",
+    "dar": "9bel NOMOUNT.",
+    "en": "Before NOMOUNT."
+   }
+  },
+  "tags": [
+   "memoire",
+   "erreurs"
+  ]
+ },
+ {
+  "id": "or-87",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 3,
+  "kind": "order",
+  "prompt": {
+   "fr": "Réparer l'instance après le mauvais memory_target :",
+   "dar": "Rttab l'réparation :",
+   "en": "Repair the instance:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Corriger *.memory_target dans initorcl.ora (ex. 990000000)",
+     "dar": "Sla7 initorcl.ora",
+     "en": "Fix initorcl.ora"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "STARTUP PFILE=%ORACLE_HOME%\\dbs\\initorcl.ora",
+     "dar": "STARTUP PFILE=…",
+     "en": "STARTUP PFILE=…"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "CREATE SPFILE='…\\spfileorcl.ora' FROM PFILE='…\\initorcl.ora';",
+     "dar": "CREATE SPFILE FROM PFILE",
+     "en": "CREATE SPFILE FROM PFILE"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "SHUTDOWN IMMEDIATE",
+     "dar": "SHUTDOWN IMMEDIATE",
+     "en": "SHUTDOWN IMMEDIATE"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "STARTUP (avec le spfile réparé)",
+     "dar": "STARTUP",
+     "en": "STARTUP"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Éditer le PFILE (texte) → démarrer avec → régénérer le SPFILE → redémarrer normalement. C'est pour ça qu'on crée un PFILE de secours **avant** de modifier.",
+   "dar": "PFILE → start → SPFILE → restart.",
+   "en": "PFILE → start → SPFILE → restart."
+  },
+  "tags": [
+   "spfile",
+   "erreurs"
+  ]
+ },
+ {
+  "id": "or-88",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Paramètres **dynamiques** dans v$parameter :",
+   "dar": "Paramètres dynamiques ?",
+   "en": "Dynamic parameters:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ISSYS_MODIFIABLE = 'IMMEDIATE'",
+     "dar": "IMMEDIATE",
+     "en": "IMMEDIATE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ISSYS_MODIFIABLE = 'DEFERRED'",
+     "dar": "DEFERRED",
+     "en": "DEFERRED"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ISSYS_MODIFIABLE = 'FALSE'",
+     "dar": "FALSE",
+     "en": "FALSE"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "**IMMEDIATE** : effet immédiat pour toutes les sessions. **DEFERRED** : sans redémarrage, mais seulement pour les **nouvelles** sessions (`SCOPE=… DEFERRED`). **FALSE** : statique, redémarrage obligatoire.",
+   "dar": "IMMEDIATE/DEFERRED = dynamiques ; FALSE = statique.",
+   "en": "IMMEDIATE/DEFERRED dynamic; FALSE static."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "FALSE = statique.",
+    "dar": "FALSE = statique.",
+    "en": "FALSE = static."
+   }
+  },
+  "tags": [
+   "statique"
+  ]
+ },
+ {
+  "id": "or-89",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Passe `processes` à 300 (paramètre statique).",
+   "dar": "processes = 300.",
+   "en": "Set processes to 300."
+  },
+  "answer": [
+   "ALTER SYSTEM SET processes=300 SCOPE=SPFILE;",
+   "alter system set processes=300 scope=spfile;",
+   "ALTER SYSTEM SET PROCESSES=300 SCOPE=SPFILE;"
+  ],
+  "explanation": {
+   "fr": "Visible dans v$parameter après `SHUTDOWN IMMEDIATE` + `STARTUP`.",
+   "dar": "Ba3d restart.",
+   "en": "After restart."
+  },
+  "wrongExplanations": {
+   "ALTER SYSTEM SET processes=300;": {
+    "fr": "SCOPE=BOTH par défaut → ORA-02095 (statique).",
+    "dar": "ORA-02095.",
+    "en": "ORA-02095."
+   },
+   "ALTER SYSTEM SET processes=300 SCOPE=MEMORY;": {
+    "fr": "Statique : ORA-02095.",
+    "dar": "ORA-02095.",
+    "en": "ORA-02095."
+   }
+  },
+  "tags": [
+   "statique"
+  ]
+ },
+ {
+  "id": "or-90",
+  "module": "oracle",
+  "chapter": "tp3",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Liste les processus d'arrière-plan **démarrés** (nom et description).",
+   "dar": "Processus démarrés ?",
+   "en": "List the **running** background processes."
+  },
+  "answer": [
+   "SELECT paddr, name, description FROM v$bgprocess WHERE paddr <> HEXTORAW('00');",
+   "select paddr, name, description from v$bgprocess where paddr <> hextoraw('00');",
+   "SELECT name, description FROM v$bgprocess WHERE paddr <> HEXTORAW('00');"
+  ],
+  "explanation": {
+   "fr": "v$bgprocess liste tous les processus possibles ; PADDR = 00 → non démarré. On voit PMON, SMON, DBW0, LGWR, CKPT, MMON…",
+   "dar": "PADDR <> 00 = khddam.",
+   "en": "PADDR <> 00 = running."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "processus"
+  ]
+ }
+]

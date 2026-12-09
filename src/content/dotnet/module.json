@@ -6,9 +6,9 @@
   "en": ".NET (C# and ASP.NET MVC)"
  },
  "subtitle": {
-  "fr": "POO en C#, architecture .NET, patron MVC, routage · ateliers 1 et 2 (contrôleurs, vues, CRUD)",
-  "dar": "POO C#, .NET, MVC, routage · ateliers",
-  "en": "C# OOP, .NET architecture, MVC, routing · workshops"
+  "fr": "POO en C#, architecture .NET, patron MVC, routage · ateliers 1 à 5 (contrôleurs, vues, CRUD, Entity Framework, EF Core, Identity)",
+  "dar": "POO C#, .NET, MVC, routage · ateliers 1 à 5 (EF, EF Core, Identity)",
+  "en": "C# OOP, .NET architecture, MVC, routing · workshops 1 to 5 (EF, EF Core, Identity)"
  },
  "color": "#5c3d99",
  "icon": "code",
@@ -16,13 +16,17 @@
  "chapters": [
   "d-poo",
   "d-mvc",
-  "d-ateliers"
+  "d-ateliers",
+  "d-ef",
+  "d-core"
  ],
  "upcoming": [],
  "annales": [],
  "weights": {
   "d-poo": 5,
   "d-mvc": 4,
-  "d-ateliers": 4
+  "d-ateliers": 4,
+  "d-ef": 4,
+  "d-core": 5
  }
 }

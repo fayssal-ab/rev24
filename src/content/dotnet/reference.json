@@ -38,5 +38,55 @@
    "dar": "POST",
    "en": "POST action"
   }
+ },
+ {
+  "id": "r-dq-5",
+  "chapter": "d-ef",
+  "syntax": "public class Ctx : DbContext { public DbSet<Student> Students { get; set; } }",
+  "desc": {
+   "fr": "Contexte Entity Framework",
+   "dar": "DbContext",
+   "en": "EF context"
+  }
+ },
+ {
+  "id": "r-dq-6",
+  "chapter": "d-core",
+  "syntax": "Scaffold-DbContext \"Server=.;Database=BD;Trusted_Connection=True;TrustServerCertificate=True;\" Microsoft.EntityFrameworkCore.SqlServer -O Models -f",
+  "desc": {
+   "fr": "Générer contexte et entités (EF Core)",
+   "dar": "Scaffold-DbContext",
+   "en": "Scaffold context and entities"
+  }
+ },
+ {
+  "id": "r-dq-7",
+  "chapter": "d-core",
+  "syntax": "builder.Services.AddDbContext<Ctx>(o => o.UseSqlServer(builder.Configuration.GetConnectionString(\"Nom\")));",
+  "desc": {
+   "fr": "Enregistrer le contexte (Program.cs)",
+   "dar": "AddDbContext",
+   "en": "Register the context"
+  }
+ },
+ {
+  "id": "r-dq-8",
+  "chapter": "d-core",
+  "syntax": "dotnet aspnet-codegenerator controller -name XController -m X -dc Ctx --relativeFolderPath Controllers --useDefaultLayout",
+  "desc": {
+   "fr": "Générer un contrôleur CRUD",
+   "dar": "codegenerator",
+   "en": "Generate a CRUD controller"
+  }
+ },
+ {
+  "id": "r-dq-9",
+  "chapter": "d-core",
+  "syntax": "add-migration -context Ctx · update-database -context Ctx",
+  "desc": {
+   "fr": "Migrations EF Core",
+   "dar": "Migrations",
+   "en": "EF Core migrations"
+  }
  }
 ]

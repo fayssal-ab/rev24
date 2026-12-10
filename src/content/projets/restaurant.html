@@ -2,7 +2,7 @@
 <p class="pj-eyebrow">Projet .NET · 4IIR · Partie 1</p>
 <h1>Gestion du restaurant</h1>
 <p class="pj-lead">Une application web ASP.NET Core MVC pour gérer un restaurant, réalisée à cinq. Ma partie : l'inscription, la connexion, les droits selon le rôle et la gestion des employés.</p>
-<div class="pj-actions"><a class="pj-btn" href="https://github.com/fayssal-ab/GestionRestaurant/tree/feature/auth" target="_blank" rel="noreferrer">Voir le code sur GitHub</a></div>
+<div class="pj-actions"><a class="pj-btn" href="https://github.com/fayssal-ab/GestionRestaurant" target="_blank" rel="noreferrer">Voir le code sur GitHub</a></div>
 </header>
 
 <section><h2>La conception du projet</h2>
@@ -15,12 +15,13 @@
 <tr><td>4. Commandes</td><td><code>Commande</code> <code>LigneCommande</code> <code>ModeCommande</code></td><td>Passer une commande, sur place ou à emporter, personnalisation, total et statut</td></tr>
 <tr><td>5. Ventes et planning</td><td><code>Vente</code> <code>Facture</code> <code>Horaire</code> <code>Tache</code></td><td>Ventes, facture et remise, consultation des ventes, horaires et tâches</td></tr>
 </table></div>
-<h3>Diagramme de cas d'utilisation</h3>
-<p>Trois acteurs : le <b>Client</b> réserve et commande, le <b>Serveur</b> prend les commandes et enregistre les ventes, le <b>Gérant</b> gère le personnel, le menu, le stock et consulte les ventes.</p>
-<figure class="pj-fig"><img src="/projets/restaurant/diagramme-cas-utilisation.jpg" alt="Diagramme de cas d'utilisation" loading="lazy"></figure>
-<h3>Diagramme de classes</h3>
-<p><code>Client</code> et <code>Employe</code> héritent de <code>Utilisateur</code> ; <code>Serveur</code> et <code>Gerant</code> héritent de <code>Employe</code>. Chaque employé possède un <code>Role</code>. Les classes de ma partie sont en haut du diagramme.</p>
-<figure class="pj-fig"><img src="/projets/restaurant/diagramme-classes.jpg" alt="Diagramme de classes" loading="lazy"></figure>
+<h3>Les diagrammes</h3>
+<p>Le <b>diagramme de cas d'utilisation</b> montre trois acteurs : le Client réserve et commande, le Serveur prend les commandes et enregistre les ventes, le Gérant gère le personnel, le menu, le stock et consulte les ventes. Dans le <b>diagramme de classes</b>, <code>Client</code> et <code>Employe</code> héritent de <code>Utilisateur</code>, <code>Serveur</code> et <code>Gerant</code> héritent de <code>Employe</code>, et chaque employé possède un <code>Role</code> : ce sont les classes de ma partie, en haut du diagramme.</p>
+<div class="pj-diags">
+<figure><a href="/projets/restaurant/diagramme-cas-utilisation.jpg" target="_blank" rel="noreferrer"><img src="/projets/restaurant/diagramme-cas-utilisation.jpg" alt="Diagramme de cas d'utilisation" loading="lazy"></a><figcaption>Cas d'utilisation</figcaption></figure>
+<figure><a href="/projets/restaurant/diagramme-classes.jpg" target="_blank" rel="noreferrer"><img src="/projets/restaurant/diagramme-classes.jpg" alt="Diagramme de classes" loading="lazy"></a><figcaption>Classes</figcaption></figure>
+</div>
+<p class="pj-note">Cliquez sur un diagramme pour l'ouvrir en grand.</p>
 <h3>Technologies</h3>
 <div class="pj-tw"><table>
 <tr><th>Couche</th><th>Choix</th></tr>

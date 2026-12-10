@@ -1,9 +1,10 @@
 /** Page « MY PROJECT » : présentation d'un projet personnel (visible seulement par l'admin principal). */
 import { useParams, Navigate } from 'react-router-dom';
 import restaurant from '../content/projets/restaurant.html?raw';
+import dentagest from '../content/projets/dentagest.html?raw';
 
 // contenu statique généré depuis le code du projet (aucune donnée utilisateur)
-const PAGES: Record<string, string> = { restaurant };
+const PAGES: Record<string, string> = { restaurant, dentagest };
 
 export default function MyProjectPage() {
   const { projet = '' } = useParams();

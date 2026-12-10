@@ -387,7 +387,7 @@ const publicUser = (u: UserRow) => {
     avatar: avatarUrl(u),
     privateProfile: !!u.profile_private,
     // the presentation coach is private to the principal admin (not other admins, not ORAL_EMAILS)
-    features: isPrincipal(u) ? ['oral'] : []
+    features: isPrincipal(u) ? ['projects'] : []
   };
 };
 /** Versioned URL of the profile picture (relative to /api), null = initials. */

@@ -38,7 +38,8 @@ export const useIsAdmin = () => useAuth((s) => !!s.user && s.user.role === 'admi
 export const useApproved = () => useAuth((s) => !authEnabled || s.user?.status === 'approved');
 
 /** The oral-presentation coach is private: only accounts the server flags with the "oral" feature (local dev: always). */
-export const useCanSeeOral = () => useAuth((s) => (authEnabled ? !!s.user?.features.includes('oral') : import.meta.env.DEV));
+/** "My projects" pages: only the principal admin (decided by the server), or everyone in local dev. */
+export const useCanSeeProjects = () => useAuth((s) => (authEnabled ? !!s.user?.features.includes('projects') : import.meta.env.DEV));
 
 // ---------------------------------------------------------------- http
 export type AuthResult = { ok: true } | { ok: false; error: string };

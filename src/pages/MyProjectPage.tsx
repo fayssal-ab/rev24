@@ -1,0 +1,18 @@
+/** Page « MY PROJECT » : présentation d'un projet personnel (visible seulement par l'admin principal). */
+import { useParams, Navigate } from 'react-router-dom';
+import restaurant from '../content/projets/restaurant.html?raw';
+
+// contenu statique généré depuis le code du projet (aucune donnée utilisateur)
+const PAGES: Record<string, string> = { restaurant };
+
+export default function MyProjectPage() {
+  const { projet = '' } = useParams();
+  const page = PAGES[projet];
+  if (!page) return <Navigate to="/" replace />;
+  return (
+    <div className="mx-auto max-w-6xl">
+      <p className="eyebrow mb-2">MY PROJECT</p>
+      <article className="pj" dangerouslySetInnerHTML={{ __html: page }} />
+    </div>
+  );
+}

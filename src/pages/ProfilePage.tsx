@@ -1,7 +1,6 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Loading } from '../components/Layout';
 import { useStore, EXPORT_KEYS } from '../store/store';
 import { useT, useL } from '../hooks/useT';
 import { MODULES } from '../lib/content';
@@ -10,7 +9,7 @@ import { chapterMastery, moduleMastery } from '../lib/mastery';
 import { Ring } from '../components/Ring';
 import { Icon } from '../components/Icon';
 import type { UIKey } from '../i18n/ui';
-import { authEnabled, changePassword, signOut, updateProfile, useAuth, useCanSeeOral } from '../auth/auth';
+import { authEnabled, changePassword, signOut, updateProfile, useAuth } from '../auth/auth';
 import { Avatar, toAvatarDataUrl } from '../components/Avatar';
 import { confirmDialog } from '../components/Confirm';
 import { toast } from 'sonner';
@@ -66,11 +65,9 @@ function AvatarEditor() {
   );
 }
 
-const ProjetPage = lazy(() => import('./ProjetPage'));
-const OralPrepPage = lazy(() => import('./OralPrepPage'));
 const BADGES = ['chmod', 'root', 'h0', 'terminal', 'exam', 'streak'];
 
-type Tab = 'progress' | 'oral' | 'questions' | 'data';
+type Tab = 'progress' | 'data';
 
 export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
   const { t } = useT();
@@ -78,14 +75,10 @@ export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
   const level = Math.floor(st.xp / 500) + 1;
   const inLevel = st.xp % 500;
   const user = useAuth((a) => a.user);
-  const canSeeOral = useCanSeeOral();
-  const allTabs: { to: string; key: UIKey; icon: string; id: Tab }[] = [
+  const tabs: { to: string; key: UIKey; icon: string; id: Tab }[] = [
     { to: '/profil', key: 'profile.tab.progress', icon: 'chart', id: 'progress' },
-    { to: '/profil/oral', key: 'profile.tab.oral', icon: 'phone', id: 'oral' },
-    { to: '/profil/questions', key: 'profile.tab.questions', icon: 'chat', id: 'questions' },
     { to: '/profil/donnees', key: 'profile.tab.data', icon: 'database', id: 'data' }
   ];
-  const tabs = allTabs.filter((x) => (x.id !== 'oral' && x.id !== 'questions') || canSeeOral);
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <section className="relative overflow-hidden rounded-2xl bg-navy p-6 text-white sm:p-8">
@@ -131,16 +124,6 @@ export default function ProfilePage({ tab = 'progress' }: { tab?: Tab }) {
       </nav>
 
       {tab === 'progress' && <ProgressTab />}
-      {tab === 'oral' && canSeeOral && (
-        <Suspense fallback={<Loading />}>
-          <ProjetPage />
-        </Suspense>
-      )}
-      {tab === 'questions' && canSeeOral && (
-        <Suspense fallback={<Loading />}>
-          <OralPrepPage />
-        </Suspense>
-      )}
       {tab === 'data' && <DataTab />}
     </div>
   );

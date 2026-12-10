@@ -1,0 +1,4 @@
+/** Projects shown in the private "Projets" menu. Add a line here for each new project (Java, ...). */
+export type Projet = { id: string; title: string; icon: string };
+
+export const PROJETS: Projet[] = [{ id: 'restaurant', title: 'Gestion du restaurant', icon: 'food' }];

@@ -45,7 +45,8 @@ export default defineConfig({
         // the page itself is never served from the precache: always the network first (cached copy only when offline),
         // so a new deploy is what every visitor gets on the next load
         globPatterns: ['**/*.{js,css,svg,png}'],
-        globIgnores: ['**/version.json', '**/push-sw.js'],
+        // my private project pages are never precached on other people's devices
+        globIgnores: ['**/version.json', '**/push-sw.js', '**/projets/**', '**/MyProjectPage-*.js'],
         navigateFallback: null,
         runtimeCaching: [
           {

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout, Loading, Narrow } from './components/Layout';
 import ModuleShell from './components/ModuleShell';
-import { authEnabled, useAuth, useCanSeeOral, useIsAdmin } from './auth/auth';
+import { authEnabled, useAuth, useCanSeeProjects, useIsAdmin } from './auth/auth';
 import type { ReactNode } from 'react';
 import { useStore } from './store/store';
 import { useAllModules } from './hooks/useModule';
@@ -28,6 +28,7 @@ const ExplorePage = lazy(() => import('./pages/ExplorePage'));
 const PendingPage = lazy(() => import('./pages/PendingPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const PrepPage = lazy(() => import('./pages/PrepPage'));
+const MyProjectPage = lazy(() => import('./pages/MyProjectPage'));
 
 /** Private group site: when accounts are on, every page requires signing in. */
 function AuthGate({ children }: { children: ReactNode }) {
@@ -54,9 +55,9 @@ function LoginRoute() {
   return !authEnabled || user ? <Navigate to="/profil" replace /> : <AuthPage />;
 }
 
-/** The oral-presentation coach is private (see useCanSeeOral). */
-function OralRoute({ tab = 'oral' }: { tab?: 'oral' | 'questions' }) {
-  return useCanSeeOral() ? <ProfilePage tab={tab} /> : <Navigate to="/profil" replace />;
+/** My projects are private (see useCanSeeProjects). */
+function ProjectRoute() {
+  return useCanSeeProjects() ? <MyProjectPage /> : <Navigate to="/" replace />;
 }
 
 /** Unlock badges whenever progress changes. */
@@ -123,11 +124,12 @@ export function App() {
                 }
               />
               <Route path="/profil" element={<ProfilePage />} />
-              <Route path="/profil/oral" element={<OralRoute />} />
-              <Route path="/profil/questions" element={<OralRoute tab="questions" />} />
+              <Route path="/projets/:projet" element={<ProjectRoute />} />
               <Route path="/profil/donnees" element={<ProfilePage tab="data" />} />
               {/* old links */}
               <Route path="/progression" element={<Navigate to="/profil" replace />} />
+              <Route path="/profil/oral" element={<Navigate to="/profil" replace />} />
+              <Route path="/profil/questions" element={<Navigate to="/profil" replace />} />
               <Route path="/connexion" element={<LoginRoute />} />
               <Route path="/24h" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />

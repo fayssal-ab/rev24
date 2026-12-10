@@ -10,7 +10,7 @@ Site de révision pour les modules de 4IIR (EMSI Rabat, 2026/2027) :
 
 Les contrôles continus sont terminés : les énoncés, corrigés, annales et examens blancs ont été retirés, et tous les chapitres Linux sont rouverts. L'exposé de communication (entretien d'embauche) est dans la bibliothèque, section Communication professionnelle 3.
 
-Il propose des cours animés, des QCM (5 types), des exercices corrigés pas à pas, des flashcards (SM-2) et un examen blanc. Il inclut aussi un **terminal RHEL 9 simulé** avec missions, un **labo de stats** et un **coach de présentation orale** (dans le profil, avec un téléprompteur qui suit la voix). La progression est enregistrée sur l'appareil (localStorage), y compris la position de lecture dans chaque chapitre. Le tout est en **français, darija (alphabet latin) et anglais**, fonctionne hors-ligne (PWA) et n'a pas de backend.
+Il propose des cours animés, des QCM (5 types), des exercices corrigés pas à pas, des flashcards (SM-2) et un examen blanc. Il inclut aussi un **terminal RHEL 9 simulé** avec missions, un **labo de stats**. La progression est enregistrée sur l'appareil (localStorage), y compris la position de lecture dans chaque chapitre. Le tout est en **français, darija (alphabet latin) et anglais**, fonctionne hors-ligne (PWA) et n'a pas de backend.
 
 ## Installation
 
@@ -27,7 +27,7 @@ Chaque étudiant crée son compte (e-mail + mot de passe) ; sa progression est e
 
 - API : `netlify/functions/api.mts` (Netlify Function, servie sous `/api/*`) — mots de passe hachés avec bcrypt, session dans un cookie `httpOnly` signé (JWT), chaque utilisateur n'accède qu'à ses données.
 - Tables : `database/schema.sql` (créées automatiquement au premier appel de l'API).
-- Le coach de présentation orale n'est visible que pour l'admin principal (fayssal.abaibat@emsi-edu.ma), décidé côté serveur.
+- Le menu **Projets** (pages « MY PROJECT », ex. Gestion du restaurant) n'est visible que pour l'admin principal (fayssal.abaibat@emsi-edu.ma), décidé côté serveur ; ces pages ne sont pas mises en cache hors-ligne. Ajouter un projet : une ligne dans `src/content/projets/index.ts` et sa page HTML.
 
 Variables d'environnement (Netlify → Site configuration → Environment variables) :
 

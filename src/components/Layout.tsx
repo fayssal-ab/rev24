@@ -12,7 +12,8 @@ import { SUBJECTS } from '../lib/catalog';
 import type { Lang } from '../lib/schema';
 import { BadgeToast } from './BadgeToast';
 import type { UIKey } from '../i18n/ui';
-import { authEnabled, signOut, useAuth, useCanSeeOral, useIsAdmin } from '../auth/auth';
+import { authEnabled, signOut, useAuth, useCanSeeProjects, useIsAdmin } from '../auth/auth';
+import { PROJETS } from '../content/projets';
 import { DocumentPreview } from './ui';
 import { GlobalSearch, useSearch } from './GlobalSearch';
 import { Avatar } from './Avatar';
@@ -99,7 +100,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
 }
 
 /** Small accessible dropdown. Closes on outside click, Escape and navigation. */
-function Dropdown({ label, children, active }: { label: string; children: ReactNode; active?: boolean }) {
+function Dropdown({ label, children, active, hover }: { label: string; children: ReactNode; active?: boolean; hover?: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { pathname, search } = useLocation();
@@ -116,7 +117,7 @@ function Dropdown({ label, children, active }: { label: string; children: ReactN
     };
   }, [open]);
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative" ref={ref} onMouseEnter={hover ? () => setOpen(true) : undefined} onMouseLeave={hover ? () => setOpen(false) : undefined}>
       <button className={`nav-link ${active ? 'nav-link-active' : ''} ${open ? 'text-fg' : ''}`} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>
         {label}
         <Icon name="down" size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -129,9 +130,9 @@ function Dropdown({ label, children, active }: { label: string; children: ReactN
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="absolute left-0 top-full z-50 mt-2 w-80 rounded-xl border border-line bg-surface p-2 shadow-[0_12px_32px_-12px_rgba(20,36,58,0.25)]"
+            className="absolute left-0 top-full z-50 w-80 pt-2"
           >
-            {children}
+            <div className="rounded-xl border border-line bg-surface p-2 shadow-[0_12px_32px_-12px_rgba(20,36,58,0.25)]">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -356,7 +357,7 @@ export function TopBar() {
   const { t } = useT();
   const tl = useL();
   const { pathname } = useLocation();
-  const canSeeOral = useCanSeeOral();
+  const canSeeProjects = useCanSeeProjects();
   const locked = useLocked();
   const [drawer, setDrawer] = useState(false);
   useEffect(() => setDrawer(false), [pathname]);
@@ -389,10 +390,12 @@ export function TopBar() {
                 <MenuItem key={x.to} to={x.to} icon={x.icon} title={t(x.key)} />
               ))}
             </Dropdown>
-            {canSeeOral && (
-              <NavLink to="/profil/oral" className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`} data-testid="nav-oral">
-                {t('nav.presentation')}
-              </NavLink>
+            {canSeeProjects && (
+              <Dropdown label={t('nav.projects')} active={pathname.startsWith('/projets/')} hover>
+                {PROJETS.map((p) => (
+                  <MenuItem key={p.id} to={`/projets/${p.id}`} icon={p.icon} title={p.title} />
+                ))}
+              </Dropdown>
             )}
             {isAdmin && (
               <NavLink to="/admin" className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`} data-testid="nav-admin">
@@ -428,7 +431,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
   const { t } = useT();
   const tl = useL();
   const user = useAuth((s) => s.user);
-  const canSeeOral = useCanSeeOral();
+  const canSeeProjects = useCanSeeProjects();
   const isAdmin = useIsAdmin();
   const { pathname, search } = useLocation();
   const link = ({ isActive }: { isActive: boolean }) => `side-link ${isActive ? 'side-link-active' : ''}`;
@@ -489,10 +492,15 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
             <NavLink to="/profil" end className={link}>
               <Icon name="user" size={19} /> {t('nav.profile')}
             </NavLink>
-            {canSeeOral && (
-              <NavLink to="/profil/oral" className={link}>
-                <Icon name="mic" size={19} /> {t('nav.presentation')}
-              </NavLink>
+            {canSeeProjects && (
+              <>
+                <div className="eyebrow mb-1 mt-5 px-3">{t('nav.projects')}</div>
+                {PROJETS.map((p) => (
+                  <NavLink key={p.id} to={`/projets/${p.id}`} className={link}>
+                    <Icon name={p.icon} size={19} /> {p.title}
+                  </NavLink>
+                ))}
+              </>
             )}
             <div className="eyebrow mb-1 mt-5 px-3">{t('nav.modules')}</div>
             {SUBJECTS.map((s) => (
@@ -552,7 +560,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
 function Footer() {
   const { t } = useT();
   const tl = useL();
-  const canSeeOral = useCanSeeOral();
+  const canSeeProjects = useCanSeeProjects();
   return (
     <footer className="mt-20 border-t border-line bg-surface">
       <div className="mx-auto grid max-w-[1760px] gap-10 px-4 py-12 sm:px-6 xl:px-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -595,13 +603,14 @@ function Footer() {
                 {t('nav.progress')}
               </Link>
             </li>
-            {canSeeOral && (
-              <li>
-                <Link to="/profil/oral" className="text-muted hover:text-fg">
-                  {t('nav.oral')}
-                </Link>
-              </li>
-            )}
+            {canSeeProjects &&
+              PROJETS.map((p) => (
+                <li key={p.id}>
+                  <Link to={`/projets/${p.id}`} className="text-muted hover:text-fg">
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
           </ul>
           <p className="mt-5 flex items-start gap-2 text-xs text-muted">
             <Icon name="database" size={13} className="mt-0.5 shrink-0" /> {t(authEnabled ? 'auth.aside.l1' : 'footer.local')}

@@ -4,4 +4,5 @@ export type Projet = { id: string; title: string; icon: string };
 export const PROJETS: Projet[] = [
   { id: 'restaurant', title: 'Gestion du restaurant', icon: 'food' },
   { id: 'dentagest', title: 'DentaGest — Cabinet dentaire', icon: 'file' },
+  { id: 'oracle-tp', title: 'Oracle — TP2 et TP3 expliqués', icon: 'layers' },
 ];

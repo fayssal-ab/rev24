@@ -1,0 +1,173 @@
+<header class="pj-head">
+<p class="pj-eyebrow">Administration Oracle 1 · 4IIR · TP2 et TP3</p>
+<h1>Oracle — TP2 et TP3 expliqués</h1>
+<p class="pj-lead">Le cours des deux derniers TP, refait sur une vraie base Oracle AI Database 26ai Free (Docker, CDB <code>FREE</code>, PDB <code>FREEPDB1</code>). Toutes les captures viennent de cette base. Chaque partie se termine par un résumé en darija.</p>
+</header>
+
+<section><h2>Les TP en un coup d'œil</h2>
+<div class="pj-tw"><table>
+<tr><th>TP</th><th>Date</th><th>Sujet</th><th>À retenir</th></tr>
+<tr><td class="n">TP1</td><td>17/10/2026</td><td>Architecture et instance : sessions, arrêt et démarrage</td><td><code>v$session</code>, <code>KILL SESSION</code>, <code>SHUTDOWN</code> / <code>STARTUP</code></td></tr>
+<tr><td class="n">TP2</td><td>14/11/2026</td><td>Manipulation CDB et PDB, SGA et processus d'arrière-plan</td><td>PDB, <code>NOMOUNT → MOUNT → OPEN</code>, <code>v$sga</code>, <code>v$bgprocess</code></td></tr>
+<tr><td class="n">TP3</td><td>04/12/2026</td><td>Fichier de paramètres (PFILE et SPFILE)</td><td><code>v$parameter</code>, statique / dynamique, <code>SCOPE</code>, réparer avec un PFILE</td></tr>
+</table></div>
+<p class="pj-note">La date est celle où le sujet a été partagé sur le Drive de la classe.</p>
+</section>
+
+<section><h2>TP2 · CDB, PDB, démarrage, SGA et processus</h2>
+
+<h3>1. CDB et PDB : l'idée</h3>
+<p>Depuis Oracle 12c, une base peut être <b>multitenant</b>. La <b>CDB</b> (Container Database) est un conteneur qui a <b>une seule instance</b> : une SGA et un jeu de processus. Dedans, on trouve :</p>
+<ul class="pj-steps">
+<li><code>CDB$ROOT</code> (CON_ID 1) : la racine, avec le dictionnaire Oracle et les utilisateurs communs (<code>C##…</code>) ;</li>
+<li><code>PDB$SEED</code> (CON_ID 2) : un modèle en lecture seule, qui sert à créer de nouvelles PDB ;</li>
+<li>une ou plusieurs <b>PDB</b> (ici <code>FREEPDB1</code>, CON_ID 3) : chaque PDB se comporte comme une base normale, avec ses propres fichiers et ses utilisateurs locaux (comme <code>HR</code>).</li>
+</ul>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_datafiles.png" style="width:640px" alt="Fichiers de données par conteneur" loading="lazy"></figure>
+<p>Chaque conteneur a son dossier : <code>FREE/</code> pour la racine, <code>FREE/pdbseed/</code> et <code>FREE/FREEPDB1/</code>.</p>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_showpdbs.png" style="width:554px" alt="show pdbs" loading="lazy"></figure>
+<p><code>show pdbs</code> liste seulement les PDB, pas la racine. <code>READ ONLY</code> pour le modèle, <code>READ WRITE</code> pour la base utilisable.</p>
+
+<h3>2. Se connecter à une PDB</h3>
+<p><code>HR</code> est un utilisateur <b>local</b> : il n'existe que dans la PDB. Si on est dans la racine, Oracle ne le trouve pas :</p>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_hr_root.png" style="width:538px" alt="ORA-01017 depuis la racine" loading="lazy"></figure>
+<p>Deux façons d'entrer dans la PDB :</p>
+<pre><i class="l" data-n="SQL&gt;">alter session set container = FREEPDB1;   -- on change de conteneur (SYS)</i><i class="l" data-n="SQL&gt;">connect HR/root@FREEPDB1                  -- on passe par le service de la PDB</i></pre>
+<p><code>@FREEPDB1</code> est un <b>alias</b> du fichier <code>tnsnames.ora</code>. Il donne l'adresse du listener (hôte, port 1521) et le nom du service. Le listener envoie ensuite la connexion dans la bonne PDB. Après avoir modifié ce fichier, on recharge le listener avec <code>lsnrctl reload</code>.</p>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_hr_pdb.png" style="width:632px" alt="Connexion HR dans la PDB" loading="lazy"></figure>
+
+<h3>3. Démarrer étape par étape</h3>
+<p><code>STARTUP</code> fait trois étapes. Chaque étape ouvre un nouveau type de fichier :</p>
+<div class="pj-tw"><table>
+<tr><th>Commande</th><th>État (<code>v$instance</code>)</th><th>Ce qui se passe</th><th>Les PDB (<code>v$pdbs</code>)</th></tr>
+<tr><td><code>startup nomount</code></td><td class="n">STARTED</td><td>lecture du <b>SPFILE</b>, allocation de la <b>SGA</b>, lancement des <b>processus</b></td><td>aucune ligne : la liste des PDB est dans le fichier de contrôle, pas encore lu</td></tr>
+<tr><td><code>alter database mount</code></td><td class="n">MOUNTED</td><td>ouverture des <b>fichiers de contrôle</b></td><td>toutes <code>MOUNTED</code> (fermées)</td></tr>
+<tr><td><code>alter database open</code></td><td class="n">OPEN</td><td>ouverture des <b>fichiers de données</b> et <b>redo</b></td><td>seed <code>READ ONLY</code>, les autres selon leur état enregistré</td></tr>
+</table></div>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_nomount.png" style="width:726px" alt="startup nomount" loading="lazy"><figcaption class="pj-note"><b>NOMOUNT</b> · Instance STARTED, v$pdbs vide.</figcaption></figure>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_mount.png" style="width:452px" alt="alter database mount" loading="lazy"><figcaption class="pj-note"><b>MOUNT</b> · Les PDB sont connues mais fermées.</figcaption></figure>
+<p>L'arrêt suit l'ordre inverse : <i>Database closed</i> → <i>Database dismounted</i> → <i>instance shut down</i>. Les modes : <code>NORMAL</code> (attend que tout le monde parte), <code>TRANSACTIONAL</code> (attend la fin des transactions), <code>IMMEDIATE</code> (annule les transactions, arrêt propre), <code>ABORT</code> (arrêt brutal, récupération au prochain démarrage).</p>
+
+<h3>4. Ouvrir les PDB</h3>
+<p>Ouvrir la CDB n'ouvre pas forcément les PDB. Une PDB fermée s'ouvre à la main :</p>
+<pre><i class="l" data-n="SQL&gt;">alter pluggable database FREEPDB1 open;</i><i class="l" data-n="SQL&gt;">select name, open_mode from v$pdbs;     -- doit afficher READ WRITE</i></pre>
+<p>Pour ne plus y penser, on crée un <b>trigger système</b> qui s'exécute après chaque démarrage :</p>
+<pre><i class="l" data-n="1">create or replace trigger startup_pdbs after startup on database</i><i class="l" data-n="2">begin</i><i class="l" data-n="3">  execute immediate 'alter pluggable database all open';</i><i class="l" data-n="4">end;</i><i class="l" data-n="5">/</i></pre>
+<p class="pj-note">Autre solution : <code>alter pluggable database FREEPDB1 save state;</code> enregistre l'état ouvert. C'est ce que l'image Docker a fait, d'où le <code>READ WRITE</code> direct après <code>open</code>.</p>
+
+<h3>5. La SGA</h3>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_sga.png" style="width:530px" alt="v$sga et v$sgainfo" loading="lazy"></figure>
+<div class="pj-tw"><table>
+<tr><th>Ligne de <code>v$sga</code></th><th>Contenu</th><th>Ici</th></tr>
+<tr><td>Fixed Size</td><td>partie fixe, infos internes d'Oracle</td><td>4,8 Mo</td></tr>
+<tr><td>Variable Size</td><td>surtout la <b>Shared Pool</b> (cache SQL, dictionnaire), plus les pools Java et Large</td><td>280 Mo</td></tr>
+<tr><td>Database Buffers</td><td><b>buffer cache</b> : copies des blocs de données</td><td>32 Mo</td></tr>
+<tr><td>Redo Buffers</td><td><b>tampon redo</b> : les modifications avant écriture dans les fichiers redo</td><td>4 Mo</td></tr>
+</table></div>
+<p>Total = 336 382 384 octets ≈ <b>320 Mo</b>. <code>v$sgainfo</code> donne le même découpage, plus la <b>granule</b> (4 Mo, l'unité d'allocation) et la colonne <code>RESIZEABLE</code>. <code>v$sgastat</code> va plus loin : 2199 lignes, une par sous-zone.</p>
+
+<h3>6. Les processus d'arrière-plan</h3>
+<pre><i class="l" data-n="SQL&gt;">select p.pid, bg.name, bg.description, p.program</i><i class="l" data-n="">from v$bgprocess bg, v$process p</i><i class="l" data-n="">where bg.paddr = p.addr order by bg.name;</i></pre>
+<p class="pj-note">L'énoncé contient des fautes de frappe (<code>p.pi</code>, <code>bg.descrip on</code>). La bonne requête est celle ci-dessus.</p>
+<p><code>v$bgprocess</code> liste les processus possibles ; la jointure avec <code>v$process</code> ne garde que ceux qui tournent vraiment.</p>
+<div class="pj-tw"><table>
+<tr><th>Processus</th><th>Rôle</th></tr>
+<tr><td class="n">DBWn</td><td>écrit les blocs modifiés du buffer cache dans les fichiers de données</td></tr>
+<tr><td class="n">LGWR</td><td>écrit le tampon redo dans les fichiers redo (à chaque <code>COMMIT</code>)</td></tr>
+<tr><td class="n">CKPT</td><td>point de contrôle : met à jour les en-têtes des fichiers et le fichier de contrôle</td></tr>
+<tr><td class="n">SMON</td><td>récupère l'instance au démarrage après un crash, nettoie les segments temporaires</td></tr>
+<tr><td class="n">PMON</td><td>nettoie après un processus utilisateur mort (verrous, transactions)</td></tr>
+<tr><td class="n">LREG</td><td>enregistre l'instance et ses services auprès du listener</td></tr>
+<tr><td class="n">MMON / MMNL</td><td>statistiques et AWR</td></tr>
+<tr><td class="n">RECO</td><td>termine les transactions distribuées en échec</td></tr>
+</table></div>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t2_bgprocess.png" style="width:852px" alt="Processus d'arrière-plan" loading="lazy"></figure>
+
+<p><b>Bdarija :</b> CDB = l'conteneur, fih root + seed + PDB. PDB = base 3adiya, kol wa7da b fichiers dyalha w users dyalha (HR kayn ghir f PDB, donc khassk <code>alter session set container</code> wla <code>@FREEPDB1</code>). Démarrage : NOMOUNT (spfile + SGA + processus) → MOUNT (control files) → OPEN (datafiles + redo). PDB ma kat7elch b rasha : <code>alter pluggable database … open</code> wla trigger <code>after startup</code>. SGA ≈ 320 Mo : shared pool 280, buffer cache 32, redo 4.</p>
+</section>
+
+<section><h2>TP3 · Fichier de paramètres (PFILE et SPFILE)</h2>
+
+<h3>1. PFILE ou SPFILE ?</h3>
+<p>Au démarrage (étape <code>NOMOUNT</code>), l'instance lit ses <b>paramètres d'initialisation</b> (taille mémoire, nom de la base, fichiers de contrôle…) dans un fichier :</p>
+<div class="pj-tw"><table>
+<tr><th></th><th>PFILE</th><th>SPFILE</th></tr>
+<tr><td>Nom</td><td><code>init&lt;SID&gt;.ora</code> (ici <code>initFREE.ora</code>)</td><td><code>spfile&lt;SID&gt;.ora</code> (ici <code>spfileFREE.ora</code>)</td></tr>
+<tr><td>Format</td><td>texte : on l'ouvre avec un éditeur</td><td><b>binaire</b> : ne jamais l'éditer à la main</td></tr>
+<tr><td>Modifié par</td><td>le DBA, avec un éditeur</td><td><code>ALTER SYSTEM … SCOPE=SPFILE/BOTH</code></td></tr>
+<tr><td>Lu au démarrage</td><td>seulement si on le demande : <code>startup pfile='…'</code></td><td>par défaut (Oracle le cherche en premier)</td></tr>
+</table></div>
+<pre><i class="l" data-n="SQL&gt;">show parameter spfile                  -- vide = l'instance a démarré avec un PFILE</i><i class="l" data-n="SQL&gt;">create pfile from spfile;              -- copie texte du SPFILE</i><i class="l" data-n="SQL&gt;">create spfile from pfile='…/initFREE.ora';   -- l'inverse</i></pre>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t3_initfree.png" style="width:820px" alt="Contenu de initFREE.ora" loading="lazy"></figure>
+<p>Les lignes <code>FREE.__xxx</code> sont des valeurs calculées par Oracle lui-même. Les lignes <code>*.xxx</code> sont celles du DBA ; le <code>*</code> veut dire « pour toutes les instances ».</p>
+
+<h3>2. Lire les paramètres</h3>
+<ul class="pj-steps">
+<li><code>show parameters</code> : tout (571 paramètres). <code>show parameter memory</code> cherche une <b>partie</b> du nom, donc affiche aussi <code>memory_max_target</code>, <code>inmemory_size</code>…</li>
+<li><code>v$parameter</code> : les valeurs <b>de l'instance en cours</b>, avec des colonnes utiles (<code>ISDEFAULT</code>, <code>ISSES_MODIFIABLE</code>, <code>ISSYS_MODIFIABLE</code>, <code>ISBASIC</code>).</li>
+<li><code>v$spparameter</code> : les valeurs <b>écrites dans le SPFILE</b>. C'est grâce à elle qu'on voit une modification <code>SCOPE=SPFILE</code> avant le redémarrage.</li>
+<li><code>ISBASIC = 'TRUE'</code> : les 30 paramètres de base, ceux qu'un DBA règle vraiment.</li>
+</ul>
+
+<h3>3. Statique ou dynamique</h3>
+<div class="pj-tw"><table>
+<tr><th><code>ISSYS_MODIFIABLE</code></th><th>Type</th><th>Ici</th><th>Exemples</th></tr>
+<tr><td><code>FALSE</code></td><td><b>statique</b> : changement seulement dans le SPFILE, effet au prochain démarrage</td><td>135</td><td><code>processes</code>, <code>db_block_size</code>, <code>sga_max_size</code>, <code>memory_max_target</code></td></tr>
+<tr><td><code>IMMEDIATE</code></td><td><b>dynamique</b> : effet tout de suite</td><td>418</td><td><code>sga_target</code>, <code>memory_target</code>, <code>pga_aggregate_target</code>, <code>open_cursors</code></td></tr>
+<tr><td><code>DEFERRED</code></td><td>dynamique, mais seulement pour les <b>nouvelles</b> sessions</td><td>13</td><td><code>audit_file_dest</code>, <code>recyclebin</code>, <code>sort_area_size</code></td></tr>
+</table></div>
+<p>Règle simple : les <b>maximums</b> (<code>sga_max_size</code>, <code>memory_max_target</code>) sont statiques, car ils réservent la mémoire au démarrage. Les <b>cibles</b> (<code>…_target</code>) sont dynamiques, mais elles ne peuvent pas dépasser leur maximum.</p>
+
+<h3>4. Les trois SCOPE</h3>
+<div class="pj-tw"><table>
+<tr><th>SCOPE</th><th>Instance en cours</th><th>Après redémarrage</th><th>Quand l'utiliser</th></tr>
+<tr><td><code>MEMORY</code></td><td>modifiée</td><td>perdu</td><td>un test temporaire (paramètre dynamique uniquement)</td></tr>
+<tr><td><code>SPFILE</code></td><td>pas modifiée</td><td>appliqué</td><td>obligatoire pour un paramètre <b>statique</b></td></tr>
+<tr><td><code>BOTH</code></td><td>modifiée</td><td>conservé</td><td>par défaut quand l'instance utilise un SPFILE</td></tr>
+</table></div>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t3_e3_processes.png" style="width:578px" alt="processes = 300 scope=spfile" loading="lazy"></figure>
+<p>Exemple de la question 9 : <code>processes</code> est statique. Après <code>scope=spfile</code>, <code>v$parameter</code> affiche toujours 200 et <code>v$spparameter</code> déjà 300. Après le redémarrage, la valeur est 300, et la SGA grossit un peu (336 → 365 Mo).</p>
+
+<h3>5. Les trois façons de gérer la mémoire</h3>
+<div class="pj-tw"><table>
+<tr><th>Mode</th><th>Paramètres</th><th>Qui répartit</th></tr>
+<tr><td><b>AMM</b> (automatique)</td><td><code>memory_target</code> &gt; 0</td><td>Oracle partage un seul total entre SGA et PGA</td></tr>
+<tr><td><b>ASMM</b> (semi-automatique)</td><td><code>memory_target</code> = 0, <code>sga_target</code> &gt; 0, <code>pga_aggregate_target</code> &gt; 0</td><td>Oracle répartit la SGA ; la PGA a sa propre cible</td></tr>
+<tr><td><b>Manuel</b></td><td>toutes les cibles à 0</td><td>le DBA fixe chaque zone (<code>shared_pool_size</code>, <code>db_cache_size</code>…)</td></tr>
+</table></div>
+<p>Notre base Docker est en <b>mode manuel</b> : tout est à 0, avec <code>shared_pool_size</code> = 280 Mo et <code>db_cache_size</code> = 32 Mo.</p>
+
+<h3>6. Casser puis réparer le démarrage (exercice 3)</h3>
+<p>Voici ce qui s'est passé sur notre base. Ce sont exactement les erreurs que le TP veut nous faire voir :</p>
+<div class="pj-tw"><table>
+<tr><th>Commande</th><th>Résultat</th><th>Pourquoi</th></tr>
+<tr><td><code>pga_aggregate_target=0</code></td><td><code>ORA-00093</code></td><td>en 26ai, le minimum autorisé est 10 Mo</td></tr>
+<tr><td><code>memory_target=600m scope=memory</code></td><td><code>ORA-00837</code></td><td>dépasse <code>memory_max_target</code> (0), qui est statique</td></tr>
+<tr><td><code>memory_target=600m scope=spfile</code> + <code>startup</code></td><td><code>ORA-00845</code>, l'instance ne démarre pas</td><td>sous Linux, l'AMM met la mémoire dans <code>/dev/shm</code>, qui ne fait que 64 Mo dans Docker</td></tr>
+<tr><td><code>memory_target=500 scope=spfile</code> + <code>startup</code></td><td><code>ORA-00838</code> + <code>ORA-01078</code></td><td>sans unité, la valeur est en <b>octets</b> : 500 octets, alors qu'il faut au moins 320 Mo</td></tr>
+</table></div>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t3_e3_600m_spfile.png" style="width:820px" alt="ORA-00845" loading="lazy"><figcaption class="pj-note"><b>Question 5</b> · La valeur est dans le SPFILE, le redémarrage échoue.</figcaption></figure>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t3_e3_500.png" style="width:710px" alt="ORA-00838" loading="lazy"><figcaption class="pj-note"><b>Question 6</b> · 500 octets : beaucoup trop petit.</figcaption></figure>
+<p><b>Le piège :</b> l'instance est arrêtée, donc <code>ALTER SYSTEM</code> ne marche plus. Et le SPFILE est binaire, on ne peut pas le corriger à la main. La solution passe par le <b>PFILE</b> :</p>
+<ol class="pj-steps">
+<li>corriger la valeur dans le PFILE texte (<code>*.memory_target=…</code>) ;</li>
+<li>démarrer avec lui : <code>startup pfile='$ORACLE_HOME/dbs/initFREE.ora'</code> ;</li>
+<li>réécrire le SPFILE à partir du PFILE : <code>create spfile from pfile='…'</code> ;</li>
+<li><code>shutdown immediate</code> puis <code>startup</code> : on démarre de nouveau avec le SPFILE (vérifier avec <code>show parameter spfile</code>).</li>
+</ol>
+<figure class="pj-fig pj-term"><img src="/projets/oracle/t3_e3_fix.png" style="width:679px" alt="Réparation avec le PFILE" loading="lazy"></figure>
+<p class="pj-note">Avec <code>memory_target=990000000</code> (valeur de l'énoncé), le démarrage échoue encore dans Docker (<code>ORA-00845</code>, à cause de <code>/dev/shm</code> à 64 Mo). Nous avons donc remis 0. Sur la machine Windows du TP, 990 Mo fonctionne. Dans Docker, il faudrait lancer le conteneur avec <code>--shm-size=1g</code>.</p>
+<p class="pj-note">Conseil de DBA : avant de toucher au SPFILE, faire <code>create pfile='/tmp/backup.ora' from spfile;</code>. On aura toujours une copie texte pour redémarrer.</p>
+
+<p><b>Bdarija :</b> PFILE = texte (kat7ellou w tbeddel), SPFILE = binaire (ghir b <code>ALTER SYSTEM</code>). Statique (<code>ISSYS_MODIFIABLE=FALSE</code>) = ghir <code>scope=spfile</code> w redémarrage. Dynamique = kayban direct. <code>scope=memory</code> kaymchi m3a redémarrage, <code>scope=spfile</code> kaybda men redémarrage jay, <code>both</code> = juj. Ila kssert SPFILE w base ma bghatch tnoud : 3dl PFILE → <code>startup pfile=…</code> → <code>create spfile from pfile</code> → redémarrage. W 500 bla M = 500 octets !</p>
+</section>
+
+<section><h2>Questions d'examen</h2>
+<details class="pj-q"><summary>Quelle est la différence entre <code>v$parameter</code> et <code>v$spparameter</code> ?</summary><div><p><code>v$parameter</code> montre les valeurs de l'instance qui tourne. <code>v$spparameter</code> montre ce qui est écrit dans le SPFILE, donc ce qui sera appliqué au prochain démarrage. Après un <code>scope=spfile</code>, les deux sont différentes jusqu'au redémarrage.</p></div></details>
+<details class="pj-q"><summary>Pourquoi <code>v$pdbs</code> est vide en NOMOUNT ?</summary><div><p>La liste des PDB est dans le fichier de contrôle. En NOMOUNT, seuls le SPFILE et la SGA sont chargés ; le fichier de contrôle n'est lu qu'à l'étape MOUNT.</p></div></details>
+<details class="pj-q"><summary>Pourquoi <code>connect HR/root</code> échoue depuis la racine ?</summary><div><p>HR est un utilisateur local de la PDB. Depuis <code>CDB$ROOT</code>, Oracle le cherche dans la racine et ne le trouve pas (ORA-01017). Il faut <code>@FREEPDB1</code> ou <code>alter session set container = FREEPDB1</code>.</p></div></details>
+<details class="pj-q"><summary>Que se passe-t-il avec <code>alter system set processes=300;</code> sans SCOPE ?</summary><div><p>Avec un SPFILE, le SCOPE par défaut est <code>BOTH</code>. Mais <code>processes</code> est statique et ne peut pas changer à chaud : on obtient ORA-02097 / ORA-02095. Il faut <code>scope=spfile</code> puis redémarrer.</p></div></details>
+<details class="pj-q"><summary>Comment savoir si l'instance a démarré avec un PFILE ou un SPFILE ?</summary><div><p><code>show parameter spfile</code> : s'il y a un chemin, c'est le SPFILE ; si la valeur est vide, c'est un PFILE.</p></div></details>
+<details class="pj-q"><summary>Que fait <code>startup force</code> ?</summary><div><p>Un <code>shutdown abort</code> suivi d'un <code>startup</code>. Rapide mais brutal : la récupération de l'instance (SMON) se fait au démarrage.</p></div></details>
+<details class="pj-q"><summary>Quels processus écrivent sur le disque, et quoi ?</summary><div><p>DBWn écrit les blocs de données modifiés (buffer cache → fichiers de données). LGWR écrit le redo (tampon redo → fichiers redo), notamment à chaque COMMIT. CKPT ne copie pas de données : il met à jour les en-têtes des fichiers et le fichier de contrôle.</p></div></details>
+</section>

@@ -808,5 +808,64 @@
   "tags": [
    "bic"
   ]
+ },
+ {
+  "id": "mq-105",
+  "module": "ml",
+  "chapter": "m-r2-bic",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le cours prend K = d, le TP2 prend K = d + 1. Effet sur le degré choisi par le BIC (même n) ?",
+   "dar": "K = d wla d + 1 : ach kaytbeddel f degré ?",
+   "en": "K = d vs d + 1: effect on the chosen degree?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Aucun : on ajoute la même valeur ln(n) à tous les BIC",
+     "dar": "Walou",
+     "en": "None"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Le TP2 choisit toujours un degré plus petit",
+     "dar": "Degré sghir",
+     "en": "Smaller degree"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Le TP2 choisit toujours un degré plus grand",
+     "dar": "Degré kbir",
+     "en": "Larger degree"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "BIC(d) + ln(n) pour tous les d : le minimum reste au même degré. Sur les données du TP2, d = 2 dans les deux cas.",
+   "dar": "Nefs constante → nefs minimum.",
+   "en": "Same constant, same minimum."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La constante ln(n) s'ajoute à tous les degrés : l'ordre des BIC ne change pas.",
+    "dar": "Nefs constante.",
+    "en": "Same constant for all."
+   },
+   "c": {
+    "fr": "Ajouter la même valeur partout ne déplace pas le minimum.",
+    "dar": "Minimum ma kaytbeddelch.",
+    "en": "Minimum does not move."
+   }
+  },
+  "tags": [
+   "bic"
+  ]
  }
 ]

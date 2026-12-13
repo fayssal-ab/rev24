@@ -272,6 +272,24 @@
     ],
     [
      {
+      "fr": "Préparation",
+      "dar": "Préparation",
+      "en": "Preparation"
+     },
+     {
+      "fr": "Mes données sont-elles propres ?",
+      "dar": "Data n9iya ?",
+      "en": "Is my data clean?"
+     },
+     {
+      "fr": "Analyse de données",
+      "dar": "Analyse de données",
+      "en": "Data analysis"
+     },
+     "4"
+    ],
+    [
+     {
       "fr": "Ensemblistes",
       "dar": "Ensemblistes",
       "en": "Ensembles"
@@ -541,6 +559,174 @@
    }
   },
   {
+   "type": "heading",
+   "body": {
+    "fr": "Programmation classique ou Machine Learning ?",
+    "dar": "Programmation classique wla ML ?",
+    "en": "Classic programming or ML?"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Programmation classique",
+     "dar": "Programmation classique",
+     "en": "Classic programming"
+    },
+    {
+     "fr": "Machine Learning",
+     "dar": "Machine Learning",
+     "en": "Machine learning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Schéma",
+      "dar": "Schéma",
+      "en": "Scheme"
+     },
+     {
+      "fr": "**Règles + Données → Réponses**",
+      "dar": "Règles + Données → Réponses",
+      "en": "Rules + Data → Answers"
+     },
+     {
+      "fr": "**Données + Réponses → Règles**",
+      "dar": "Données + Réponses → Règles",
+      "en": "Data + Answers → Rules"
+     }
+    ],
+    [
+     {
+      "fr": "Pomme ou citron ?",
+      "dar": "Pomme wla citron ?",
+      "en": "Apple or lemon?"
+     },
+     {
+      "fr": "on écrit « si rouge et rond → pomme ; si jaune et ovale → citron »",
+      "dar": "kan-ktbou les règles b yeddina",
+      "en": "we write if/then rules"
+     },
+     {
+      "fr": "on montre 1 000 fruits déjà identifiés (couleur, forme, poids) ; la machine trouve seule ce qui les distingue",
+      "dar": "kan-werriwha 1000 fruit m3a jawab dyalhom",
+      "en": "we show 1,000 labelled fruits"
+     }
+    ],
+    [
+     {
+      "fr": "Une pomme jaune arrive",
+      "dar": "Pomme sefra",
+      "en": "A yellow apple"
+     },
+     {
+      "fr": "la règle se trompe : on ajoute des cas particuliers, le programme grossit sans fin",
+      "dar": "kan-zidou règles bla nihaya",
+      "en": "add special cases forever"
+     },
+     {
+      "fr": "on ajoute de nouveaux exemples, sans réécrire une ligne de code",
+      "dar": "kan-zidou exemples ghir",
+      "en": "just add examples"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Démarche d'un projet de Machine Learning",
+    "dar": "Les étapes dyal projet ML",
+    "en": "Steps of an ML project"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Les 5 étapes (toujours les mêmes, quel que soit l'algorithme)",
+    "dar": "5 étapes",
+    "en": "5 steps"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "1 · Collecter",
+      "dar": "1 · Collecter",
+      "en": "1 · Collect"
+     },
+     "body": {
+      "fr": "les données : un fichier, une base, des capteurs.",
+      "dar": "Jme3 data.",
+      "en": "Gather the data."
+     }
+    },
+    {
+     "title": {
+      "fr": "2 · Explorer et nettoyer",
+      "dar": "2 · Explorer w n9i",
+      "en": "2 · Explore and clean"
+     },
+     "body": {
+      "fr": "erreurs, valeurs manquantes, distributions, relations entre variables.",
+      "dar": "NaN, erreurs, graphes.",
+      "en": "Errors, missing values, plots."
+     }
+    },
+    {
+     "title": {
+      "fr": "3 · Préparer",
+      "dar": "3 · Préparer",
+      "en": "3 · Prepare"
+     },
+     "body": {
+      "fr": "encoder, mettre à l'échelle (standardiser), séparer train / test.",
+      "dar": "Encoder, standardiser, train/test.",
+      "en": "Encode, scale, split."
+     }
+    },
+    {
+     "title": {
+      "fr": "4 · Entraîner",
+      "dar": "4 · Entraîner",
+      "en": "4 · Train"
+     },
+     "body": {
+      "fr": "un modèle : régression, KNN, SVM, arbres…",
+      "dar": "fit dyal modèle.",
+      "en": "Fit a model."
+     }
+    },
+    {
+     "title": {
+      "fr": "5 · Évaluer",
+      "dar": "5 · Évaluer",
+      "en": "5 · Evaluate"
+     },
+     "body": {
+      "fr": "sur le jeu de test, avec une métrique (MSE, R², précision…).",
+      "dar": "3la test b métrique.",
+      "en": "On the test set with a metric."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Le chapitre 1 se concentre sur les étapes **4 et 5**, plus deux préparations : supprimer les valeurs manquantes et standardiser (section 8). Dans un vrai projet, les étapes 1 à 3 prennent pourtant **la plus grande partie du temps** : un modèle n'est jamais meilleur que ses données.",
+    "dar": "Chapitre 1 = étapes 4 w 5. Walakin f projet 7a9i9i, 1–3 homa li kayakhdo ktar w9t.",
+    "en": "Ch. 1 focuses on steps 4–5; steps 1–3 take most of the time in practice."
+   }
+  },
+  {
    "type": "miniQuiz",
    "questionIds": [
     "mq-50",
@@ -571,6 +757,11 @@
    "fr": "Juger sur un jeu de test pour détecter le sur-apprentissage.",
    "dar": "Jeu de test.",
    "en": "Test set."
+  },
+  {
+   "fr": "Projet ML : collecter → explorer/nettoyer → préparer → entraîner → évaluer.",
+   "dar": "5 étapes.",
+   "en": "5 steps."
   }
  ]
 }

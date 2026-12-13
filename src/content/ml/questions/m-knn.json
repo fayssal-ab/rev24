@@ -444,5 +444,124 @@
   "tags": [
    "knn"
   ]
+ },
+ {
+  "id": "mq-102",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "TP KNN (150 iris) : iris (2,5 ; 0,75) avec **k = 5**. Prédiction ?",
+   "dar": "k = 5 : prédiction ?",
+   "en": "k = 5: prediction?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "setosa",
+     "dar": "setosa",
+     "en": "setosa"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "versicolor",
+     "dar": "versicolor",
+     "en": "versicolor"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "virginica",
+     "dar": "virginica",
+     "en": "virginica"
+    }
+   }
+  ],
+  "answer": "b",
+  "explanation": {
+   "fr": "Les 5 voisins : 3 versicolor (0,610 ; 0,838 ; 0,838) et 2 setosa (0,695 ; 0,814) → **versicolor**, alors que k = 3 donnait setosa.",
+   "dar": "3 versicolor vs 2 setosa.",
+   "en": "3 vs 2."
+  },
+  "wrongExplanations": {
+   "a": {
+    "fr": "C'est la réponse pour k = 3, pas pour k = 5.",
+    "dar": "Hadi dyal k = 3.",
+    "en": "That is k = 3."
+   },
+   "c": {
+    "fr": "Aucun des 5 voisins n'est virginica : les virginica ont des pétales bien plus grands.",
+    "dar": "Ta wa7ed virginica.",
+    "en": "No virginica among them."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mq-103",
+  "module": "ml",
+  "chapter": "m-knn",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi écrit-on `prediction[0]` après `model.predict([[longueur, largeur]])` ?",
+   "dar": "3lach prediction[0] ?",
+   "en": "Why prediction[0]?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "predict renvoie un tableau (un élément par point demandé)",
+     "dar": "predict kayrj3 tableau",
+     "en": "predict returns an array"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "pour prendre le voisin le plus proche",
+     "dar": "a9rab voisin",
+     "en": "nearest neighbour"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "pour choisir l'espèce 0 (setosa)",
+     "dar": "espèce 0",
+     "en": "species 0"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On peut prédire plusieurs points d'un coup : predict renvoie un tableau. Avec un seul point, l'étiquette est l'élément 0.",
+   "dar": "Tableau d'un seul élément.",
+   "en": "One-element array."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Les voisins sont donnés par kneighbors(), pas par predict().",
+    "dar": "Voisins b kneighbors().",
+    "en": "Neighbours come from kneighbors()."
+   },
+   "c": {
+    "fr": "L'indice 0 désigne la première prédiction, pas l'espèce 0.",
+    "dar": "0 = awel prédiction.",
+    "en": "Index 0 = first prediction."
+   }
+  },
+  "tags": [
+   "knn",
+   "python"
+  ]
  }
 ]

@@ -387,6 +387,444 @@
    ]
   },
   {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Graphiques : les diapos de la section 8 tracent les salaires **en milliers** (`/ 1000`, kDHS). L'énoncé du **TP1** demande le contraire : « Tous les salaires et axes doivent être exprimés en **DHS**. Ne divisez pas les salaires par 1 000. » Dans le TP, on garde les DHS.",
+    "dar": "Diapos : / 1000. TP1 : la, khalli DHS.",
+    "en": "Slides divide by 1000; TP1 says keep DHS."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Résultats réels obtenus en exécutant TP1 et TP2",
+    "dar": "Natayej dyal TP1 w TP2",
+    "en": "Actual TP1 and TP2 results"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Exécution avec scikit-learn sur `employes_ml_demo.csv` (80 lignes → 77 après `dropna()`, 61 train / 16 test, `random_state=42`).",
+    "dar": "scikit-learn, 77 ligne, 61/16.",
+    "en": "scikit-learn, 77 rows, 61/16 split."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "TP1 · élément",
+     "dar": "TP1",
+     "en": "TP1 item"
+    },
+    {
+     "fr": "Valeur",
+     "dar": "Valeur",
+     "en": "Value"
+    },
+    {
+     "fr": "Lecture",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Valeurs manquantes",
+      "dar": "NaN",
+      "en": "Missing"
+     },
+     {
+      "fr": "Age 1, Level 1, Salary 1",
+      "dar": "3",
+      "en": "3"
+     },
+     {
+      "fr": "3 lignes supprimées",
+      "dar": "3 lignes",
+      "en": "3 rows dropped"
+     }
+    ],
+    [
+     {
+      "fr": "Pente a",
+      "dar": "a",
+      "en": "Slope a"
+     },
+     "4 117,23",
+     {
+      "fr": "+4 117 DHS par année d'expérience",
+      "dar": "+4117/3am",
+      "en": "+4,117 per year"
+     }
+    ],
+    [
+     {
+      "fr": "Ordonnée b",
+      "dar": "b",
+      "en": "Intercept b"
+     },
+     "39 296,85",
+     {
+      "fr": "salaire prédit à 0 an",
+      "dar": "salaire débutant",
+      "en": "starting salary"
+     }
+    ],
+    [
+     {
+      "fr": "Prédictions 3 / 8,5 / 12 ans",
+      "dar": "Prédictions",
+      "en": "Predictions"
+     },
+     "51 649 · 74 293 · 88 704",
+     {
+      "fr": "écart = a × écart d'années",
+      "dar": "a × Δ",
+      "en": "a × Δ"
+     }
+    ],
+    [
+     {
+      "fr": "MSE test",
+      "dar": "MSE",
+      "en": "Test MSE"
+     },
+     {
+      "fr": "66 031 951 DHS²",
+      "dar": "DHS²",
+      "en": "DHS²"
+     },
+     {
+      "fr": "RMSE ≈ 8 126 DHS",
+      "dar": "RMSE",
+      "en": "RMSE"
+     }
+    ],
+    [
+     {
+      "fr": "R² test / train",
+      "dar": "R²",
+      "en": "R²"
+     },
+     "0,848 / 0,898",
+     {
+      "fr": "le train est optimiste",
+      "dar": "train optimiste",
+      "en": "train is optimistic"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "TP2 · élément",
+     "dar": "TP2",
+     "en": "TP2 item"
+    },
+    {
+     "fr": "Valeur",
+     "dar": "Valeur",
+     "en": "Value"
+    },
+    {
+     "fr": "Lecture",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Multiple",
+      "dar": "Multiple",
+      "en": "Multiple"
+     },
+     {
+      "fr": "ŷ = 39 459 + 4 254,70·Exp − 309,89·Âge + 5 348,62·Niveau",
+      "dar": "3 coefficients",
+      "en": "3 coefficients"
+     },
+     {
+      "fr": "âge négatif : corrélation avec l'expérience, pas une causalité",
+      "dar": "machi causalité",
+      "en": "not causal"
+     }
+    ],
+    [
+     {
+      "fr": "Standardisation",
+      "dar": "Standardisation",
+      "en": "Scaling"
+     },
+     {
+      "fr": "μ = 9,62 / 35,07 / 1,75 ; σ = 4,66 / 5,27 / 0,82",
+      "dar": "μ, σ dyal train",
+      "en": "train μ, σ"
+     },
+     {
+      "fr": "prédictions identiques (écart 3·10⁻¹¹)",
+      "dar": "nefs prédictions",
+      "en": "same predictions"
+     }
+    ],
+    [
+     {
+      "fr": "Polynôme d = 2",
+      "dar": "d = 2",
+      "en": "d = 2"
+     },
+     "ŷ = 33 711 + 6 005,95x − 110,17x²",
+     {
+      "fr": "x² négatif : courbe concave",
+      "dar": "concave",
+      "en": "concave"
+     }
+    ],
+    [
+     {
+      "fr": "BIC (K = d + 1)",
+      "dar": "BIC",
+      "en": "BIC"
+     },
+     "1078,69 · **1076,79** · 1080,30 · 1083,39 · 1089,74 · 1098,75",
+     {
+      "fr": "minimum pour **d = 2**",
+      "dar": "d = 2",
+      "en": "d = 2"
+     }
+    ],
+    [
+     {
+      "fr": "Test : simple",
+      "dar": "Simple",
+      "en": "Simple"
+     },
+     {
+      "fr": "RMSE 8 126 · R² 0,848",
+      "dar": "0,848",
+      "en": "0.848"
+     },
+     {
+      "fr": "référence",
+      "dar": "référence",
+      "en": "baseline"
+     }
+    ],
+    [
+     {
+      "fr": "Test : multiple",
+      "dar": "Multiple",
+      "en": "Multiple"
+     },
+     {
+      "fr": "**RMSE 6 345 · R² 0,907**",
+      "dar": "0,907",
+      "en": "0.907"
+     },
+     {
+      "fr": "meilleur modèle",
+      "dar": "a7ssan",
+      "en": "best"
+     }
+    ],
+    [
+     {
+      "fr": "Test : polynôme d = 2",
+      "dar": "Poly",
+      "en": "Poly"
+     },
+     {
+      "fr": "RMSE 6 964 · R² 0,888",
+      "dar": "0,888",
+      "en": "0.888"
+     },
+     {
+      "fr": "courbe concave",
+      "dar": "concave",
+      "en": "concave"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Si vous calculez le BIC avec `PolynomialFeatures` sur l'expérience **brute**, le MSE train remonte pour d = 5 et 6 (15,5⁶ ≈ 1,4·10⁷ : erreurs d'arrondi). En théorie il ne peut que baisser. Le code du cours évite le problème en standardisant d'abord (`sc.transform(X_tr)`). Le degré 2 reste le meilleur dans les deux cas.",
+    "dar": "MSE kayTla3 f d = 5, 6 ghir b sabab l-arrondi ; standardiser 9bel.",
+    "en": "Rising MSE at d = 5, 6 is rounding; scale first."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Réponses courtes aux questions des énoncés",
+    "dar": "Jwab 9sir 3la les questions",
+    "en": "Short answers to the lab questions"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse",
+     "dar": "Jawab",
+     "en": "Answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Pourquoi une régression et pas une classification ?",
+      "dar": "3lach régression ?",
+      "en": "Why regression?"
+     },
+     {
+      "fr": "y (Salary) est un nombre continu, pas une catégorie.",
+      "dar": "y ra9m.",
+      "en": "y is a number."
+     }
+    ],
+    [
+     {
+      "fr": "Pourquoi contrôler les NaN avant `fit()` ?",
+      "dar": "3lach NaN 9bel fit ?",
+      "en": "Why check NaN?"
+     },
+     {
+      "fr": "`fit()` refuse les NaN (ValueError) et une ligne sans salaire n'apprend rien.",
+      "dar": "fit kayrfed NaN.",
+      "en": "fit rejects NaN."
+     }
+    ],
+    [
+     {
+      "fr": "Pourquoi `df[[\"YearsExperience\"]]` ?",
+      "dar": "3lach [[ ]] ?",
+      "en": "Why [[ ]]?"
+     },
+     {
+      "fr": "X doit être un tableau 2D (n × p), même avec une seule colonne ; y est une Series 1D.",
+      "dar": "X 2D.",
+      "en": "X must be 2D."
+     }
+    ],
+    [
+     {
+      "fr": "La droite doit-elle passer par tous les points ?",
+      "dar": "Droite f ga3 points ?",
+      "en": "Through all points?"
+     },
+     {
+      "fr": "Non : elle minimise la somme des carrés ; le salaire dépend d'autres facteurs. Passer par tous = sur-apprentissage.",
+      "dar": "La, moindres carrés.",
+      "en": "No: least squares."
+     }
+    ],
+    [
+     {
+      "fr": "Pourquoi les prédictions 3, 8,5 et 12 ans diffèrent ?",
+      "dar": "3lach ykhtalfo ?",
+      "en": "Why different?"
+     },
+     {
+      "fr": "ŷ = aX + b : l'écart vaut a × écart d'années (9 × 4 117 ≈ 37 055).",
+      "dar": "a × Δ.",
+      "en": "a × Δ."
+     }
+    ],
+    [
+     {
+      "fr": "Unité du MSE ? Pourquoi pas seulement train ?",
+      "dar": "Unité MSE ?",
+      "en": "MSE unit?"
+     },
+     {
+      "fr": "DHS² (RMSE en DHS). Le train a servi à apprendre : score optimiste ; le test mesure la généralisation.",
+      "dar": "DHS² ; test.",
+      "en": "DHS²; use test."
+     }
+    ],
+    [
+     {
+      "fr": "Le signe d'un coefficient prouve-t-il une causalité ?",
+      "dar": "Causalité ?",
+      "en": "Causality?"
+     },
+     {
+      "fr": "Non : association « toutes choses égales par ailleurs », influencée par les corrélations entre variables.",
+      "dar": "La.",
+      "en": "No."
+     }
+    ],
+    [
+     {
+      "fr": "Pourquoi `fit_transform(X_test)` est faux ?",
+      "dar": "fit_transform test ?",
+      "en": "fit_transform on test?"
+     },
+     {
+      "fr": "Fuite de données : μ et σ du test serviraient à préparer le modèle ; train et test n'auraient plus la même échelle.",
+      "dar": "Fuite.",
+      "en": "Leakage."
+     }
+    ],
+    [
+     {
+      "fr": "Polynomiale : plus de variables ou plus de puissances ?",
+      "dar": "Variables wla puissances ?",
+      "en": "Features or powers?"
+     },
+     {
+      "fr": "Plus de puissances de la même variable (x, x²) ; le modèle reste linéaire en ses coefficients.",
+      "dar": "Puissances.",
+      "en": "Powers."
+     }
+    ],
+    [
+     {
+      "fr": "Pourquoi bon sur train mais mauvais sur test ?",
+      "dar": "Train mzyan, test khayb ?",
+      "en": "Good train, bad test?"
+     },
+     {
+      "fr": "Sur-apprentissage : le modèle apprend le bruit des données d'entraînement.",
+      "dar": "Sur-apprentissage.",
+      "en": "Overfitting."
+     }
+    ],
+    [
+     {
+      "fr": "Limite du codage 1/2/3 ?",
+      "dar": "Codage 1/2/3 ?",
+      "en": "1/2/3 coding?"
+     },
+     {
+      "fr": "Il impose des écarts égaux entre niveaux ; alternative : one-hot (`pd.get_dummies(..., drop_first=True)`).",
+      "dar": "One-hot.",
+      "en": "One-hot."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-104"
+   ]
+  },
+  {
    "type": "miniQuiz",
    "questionIds": [
     "mq-84",

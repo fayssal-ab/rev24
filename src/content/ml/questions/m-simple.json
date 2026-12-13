@@ -928,5 +928,106 @@
   "tags": [
    "gradient"
   ]
+ },
+ {
+  "id": "mq-100",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Points (1 ; 2), (2 ; 2), (3 ; 5). Par les moindres carrés, a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)². Valeur de a ?",
+   "dar": "(1;2), (2;2), (3;5) : a = Σ produit / Σ (x − x̄)² ?",
+   "en": "(1;2), (2;2), (3;5): least-squares slope a?"
+  },
+  "answer": 1.5,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "x̄ = 2, ȳ = 3 ; Σ(x − x̄)(y − ȳ) = 1 + 0 + 2 = 3 ; Σ(x − x̄)² = 2 → a = **1,5**, puis b = 3 − 1,5 × 2 = 0 : c'est M₂.",
+   "dar": "3 / 2 = 1,5.",
+   "en": "3 / 2 = 1.5."
+  },
+  "wrongExplanations": {
+   "3": {
+    "fr": "Tu as oublié de diviser par Σ(x − x̄)² = 2.",
+    "dar": "9sem 3la 2.",
+    "en": "Divide by 2."
+   }
+  },
+  "tags": [
+   "moindres-carrés"
+  ]
+ },
+ {
+  "id": "mq-101",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "La droite des moindres carrés passe toujours par…",
+   "dar": "Droite dima katdouz mn…",
+   "en": "The least-squares line always goes through…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le point moyen (x̄ ; ȳ)",
+     "dar": "(x̄ ; ȳ)",
+     "en": "(x̄, ȳ)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "l'origine (0 ; 0)",
+     "dar": "(0 ; 0)",
+     "en": "(0, 0)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le premier point du tableau",
+     "dar": "awel point",
+     "en": "the first point"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "le point de salaire maximal",
+     "dar": "max",
+     "en": "the max point"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "∂J/∂b = 0 donne b = ȳ − a x̄, donc ȳ = a x̄ + b : le point (x̄ ; ȳ) est sur la droite.",
+   "dar": "b = ȳ − a x̄.",
+   "en": "b = ȳ − a x̄."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Seulement si b = 0, ce qui n'est pas général.",
+    "dar": "Ghir ila b = 0.",
+    "en": "Only if b = 0."
+   },
+   "c": {
+    "fr": "Rien n'oblige la droite à passer par un point particulier du tableau.",
+    "dar": "Machi daroura.",
+    "en": "Not required."
+   },
+   "d": {
+    "fr": "Le point de salaire maximal est souvent loin de la droite.",
+    "dar": "Machi daroura.",
+    "en": "Not required."
+   }
+  },
+  "tags": [
+   "moindres-carrés"
+  ]
  }
 ]

@@ -381,6 +381,21 @@
    }
   },
   {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "**Attention à K dans le BIC.** Le **cours** (diapos, exercice 7.2 et code de la section 8) prend **K = d** (le degré). L'**énoncé du TP2** prend **K = d + 1** (les d coefficients + l'intercept b). Passer de d à d + 1 ajoute la même valeur ln(n) à **tous** les BIC : le degré choisi ne change pas. À l'examen, utilisez la définition donnée dans l'énoncé ; sinon, celle du cours.",
+    "dar": "Cours : K = d. TP2 : K = d + 1. Nefs degré f l-akhir. F l-examen tba3 l-énoncé.",
+    "en": "Course: K = d. TP2: K = d + 1. Same chosen degree. Follow the exam statement."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-105"
+   ]
+  },
+  {
    "type": "miniQuiz",
    "questionIds": [
     "mq-72",

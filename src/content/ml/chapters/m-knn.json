@@ -86,6 +86,227 @@
    }
   },
   {
+   "type": "heading",
+   "body": {
+    "fr": "Le code du TP, ligne par ligne",
+    "dar": "Code ligne b ligne",
+    "en": "The code line by line"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Ligne",
+     "dar": "Ligne",
+     "en": "Line"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     "`plt.axis('equal')`",
+     {
+      "fr": "repère orthonormé : les distances du dessin sont les vraies distances",
+      "dar": "repère orthonormé",
+      "en": "equal axes"
+     }
+    ],
+    [
+     "`x[lab==0]`",
+     {
+      "fr": "sélectionne seulement les iris de l'espèce 0 (setosa)",
+      "dar": "ghir setosa",
+      "en": "only setosa"
+     }
+    ],
+    [
+     "`d = list(zip(x, y))`",
+     {
+      "fr": "regroupe les deux listes en couples : [(1.4, 0.2), (1.4, 0.2), …]",
+      "dar": "couples (x, y)",
+      "en": "pairs (x, y)"
+     }
+    ],
+    [
+     "`model.fit(d, lab)`",
+     {
+      "fr": "associe chaque couple à son étiquette (mémorise les exemples)",
+      "dar": "kay7fd",
+      "en": "stores examples"
+     }
+    ],
+    [
+     "`model.predict([[2.5, 0.75]])`",
+     {
+      "fr": "renvoie un **tableau** d'un seul élément → `prediction[0]` donne l'étiquette",
+      "dar": "prediction[0]",
+      "en": "prediction[0]"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Résultats obtenus (iris.csv : 150 iris, 50 par espèce)",
+    "dar": "Natayej (150 iris)",
+    "en": "Results (150 irises)"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Rang",
+     "dar": "Rang",
+     "en": "Rank"
+    },
+    {
+     "fr": "Voisin de (2,5 ; 0,75)",
+     "dar": "Voisin",
+     "en": "Neighbour"
+    },
+    {
+     "fr": "Espèce",
+     "dar": "Espèce",
+     "en": "Species"
+    },
+    {
+     "fr": "Distance",
+     "dar": "Distance",
+     "en": "Distance"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "(3,0 ; 1,1)",
+     "versicolor",
+     "0,610"
+    ],
+    [
+     "2",
+     "(1,9 ; 0,4)",
+     "setosa",
+     "0,695"
+    ],
+    [
+     "3",
+     "(1,9 ; 0,2)",
+     "setosa",
+     "0,814"
+    ],
+    [
+     "4",
+     "(3,3 ; 1,0)",
+     "versicolor",
+     "0,838"
+    ],
+    [
+     "5",
+     "(3,3 ; 1,0)",
+     "versicolor",
+     "0,838"
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "k",
+     "dar": "k",
+     "en": "k"
+    },
+    {
+     "fr": "Votes setosa / versicolor",
+     "dar": "Votes",
+     "en": "Votes"
+    },
+    {
+     "fr": "Prédiction",
+     "dar": "Prédiction",
+     "en": "Prediction"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "0 / 1",
+     "versicolor"
+    ],
+    [
+     "3",
+     "2 / 1",
+     "**setosa**"
+    ],
+    [
+     "5",
+     "2 / 3",
+     "**versicolor**"
+    ],
+    [
+     "7",
+     "4 / 3",
+     "setosa"
+    ],
+    [
+     "9",
+     "6 / 3",
+     "setosa"
+    ],
+    [
+     "11",
+     "8 / 3",
+     "setosa"
+    ],
+    [
+     "15",
+     "10 / 5",
+     "setosa"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Le **même iris** change d'espèce selon k : setosa pour k = 3, **versicolor pour k = 5** (les deux nouveaux voisins sont versicolor, vote 3 contre 2), puis setosa de façon stable à partir de k = 7. L'iris facile (2 ; 0,5) est setosa pour tous les k testés.",
+    "dar": "k = 3 → setosa, k = 5 → versicolor, k ≥ 7 → setosa.",
+    "en": "k = 3 setosa, k = 5 versicolor, k ≥ 7 setosa."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Choisir k : un k **impair** évite les égalités entre deux classes ; en pratique, on choisit k en mesurant la précision sur un jeu de test ou par validation croisée.",
+    "dar": "k impair, w khtar b test.",
+    "en": "Odd k; choose with a test set."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "F darija : KNN ma kayt3allem walou f fit, ghir kay7fd. F predict kay7seb distance m3a ga3 les points, kayakhod k l9rab w kaydir vote. (2,5 ; 0,75) : k=3 setosa, k=5 versicolor : donc k mohim bzaf.",
+    "dar": "k kaybeddel l-jawab.",
+    "en": "k changes the answer."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-102",
+    "mq-103"
+   ]
+  },
+  {
    "type": "miniQuiz",
    "questionIds": [
     "mq-93",
@@ -110,6 +331,11 @@
    "fr": "Le choix de k change la prédiction.",
    "dar": "Choix de k.",
    "en": "Choice of k."
+  },
+  {
+   "fr": "(2,5 ; 0,75) : k = 3 → setosa, k = 5 → versicolor (vote 3 contre 2).",
+   "dar": "k=3 setosa, k=5 versicolor.",
+   "en": "k=3 setosa, k=5 versicolor."
   }
  ]
 }

@@ -313,6 +313,205 @@
    }
   },
   {
+   "type": "heading",
+   "body": {
+    "fr": "Moindres carrés : la solution exacte (annexe « Rappel sur la dérivation »)",
+    "dar": "Moindres carrés : l-7al l-exact",
+    "en": "Least squares: the exact solution"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Pourquoi le carré, et pas la somme ou la valeur absolue ?**\n1. **Σ résidus** : les erreurs positives et négatives se compensent. Exemple de l'annexe : résidus +2, −3, +1, −2 → somme −2, alors que le modèle se trompe sur les 4 points.\n2. **Σ |résidus|** = 8 : mieux, mais |e| n'est **pas dérivable en 0** (coin de la courbe), donc difficile à minimiser par calcul.\n3. **Σ résidus²** = 4 + 9 + 1 + 4 = 18 : toujours ≥ 0, **dérivable partout**, et **pénalise les grandes erreurs** (une erreur de 3 compte 9, une erreur de 10 compte 100).",
+    "dar": "Σ r katkhwi (±) ; |r| ma katdériva-ch f 0 ; r² dima ≥ 0, katdériva, w katkhalles l-ghaltat l-kbar ktar.",
+    "en": "Sum cancels out; |r| is not differentiable at 0; r² is positive, smooth and punishes big errors."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Trouver a et b par le calcul (annexe : β₀ = b, β₁ = a)",
+    "dar": "N7sbou a w b b dérivées",
+    "en": "Solve for a and b"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "1 · Le coût",
+      "dar": "1 · Le coût",
+      "en": "1 · Cost"
+     },
+     "body": {
+      "fr": "J(b, a) = Σ (yᵢ − b − a xᵢ)². On cherche le **fond du bol** : là où les deux dérivées partielles valent 0.",
+      "dar": "J = Σ (y − b − ax)², nlewjo 3la l-9a3.",
+      "en": "Find where both partial derivatives are 0."
+     }
+    },
+    {
+     "title": {
+      "fr": "2 · Règle de la chaîne",
+      "dar": "2 · Règle de la chaîne",
+      "en": "2 · Chain rule"
+     },
+     "body": {
+      "fr": "(u²)′ = 2u · u′. Avec u = yᵢ − b − a xᵢ : ∂u/∂b = −1 et ∂u/∂a = −xᵢ. Donc **∂J/∂b = −2 Σ (yᵢ − b − a xᵢ)** et **∂J/∂a = −2 Σ xᵢ (yᵢ − b − a xᵢ)**.",
+      "dar": "(u²)′ = 2u·u′.",
+      "en": "(u²)′ = 2u·u′."
+     }
+    },
+    {
+     "title": {
+      "fr": "3 · ∂J/∂b = 0",
+      "dar": "3 · ∂J/∂b = 0",
+      "en": "3 · ∂J/∂b = 0"
+     },
+     "body": {
+      "fr": "Σ yᵢ − n b − a Σ xᵢ = 0 → on divise par n : **b = ȳ − a x̄**.",
+      "dar": "b = ȳ − a x̄.",
+      "en": "b = ȳ − a x̄."
+     }
+    },
+    {
+     "title": {
+      "fr": "4 · ∂J/∂a = 0",
+      "dar": "4 · ∂J/∂a = 0",
+      "en": "4 · ∂J/∂a = 0"
+     },
+     "body": {
+      "fr": "On remplace b, puis on regroupe : **a = Σ (xᵢ − x̄)(yᵢ − ȳ) / Σ (xᵢ − x̄)² = Cov(x, y) / Var(x)**.",
+      "dar": "a = Cov / Var.",
+      "en": "a = Cov / Var."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Conséquence : la droite des moindres carrés passe **toujours par le point moyen (x̄ ; ȳ)**, car ȳ = a x̄ + b.",
+    "dar": "Droite dima katdouz mn (x̄ ; ȳ).",
+    "en": "The line always goes through (x̄, ȳ)."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Exemple sur les trois points des exercices 3.1 et 3.2 : (1 ; 2), (2 ; 2), (3 ; 5). x̄ = 2 et ȳ = 3.",
+    "dar": "Les 3 points (1;2), (2;2), (3;5) : x̄ = 2, ȳ = 3.",
+    "en": "Points (1;2), (2;2), (3;5): x̄ = 2, ȳ = 3."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "x",
+     "dar": "x",
+     "en": "x"
+    },
+    {
+     "fr": "y",
+     "dar": "y",
+     "en": "y"
+    },
+    {
+     "fr": "x − x̄",
+     "dar": "x − x̄",
+     "en": "x − x̄"
+    },
+    {
+     "fr": "y − ȳ",
+     "dar": "y − ȳ",
+     "en": "y − ȳ"
+    },
+    {
+     "fr": "(x − x̄)(y − ȳ)",
+     "dar": "(x − x̄)(y − ȳ)",
+     "en": "(x − x̄)(y − ȳ)"
+    },
+    {
+     "fr": "(x − x̄)²",
+     "dar": "(x − x̄)²",
+     "en": "(x − x̄)²"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "−1",
+     "−1",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "2",
+     "0",
+     "−1",
+     "0",
+     "0"
+    ],
+    [
+     "3",
+     "5",
+     "1",
+     "2",
+     "2",
+     "1"
+    ],
+    [
+     {
+      "fr": "**Σ**",
+      "dar": "**Σ**",
+      "en": "**Σ**"
+     },
+     "—",
+     "—",
+     "—",
+     "**3**",
+     "**2**"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "example",
+   "body": {
+    "fr": "a = 3 / 2 = **1,5** et b = ȳ − a x̄ = 3 − 1,5 × 2 = **0** → ŷ = 1,5X : c'est bien **M₂**, le meilleur modèle de l'exercice 3.2 (J = 0,25).",
+    "dar": "a = 1,5 ; b = 0 → M₂.",
+    "en": "a = 1.5, b = 0 → M₂."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Formule exacte ou descente de gradient ? Pour la régression linéaire, la formule donne directement le minimum : c'est ce que calcule `LinearRegression().fit()`. La **descente de gradient** sert quand il n'existe pas de formule simple (beaucoup de paramètres, autres modèles) ou quand les données sont trop nombreuses.",
+    "dar": "LinearRegression katst3mel formule exacte ; gradient mli ma kaynach formule.",
+    "en": "fit() uses the exact solution; gradient descent when no closed form."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "F darija : bach tl9a a w b bla gradient : 7seb x̄ w ȳ, dir tableau (x − x̄), (y − ȳ), produit w (x − x̄)². a = Σ produit / Σ (x − x̄)², w b = ȳ − a x̄. Droite dima katdouz mn (x̄ ; ȳ).",
+    "dar": "a = Σ produit / Σ (x − x̄)², b = ȳ − a x̄.",
+    "en": "a = Σ products / Σ (x − x̄)², b = ȳ − a x̄."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mq-100",
+    "mq-101"
+   ]
+  },
+  {
    "type": "miniQuiz",
    "questionIds": [
     "mq-60",
@@ -345,6 +544,11 @@
    "fr": "A ← A − α ∂J/∂A ; α ni trop grand ni trop petit.",
    "dar": "Gradient.",
    "en": "Gradient."
+  },
+  {
+   "fr": "Moindres carrés : a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², b = ȳ − a x̄ ; la droite passe par (x̄ ; ȳ).",
+   "dar": "a = Cov/Var, b = ȳ − a x̄.",
+   "en": "a = Cov/Var, b = ȳ − a x̄."
   }
  ]
 }

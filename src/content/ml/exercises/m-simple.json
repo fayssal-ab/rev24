@@ -799,5 +799,145 @@
     "w": 1
    }
   ]
+ },
+ {
+  "id": "mx-24",
+  "module": "ml",
+  "chapter": "m-simple",
+  "difficulty": 3,
+  "title": {
+   "fr": "Moindres carrés à la main (données de l'exercice 5.1)",
+   "dar": "Moindres carrés b l-yed",
+   "en": "Least squares by hand"
+  },
+  "statement": {
+   "fr": "X = 1, 2, 3, 4 (années) ; Y = 20, 40, 50, 90 (milliers de DHS).\n1. Calculer x̄ et ȳ.\n2. Calculer a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², puis b = ȳ − a x̄.\n3. Calculer les prédictions, SSres, puis le R² (SStot = 2 600).\n4. Comparer avec le modèle ŷ = 20X de l'exercice 5.1 (R² ≈ 92,3 %).",
+   "dar": "X = 1..4, Y = 20, 40, 50, 90 : a, b, R², comparer m3a ŷ = 20X.",
+   "en": "X = 1..4, Y = 20, 40, 50, 90: a, b, R², compare with ŷ = 20X."
+  },
+  "hints": [
+   {
+    "fr": "Fais le tableau x − x̄, y − ȳ, produit, (x − x̄)².",
+    "dar": "Dir tableau.",
+    "en": "Build the table."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Moyennes",
+     "dar": "1. Moyennes",
+     "en": "1. Means"
+    },
+    "body": {
+     "fr": "x̄ = 10 / 4 = **2,5** ; ȳ = 200 / 4 = **50**.",
+     "dar": "2,5 w 50.",
+     "en": "2.5 and 50."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. a et b",
+     "dar": "2. a w b",
+     "en": "2. a and b"
+    },
+    "body": {
+     "fr": "x − x̄ = −1,5 ; −0,5 ; 0,5 ; 1,5 et y − ȳ = −30 ; −10 ; 0 ; 40. Produits : 45 + 5 + 0 + 60 = **110**. Σ(x − x̄)² = 2,25 + 0,25 + 0,25 + 2,25 = **5**. a = 110 / 5 = **22** ; b = 50 − 22 × 2,5 = **−5** → ŷ = 22X − 5.",
+     "dar": "a = 22, b = −5.",
+     "en": "a = 22, b = −5."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. R²",
+     "dar": "3. R²",
+     "en": "3. R²"
+    },
+    "body": {
+     "fr": "ŷ = 17, 39, 61, 83 ; résidus 3, 1, −11, 7 ; SSres = 9 + 1 + 121 + 49 = **180** ; R² = 1 − 180 / 2 600 ≈ **93,1 %**.",
+     "dar": "R² ≈ 93,1 %.",
+     "en": "R² ≈ 93.1 %."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Comparer",
+     "dar": "4. Comparer",
+     "en": "4. Compare"
+    },
+    "body": {
+     "fr": "93,1 % > 92,3 % : la droite des moindres carrés a le **plus petit SSres possible** (180 < 200), donc le meilleur R² sur ces données. Elle passe bien par (2,5 ; 50) : 22 × 2,5 − 5 = 50.",
+     "dar": "180 < 200.",
+     "en": "180 < 200."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "ŷ = 22X − 5 ; SSres = 180 ; R² ≈ 93,1 % (meilleur que ŷ = 20X).",
+   "dar": "ŷ = 22X − 5, R² 93,1 %.",
+   "en": "ŷ = 22X − 5, R² 93.1 %."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Diviser par n au lieu de Σ(x − x̄)².",
+    "dar": "9sem 3la Σ(x − x̄)².",
+    "en": "Divide by Σ(x − x̄)², not n."
+   },
+   {
+    "fr": "Oublier le signe de b (−5).",
+    "dar": "b = −5.",
+    "en": "b is −5."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "a = 22",
+     "dar": "a = 22",
+     "en": "a = 22"
+    },
+    "any": [
+     "22"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "b = −5",
+     "dar": "b = −5",
+     "en": "b = −5"
+    },
+    "any": [
+     "-5",
+     "−5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "SSres = 180",
+     "dar": "SSres = 180",
+     "en": "SSres = 180"
+    },
+    "any": [
+     "180"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "R² ≈ 93,1 %",
+     "dar": "R² ≈ 93,1 %",
+     "en": "R² ≈ 93.1 %"
+    },
+    "any": [
+     "93,1",
+     "93.1",
+     "0,931",
+     "0.931"
+    ],
+    "w": 2
+   }
+  ]
  }
 ]

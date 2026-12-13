@@ -768,5 +768,34 @@
   "tags": [
    "demarche"
   ]
+ },
+ {
+  "id": "mq-104",
+  "module": "ml",
+  "chapter": "m-tp-regression",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "TP1 : ŷ = 4 117,23 × Expérience + 39 296,85. Salaire prédit (DHS/an, arrondi à l'unité) pour 8,5 ans ?",
+   "dar": "ŷ = 4117,23X + 39296,85, X = 8,5 ?",
+   "en": "ŷ = 4117.23X + 39296.85, X = 8.5?"
+  },
+  "answer": 74293,
+  "tolerance": 1,
+  "explanation": {
+   "fr": "4 117,23 × 8,5 = 34 996,46 ; + 39 296,85 = **74 293 DHS/an**.",
+   "dar": "34 996 + 39 297.",
+   "en": "34,996 + 39,297."
+  },
+  "wrongExplanations": {
+   "34996": {
+    "fr": "Tu as oublié b.",
+    "dar": "Nsiti b.",
+    "en": "You forgot b."
+   }
+  },
+  "tags": [
+   "tp1"
+  ]
  }
 ]

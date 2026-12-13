@@ -1,0 +1,99 @@
+<header class="pj-head">
+<p class="pj-eyebrow">Projet NoSQL · 4IIR · Partie 1</p>
+<h1>IT Help Community — Entraide informatique</h1>
+<p class="pj-lead">Une plateforme web MERN (React, Express, MongoDB) où un membre publie son problème informatique, les Helpers proposent des solutions et les problèmes résolus restent consultables. Réalisée à trois. Ma partie : le socle du projet, l'inscription, la connexion (JWT, bcrypt) et le profil.</p>
+<div class="pj-actions"><a class="pj-btn" href="https://github.com/fayssal-ab/it-help-community" target="_blank" rel="noreferrer">Voir le code sur GitHub</a></div>
+</header>
+
+<section><h2>La conception du projet</h2>
+<p><b>Objectif :</b> centraliser les demandes d'aide informatique et leurs solutions, faciliter les échanges entre membres et Helpers, et retrouver les anciens problèmes résolus. Le cahier de conception définit 9 besoins fonctionnels (BF01 à BF09) ; nous les avons partagés en trois parties.</p>
+<div class="pj-tw"><table>
+<tr><th>Partie</th><th>Collections</th><th>Besoins</th></tr>
+<tr><td><b>1. Socle, authentification et profil</b><br><span class="pj-note">ma partie</span></td><td><code>users</code></td><td>BF01 inscription et connexion, BF02 profil, BNF01 sécurité</td></tr>
+<tr><td>2. Problèmes et recherche (Ilyass)</td><td><code>problems</code> <code>categories</code></td><td>BF03 publier, BF04 fil des problèmes, BF07 recherche par mots-clés</td></tr>
+<tr><td>3. Réponses et administration (Aymane)</td><td><code>answers</code> <code>comments</code></td><td>BF05 réponses des Helpers, BF06 commentaires, BF08 clôture, BF09 modération</td></tr>
+</table></div>
+<h3>L'architecture</h3>
+<div class="pj-tw"><table>
+<tr><th>Couche</th><th>Technologies</th><th>Rôle</th></tr>
+<tr><td>Frontend</td><td>React + TypeScript, Tailwind CSS</td><td>Pages, composants, formulaires ; charte graphique des maquettes</td></tr>
+<tr><td>↕ API REST</td><td>JSON / HTTP, jeton JWT</td><td>Le client envoie <code>Authorization: Bearer &lt;jeton&gt;</code></td></tr>
+<tr><td>Backend</td><td>Node.js + Express</td><td>Routes <code>/api/...</code>, validation, droits par rôle</td></tr>
+<tr><td>↕ Driver</td><td>Mongoose</td><td>Schémas, validation, index</td></tr>
+<tr><td>Base</td><td>MongoDB 8 (Docker)</td><td>Base documentaire <code>ithelp</code></td></tr>
+</table></div>
+</section>
+
+<section><h2>Ma partie · Socle, authentification et profil</h2>
+<ul class="pj-steps">
+<li>J'ai monté le dépôt : <code>client/</code>, <code>server/</code>, MongoDB dans <code>docker-compose.yml</code>, les comptes de démonstration (<code>npm run seed</code>) et la répartition des tâches (<code>docs/TACHES.md</code>).</li>
+<li>Un visiteur crée son compte en choisissant « Demander de l'aide » (rôle <b>User</b>) ou « Devenir Helper » (rôle <b>Helper</b>). Le rôle <b>Admin</b> ne peut pas être choisi.</li>
+<li>Le mot de passe doit avoir 8 caractères, des lettres et des chiffres. Il est enregistré haché avec <b>bcrypt</b>.</li>
+<li>À la connexion, le serveur renvoie un <b>jeton JWT</b> valable 7 jours ; le client l'envoie à chaque appel.</li>
+<li>Après 5 mots de passe incorrects, le compte est bloqué 15 minutes. Un compte suspendu par l'admin ne peut plus se connecter, même avec un jeton encore valide.</li>
+<li>Le membre consulte et modifie son profil (nom, bio, spécialités) et change son mot de passe.</li>
+<li>Pour les autres parties, j'ai préparé : <code>requireAuth</code>, <code>requireRole('Helper', 'Admin')</code>, le client <code>api.get/post</code>, le menu latéral et les routes protégées. Leurs routes répondent « à faire » (501) en attendant leur code.</li>
+</ul>
+<h3>Qui a accès à quoi</h3>
+<div class="pj-tw"><table>
+<tr><th>Page / route</th><th>Visiteur</th><th>User</th><th>Helper</th><th>Admin</th></tr>
+<tr><td>Accueil, Inscription, Connexion</td><td class="ok">oui</td><td>redirigé vers le fil</td><td>redirigé vers le fil</td><td>redirigé vers le fil</td></tr>
+<tr><td>Fil, Publier, Recherche, Profil</td><td>connexion</td><td class="ok">oui</td><td class="ok">oui</td><td class="ok">oui</td></tr>
+<tr><td>Proposer une réponse (partie 3)</td><td>connexion</td><td>refusé (403)</td><td class="ok">oui</td><td class="ok">oui</td></tr>
+<tr><td>Administration</td><td>connexion</td><td>refusé</td><td>refusé</td><td class="ok">oui</td></tr>
+</table></div>
+<p class="pj-note">« connexion » : le visiteur est envoyé vers <code>/connexion</code>, puis ramené à la page demandée. Le serveur vérifie aussi le rôle : cacher un lien ne suffit pas.</p>
+</section>
+
+<section><h2>Les écrans</h2><div class="pj-shots pj-shots-2">
+<figure><img src="/projets/ithelp/03_inscription.png" alt="Inscription" loading="lazy"><figcaption><b>1. Inscription</b> Choix du rôle, jauge du mot de passe, erreurs sous chaque champ.</figcaption></figure>
+<figure><img src="/projets/ithelp/06_connexion_erreur.png" alt="Connexion" loading="lazy"><figcaption><b>2. Connexion refusée</b> Le nombre de tentatives restantes avant le blocage.</figcaption></figure>
+<figure><img src="/projets/ithelp/05_profil.png" alt="Profil" loading="lazy"><figcaption><b>3. Profil</b> Informations, spécialités du Helper, changement de mot de passe.</figcaption></figure>
+</div>
+<figure class="pj-fig pj-term"><img src="/projets/ithelp/08_mobile.png" style="width:300px" alt="Version mobile" loading="lazy"><figcaption class="pj-note"><b>4. Mobile</b> · Le menu latéral devient un menu repliable.</figcaption></figure>
+</section>
+
+<section><h2>La base de données</h2>
+<p>Un seul modèle <code>User</code> (collection <code>users</code>) pour les trois acteurs : le champ <code>role</code> remplace l'héritage du diagramme de classes (Helper et Administrateur héritent d'Utilisateur). Les champs du Helper (<code>specialites</code>, <code>nbreReponses</code>) viennent du dictionnaire des données.</p>
+<pre><i class="l" data-n="1">{</i><i class="l" data-n="2">  "_id": ObjectId("..."),</i><i class="l" data-n="3">  "nom": "Abaibat", "prenom": "Fayssal",</i><i class="l" data-n="4">  "email": "fayssal@ithelp.ma",            // unique, en minuscules</i><i class="l" data-n="5">  "passwordHash": "$2b$12$...",           // bcrypt, jamais renvoyé par l'API</i><i class="l" data-n="6">  "role": "Helper",                        // User | Helper | Admin</i><i class="l" data-n="7">  "statut": "ACTIF",                       // ACTIF | SUSPENDU</i><i class="l" data-n="8">  "bio": "...", "specialites": ["Réseau", "Linux"], "nbreReponses": 0,</i><i class="l" data-n="9">  "failedLogins": 0, "lockUntil": null,   // blocage après 5 essais</i><i class="l" data-n="10">  "createdAt": ISODate("..."), "updatedAt": ISODate("...")</i><i class="l" data-n="11">}</i></pre>
+<p>Les autres collections font <b>référence</b> à l'utilisateur par son <code>_id</code> (<code>problems.auteur</code>, <code>answers.auteur</code>, <code>comments.auteur</code>), comme prévu au chapitre 3 du cahier de conception.</p>
+</section>
+
+<section><h2>Le code expliqué</h2>
+<p class="pj-file">server/src/routes/auth.js — connexion</p>
+<pre><i class="l" data-n="1">const user = await User.findOne({ email }).select('+passwordHash +failedLogins +lockUntil');</i><i class="l" data-n="2">if (!user) throw unauthorized('E-mail ou mot de passe incorrect');</i><i class="l" data-n="3">if (user.isLocked()) throw new HttpError(423, 'Trop de tentatives...');</i><i class="l" data-n="4">if (!(await user.checkPassword(password))) {</i><i class="l" data-n="5">  user.failedLogins += 1;          // au 5e essai : lockUntil = maintenant + 15 min</i><i class="l" data-n="6">  ...</i><i class="l" data-n="7">}</i><i class="l" data-n="8">if (user.statut === 'SUSPENDU') throw forbidden('Ce compte est suspendu');</i><i class="l" data-n="9">res.json({ token: signToken(user), user: user.toPublic() });</i></pre>
+<p>Le hash et les compteurs ont <code>select: false</code> dans le schéma : ils ne sortent de la base que quand on les demande. <code>toPublic()</code> choisit ce qui est renvoyé au client.</p>
+<p class="pj-file">server/src/middleware/auth.js — protéger une route</p>
+<pre><i class="l" data-n="1">const [scheme, token] = (req.get('authorization') ?? '').split(' ');</i><i class="l" data-n="2">if (scheme !== 'Bearer' || !token) throw unauthorized();</i><i class="l" data-n="3">const payload = verifyToken(token);           // signature + expiration</i><i class="l" data-n="4">const user = await User.findById(payload.sub);</i><i class="l" data-n="5">if (user.statut === 'SUSPENDU') throw forbidden('Ce compte est suspendu');</i><i class="l" data-n="6">req.user = user;                               // utilisé par les parties 2 et 3</i></pre>
+<p>On relit l'utilisateur en base à chaque requête : une suspension par l'admin bloque tout de suite, sans attendre l'expiration du jeton.</p>
+<p class="pj-file">client/src/api/client.ts — le jeton côté client</p>
+<pre><i class="l" data-n="1">const token = tokenStore.get();                 // localStorage</i><i class="l" data-n="2">if (token) headers.Authorization = `Bearer ${token}`;</i><i class="l" data-n="3">const res = await fetch(`/api${path}`, { method, headers, body });</i><i class="l" data-n="4">if (res.status === 401 &amp;&amp; token) onUnauthorized(); // jeton expiré → déconnexion</i></pre>
+</section>
+
+<section><h2>Les tests</h2><p><b>16 tests</b> de l'API avec <code>node:test</code> et <code>supertest</code>, sur une base MongoDB de test vidée avant chaque test (<code>npm test</code>) : 16 réussis. Le parcours complet a aussi été testé dans le navigateur (Playwright).</p>
+<div class="pj-tw"><table><tr><th>Test</th><th>Ce qu'il vérifie</th><th>Résultat</th></tr>
+<tr><td>Inscription</td><td>201, jeton renvoyé, e-mail en minuscules, hash bcrypt <code>$2b$12$</code>, jamais renvoyé</td><td class="ok">réussi</td></tr>
+<tr><td>Rôle à l'inscription</td><td>Helper possible, Admin transformé en User</td><td class="ok">réussi</td></tr>
+<tr><td>E-mail déjà utilisé</td><td>409, même avec d'autres majuscules</td><td class="ok">réussi</td></tr>
+<tr><td>Mot de passe faible, champs manquants</td><td>400 avec le détail par champ</td><td class="ok">réussi</td></tr>
+<tr><td>Connexion</td><td>bon mot de passe : 200 et jeton</td><td class="ok">réussi</td></tr>
+<tr><td>Message identique</td><td>e-mail inconnu et mauvais mot de passe donnent le même message ; 4 essais restants</td><td class="ok">réussi</td></tr>
+<tr><td>Blocage</td><td>5e essai raté : 423, puis 423 même avec le bon mot de passe</td><td class="ok">réussi</td></tr>
+<tr><td>Compte suspendu</td><td>connexion refusée (403) et jeton existant refusé</td><td class="ok">réussi</td></tr>
+<tr><td>Jeton</td><td>sans jeton ou faux jeton : 401</td><td class="ok">réussi</td></tr>
+<tr><td>Droits</td><td>un simple membre sur <code>/api/admin</code> : 403</td><td class="ok">réussi</td></tr>
+<tr><td>Profil</td><td>modifie bio et spécialités (doublons retirés), ignore <code>role</code>, <code>statut</code>, <code>email</code></td><td class="ok">réussi</td></tr>
+<tr><td>Mot de passe</td><td>changement seulement avec l'ancien, puis connexion avec le nouveau</td><td class="ok">réussi</td></tr>
+<tr><td>Profil public</td><td>sans e-mail ; id invalide : 400</td><td class="ok">réussi</td></tr>
+</table></div></section>
+
+<section><h2>Questions possibles</h2>
+<details class="pj-q"><summary>Pourquoi MongoDB et pas une base relationnelle ?</summary><div><p>Les données sont des documents (un problème avec ses tags, un profil avec ses spécialités) dont la structure peut évoluer sans migration. MongoDB propose des index texte pour la recherche par mots-clés (BF07) et monte en charge par réplication et sharding (BNF05).</p></div></details>
+<details class="pj-q"><summary>Qu'est-ce qu'un JWT et que contient le nôtre ?</summary><div><p>Un jeton signé en trois parties (en-tête, contenu, signature). Le nôtre contient <code>sub</code> (l'id de l'utilisateur), <code>role</code> et la date d'expiration. Le serveur vérifie la signature avec <code>JWT_SECRET</code> : un jeton modifié est refusé. Le contenu n'est pas chiffré, donc on n'y met jamais le mot de passe.</p></div></details>
+<details class="pj-q"><summary>Pourquoi bcrypt et pas SHA-256 ?</summary><div><p>bcrypt ajoute un sel aléatoire (deux mots de passe identiques donnent deux hash différents) et il est volontairement lent (12 tours = 4096 itérations). Un attaquant qui vole la base met beaucoup plus de temps à tester des mots de passe.</p></div></details>
+<details class="pj-q"><summary>Pourquoi le même message pour un e-mail inconnu et un mauvais mot de passe ?</summary><div><p>Sinon, un attaquant pourrait savoir quels e-mails ont un compte. On répond toujours « E-mail ou mot de passe incorrect ».</p></div></details>
+<details class="pj-q"><summary>Pourquoi relire l'utilisateur en base si le jeton contient déjà le rôle ?</summary><div><p>Le jeton reste valable 7 jours. Si l'admin suspend le compte ou change le rôle, il faut que ce soit pris en compte tout de suite. <code>requireAuth</code> relit donc le document et refuse un compte suspendu.</p></div></details>
+<details class="pj-q"><summary>Pourquoi une seule collection users pour User, Helper et Admin ?</summary><div><p>C'est l'héritage du diagramme de classes. Tous les acteurs se connectent de la même façon, avec un e-mail unique : une collection avec un champ <code>role</code> est plus simple qu'une collection par acteur. Les champs propres au Helper restent vides pour les autres.</p></div></details>
+<details class="pj-q"><summary>Que se passe-t-il si un client envoie role: "Admin" dans son profil ?</summary><div><p>Rien : <code>pick(req.body, ['nom', 'prenom', 'bio', 'specialites'])</code> ne garde que les champs autorisés. Un test le vérifie.</p></div></details>
+<details class="pj-q"><summary>Comment les autres parties utilisent ta partie ?</summary><div><p>Côté serveur, elles protègent leurs routes avec <code>requireAuth</code> et <code>requireRole('Helper', 'Admin')</code>, et lisent l'utilisateur connecté dans <code>req.user</code> (par exemple <code>auteur: req.user._id</code>). Côté client, elles appellent l'API avec <code>api.post('/problemes', ...)</code> et lisent l'utilisateur avec <code>useAuth()</code>.</p></div></details>
+</section>

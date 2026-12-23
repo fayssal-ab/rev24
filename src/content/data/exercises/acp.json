@@ -1,0 +1,316 @@
+[
+ {
+  "id": "acp-x1",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 3,
+  "title": {
+   "fr": "ACP à deux variables (calcul complet à la main)",
+   "dar": "ACP b jouj variables (7sab kamel b lyed)",
+   "en": "PCA with two variables (full computation by hand)"
+  },
+  "statement": {
+   "fr": "Deux variables centrées-réduites Z1, Z2 de corrélation r = 0,6 (n individus). 1) Écrire R et calculer ses valeurs propres. 2) Trouver u1 et u2 unitaires. 3) Écrire F1 et F2 en fonction de Z1, Z2 et vérifier Var(F1) = λ1. 4) Pourcentage d'inertie de chaque axe. 5) Corr(X1, F1) et Corr(X1, F2) ; vérifier que la somme des carrés vaut 1.",
+   "dar": "Jouj variables Z1, Z2 b r = 0,6. 1) Kteb R w 7seb valeurs propres. 2) L9a u1, u2 unitaires. 3) Kteb F1, F2 b Z1, Z2 w t2akked Var(F1) = λ1. 4) % d'inertie. 5) Corr(X1, F1), Corr(X1, F2) ; majmou3 morabba3at = 1.",
+   "en": "Two standardised variables with r = 0.6. 1) Write R and its eigenvalues. 2) Unit eigenvectors. 3) F1, F2 in terms of Z1, Z2; check Var(F1) = λ1. 4) Inertia of each axis. 5) Corr(X1, F1), Corr(X1, F2); check the squares sum to 1."
+  },
+  "hints": [
+   {
+    "fr": "det(R − λI) = (1 − λ)² − r².",
+    "dar": "det(R − λI) = (1 − λ)² − r².",
+    "en": "det(R − λI) = (1 − λ)² − r²."
+   },
+   {
+    "fr": "Var(aZ1 + bZ2) = a² + b² + 2ab·r.",
+    "dar": "Var(aZ1 + bZ2) = a² + b² + 2abr.",
+    "en": "Var(aZ1 + bZ2) = a² + b² + 2abr."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1) R et λ",
+     "dar": "1) R w λ",
+     "en": "1) R and λ"
+    },
+    "body": {
+     "fr": "R = [[1 ; 0,6], [0,6 ; 1]]. (1 − λ)² = 0,36 ⇒ 1 − λ = ±0,6 ⇒ **λ1 = 1,6**, **λ2 = 0,4**. Vérification : λ1 + λ2 = 2 = p.",
+     "dar": "λ1 = 1,6 ; λ2 = 0,4 ; somme = 2 = p.",
+     "en": "λ1 = 1.6; λ2 = 0.4; sum = 2 = p."
+    },
+    "tex": "\\det(R-\\lambda I) = (1-\\lambda)^2 - 0{,}36 = 0 \\Rightarrow \\lambda = 1 \\pm 0{,}6"
+   },
+   {
+    "title": {
+     "fr": "2) Vecteurs propres",
+     "dar": "2) Vecteurs propres",
+     "en": "2) Eigenvectors"
+    },
+    "body": {
+     "fr": "(R − 1,6 I)u = 0 ⇒ −0,6 u1 + 0,6 u2 = 0 ⇒ u1 = u2 ⇒ **u1 = (1/√2)(1, 1)**. De même **u2 = (1/√2)(1, −1)**. Ils sont orthogonaux et de norme 1.",
+     "dar": "u1 = (1/√2)(1, 1) ; u2 = (1/√2)(1, −1).",
+     "en": "u1 = (1/√2)(1, 1); u2 = (1/√2)(1, −1)."
+    }
+   },
+   {
+    "title": {
+     "fr": "3) Composantes",
+     "dar": "3) Composantes",
+     "en": "3) Components"
+    },
+    "body": {
+     "fr": "F1 = (Z1 + Z2)/√2 ; F2 = (Z1 − Z2)/√2. Var(F1) = ½(1 + 1 + 2 × 0,6) = ½ × 3,2 = **1,6 = λ1** ✓ ; Var(F2) = ½(2 − 1,2) = **0,4 = λ2** ✓.",
+     "dar": "Var(F1) = 1,6 ✓ ; Var(F2) = 0,4 ✓.",
+     "en": "Var(F1) = 1.6 ✓; Var(F2) = 0.4 ✓."
+    },
+    "tex": "\\mathrm{Var}(F_1) = \\tfrac12\\big(\\mathrm{Var}Z_1 + \\mathrm{Var}Z_2 + 2\\,\\mathrm{Cov}(Z_1,Z_2)\\big) = \\tfrac12(2 + 1{,}2) = 1{,}6"
+   },
+   {
+    "title": {
+     "fr": "4) Inertie",
+     "dar": "4) Inertie",
+     "en": "4) Inertia"
+    },
+    "body": {
+     "fr": "Axe 1 : 1,6/2 = **80 %** ; axe 2 : 0,4/2 = **20 %**.",
+     "dar": "Axe 1 : **80 %** ; axe 2 : **20 %**.",
+     "en": "Axis 1: **80 %**; axis 2: **20 %**."
+    }
+   },
+   {
+    "title": {
+     "fr": "5) Cercle des corrélations",
+     "dar": "5) Cercle des corrélations",
+     "en": "5) Correlation circle"
+    },
+    "body": {
+     "fr": "Corr(X1, F1) = √1,6 × 1/√2 = √0,8 ≈ **0,894** ; Corr(X1, F2) = √0,4 × 1/√2 = √0,2 ≈ **0,447**. 0,8 + 0,2 = **1** ✓ : X1 est sur le cercle de rayon 1.",
+     "dar": "√0,8 ≈ 0,894 ; √0,2 ≈ 0,447 ; 0,8 + 0,2 = 1 ✓.",
+     "en": "√0.8 ≈ 0.894; √0.2 ≈ 0.447; 0.8 + 0.2 = 1 ✓."
+    },
+    "tex": "\\mathrm{Corr}(X_j,F_k) = \\sqrt{\\lambda_k}\\,u_{jk}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "λ = 1 ± r = 1,6 et 0,4 ; u1 = (1, 1)/√2, u2 = (1, −1)/√2 ; F1 = (Z1 + Z2)/√2 ; 80 % / 20 % ; Corr(X1, F1) ≈ 0,894, Corr(X1, F2) ≈ 0,447.",
+   "dar": "λ = 1,6 / 0,4 ; 80 % / 20 % ; Corr ≈ 0,894 / 0,447.",
+   "en": "λ = 1.6 / 0.4; 80 % / 20 %; Corr ≈ 0.894 / 0.447."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier de normer les vecteurs propres (prendre (1, 1) au lieu de (1, 1)/√2).",
+    "dar": "Nsiti tnormi : (1, 1)/√2.",
+    "en": "Forgetting to normalise: (1, 1)/√2."
+   },
+   {
+    "fr": "Diviser λ1 par 100 au lieu de p pour l'inertie.",
+    "dar": "T9sem 3la p machi 100.",
+    "en": "Divide by p, not 100."
+   }
+  ]
+ },
+ {
+  "id": "acp-x2",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 3,
+  "title": {
+   "fr": "Démontrer les propriétés des composantes Fk",
+   "dar": "Bayyen les propriétés dyal Fk",
+   "en": "Prove the properties of the components Fk"
+  },
+  "statement": {
+   "fr": "Z centrée-réduite (n × p), R = (1/n)ZᵀZ, uk vecteurs propres orthonormés de R (Ruk = λk uk), Fk = Zuk. Démontrer : 1) Fk est de moyenne nulle ; 2) Var(Fk) = λk ; 3) Cov(Fk, Fℓ) = 0 si k ≠ ℓ ; 4) Corr(Xj, Fk) = √λk ujk ; 5) Σk Corr²(Xj, Fk) = 1 et Σj Corr²(Xj, Fk) = λk.",
+   "dar": "Z centrée-réduite, R = (1/n)ZᵀZ, Ruk = λk uk (uk orthonormés), Fk = Zuk. Bayyen : 1) moyenne Fk = 0 ; 2) Var(Fk) = λk ; 3) Cov(Fk, Fℓ) = 0 ; 4) Corr(Xj, Fk) = √λk ujk ; 5) Σk Corr² = 1 w Σj Corr² = λk.",
+   "en": "Z standardised, R = (1/n)ZᵀZ, Ruk = λk uk (orthonormal), Fk = Zuk. Prove: 1) mean of Fk is 0; 2) Var(Fk) = λk; 3) Cov(Fk, Fℓ) = 0; 4) Corr(Xj, Fk) = √λk ujk; 5) Σk Corr² = 1 and Σj Corr² = λk."
+  },
+  "hints": [
+   {
+    "fr": "Fk est centrée, donc Var(Fk) = (1/n)FkᵀFk.",
+    "dar": "Fk centrée → Var = (1/n)FkᵀFk.",
+    "en": "Fk is centred so Var = (1/n)FkᵀFk."
+   },
+   {
+    "fr": "Cov(Zj, Fk) = (1/n)ZjᵀZuk = (Ruk)j.",
+    "dar": "Cov(Zj, Fk) = (Ruk)j.",
+    "en": "Cov(Zj, Fk) = (Ruk)j."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1) Moyenne",
+     "dar": "1) Moyenne",
+     "en": "1) Mean"
+    },
+    "body": {
+     "fr": "F̄k = (1/n)Σi Σj zij ujk = Σj ujk · z̄j = 0 car chaque colonne de Z est de moyenne nulle.",
+     "dar": "F̄k = Σj ujk z̄j = 0.",
+     "en": "F̄k = Σj ujk z̄j = 0."
+    }
+   },
+   {
+    "title": {
+     "fr": "2) Variance",
+     "dar": "2) Variance",
+     "en": "2) Variance"
+    },
+    "body": {
+     "fr": "Var(Fk) = (1/n)FkᵀFk = ukᵀ((1/n)ZᵀZ)uk = ukᵀRuk = ukᵀ(λk uk) = λk ukᵀuk = λk.",
+     "dar": "Var(Fk) = ukᵀRuk = λk.",
+     "en": "Var(Fk) = ukᵀRuk = λk."
+    },
+    "tex": "\\mathrm{Var}(F_k) = \\tfrac1n F_k^\\top F_k = u_k^\\top R\\,u_k = \\lambda_k"
+   },
+   {
+    "title": {
+     "fr": "3) Covariance",
+     "dar": "3) Covariance",
+     "en": "3) Covariance"
+    },
+    "body": {
+     "fr": "Cov(Fk, Fℓ) = (1/n)FkᵀFℓ = ukᵀRuℓ = λℓ ukᵀuℓ = 0 car uk ⊥ uℓ.",
+     "dar": "Cov = λℓ ukᵀuℓ = 0.",
+     "en": "Cov = λℓ ukᵀuℓ = 0."
+    }
+   },
+   {
+    "title": {
+     "fr": "4) Corrélation variable-axe",
+     "dar": "4) Corrélation variable-axe",
+     "en": "4) Variable-axis correlation"
+    },
+    "body": {
+     "fr": "Corr(Xj, Fk) = Corr(Zj, Fk) (changement affine, a > 0). Cov(Zj, Fk) = (1/n)ZjᵀZuk = (Ruk)j = λk ujk. On divise par σ(Zj)·σ(Fk) = 1 × √λk : Corr = λk ujk/√λk = √λk ujk.",
+     "dar": "Cov = λk ujk ; ÷ √λk → √λk ujk.",
+     "en": "Cov = λk ujk; ÷ √λk → √λk ujk."
+    },
+    "tex": "\\mathrm{Corr}(X_j,F_k) = \\frac{\\lambda_k u_{jk}}{1\\cdot\\sqrt{\\lambda_k}} = \\sqrt{\\lambda_k}\\,u_{jk}"
+   },
+   {
+    "title": {
+     "fr": "5) Les deux sommes",
+     "dar": "5) Jouj majmou3at",
+     "en": "5) The two sums"
+    },
+    "body": {
+     "fr": "Σk λk ujk² = (U Λ Uᵀ)jj = Rjj = 1 (somme sur les axes). Σj λk ujk² = λk Σj ujk² = λk ‖uk‖² = λk (somme sur les variables).",
+     "dar": "Σk = Rjj = 1 ; Σj = λk‖uk‖² = λk.",
+     "en": "Σk = Rjj = 1; Σj = λk‖uk‖² = λk."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "F̄k = 0 ; Var(Fk) = λk ; Cov(Fk, Fℓ) = 0 ; Corr(Xj, Fk) = √λk ujk ; Σk Corr² = 1 (cercle de rayon 1), Σj Corr² = λk.",
+   "dar": "Var = λk ; Cov = 0 ; Corr = √λk ujk ; Σk = 1, Σj = λk.",
+   "en": "Var = λk; Cov = 0; Corr = √λk ujk; Σk = 1, Σj = λk."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Écrire Var(Fk) = λk² (oublier que ukᵀuk = 1 donne λk).",
+    "dar": "Machi λk² : λk.",
+    "en": "Not λk²: λk."
+   },
+   {
+    "fr": "Confondre les deux sommes : sur k → 1, sur j → λk.",
+    "dar": "Σk → 1 ; Σj → λk.",
+    "en": "Over k → 1; over j → λk."
+   }
+  ]
+ },
+ {
+  "id": "acp-x3",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 3,
+  "title": {
+   "fr": "ACP à trois variables : lire les résultats",
+   "dar": "ACP b 3 variables : 9ra les résultats",
+   "en": "PCA with three variables: reading the results"
+  },
+  "statement": {
+   "fr": "Une ACP normée sur p = 3 variables donne λ1 = 2,1 et λ2 = 0,6, et u1 = (0,60 ; 0,58 ; 0,55). 1) Trouver λ3. 2) Pourcentages d'inertie et inertie cumulée des deux premiers axes. 3) Combien d'axes garder (critère de Kaiser λ > 1 et règle du coude) ? 4) Calculer Corr(Xj, F1) pour j = 1, 2, 3 et interpréter l'axe 1.",
+   "dar": "ACP normée, p = 3 : λ1 = 2,1, λ2 = 0,6, u1 = (0,60 ; 0,58 ; 0,55). 1) L9a λ3. 2) % d'inertie w cumul. 3) Ch7al d axes nkhalliw (Kaiser λ > 1, coude) ? 4) Corr(Xj, F1) w interprétation dyal axe 1.",
+   "en": "Normed PCA, p = 3: λ1 = 2.1, λ2 = 0.6, u1 = (0.60; 0.58; 0.55). 1) λ3. 2) Inertia percentages and cumulative. 3) How many axes (Kaiser λ > 1, elbow)? 4) Corr(Xj, F1) and interpretation of axis 1."
+  },
+  "hints": [
+   {
+    "fr": "Σλk = p.",
+    "dar": "Σλk = p.",
+    "en": "Σλk = p."
+   },
+   {
+    "fr": "Corr(Xj, F1) = √λ1 · uj1.",
+    "dar": "Corr = √λ1 uj1.",
+    "en": "Corr = √λ1 uj1."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1) λ3",
+     "dar": "1) λ3",
+     "en": "1) λ3"
+    },
+    "body": {
+     "fr": "λ1 + λ2 + λ3 = 3 ⇒ λ3 = 3 − 2,1 − 0,6 = **0,3**.",
+     "dar": "λ3 = **0,3**.",
+     "en": "λ3 = **0.3**."
+    }
+   },
+   {
+    "title": {
+     "fr": "2) Inertie",
+     "dar": "2) Inertie",
+     "en": "2) Inertia"
+    },
+    "body": {
+     "fr": "Axe 1 : 2,1/3 = **70 %** ; axe 2 : 0,6/3 = **20 %** ; axe 3 : **10 %**. Cumul des deux premiers : **90 %** : le plan (F1, F2) résume 90 % de l'information.",
+     "dar": "70 % ; 20 % ; 10 % ; cumul 90 %.",
+     "en": "70 %; 20 %; 10 %; cumulative 90 %."
+    }
+   },
+   {
+    "title": {
+     "fr": "3) Nombre d'axes",
+     "dar": "3) 3adad axes",
+     "en": "3) Number of axes"
+    },
+    "body": {
+     "fr": "Kaiser (ACP normée) : garder λ > 1 (plus qu'une variable initiale) → **1 axe**. Coude : grosse chute entre λ1 et λ2 puis petite → 1 axe, ou 2 si on veut un plan à 90 %.",
+     "dar": "Kaiser → 1 axe ; coude → 1 (wla 2 l plan).",
+     "en": "Kaiser → 1 axis; elbow → 1 (or 2 for a plane)."
+    }
+   },
+   {
+    "title": {
+     "fr": "4) Interprétation",
+     "dar": "4) Interprétation",
+     "en": "4) Interpretation"
+    },
+    "body": {
+     "fr": "√2,1 ≈ 1,449 : Corr ≈ 1,449 × 0,60 ≈ **0,87** ; 1,449 × 0,58 ≈ **0,84** ; 1,449 × 0,55 ≈ **0,80**. Les trois variables sont fortement et positivement liées à F1 : c'est un **axe de « taille »** (effet global) qui oppose les individus qui ont des valeurs élevées partout à ceux qui ont des valeurs faibles partout.",
+     "dar": "Corr ≈ 0,87 ; 0,84 ; 0,80 → axe de « taille ».",
+     "en": "Corr ≈ 0.87; 0.84; 0.80 → a \"size\" axis."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "λ3 = 0,3 ; 70 % / 20 % / 10 % (cumul 90 %) ; Kaiser : 1 axe ; Corr(Xj, F1) ≈ 0,87 / 0,84 / 0,80 → axe de taille.",
+   "dar": "λ3 = 0,3 ; 90 % ; 1 axe ; axe de taille.",
+   "en": "λ3 = 0.3; 90 %; 1 axis; size axis."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Diviser λ par 100 au lieu de p.",
+    "dar": "T9sem 3la p.",
+    "en": "Divide by p."
+   },
+   {
+    "fr": "Oublier le √λ1 dans la corrélation.",
+    "dar": "Nsiti √λ1.",
+    "en": "Forgetting √λ1."
+   }
+  ]
+ }
+]

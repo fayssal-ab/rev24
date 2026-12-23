@@ -1,0 +1,690 @@
+[
+ {
+  "id": "acp-01",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans l'ACP **normée**, on travaille sur la matrice :",
+   "dar": "F ACP **normée**, kankhdmou 3la matrice :",
+   "en": "In a **normed** PCA we work on the matrix:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "des corrélations R = (1/n) ZᵀZ",
+     "dar": "dyal corrélations R = (1/n) ZᵀZ",
+     "en": "of correlations R = (1/n) ZᵀZ"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "des covariances des données brutes",
+     "dar": "covariances dyal données brutes",
+     "en": "of covariances of the raw data"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "des données brutes X",
+     "dar": "données brutes X",
+     "en": "the raw data X"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "des distances entre individus",
+     "dar": "distances bin individus",
+     "en": "of distances between individuals"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Normée = on centre **et on réduit** chaque variable : Z. La matrice de covariance de Z est exactement la matrice des corrélations R = (1/n) ZᵀZ.",
+   "dar": "Normée = centrer + réduire → Z ; covariance dyal Z = R (corrélations).",
+   "en": "Normed = centre and scale → Z; the covariance of Z is R."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça c'est l'ACP **non normée** (sur Xc).",
+    "dar": "Hadi ACP **non normée**.",
+    "en": "That is the **non-normed** PCA."
+   },
+   "c": {
+    "fr": "On ne diagonalise jamais X directement.",
+    "dar": "Ma kandiagonalisiwch X.",
+    "en": "X is never diagonalised directly."
+   },
+   "d": {
+    "fr": "Ce sont les méthodes de classification, pas l'ACP.",
+    "dar": "Hadi classification, machi ACP.",
+    "en": "That is clustering, not PCA."
+   }
+  },
+  "tags": [
+   "acp",
+   "R"
+  ]
+ },
+ {
+  "id": "acp-02",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi les résultats de l'ACP normée ne dépendent-ils **pas** des unités (cm, m, kg…) ?",
+   "dar": "3lach ACP normée **ma katb9ach** 3la unités (cm, m, kg…) ?",
+   "en": "Why do normed PCA results **not** depend on the units?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Car rjℓ ne change pas si Xj devient aXj + b avec a > 0",
+     "dar": "7it rjℓ ma katbeddelch ila Xj wellat aXj + b b a > 0",
+     "en": "Because rjℓ is unchanged when Xj becomes aXj + b with a > 0"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Car les valeurs propres sont toujours égales à 1",
+     "dar": "7it valeurs propres dima = 1",
+     "en": "Because eigenvalues are always 1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Car on divise par n",
+     "dar": "7it kanfasmou 3la n",
+     "en": "Because we divide by n"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Car on retire les unités à la main",
+     "dar": "7it kan7iydou unités b yeddina",
+     "en": "Because we remove units by hand"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Changer d'unité = Xj → aXj + b. Centrer retire b, réduire divise par |a|·σj : Zj est inchangée (a > 0), donc R et toute l'ACP aussi.",
+   "dar": "aXj + b → centrer y7iyed b, réduire y9sem 3la a → Zj nefsha → R nefsha.",
+   "en": "Centring removes b, scaling divides by a: Zj is unchanged, so is R."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La somme des λk vaut p, mais elles ne valent pas toutes 1.",
+    "dar": "Σλk = p walakin machi kolhom 1.",
+    "en": "Σλk = p, they are not all 1."
+   },
+   "c": {
+    "fr": "Diviser par n ne supprime pas une unité.",
+    "dar": "n ma y7iydch unité.",
+    "en": "Dividing by n does not remove a unit."
+   },
+   "d": {
+    "fr": "C'est la réduction (÷ σj) qui le fait automatiquement.",
+    "dar": "Réduction (÷ σj) hiya li katdirha.",
+    "en": "Scaling (÷ σj) does it automatically."
+   }
+  },
+  "tags": [
+   "acp",
+   "unites"
+  ]
+ },
+ {
+  "id": "acp-03",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "ACP normée sur **p = 5** variables. Que vaut λ1 + λ2 + … + λ5 ?",
+   "dar": "ACP normée b **p = 5** variables. Ch7al λ1 + … + λ5 ?",
+   "en": "Normed PCA on **p = 5** variables. What is λ1 + … + λ5?"
+  },
+  "answer": 5,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Σλk = tr(R) = somme des diagonales = 1 + 1 + … + 1 = **p = 5** (chaque Zj a une variance 1).",
+   "dar": "Σλk = tr(R) = p = **5**.",
+   "en": "Σλk = tr(R) = p = **5**."
+  },
+  "wrongExplanations": {
+   "1": {
+    "fr": "C'est la diagonale d'un seul terme, pas la somme.",
+    "dar": "Hadi ghir wa7da.",
+    "en": "That is one diagonal term."
+   },
+   "100": {
+    "fr": "100 % est le pourcentage total, pas la somme des λ.",
+    "dar": "100 % pourcentage.",
+    "en": "100 % is the percentage."
+   }
+  },
+  "tags": [
+   "acp",
+   "trace"
+  ]
+ },
+ {
+  "id": "acp-04",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "ACP normée, p = 4, λ1 = 2,6. Quel pourcentage d'inertie porte l'axe 1 ? (en %)",
+   "dar": "ACP normée, p = 4, λ1 = 2,6. Ch7al % d'inertie f axe 1 ?",
+   "en": "Normed PCA, p = 4, λ1 = 2.6. Percentage of inertia on axis 1?"
+  },
+  "answer": 65,
+  "tolerance": 0.1,
+  "explanation": {
+   "fr": "Inertie totale = p = 4. Part de l'axe 1 = λ1/p = 2,6/4 = 0,65 = **65 %**.",
+   "dar": "2,6/4 = **65 %**.",
+   "en": "2.6/4 = **65 %**."
+  },
+  "wrongExplanations": {
+   "26": {
+    "fr": "On divise par p = 4, pas par 10.",
+    "dar": "T9sem 3la p = 4.",
+    "en": "Divide by p = 4."
+   },
+   "2.6": {
+    "fr": "Il faut diviser par l'inertie totale p.",
+    "dar": "T9sem 3la p.",
+    "en": "Divide by p."
+   }
+  },
+  "tags": [
+   "acp",
+   "inertie"
+  ]
+ },
+ {
+  "id": "acp-05",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi toutes les valeurs propres de R sont-elles **≥ 0** ?",
+   "dar": "3lach kolchi valeurs propres dyal R **≥ 0** ?",
+   "en": "Why are all eigenvalues of R **≥ 0**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Car aᵀRa est la variance de Za, donc ≥ 0 pour tout a",
+     "dar": "7it aᵀRa = variance dyal Za, dima ≥ 0",
+     "en": "Because aᵀRa is the variance of Za, so ≥ 0"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Car R contient des 1 sur la diagonale",
+     "dar": "7it R fiha 1 f diagonale",
+     "en": "Because R has 1s on the diagonal"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Car les corrélations sont positives",
+     "dar": "7it corrélations positives",
+     "en": "Because correlations are positive"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Car R est inversible",
+     "dar": "7it R inversible",
+     "en": "Because R is invertible"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "aᵀRa = (1/n)‖Za‖² = Var(Za) ≥ 0 (R semi-définie positive). Pour un vecteur propre unitaire u : uᵀRu = λ uᵀu = λ, donc λ ≥ 0.",
+   "dar": "aᵀRa = Var(Za) ≥ 0 ; u propre → λ = uᵀRu ≥ 0.",
+   "en": "aᵀRa = Var(Za) ≥ 0; for an eigenvector λ = uᵀRu ≥ 0."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La diagonale ne suffit pas à dire le signe des valeurs propres.",
+    "dar": "Diagonale ma katkfich.",
+    "en": "The diagonal is not enough."
+   },
+   "c": {
+    "fr": "Des corrélations peuvent être négatives.",
+    "dar": "Corrélations momkin négatives.",
+    "en": "Correlations can be negative."
+   },
+   "d": {
+    "fr": "R peut être non inversible (λ = 0) ; ça ne prouve pas λ ≥ 0.",
+    "dar": "R momkin machi inversible.",
+    "en": "R may be singular; it does not prove λ ≥ 0."
+   }
+  },
+  "tags": [
+   "acp",
+   "sdp"
+  ]
+ },
+ {
+  "id": "acp-06",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le premier axe u1 maximise uᵀRu sous uᵀu = 1. Le lagrangien donne :",
+   "dar": "Axe 1 u1 kaykbbar uᵀRu b uᵀu = 1. Lagrangien kay3ti :",
+   "en": "Axis 1 maximises uᵀRu with uᵀu = 1. The Lagrangian gives:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Ru = µu : u est vecteur propre et le maximum vaut λ1",
+     "dar": "Ru = µu : u vecteur propre w max = λ1",
+     "en": "Ru = µu: u is an eigenvector and the max is λ1"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Ru = 0",
+     "dar": "Ru = 0",
+     "en": "Ru = 0"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "u = (1, 1, …, 1)",
+     "dar": "u = (1, …, 1)",
+     "en": "u = (1, …, 1)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Le maximum vaut p",
+     "dar": "Max = p",
+     "en": "The max is p"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "∂L/∂u = 2Ru − 2µu = 0 ⇒ Ru = µu. Alors uᵀRu = µ uᵀu = µ : la valeur atteinte est une valeur propre ; la plus grande possible est **λ1**.",
+   "dar": "Ru = µu → uᵀRu = µ → max = **λ1**.",
+   "en": "Ru = µu → uᵀRu = µ → max = **λ1**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ru = 0 donnerait une variance nulle : c'est le minimum possible.",
+    "dar": "Ru = 0 → variance 0.",
+    "en": "Ru = 0 gives zero variance."
+   },
+   "c": {
+    "fr": "Ce vecteur n'est même pas unitaire en général.",
+    "dar": "Machi unitaire.",
+    "en": "Not even unit-norm."
+   },
+   "d": {
+    "fr": "p est la somme de toutes les λ, pas le maximum d'une seule.",
+    "dar": "p = Σλ.",
+    "en": "p is the sum of all λ."
+   }
+  },
+  "tags": [
+   "acp",
+   "lagrange"
+  ]
+ },
+ {
+  "id": "acp-07",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Deux variables avec r = 0,8. Que vaut λ1 de l'ACP normée ?",
+   "dar": "Jouj variables b r = 0,8. Ch7al λ1 ?",
+   "en": "Two variables with r = 0.8. What is λ1?"
+  },
+  "answer": 1.8,
+  "tolerance": 0.001,
+  "explanation": {
+   "fr": "R = [[1, r], [r, 1]] : det(R − λI) = (1 − λ)² − r² = 0 ⇒ λ = 1 ± r. λ1 = 1 + 0,8 = **1,8** (et λ2 = 0,2).",
+   "dar": "λ = 1 ± r → λ1 = **1,8**.",
+   "en": "λ = 1 ± r → λ1 = **1.8**."
+  },
+  "wrongExplanations": {
+   "0.8": {
+    "fr": "C'est r, il faut ajouter 1.",
+    "dar": "Zid 1.",
+    "en": "Add 1."
+   },
+   "0.2": {
+    "fr": "C'est λ2 = 1 − r.",
+    "dar": "Hadi λ2.",
+    "en": "That is λ2."
+   }
+  },
+  "tags": [
+   "acp",
+   "2var"
+  ]
+ },
+ {
+  "id": "acp-08",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Deux variables avec r = 0,8 : pourcentage d'inertie de l'axe 1 ? (en %)",
+   "dar": "r = 0,8 : ch7al % f axe 1 ?",
+   "en": "r = 0.8: inertia of axis 1 (%)?"
+  },
+  "answer": 90,
+  "tolerance": 0.1,
+  "explanation": {
+   "fr": "λ1/p = 1,8/2 = **90 %** : avec deux variables très corrélées, un seul axe résume presque tout.",
+   "dar": "1,8/2 = **90 %**.",
+   "en": "1.8/2 = **90 %**."
+  },
+  "wrongExplanations": {
+   "80": {
+    "fr": "80 = r × 100 ; la part est (1 + r)/2.",
+    "dar": "(1 + r)/2.",
+    "en": "(1 + r)/2."
+   }
+  },
+  "tags": [
+   "acp",
+   "2var"
+  ]
+ },
+ {
+  "id": "acp-09",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Deux variables, r > 0. Le premier vecteur propre u1 est :",
+   "dar": "Jouj variables, r > 0. u1 howa :",
+   "en": "Two variables, r > 0. The first eigenvector u1 is:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "(1/√2)(1, 1)",
+     "dar": "(1/√2)(1, 1)",
+     "en": "(1/√2)(1, 1)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "(1/√2)(1, −1)",
+     "dar": "(1/√2)(1, −1)",
+     "en": "(1/√2)(1, −1)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "(1, 0)",
+     "dar": "(1, 0)",
+     "en": "(1, 0)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "(r, 1)",
+     "dar": "(r, 1)",
+     "en": "(r, 1)"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "R − (1 + r)I = [[−r, r], [r, −r]] ⇒ u1 ∝ (1, 1), normé : (1/√2)(1, 1). F1 = (Z1 + Z2)/√2 : « la taille commune » des deux variables. Ce résultat **ne dépend pas de r**.",
+   "dar": "u1 = (1/√2)(1, 1) → F1 = (Z1 + Z2)/√2.",
+   "en": "u1 = (1/√2)(1, 1) → F1 = (Z1 + Z2)/√2."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est u2 (associé à 1 − r) si r > 0.",
+    "dar": "Hadi u2.",
+    "en": "That is u2."
+   },
+   "c": {
+    "fr": "Ce serait le cas seulement si r = 0 (aucune direction privilégiée).",
+    "dar": "Ghir ila r = 0.",
+    "en": "Only if r = 0."
+   },
+   "d": {
+    "fr": "Pas un vecteur propre de R, ni unitaire.",
+    "dar": "Machi vecteur propre.",
+    "en": "Not an eigenvector."
+   }
+  },
+  "tags": [
+   "acp",
+   "2var"
+  ]
+ },
+ {
+  "id": "acp-10",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 3,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "λ1 = 2,25 et u1 a pour 2ᵉ coordonnée u21 = 0,6. Que vaut Corr(X2, F1) ?",
+   "dar": "λ1 = 2,25, u21 = 0,6. Ch7al Corr(X2, F1) ?",
+   "en": "λ1 = 2.25, u21 = 0.6. Corr(X2, F1)?"
+  },
+  "answer": 0.9,
+  "tolerance": 0.001,
+  "explanation": {
+   "fr": "Corr(Xj, Fk) = √λk · ujk = √2,25 × 0,6 = 1,5 × 0,6 = **0,9** : X2 est très bien représentée par l'axe 1.",
+   "dar": "√2,25 × 0,6 = **0,9**.",
+   "en": "√2.25 × 0.6 = **0.9**."
+  },
+  "wrongExplanations": {
+   "1.35": {
+    "fr": "Tu as pris λ1 au lieu de √λ1.",
+    "dar": "Khass √λ1.",
+    "en": "Use √λ1."
+   },
+   "0.6": {
+    "fr": "Il manque le facteur √λ1.",
+    "dar": "Na9es √λ1.",
+    "en": "Missing √λ1."
+   }
+  },
+  "tags": [
+   "acp",
+   "cercle"
+  ]
+ },
+ {
+  "id": "acp-11",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 3,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Cochez les égalités **vraies** pour une ACP normée (Fk = Zuk) :",
+   "dar": "Khtar les égalités **s7i7in** (Fk = Zuk) :",
+   "en": "Tick the **true** equalities (Fk = Zuk):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Var(Fk) = λk",
+     "dar": "Var(Fk) = λk",
+     "en": "Var(Fk) = λk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Cov(Fk, Fℓ) = 0 pour k ≠ ℓ",
+     "dar": "Cov(Fk, Fℓ) = 0 ila k ≠ ℓ",
+     "en": "Cov(Fk, Fℓ) = 0 for k ≠ ℓ"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Σk Corr²(Xj, Fk) = 1",
+     "dar": "Σk Corr²(Xj, Fk) = 1",
+     "en": "Σk Corr²(Xj, Fk) = 1"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Moyenne de Fk = λk",
+     "dar": "Moyenne Fk = λk",
+     "en": "Mean of Fk = λk"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Σj Corr²(Xj, Fk) = 1",
+     "dar": "Σj Corr²(Xj, Fk) = 1",
+     "en": "Σj Corr²(Xj, Fk) = 1"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Var(Fk) = ukᵀRuk = λk ; les uk orthonormés donnent Cov = 0 ; sommer sur les axes donne 1 (cercle de rayon 1). La moyenne de Fk est **0** et Σj Corr² vaut **λk**.",
+   "dar": "Var = λk, Cov = 0, Σk Corr² = 1 ; moyenne 0, Σj Corr² = λk.",
+   "en": "Var = λk, Cov = 0, Σk Corr² = 1; mean 0, Σj Corr² = λk."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Fk est de moyenne **nulle** (Z est centrée).",
+    "dar": "Moyenne = 0.",
+    "en": "Mean is 0."
+   },
+   "e": {
+    "fr": "Sommer sur les **variables** donne λk, pas 1.",
+    "dar": "Σj = λk.",
+    "en": "Summing over variables gives λk."
+   }
+  },
+  "tags": [
+   "acp",
+   "Fk"
+  ]
+ },
+ {
+  "id": "acp-12",
+  "module": "data",
+  "chapter": "acp",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "CTRik = Fik²/(nλk). Que vaut Σi CTRik (somme sur les individus) ?",
+   "dar": "CTRik = Fik²/(nλk). Ch7al Σi CTRik ?",
+   "en": "CTRik = Fik²/(nλk). What is Σi CTRik?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "1",
+     "dar": "1",
+     "en": "1"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "λk",
+     "dar": "λk",
+     "en": "λk"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "n",
+     "dar": "n",
+     "en": "n"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "p",
+     "dar": "p",
+     "en": "p"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Σi Fik² = n·Var(Fk) = nλk (Fk centrée), donc Σi CTRik = nλk/(nλk) = **1** : les contributions se partagent 100 % de l'axe.",
+   "dar": "Σ Fik² = nλk → Σ CTR = **1**.",
+   "en": "Σ Fik² = nλk → Σ CTR = **1**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "λk est la variance de l'axe, le CTR est déjà divisé par nλk.",
+    "dar": "Deja m9soum 3la nλk.",
+    "en": "Already divided by nλk."
+   },
+   "c": {
+    "fr": "n est le nombre d'individus.",
+    "dar": "n = 3adad individus.",
+    "en": "n is the number of individuals."
+   },
+   "d": {
+    "fr": "p est l'inertie totale.",
+    "dar": "p = inertie totale.",
+    "en": "p is total inertia."
+   }
+  },
+  "tags": [
+   "acp",
+   "ctr"
+  ]
+ }
+]

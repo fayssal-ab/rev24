@@ -20,7 +20,8 @@
   "nettoyage",
   "visu",
   "tests",
-  "demos"
+  "demos",
+  "acp"
  ],
  "upcoming": [
   {
@@ -38,6 +39,7 @@
   "tests": 5,
   "pandas": 4,
   "demos": 3,
+  "acp": 3,
   "nettoyage": 3,
   "rappel": 3,
   "visu": 2,

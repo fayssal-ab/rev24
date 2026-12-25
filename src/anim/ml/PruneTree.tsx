@@ -19,6 +19,7 @@ export default function PruneTree() {
         {E.filter(([, b]) => !gone.has(b)).map(([a, b]) => <line key={a + b} x1={N[a][0]} y1={N[a][1]} x2={N[b][0]} y2={N[b][1]} stroke="rgb(var(--fg) / 0.5)" />)}
         {Object.entries(N).filter(([n]) => !gone.has(n)).map(([n, [x, y, e]]) => (
           <g key={n}>
+            <rect x={x - 27} y={y - 17} width={54} height={34} rx={8} fill="rgb(var(--surface))" />
             <rect x={x - 27} y={y - 17} width={54} height={34} rx={8} fill={leafNow(n) ? 'rgb(var(--ok) / 0.18)' : 'rgb(var(--surface2))'} stroke={s > 0 && ORDER[s - 1] === n ? 'rgb(var(--warn))' : 'rgb(var(--line))'} strokeWidth={s > 0 && ORDER[s - 1] === n ? 3 : 1} />
             <text x={x} y={y + 5} textAnchor="middle" fontSize="13" fontWeight={700} fill="rgb(var(--fg))">{n}{leafNow(n) ? ` : ${e ?? 3}` : ''}</text>
           </g>

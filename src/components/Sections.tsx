@@ -285,7 +285,7 @@ export function SectionView({ s, questions, missions, id, skey }: { s: Section; 
     case 'table':
       return wrap(
         <div className="overflow-x-auto rounded-xl border border-line bg-surface">
-          <table className="w-full min-w-[420px] text-left text-sm lg:text-[15.5px]">
+          <table className={`w-full text-left text-sm lg:text-[15.5px] ${s.headers.length > 2 ? 'min-w-[420px]' : ''}`}>
             <thead className="bg-surface2 text-xs uppercase tracking-wide text-muted">
               <tr>
                 {s.headers.map((h, i) => (

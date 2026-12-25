@@ -5,9 +5,10 @@ import dentagest from '../content/projets/dentagest.html?raw';
 import ithelp from '../content/projets/ithelp.html?raw';
 import oracleTp from '../content/projets/oracle-tp.html?raw';
 import mlTp from '../content/projets/ml-tp.html?raw';
+import hyperv from '../content/projets/hyperv.html?raw';
 
 // contenu statique généré depuis le code du projet (aucune donnée utilisateur)
-const PAGES: Record<string, string> = { restaurant, dentagest, ithelp, 'oracle-tp': oracleTp, 'ml-tp': mlTp };
+const PAGES: Record<string, string> = { restaurant, dentagest, ithelp, 'oracle-tp': oracleTp, 'ml-tp': mlTp, hyperv };
 
 export default function MyProjectPage() {
   const { projet = '' } = useParams();

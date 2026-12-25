@@ -1,0 +1,75 @@
+<header class="pj-head">
+<p class="pj-eyebrow">Virtualisation · 4IIR G22 · Ma partie côté Hyper-V</p>
+<h1>Relier une VM Hyper-V à une VM KVM</h1>
+<p class="pj-lead">J’ai configuré le réseau sous Windows Server 2016 et créé une VM Tiny Core. Les deux VM ont échangé des fichiers dans les deux sens, avec 0 % de perte sur les tests de ping.</p>
+<p lang="ary" dir="rtl">خدمتي كانت فجهة Hyper-V. وجّدت الشبكة فـ Windows Server، ركّبت فيها الماشين ديالي، ومن بعد جرّبت واش نقدر نصيفط ملف للماشين ديال KVM ونتوصل بملف منها.</p>
+</header>
+
+<section><h2>Le trajet d’une trame</h2>
+<p>On a testé le montage sur <b>un seul PC Ubuntu</b>. QEMU/KVM fait tourner Windows Server, qui héberge à son tour VM-HyperV. C’est la virtualisation imbriquée. L’option <code>-cpu host,+vmx</code> expose les extensions de virtualisation Intel à Windows.</p>
+<div class="pj-tw"><table>
+<tr><th>Machine</th><th>Adresse sur le réseau /24</th><th>Connexion</th></tr>
+<tr><td>VM-HyperV · ma VM</td><td><code>192.168.100.20</code></td><td>eth0 → vSwitch-Projet → LAN-Projet</td></tr>
+<tr><td>Windows Server · hôte Hyper-V</td><td><code>192.168.100.2</code></td><td>vEthernet (vSwitch-Projet)</td></tr>
+<tr><td>VM-KVM · binôme</td><td><code>192.168.100.10</code></td><td>Carte e1000 reliée à QEMU</td></tr>
+</table></div>
+<p>QEMU transporte les trames Ethernet dans des paquets UDP entre les deux cartes virtuelles via <code>127.0.0.1</code>. La variante sur deux PC reste à tester.</p>
+<p lang="ary" dir="rtl">تخيّل كابل بين الجوج ديال الماشينات. ملي كنصيفط من ‎.20 لـ ‎.10، الترام كتدوز من السويتش حتى لكارط LAN-Projet. تما QEMU كيغلّفها فـ UDP وكيخرجها فالجهة الأخرى. بجوج فـ نفس الشبكة، داكشي علاش ما احتجناش routeur.</p></section>
+
+<section><h2>1. Brancher le commutateur sur la bonne carte</h2>
+<p>Dans PowerShell en administrateur, je vérifie le rôle Hyper-V déjà installé au TP4. Je repère la deuxième carte par sa MAC <code>52-54-00-AA-00-02</code> dans le script QEMU. Sur cette machine, elle s’appelle <b>Ethernet 3</b>.</p>
+<pre>Get-WindowsFeature Hyper-V
+Get-NetAdapter | ft Name,MacAddress,Status
+Rename-NetAdapter -Name "Ethernet 3" -NewName "LAN-Projet"
+New-VMSwitch -Name "vSwitch-Projet" -NetAdapterName "LAN-Projet" -AllowManagementOS $true</pre>
+<p lang="ary" dir="rtl">عندي جوج كارطات. خليت اللولة للإنترنت، والثانية ربطتها بالسويتش. اخترت <b>Externe</b> باش الترافيك يقدر يخرج من Hyper-V ويوصل لـ KVM. إلا درت Interne غنبقى غير مع Windows والماشينات ديالو، وPrivé كيخلي غير الماشينات يهضرو بيناتهم.</p>
+<figure class="pj-fig"><img loading="lazy" src="/projets/hyperv/03_vswitch_hyperv.png" alt="PowerShell confirme le type External de vSwitch-Projet"></figure>
+<h3>Tester Windows séparément</h3>
+<p><code>-AllowManagementOS $true</code> permet à Windows de partager la carte. Je donne une adresse à son interface virtuelle et limite la règle de ping au réseau du projet.</p>
+<pre>New-NetIPAddress -InterfaceAlias "vEthernet (vSwitch-Projet)" -IPAddress 192.168.100.2 -PrefixLength 24
+New-NetFirewallRule -DisplayName "Projet ICMPv4" -Protocol ICMPv4 -IcmpType 8 -Action Allow -Direction Inbound -RemoteAddress 192.168.100.0/24</pre>
+<p lang="ary" dir="rtl">العنوان ‎.2 ديال Windows، و‎.20 ديال الماشين اللي داخلو. إلا جاوبني ‎.2 من جهة KVM راه وصلت لـ Windows. باقي خاصني نجرّب ‎.20 باش نتأكد باللي حتى الماشين كتجاوب.</p></section>
+
+<section><h2>2. Créer VM-HyperV et lui donner son IP</h2>
+<p>Dans PowerShell, je crée une VM de génération 1 avec 256 Mo de RAM. Tiny Core démarre depuis l’ISO et tourne en mémoire, sans disque virtuel.</p>
+<pre>New-VM -Name "VM-HyperV" -Generation 1 -MemoryStartupBytes 256MB -NoVHD -SwitchName "vSwitch-Projet"
+Set-VMDvdDrive -VMName "VM-HyperV" -Path C:\ISO\CorePure64-15.0.iso
+Set-VMNetworkAdapter -VMName "VM-HyperV" -StaticMacAddress 00155D640014
+Start-VM VM-HyperV
+vmconnect localhost VM-HyperV</pre>
+<p>Dans la console de la VM, j’appuie sur Entrée au démarrage puis je configure Tiny Core.</p>
+<pre>sudo ifconfig eth0 192.168.100.20 netmask 255.255.255.0 up
+ifconfig eth0</pre>
+<p lang="ary" dir="rtl">هاد الأمر كنديرو داخل Tiny Core. كنعطي لكارط eth0 العنوان ديالها وكنفعّلها بـ up. حيت خدامين غير فالرام، كل مرة كنعاود نشعل الماشين خاصني نعاود نعطيها الـ IP.</p>
+<figure class="pj-fig"><img loading="lazy" src="/projets/hyperv/10_ip_hyperv.png" alt="Adresse 192.168.100.20 sur eth0 dans Tiny Core"></figure></section>
+
+<section><h2>3. Vérifier la communication dans les deux sens</h2>
+<pre>ping -c 4 192.168.100.10</pre>
+<figure class="pj-fig"><img loading="lazy" src="/projets/hyperv/14_ping_hyperv.png" alt="Ping depuis Hyper-V vers KVM avec quatre réponses"></figure>
+<div class="pj-tw"><table><tr><th>Trajet testé</th><th>Réponses</th><th>Temps moyen</th></tr>
+<tr><td>KVM → Windows</td><td class="ok">4/4</td><td>1,4 ms</td></tr>
+<tr><td>Hyper-V → KVM</td><td class="ok">4/4</td><td>5,9 ms</td></tr>
+<tr><td>KVM → Hyper-V</td><td class="ok">4/4</td><td>2,9 ms</td></tr></table></div>
+<p lang="ary" dir="rtl">صيفطنا أربع طلبات فكل تجربة ورجعو لينا أربعة ديال الأجوبة. دابا عرفنا باللي الماشينات كيتواصلو. باش نعرفو واش ملف كامل كيوصل كيف ما هو، جرّبنا النقل بـ netcat.</p></section>
+
+<section><h2>4. Recevoir un fichier, puis répondre</h2>
+<h3>KVM → Hyper-V · port TCP 5000</h3>
+<p>Je lance l’écoute sur ma VM avant l’envoi du binôme. Une fois le transfert terminé, je vérifie la taille et l’empreinte du fichier reçu.</p>
+<pre>nc -l -p 5000 &gt; recu.bin
+wc -c recu.bin
+md5sum recu.bin</pre>
+<figure class="pj-fig"><img loading="lazy" src="/projets/hyperv/17_reception_hyperv.png" alt="Fichier reçu sur Hyper-V et vérification de son empreinte"></figure>
+<p lang="ary" dir="rtl">فتحت البور 5000 باش نتسنى الملف. الرمز <bdi>&gt;</bdi> كيكتب اللي وصل فـ recu.bin. لقينا نفس الحجم، 524309 بايت، ونفس البصمة ديال الملف اللي تصيفط.</p>
+<h3>Hyper-V → KVM · port TCP 5001</h3>
+<p>Le binôme lance <code>nc -l -p 5001 &gt; retour.txt</code> sur KVM. De mon côté, j’envoie le fichier texte déjà préparé.</p>
+<pre>md5sum retour.txt
+nc -w 3 192.168.100.10 5001 &lt; retour.txt &amp;&amp; echo ENVOI-OK</pre>
+<figure class="pj-fig"><img loading="lazy" src="/projets/hyperv/18_retour_envoi_hyperv.png" alt="Envoi de retour.txt depuis Hyper-V"><figcaption>Départ · VM-HyperV</figcaption></figure>
+<figure class="pj-fig"><img loading="lazy" src="/projets/hyperv/19_retour_recu_kvm.png" alt="Texte reçu et même empreinte sur KVM"><figcaption>Arrivée · VM-KVM</figcaption></figure>
+<p lang="ary" dir="rtl">هاد المرة أنا اللي صيفطت. كلمة ENVOI-OK كتعني أن الأمر سالا بنجاح عندي. باش نتأكدو من النتيجة، قرينا النص فـ KVM وقارنّا البصمة ديالو مع اللي عندي. خرجات نفسها.</p>
+<p class="pj-note">Les transferts du TP se font en clair. MD5 sert ici à repérer une erreur de copie. Il ne garantit pas l’authenticité du fichier.</p></section>
+
+<section><h2>À l’oral · أسئلة المناقشة</h2>
+<details class="pj-q"><summary>Pourquoi le ping vers Windows réussit-il alors que la VM peut rester inaccessible ?</summary><div><p lang="ary" dir="rtl">حيت كل وحدة عندها عنوان ديالها. كنشوف واش VM-HyperV شاعلة ومربوطة بـ vSwitch-Projet، ومن بعد كنراجع eth0 والماسك، خصوصاً إلا عاودت شعلتها.</p></div></details>
+<details class="pj-q"><summary>Pourquoi parle-t-on d’UDP et de TCP dans le même montage ?</summary><div><p lang="ary" dir="rtl">QEMU كيستعمل UDP باش ينقل الترامات بين الكارطات. داخل هاد الترامات كيدوز الترافيك ديال الماشينات، بحال ICMP ديال ping ولا TCP ديال نقل الملف بـ nc.</p></div></details>
+</section>

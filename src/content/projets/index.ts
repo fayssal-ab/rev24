@@ -7,4 +7,5 @@ export const PROJETS: Projet[] = [
   { id: 'ithelp', title: 'IT Help Community — NoSQL', icon: 'layers' },
   { id: 'oracle-tp', title: 'Oracle — TP2 et TP3 expliqués', icon: 'layers' },
   { id: 'ml-tp', title: 'Machine Learning — les 3 TP expliqués', icon: 'layers' },
+  { id: 'hyperv', title: 'Virtualisation — Hyper-V et KVM', icon: 'layers' },
 ];

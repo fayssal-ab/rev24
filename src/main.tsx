@@ -15,8 +15,8 @@ import { initAuth } from './auth/auth';
 import { hardReset } from './lib/appUpdate';
 
 // a lazily-loaded page from an older build is missing on the server → reload to get the fresh files
-window.addEventListener('vite:preloadError', (e) => {
-  e.preventDefault();
+// Let failed imports reject so React.lazy never receives an undefined module.
+window.addEventListener('vite:preloadError', () => {
   reloadOnce();
 });
 

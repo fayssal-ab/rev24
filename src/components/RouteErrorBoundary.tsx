@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react';
+import { hardReset } from '../lib/appUpdate';
 import { translate } from '../hooks/useT';
 import { useStore } from '../store/store';
 
@@ -35,7 +36,7 @@ export class RouteErrorBoundary extends Component<{ children: ReactNode }, { err
         <div>
           <p className="text-muted">{translate('common.loading', lang)}</p>
           <p className="mt-2 max-w-md text-xs text-rose-400">{String((this.state.error as Error)?.message ?? this.state.error)}</p>
-          <button className="btn-primary mt-4" onClick={() => window.location.reload()}>
+          <button className="btn-primary mt-4" onClick={() => void hardReset()}>
             {translate('common.reset', lang)}
           </button>
         </div>
@@ -60,7 +61,7 @@ export class RootErrorBoundary extends Component<{ children: ReactNode }, { erro
       <div style={{ padding: 24, color: '#e2e8f0', fontFamily: 'system-ui' }} role="alert">
         <p>Oups — erreur / ghalta / error :</p>
         <pre style={{ whiteSpace: 'pre-wrap', color: '#fda4af', fontSize: 12 }}>{String((this.state.error as Error)?.message ?? this.state.error)}</pre>
-        <button style={{ marginTop: 12, padding: '8px 14px', borderRadius: 10, background: '#34d399', color: '#0b1020' }} onClick={() => window.location.reload()}>
+        <button style={{ marginTop: 12, padding: '8px 14px', borderRadius: 10, background: '#34d399', color: '#0b1020' }} onClick={() => void hardReset()}>
           Recharger / Reload
         </button>
       </div>

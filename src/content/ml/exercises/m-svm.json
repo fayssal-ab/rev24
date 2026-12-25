@@ -1,0 +1,449 @@
+[
+ {
+  "id": "ms-x1",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 3,
+  "title": {
+   "fr": "TD Exercice 5 — Hyperplan, marge et vecteurs de support",
+   "dar": "TD Exo 5 — Hyperplan w marge",
+   "en": "TD Exercise 5 — Hyperplane, margin, support vectors"
+  },
+  "statement": {
+   "fr": "Classe +1 : P1(3 ; 2), P2(2 ; 3), P3(4 ; 3), P4(4 ; 4). Classe −1 : P5(2 ; 1), P6(1 ; 2), P7(0 ; 1), P8(1 ; 0). Un SVM à marge rigide donne w = (1 ; 1), b = −4.\n1) Données séparables ? Quelle variante ? 2) Équations de la frontière et des droites de marge. 3) f(xᵢ) et yᵢf(xᵢ). 4) Vecteurs de support. 5) ‖w‖ et marge. 6) On retire P4 ? On déplace P1 en (2,5 ; 2) ? 7) Classer Q1(3 ; 3), Q2(2,5 ; 2), Q3(2 ; 2). 8) Facultatif : w = Σφᵢyᵢxᵢ, Σφᵢyᵢ = 0, même φ pour les 4 vecteurs de support : trouver φ.",
+   "dar": "+1 : P1(3 ; 2), P2(2 ; 3), P3(4 ; 3), P4(4 ; 4). −1 : P5(2 ; 1), P6(1 ; 2), P7(0 ; 1), P8(1 ; 0). SVM marge rigide : w = (1 ; 1), b = −4.\n1) Séparables ? 2) Équations. 3) f(xᵢ), yᵢf(xᵢ). 4) Vecteurs de support. 5) ‖w‖, marge. 6) N7iydo P4 ? P1 → (2,5 ; 2) ? 7) Q1(3 ; 3), Q2(2,5 ; 2), Q3(2 ; 2). 8) Facultatif : l9a φ.",
+   "en": "Class +1: P1(3, 2), P2(2, 3), P3(4, 3), P4(4, 4). Class −1: P5(2, 1), P6(1, 2), P7(0, 1), P8(1, 0). A hard-margin SVM gives w = (1, 1), b = −4.\n1) Separable? Which variant? 2) Equations of the boundary and margins. 3) f(xᵢ), yᵢf(xᵢ). 4) Support vectors. 5) ‖w‖ and margin. 6) Remove P4? Move P1 to (2.5, 2)? 7) Classify Q1(3, 3), Q2(2.5, 2), Q3(2, 2). 8) Optional: w = Σφᵢyᵢxᵢ, Σφᵢyᵢ = 0, same φ for the 4 support vectors: find φ."
+  },
+  "hints": [
+   {
+    "fr": "Ici f(x) = x₁ + x₂ − 4 : additionne les coordonnées et retire 4.",
+    "dar": "f(x) = x₁ + x₂ − 4.",
+    "en": "f(x) = x₁ + x₂ − 4."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Séparables",
+     "dar": "1. Séparables",
+     "en": "1. Separable"
+    },
+    "body": {
+     "fr": "Oui : une droite sépare les deux nuages sans erreur → **marge rigide** (hard margin).",
+     "dar": "Ah : **marge rigide**.",
+     "en": "Yes → **hard margin**."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Équations",
+     "dar": "2. Équations",
+     "en": "2. Equations"
+    },
+    "body": {
+     "fr": "Frontière x₁ + x₂ = **4** ; marges x₁ + x₂ = **5** (f = +1) et x₁ + x₂ = **3** (f = −1).",
+     "dar": "= 4 ; marges = 5 w = 3.",
+     "en": "Boundary = 4; margins = 5 and = 3."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Contraintes",
+     "dar": "3. Contraintes",
+     "en": "3. Constraints"
+    },
+    "body": {
+     "fr": "f : P1 1, P2 1, P3 3, P4 4, P5 −1, P6 −1, P7 −3, P8 −3. y·f : 1, 1, 3, 4, 1, 1, 3, 3 : toutes **≥ 1**.",
+     "dar": "y·f : 1, 1, 3, 4, 1, 1, 3, 3 → kolhom **≥ 1**.",
+     "en": "y·f: 1, 1, 3, 4, 1, 1, 3, 3 → all **≥ 1**."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Vecteurs de support",
+     "dar": "4. Vecteurs de support",
+     "en": "4. Support vectors"
+    },
+    "body": {
+     "fr": "**P1, P2, P5, P6** : ceux où y·f = 1.",
+     "dar": "**P1, P2, P5, P6**.",
+     "en": "**P1, P2, P5, P6**."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Marge",
+     "dar": "5. Marge",
+     "en": "5. Margin"
+    },
+    "body": {
+     "fr": "Largeur ≈ 1,41.",
+     "dar": "≈ 1,41.",
+     "en": "≈ 1.41."
+    },
+    "tex": "\\|w\\|=\\sqrt{1^2+1^2}=\\sqrt2\\qquad \\frac{2}{\\|w\\|}=\\sqrt2\\approx1{,}41"
+   },
+   {
+    "title": {
+     "fr": "6. Modifications",
+     "dar": "6. Modifications",
+     "en": "6. Changes"
+    },
+    "body": {
+     "fr": "Retirer P4 : **rien ne change**, ce n'est pas un vecteur de support. P1 en (2,5 ; 2) : y·f = 0,5 < 1, la contrainte est violée → la solution **n'est plus valable**, il faut réentraîner.",
+     "dar": "P4 : **walou**. P1 : y·f = 0,5 < 1 → **khass réentraîner**.",
+     "en": "P4: **no change**. P1: y·f = 0.5 < 1 → **no longer valid**, retrain."
+    }
+   },
+   {
+    "title": {
+     "fr": "7. Prédictions",
+     "dar": "7. Prédictions",
+     "en": "7. Predictions"
+    },
+    "body": {
+     "fr": "Q1 : f = 2 → **+1**, hors marge. Q2 : f = 0,5 → **+1**, dans la marge. Q3 : f = 0 → **sur la frontière**, classe indécise.",
+     "dar": "Q1 +1 berra · Q2 +1 west marge · Q3 frontière.",
+     "en": "Q1 +1 outside · Q2 +1 inside · Q3 on the boundary, undecided."
+    }
+   },
+   {
+    "title": {
+     "fr": "8. Lagrange",
+     "dar": "8. Lagrange",
+     "en": "8. Lagrange"
+    },
+    "body": {
+     "fr": "Σφy = φ + φ − φ − φ = 0 (vérifié), et 2φ = 1 → **φ = 1/2**.",
+     "dar": "**φ = 1/2**.",
+     "en": "**φ = 1/2**."
+    },
+    "tex": "w=\\varphi\\,[(3,2)+(2,3)-(2,1)-(1,2)]=\\varphi\\,(2,2)=(1,1)"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Frontière x₁ + x₂ = 4, vecteurs de support P1, P2, P5, P6, marge √2 ≈ 1,41, φ = 1/2.",
+   "dar": "x₁ + x₂ = 4 ; P1, P2, P5, P6 ; √2 ; φ = 1/2.",
+   "en": "x₁ + x₂ = 4; P1, P2, P5, P6; √2; φ = 1/2."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Donner 1/‖w‖ : c'est la distance frontière–bord, la marge entière vaut 2/‖w‖.",
+    "dar": "1/‖w‖ = ness marge.",
+    "en": "1/‖w‖ is only half the margin."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Frontière = 4",
+     "dar": "Frontière = 4",
+     "en": "Boundary = 4"
+    },
+    "any": [
+     "= 4",
+     "=4",
+     "- 4 = 0"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "P1, P2, P5, P6",
+     "dar": "P1, P2, P5, P6",
+     "en": "P1, P2, P5, P6"
+    },
+    "any": [
+     "p1 && p2 && p5 && p6"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Marge 1,41",
+     "dar": "Marge 1,41",
+     "en": "Margin 1.41"
+    },
+    "any": [
+     "1,41",
+     "1.41",
+     "√2"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "φ = 1/2",
+     "dar": "φ = 1/2",
+     "en": "φ = 1/2"
+    },
+    "any": [
+     "1/2",
+     "0,5",
+     "0.5"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "ms-x2",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 3,
+  "title": {
+   "fr": "TD Exercice 6 — Marge souple et noyaux",
+   "dar": "TD Exo 6 — Soft margin w noyaux",
+   "en": "TD Exercise 6 — Soft margin and kernels"
+  },
+  "statement": {
+   "fr": "**A.** w = (1 ; 1), b = −4. R1(3 ; 3) +1, R2(2,5 ; 2) +1, R3(1 ; 2) +1, R4(1 ; 1) −1, R5(2 ; 1,5) −1, R6(2 ; 2) −1. On minimise ½‖w‖² + C Σξᵢ.\n1) Pourquoi pas une marge rigide ? 2) yᵢf(xᵢ) et ξᵢ = max(0, 1 − yᵢf(xᵢ)). 3) Situation de chaque point. 4) Objectif pour C = 1 et C = 10. 5) Solution B : ½‖w‖² = 4, Σξ = 2,5 : laquelle est préférée ? 6) Rôle de C.\n**B.** x = −3, −2, 2, 3 (+1) et −1, 0, 1 (−1). 7) Aucun seuil ne sépare. 8) φ(x) = (x, x²). 9) w = (0 ; 2/3), b = −5/3 : vérifier, marge. 10) Noyau polynomial (c = 1, d = 2) pour u = (1 ; 2), v = (3 ; 1). 11) Vérifier avec φ(x) = (x₁², x₂², √2x₁x₂, √2x₁, √2x₂, 1). 12) RBF γ = 0,5 : K(u, v), K(u, u), K(u, s), s = (1,5 ; 2). 13) K(u, v) avec γ = 2, effet d'un γ trop grand.",
+   "dar": "**A.** w = (1 ; 1), b = −4. R1(3 ; 3) +1, R2(2,5 ; 2) +1, R3(1 ; 2) +1, R4(1 ; 1) −1, R5(2 ; 1,5) −1, R6(2 ; 2) −1. Min ½‖w‖² + C Σξᵢ.\n1) 3lach machi rigide ? 2) yf w ξ. 3) Situation. 4) Objectif C = 1, 10. 5) B : ½‖w‖² = 4, Σξ = 2,5. 6) Dawr dyal C.\n**B.** x = −3, −2, 2, 3 (+1) w −1, 0, 1 (−1). 7) Ma kaynch seuil. 8) φ(x) = (x, x²). 9) w = (0 ; 2/3), b = −5/3 : marge. 10) Poly u = (1 ; 2), v = (3 ; 1). 11) b φ explicite. 12) RBF γ = 0,5, s = (1,5 ; 2). 13) γ = 2.",
+   "en": "**A.** w = (1, 1), b = −4. R1(3, 3) +1, R2(2.5, 2) +1, R3(1, 2) +1, R4(1, 1) −1, R5(2, 1.5) −1, R6(2, 2) −1. Minimise ½‖w‖² + C Σξᵢ.\n1) Why not a hard margin? 2) yᵢf(xᵢ) and ξᵢ. 3) Situation of each point. 4) Objective for C = 1 and 10. 5) Solution B: ½‖w‖² = 4, Σξ = 2.5: which is preferred? 6) Role of C.\n**B.** x = −3, −2, 2, 3 (+1) and −1, 0, 1 (−1). 7) No threshold works. 8) φ(x) = (x, x²). 9) w = (0, 2/3), b = −5/3: check, margin. 10) Polynomial kernel (c = 1, d = 2), u = (1, 2), v = (3, 1). 11) Check with φ(x) = (x₁², x₂², √2x₁x₂, √2x₁, √2x₂, 1). 12) RBF γ = 0.5: K(u, v), K(u, u), K(u, s), s = (1.5, 2). 13) K(u, v) for γ = 2; effect of large γ."
+  },
+  "hints": [
+   {
+    "fr": "Marque les six points sur un dessin : R6 est entre R3 et R2.",
+    "dar": "Rsem les points : R6 bin R3 w R2.",
+    "en": "Plot the points: R6 lies between R3 and R2."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Pas séparables",
+     "dar": "1. Machi séparables",
+     "en": "1. Not separable"
+    },
+    "body": {
+     "fr": "R6(2 ; 2), de classe −1, est **sur le segment** qui joint R3(1 ; 2) et R2(2,5 ; 2), de classe +1. Aucune droite ne peut l'isoler : les contraintes y·f ≥ 1 sont impossibles.",
+     "dar": "R6 (−1) kayn **bin** R3 w R2 (+1) → ma kaynch droite.",
+     "en": "R6 (−1) lies **on the segment** between R3 and R2 (+1): no line works."
+    }
+   },
+   {
+    "title": {
+     "fr": "2–3. Écarts",
+     "dar": "2–3. ξ",
+     "en": "2–3. Slacks"
+    },
+    "body": {
+     "fr": "R1 : y·f = 2, ξ = **0**, hors marge\nR2 : 0,5, ξ = **0,5**, dans la marge, bien classé\nR3 : −1, ξ = **2**, mal classé\nR4 : 2, ξ = **0**, hors marge\nR5 : 0,5, ξ = **0,5**, dans la marge, bien classé\nR6 : 0, ξ = **1**, sur la frontière\nRègle : ξ = 0 hors marge (ou au bord) ; 0 < ξ < 1 dans la marge ; ξ = 1 frontière ; ξ > 1 mal classé.",
+     "dar": "ξ : R1 0 · R2 0,5 · R3 2 (mal classé) · R4 0 · R5 0,5 · R6 1 (frontière).",
+     "en": "ξ: R1 0 · R2 0.5 · R3 2 (misclassified) · R4 0 · R5 0.5 · R6 1 (boundary)."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Objectif",
+     "dar": "4. Objectif",
+     "en": "4. Objective"
+    },
+    "body": {
+     "fr": "½‖w‖² = 1 et Σξ = 0 + 0,5 + 2 + 0 + 0,5 + 1 = 4. C = 1 : 1 + 4 = **5**. C = 10 : 1 + 40 = **41**.",
+     "dar": "C = 1 → **5** ; C = 10 → **41**.",
+     "en": "C = 1 → **5**; C = 10 → **41**."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Comparaison avec B",
+     "dar": "5. M3a B",
+     "en": "5. Versus B"
+    },
+    "body": {
+     "fr": "B : C = 1 → 6,5 ; C = 10 → 29. On prend le plus petit : **A pour C = 1**, **B pour C = 10**.",
+     "dar": "C = 1 → **A** (5 < 6,5) ; C = 10 → **B** (29 < 41).",
+     "en": "C = 1 → **A** (5 < 6.5); C = 10 → **B** (29 < 41)."
+    }
+   },
+   {
+    "title": {
+     "fr": "6. Rôle de C",
+     "dar": "6. Dawr dyal C",
+     "en": "6. Role of C"
+    },
+    "body": {
+     "fr": "C règle le compromis marge / erreurs. **Très grand** : marge étroite, proche de la marge rigide, sur-apprentissage. **Très petit** : marge large, beaucoup d'erreurs, sous-apprentissage.",
+     "dar": "C kbir → marge diye9a ; C sghir → marge was3a.",
+     "en": "Large C: narrow margin, overfitting. Small C: wide margin, underfitting."
+    }
+   },
+   {
+    "title": {
+     "fr": "7. Droite",
+     "dar": "7. Droite",
+     "en": "7. On the line"
+    },
+    "body": {
+     "fr": "La classe −1 est **entourée** de +1 des deux côtés (−2 et 2) : un seuil unique laisse toujours des +1 du mauvais côté.",
+     "dar": "−1 f l-west, +1 mn jouj jwayeh.",
+     "en": "The −1 class is **surrounded** by +1 on both sides."
+    }
+   },
+   {
+    "title": {
+     "fr": "8. Projection",
+     "dar": "8. Projection",
+     "en": "8. Projection"
+    },
+    "body": {
+     "fr": "(−3 ; 9), (−2 ; 4), (−1 ; 1), (0 ; 0), (1 ; 1), (2 ; 4), (3 ; 9). Les +1 ont x² ≥ 4, les −1 ont x² ≤ 1 : une horizontale, par exemple x² = 2,5, les sépare.",
+     "dar": "+1 : x² ≥ 4 ; −1 : x² ≤ 1 → horizontale x² = 2,5.",
+     "en": "+1: x² ≥ 4; −1: x² ≤ 1 → separated by x² = 2.5."
+    }
+   },
+   {
+    "title": {
+     "fr": "9. Marge",
+     "dar": "9. Marge",
+     "en": "9. Margin"
+    },
+    "body": {
+     "fr": "x = ±2 : (2/3)·4 − 5/3 = **+1**. x = ±1 : 2/3 − 5/3 = **−1**. ‖w‖ = 2/3 → marge = **3** (de x² = 1 à x² = 4).",
+     "dar": "±2 → +1 ; ±1 → −1 ; marge = **3**.",
+     "en": "±2 → +1; ±1 → −1; margin = **3**."
+    }
+   },
+   {
+    "title": {
+     "fr": "10. Polynomial",
+     "dar": "10. Polynomial",
+     "en": "10. Polynomial"
+    },
+    "body": {
+     "fr": "⟨u, v⟩ = 1×3 + 2×1 = 5.",
+     "dar": "⟨u, v⟩ = 5.",
+     "en": "⟨u, v⟩ = 5."
+    },
+    "tex": "K(u,v)=(5+1)^2=36"
+   },
+   {
+    "title": {
+     "fr": "11. Kernel trick",
+     "dar": "11. Kernel trick",
+     "en": "11. Kernel trick"
+    },
+    "body": {
+     "fr": "φ(u) = (1, 4, 2√2, √2, 2√2, 1), φ(v) = (9, 1, 3√2, 3√2, √2, 1). Produit : 9 + 4 + 12 + 6 + 4 + 1 = **36**, le même résultat. Le noyau donne le produit scalaire en dimension 6 **sans calculer la projection**.",
+     "dar": "9 + 4 + 12 + 6 + 4 + 1 = **36** : nefs natija **bla projection**.",
+     "en": "9 + 4 + 12 + 6 + 4 + 1 = **36**: same result **without projecting**."
+    }
+   },
+   {
+    "title": {
+     "fr": "12. RBF",
+     "dar": "12. RBF",
+     "en": "12. RBF"
+    },
+    "body": {
+     "fr": "‖u − v‖² = 4 + 1 = 5 → K(u, v) = e^(−2,5) ≈ **0,082** (éloignés). K(u, u) = **1** (identiques). ‖u − s‖² = 0,25 → K(u, s) = e^(−0,125) ≈ **0,882** (proches).",
+     "dar": "K(u, v) ≈ **0,082** · K(u, u) = **1** · K(u, s) ≈ **0,882**.",
+     "en": "K(u, v) ≈ **0.082** · K(u, u) = **1** · K(u, s) ≈ **0.882**."
+    }
+   },
+   {
+    "title": {
+     "fr": "13. γ = 2",
+     "dar": "13. γ = 2",
+     "en": "13. γ = 2"
+    },
+    "body": {
+     "fr": "K(u, v) = e^(−10) ≈ **0,000045**. γ trop grand : chaque point n'agit que tout près de lui, la frontière devient très découpée → sur-apprentissage.",
+     "dar": "e^(−10) ≈ **0,000045** → frontière m9et3a → sur-apprentissage.",
+     "en": "e^(−10) ≈ **0.000045**: a jagged boundary → overfitting."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Σξ = 4 ; objectif 5 (C = 1) et 41 (C = 10) ; A préférée pour C = 1, B pour C = 10 ; marge projetée 3 ; K poly = 36 ; RBF 0,082 / 1 / 0,882.",
+   "dar": "Σξ = 4 ; 5 w 41 ; A l C = 1, B l C = 10 ; marge 3 ; 36 ; 0,082 / 1 / 0,882.",
+   "en": "Σξ = 4; 5 and 41; A for C = 1, B for C = 10; margin 3; 36; 0.082 / 1 / 0.882."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Compter ξ = 1 − y·f sans le max(0, …) : R1 donnerait −1.",
+    "dar": "Nsyan max(0, …).",
+    "en": "Forgetting max(0, …)."
+   },
+   {
+    "fr": "Oublier le carré de la distance dans le RBF.",
+    "dar": "Nsyan carré f RBF.",
+    "en": "Forgetting the squared distance in RBF."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Σξ = 4",
+     "dar": "Σξ = 4",
+     "en": "Σξ = 4"
+    },
+    "any": [
+     "= 4",
+     "=4"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "5 et 41",
+     "dar": "5 w 41",
+     "en": "5 and 41"
+    },
+    "any": [
+     "5 && 41"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "29",
+     "dar": "29",
+     "en": "29"
+    },
+    "any": [
+     "29"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Marge 3",
+     "dar": "Marge 3",
+     "en": "Margin 3"
+    },
+    "any": [
+     "marge = 3",
+     "marge 3",
+     "margin = 3",
+     "= 3"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "K = 36",
+     "dar": "K = 36",
+     "en": "K = 36"
+    },
+    "any": [
+     "36"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "RBF 0,082",
+     "dar": "RBF 0,082",
+     "en": "RBF 0.082"
+    },
+    "any": [
+     "0,082",
+     "0.082"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

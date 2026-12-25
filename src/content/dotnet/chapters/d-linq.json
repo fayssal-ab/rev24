@@ -1,0 +1,1085 @@
+{
+ "id": "d-linq",
+ "module": "dotnet",
+ "order": 7,
+ "title": {
+  "fr": "LINQ, e-mail de confirmation, mot de passe oublié (Atelier 7)",
+  "dar": "LINQ, email w mot de passe oublié (Atelier 7)",
+  "en": "LINQ, confirmation e-mail, forgotten password (Workshop 7)"
+ },
+ "summary": {
+  "fr": "Razor (blocs, ViewBag, ViewData, TempData), requêtes LINQ sur App_Voyage, Include et N+1, First / Single, EmailSender avec SMTP, réinitialisation du mot de passe, et les 34 questions de cours corrigées.",
+  "dar": "Razor, LINQ, Include, First/Single, EmailSender, mot de passe oublié, 34 questions b jawabhom.",
+  "en": "Razor, LINQ queries, Include and N+1, First / Single, EmailSender over SMTP, password reset, and the 34 course questions answered."
+ },
+ "estimatedMinutes": 60,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**LINQ** = interroger les données en C# : `Where` filtre, `OrderBy` trie, `Include` charge les tables liées, `ToListAsync()` **exécute** la requête. EF Core la traduit en SQL.",
+    "dar": "**LINQ** = SQL b C# : `Where`, `OrderBy`, `Include`, w `ToListAsync()` **kat executer**.",
+    "en": "**LINQ** queries data in C#: `Where`, `OrderBy`, `Include`; `ToListAsync()` **runs** it. EF Core turns it into SQL."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. LINQ par l'exemple",
+    "dar": "1. LINQ b amtila",
+    "en": "1. LINQ by example"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Je veux",
+     "dar": "Bghit",
+     "en": "I want"
+    },
+    {
+     "fr": "LINQ",
+     "dar": "LINQ",
+     "en": "LINQ"
+    },
+    {
+     "fr": "Résultat sur BD_Aeroport",
+     "dar": "Natija",
+     "en": "Result on BD_Aeroport"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Nom contenant I",
+      "dar": "Nom fih I",
+      "en": "Name containing I"
+     },
+     {
+      "fr": "`.Where(p => p.NomPil.Contains(\"I\"))`",
+      "dar": "`.Where(p => p.NomPil.Contains(\"I\"))`",
+      "en": "`.Where(p => p.NomPil.Contains(\"I\"))`"
+     },
+     "Zitouni, Midaoui, Tagnaouti"
+    ],
+    [
+     {
+      "fr": "Rabat, plus de 18000",
+      "dar": "Rabat > 18000",
+      "en": "Rabat, over 18000"
+     },
+     {
+      "fr": "`.Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)`",
+      "dar": "`.Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)`",
+      "en": "`.Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)`"
+     },
+     "Brada, Midaoui"
+    ],
+    [
+     {
+      "fr": "Salaire décroissant",
+      "dar": "Salaire décroissant",
+      "en": "Descending salary"
+     },
+     {
+      "fr": "`.OrderByDescending(p => p.Salaire)`",
+      "dar": "`.OrderByDescending(p => p.Salaire)`",
+      "en": "`.OrderByDescending(p => p.Salaire)`"
+     },
+     "Brada, Midaoui, Zitouni, Karroum, Tagnaouti"
+    ],
+    [
+     {
+      "fr": "Ville puis salaire",
+      "dar": "Ville mn ba3d salaire",
+      "en": "City then salary"
+     },
+     {
+      "fr": "`.OrderBy(p => p.VilleDomicile).ThenBy(p => p.Salaire)`",
+      "dar": "`.OrderBy(p => p.VilleDomicile).ThenBy(p => p.Salaire)`",
+      "en": "`.OrderBy(p => p.VilleDomicile).ThenBy(p => p.Salaire)`"
+     },
+     "Karroum, Zitouni, Tagnaouti, Midaoui, Brada"
+    ],
+    [
+     {
+      "fr": "Ville dans une liste",
+      "dar": "Ville f liste",
+      "en": "City in a list"
+     },
+     {
+      "fr": "`.Where(p => villes.Contains(p.VilleDomicile))`",
+      "dar": "`.Where(p => villes.Contains(p.VilleDomicile))`",
+      "en": "`.Where(p => villes.Contains(p.VilleDomicile))`"
+     },
+     "—"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Majuscules : en SQL Server, la collation habituelle ignore la casse (`Contains(\"I\")` trouve Zitouni). Sur une `List` en mémoire, C# **distingue** I et i. Et « commence par A » s'écrit `StartsWith(\"A\")` : `Contains(\"A\")`, comme sur la diapo, veut dire « contient ».",
+    "dar": "SQL Server ma kayfre9ch I w i ; `List` **kaytfre9**. « Kaybda b A » = `StartsWith`, machi `Contains`.",
+    "en": "SQL Server usually ignores case; in-memory lists do **not**. \"Starts with A\" is `StartsWith`, not `Contains` as on the slide."
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Aucun ou plusieurs résultats",
+    "dar": "Walou wla bzaf",
+    "en": "None or several results"
+   },
+   "code": "// Pilotes de BD_Aeroport : Zitouni (Casablanca, 25000), Brada (Rabat, 30000), Karroum (Casablanca, 18000),\n// Midaoui (Rabat, 28000), Tagnaouti (Marrakech, 12000)\nPilotes.First(p => p.VilleDomicile == \"Fes\")\nPilotes.FirstOrDefault(p => p.VilleDomicile == \"Fes\")\nPilotes.Single(p => p.VilleDomicile == \"Rabat\")\nPilotes.SingleOrDefault(p => p.VilleDomicile == \"Rabat\")\nPilotes.SingleOrDefault(p => p.VilleDomicile == \"Fes\")",
+   "output": "InvalidOperationException\nnull\nInvalidOperationException\nInvalidOperationException\nnull"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Méthode",
+     "dar": "Méthode",
+     "en": "Method"
+    },
+    {
+     "fr": "0 élément",
+     "dar": "0",
+     "en": "0 items"
+    },
+    {
+     "fr": "1 élément",
+     "dar": "1",
+     "en": "1 item"
+    },
+    {
+     "fr": "Plusieurs",
+     "dar": "Bzaf",
+     "en": "Several"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`First`",
+      "dar": "`First`",
+      "en": "`First`"
+     },
+     {
+      "fr": "exception",
+      "dar": "exception",
+      "en": "exception"
+     },
+     "ok",
+     {
+      "fr": "le premier",
+      "dar": "lwel",
+      "en": "the first"
+     }
+    ],
+    [
+     {
+      "fr": "`FirstOrDefault`",
+      "dar": "`FirstOrDefault`",
+      "en": "`FirstOrDefault`"
+     },
+     "null",
+     "ok",
+     {
+      "fr": "le premier",
+      "dar": "lwel",
+      "en": "the first"
+     }
+    ],
+    [
+     {
+      "fr": "`Single`",
+      "dar": "`Single`",
+      "en": "`Single`"
+     },
+     {
+      "fr": "exception",
+      "dar": "exception",
+      "en": "exception"
+     },
+     "ok",
+     {
+      "fr": "exception",
+      "dar": "exception",
+      "en": "exception"
+     }
+    ],
+    [
+     {
+      "fr": "`SingleOrDefault`",
+      "dar": "`SingleOrDefault`",
+      "en": "`SingleOrDefault`"
+     },
+     "null",
+     "ok",
+     {
+      "fr": "exception",
+      "dar": "exception",
+      "en": "exception"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Include et le problème N+1",
+    "dar": "2. Include w N+1",
+    "en": "2. Include and N+1"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "// Eager loading : pilotes + vols chargés ensemble\nvar pilotes = await _context.Pilotes.Include(p => p.Vols).ToListAsync();\nreturn View(pilotes);\n\n// Lazy loading : 1 requête, puis 1 par pilote dans la boucle = N + 1\nvar liste = await _context.Pilotes.ToListAsync();\nforeach (var pilote in liste) { var vols = pilote.Vols; }"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "En EF Core, le lazy loading n'est **pas actif** par défaut : il faut le package Proxies, `UseLazyLoadingProxies()` et des propriétés `virtual`. Sinon `pilote.Vols` reste vide sans Include.",
+    "dar": "Lazy loading **machi activé** f EF Core : khass Proxies + `virtual`. Bla Include, `Vols` khawi.",
+    "en": "Lazy loading is **off** by default in EF Core; without Include, `Vols` stays empty."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Razor en bref",
+    "dar": "3. Razor",
+    "en": "3. Razor in short"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "xml",
+   "code": "@{ var nom = \"Bensalah\"; int n = 10; }\n<p>Bonjour @nom</p>\n@if (n % 2 == 0) { <p>@n est pair</p> } else { <p>@n est impair</p> }\n@foreach (var p in Model) { <li>@p.NomPil</li> }\n@* commentaire Razor *@"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "ViewBag",
+     "dar": "ViewBag",
+     "en": "ViewBag"
+    },
+    {
+     "fr": "ViewData",
+     "dar": "ViewData",
+     "en": "ViewData"
+    },
+    {
+     "fr": "TempData",
+     "dar": "TempData",
+     "en": "TempData"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Forme",
+      "dar": "Forme",
+      "en": "Form"
+     },
+     {
+      "fr": "objet dynamique",
+      "dar": "objet",
+      "en": "dynamic object"
+     },
+     {
+      "fr": "dictionnaire",
+      "dar": "dictionnaire",
+      "en": "dictionary"
+     },
+     {
+      "fr": "dictionnaire",
+      "dar": "dictionnaire",
+      "en": "dictionary"
+     }
+    ],
+    [
+     {
+      "fr": "Écrire",
+      "dar": "Kteb",
+      "en": "Write"
+     },
+     {
+      "fr": "`ViewBag.id = 5`",
+      "dar": "`ViewBag.id = 5`",
+      "en": "`ViewBag.id = 5`"
+     },
+     {
+      "fr": "`ViewData[\"id\"] = 5`",
+      "dar": "`ViewData[\"id\"] = 5`",
+      "en": "`ViewData[\"id\"] = 5`"
+     },
+     {
+      "fr": "`TempData[\"id\"] = 5`",
+      "dar": "`TempData[\"id\"] = 5`",
+      "en": "`TempData[\"id\"] = 5`"
+     }
+    ],
+    [
+     {
+      "fr": "Après une redirection",
+      "dar": "Mor redirection",
+      "en": "After a redirect"
+     },
+     {
+      "fr": "perdu",
+      "dar": "da3",
+      "en": "lost"
+     },
+     {
+      "fr": "perdu",
+      "dar": "da3",
+      "en": "lost"
+     },
+     {
+      "fr": "**conservé**",
+      "dar": "**ba9i**",
+      "en": "**kept**"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Envoyer l'e-mail de confirmation",
+    "dar": "4. Email de confirmation",
+    "en": "4. Sending the confirmation e-mail"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Partie 2",
+    "dar": "Partie 2",
+    "en": "Part 2"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "appsettings.json",
+      "dar": "appsettings.json",
+      "en": "appsettings.json"
+     },
+     "body": {
+      "fr": "Gmail : activer la validation en 2 étapes, puis créer un **mot de passe d'application** (16 lettres, sans espaces). Mailtrap : plus simple pour tester, aucun vrai message envoyé.",
+      "dar": "Gmail : 2 étapes + **mot de passe d'application** (16 7arf). Mailtrap : ashel l test.",
+      "en": "Gmail: enable 2-step verification, create an **app password** (16 letters). Mailtrap is easier for testing."
+     },
+     "code": "\"Smtp\": {\n  \"Host\": \"smtp.gmail.com\",\n  \"Port\": \"587\",\n  \"User\": \"mon.adresse@gmail.com\",\n  \"Password\": \"les16lettres\",\n  \"From\": \"mon.adresse@gmail.com\",\n  \"FromName\": \"App Voyage\"\n}"
+    },
+    {
+     "title": {
+      "fr": "Services/EmailSender.cs",
+      "dar": "Services/EmailSender.cs",
+      "en": "Services/EmailSender.cs"
+     },
+     "body": {
+      "fr": "La classe implémente le contrat IEmailSender.",
+      "dar": "Classe katimplémenter IEmailSender.",
+      "en": "The class implements IEmailSender."
+     },
+     "code": "public class EmailSender : IEmailSender\n{\n    private readonly IConfiguration _config;\n    public EmailSender(IConfiguration config) => _config = config;\n\n    public async Task SendEmailAsync(string email, string subject, string htmlMessage)\n    {\n        var smtp = _config.GetSection(\"Smtp\");\n        using var client = new SmtpClient(smtp[\"Host\"], int.Parse(smtp[\"Port\"]!))\n        {\n            Credentials = new NetworkCredential(smtp[\"User\"], smtp[\"Password\"]),\n            EnableSsl = true,\n            Timeout = 10000\n        };\n        var message = new MailMessage(new MailAddress(smtp[\"From\"]!, smtp[\"FromName\"]), new MailAddress(email))\n        {\n            Subject = subject, Body = htmlMessage, IsBodyHtml = true\n        };\n        await client.SendMailAsync(message);\n    }\n}"
+    },
+    {
+     "title": {
+      "fr": "Program.cs, avant Build()",
+      "dar": "Program.cs, 9bel Build()",
+      "en": "Program.cs, before Build()"
+     },
+     "body": {
+      "fr": "Confirmation obligatoire + rôles + service d'e-mail.",
+      "dar": "Confirmation + rôles + email.",
+      "en": "Require confirmation, add roles, register the sender."
+     },
+     "code": "builder.Services.AddDefaultIdentity<ApplicationUser>(options =>\n    {\n        options.SignIn.RequireConfirmedAccount = true;\n        options.User.RequireUniqueEmail = true;\n    })\n    .AddRoles<IdentityRole>()\n    .AddEntityFrameworkStores<AuthDbContext>();\nbuilder.Services.AddTransient<IEmailSender, EmailSender>();"
+    },
+    {
+     "title": {
+      "fr": "RegisterConfirmation.cshtml.cs",
+      "dar": "RegisterConfirmation.cshtml.cs",
+      "en": "RegisterConfirmation.cshtml.cs"
+     },
+     "body": {
+      "fr": "Le lien n'est plus affiché à l'écran : il faut l'e-mail.",
+      "dar": "Lien ghir f email.",
+      "en": "The link is no longer shown on screen."
+     },
+     "code": "DisplayConfirmAccountLink = false;"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Le `using` doit être `Microsoft.AspNetCore.Identity.UI.Services` pour IEmailSender. Et ne pousse **jamais** appsettings.json avec le vrai mot de passe sur GitHub : utilise `dotnet user-secrets set \"Smtp:Password\" \"…\"`.",
+    "dar": "`using Microsoft.AspNetCore.Identity.UI.Services`. W **3emmrek** ma tpushi mot de passe l GitHub : `dotnet user-secrets`.",
+    "en": "Use `Microsoft.AspNetCore.Identity.UI.Services`. **Never** push the real password to GitHub: use `dotnet user-secrets`."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Mot de passe oublié",
+    "dar": "5. Mot de passe oublié",
+    "en": "5. Forgotten password"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "// Program.cs (facultatif) : durée de validité du lien, 1 jour par défaut\nbuilder.Services.Configure<DataProtectionTokenProviderOptions>(options =>\n    options.TokenLifespan = TimeSpan.FromHours(2));"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Parcours : Login → « Forgot password? » → e-mail → lien avec jeton → ResetPassword → nouveau mot de passe. L'ancien ne marche plus. Le compte doit être **confirmé**.",
+    "dar": "Login → Forgot password → email → lien → ResetPassword. Compte khassou ykoun **confirmé**.",
+    "en": "Login → Forgot password → e-mail → token link → ResetPassword. The account must be **confirmed**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Pourquoi une interface ?",
+    "dar": "6. 3lach interface ?",
+    "en": "6. Why an interface?"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**Inversion des dépendances** : les pages Identity dépendent du contrat `IEmailSender`, pas de la classe. Changer Gmail → Mailtrap : `appsettings.json`. Passer à SendGrid : une nouvelle classe et une ligne dans Program.cs. Les pages ne bougent pas.",
+    "dar": "**Inversion des dépendances** : pages kay3erfo ghir `IEmailSender`. Tbeddel classe, pages ma katbeddelch.",
+    "en": "**Dependency inversion**: pages depend on the `IEmailSender` contract, not the class, so you can swap implementations."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "7. Les 34 questions de cours",
+    "dar": "7. 34 questions dyal cours",
+    "en": "7. The 34 course questions"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**A. ASP.NET Core MVC**",
+    "dar": "**A. ASP.NET Core MVC**",
+    "en": "**A. ASP.NET Core MVC**"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse courte",
+     "dar": "Jawab",
+     "en": "Short answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "1. MVC classique / Core ?",
+      "dar": "1. MVC / Core ?",
+      "en": "1. Classic MVC vs Core?"
+     },
+     {
+      "fr": "Classique : Windows et IIS, Web.config et Global.asax. Core : multiplateforme avec Kestrel, appsettings.json et Program.cs, injection de dépendances intégrée.",
+      "dar": "MVC : Windows, IIS, Web.config. Core : multiplateforme, Kestrel, Program.cs, DI.",
+      "en": "Classic: Windows/IIS, Web.config. Core: cross-platform, Kestrel, Program.cs, built-in DI."
+     }
+    ],
+    [
+     {
+      "fr": "2. Trajet d'une requête ?",
+      "dar": "2. Trajet requête ?",
+      "en": "2. Path of a request?"
+     },
+     {
+      "fr": "Navigateur → **Kestrel** (reçoit HTTP) → **middlewares** (fichiers statiques, routage, authentification, autorisation) → **contrôleur** → **EF Core** (LINQ → SQL) → SQL Server, puis retour par la vue en HTML.",
+      "dar": "Navigateur → Kestrel → middlewares → contrôleur → EF Core → SQL Server → vue HTML.",
+      "en": "Browser → Kestrel → middlewares → controller → EF Core → SQL Server → HTML view."
+     }
+    ],
+    [
+     {
+      "fr": "3. Program.cs ?",
+      "dar": "3. Program.cs ?",
+      "en": "3. Program.cs?"
+     },
+     {
+      "fr": "Point d'entrée. **Avant** Build() : les services (`builder.Services.Add…`). **Après** : le pipeline (`app.Use…`, `app.Map…`) et `app.Run()`.",
+      "dar": "**9bel** Build() : services ; **mor** : pipeline.",
+      "en": "**Before** Build(): services. **After**: pipeline and Run()."
+     }
+    ],
+    [
+     {
+      "fr": "4. Synchrone / asynchrone ?",
+      "dar": "4. Sync / async ?",
+      "en": "4. Sync vs async?"
+     },
+     {
+      "fr": "Synchrone : le thread attend la base sans rien faire. Asynchrone : `await` libère le thread pour d'autres requêtes. Donc `ToListAsync()` supporte plus d'utilisateurs.",
+      "dar": "Sync : thread kaytsenna. Async : `await` kay7erru.",
+      "en": "Sync blocks the thread; `await` frees it for other requests."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**B. Entity Framework Core**",
+    "dar": "**B. Entity Framework Core**",
+    "en": "**B. Entity Framework Core**"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse courte",
+     "dar": "Jawab",
+     "en": "Short answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "5. ORM ?",
+      "dar": "5. ORM ?",
+      "en": "5. ORM?"
+     },
+     {
+      "fr": "Outil qui relie classes et tables. EF traduit la requête LINQ en **SQL**, l'exécute, puis transforme les lignes en objets.",
+      "dar": "Classes ↔ tables. LINQ → **SQL** → objets.",
+      "en": "Maps classes to tables; turns LINQ into **SQL** and rows into objects."
+     }
+    ],
+    [
+     {
+      "fr": "6. Les trois approches ?",
+      "dar": "6. 3 approches ?",
+      "en": "6. The three approaches?"
+     },
+     {
+      "fr": "Database First : base → classes. Model First : schéma .edmx → base. Code First : classes → base. En Core : **Database First et Code First** (pas de Model First). `Scaffold-DbContext` = **Database First**.",
+      "dar": "Core : Database First w Code First. Scaffold = **Database First**.",
+      "en": "Core supports Database First and Code First. `Scaffold-DbContext` = **Database First**."
+     }
+    ],
+    [
+     {
+      "fr": "7. DbContext et DbSet ?",
+      "dar": "7. DbContext, DbSet ?",
+      "en": "7. DbContext and DbSet?"
+     },
+     {
+      "fr": "DbContext = la session avec la base ; `DbSet<Pilote>` = la table. La chaîne est dans **appsettings.json** (ConnectionStrings), lue par `GetConnectionString` dans Program.cs et passée par `AddDbContext`.",
+      "dar": "DbContext = base, DbSet = table. Chaîne f appsettings.json.",
+      "en": "DbContext = session, DbSet = table. The string is in appsettings.json, passed by `AddDbContext`."
+     }
+    ],
+    [
+     {
+      "fr": "8. Propriété de navigation ?",
+      "dar": "8. Navigation ?",
+      "en": "8. Navigation property?"
+     },
+     {
+      "fr": "Elle mène à l'entité liée. `vol.NumPilNavigation` : **un objet** (un vol a un pilote). `pilote.Vols` : **une collection** (un pilote a plusieurs vols).",
+      "dar": "vol → pilote : objet ; pilote.Vols : collection.",
+      "en": "From Vol: one Pilote **object**; `pilote.Vols`: a **collection**."
+     }
+    ],
+    [
+     {
+      "fr": "9. Migration ?",
+      "dar": "9. Migration ?",
+      "en": "9. Migration?"
+     },
+     {
+      "fr": "Fichier décrivant un changement du schéma. `Add-Migration` la crée, `Update-Database` l'applique, `Remove-Migration` supprime la dernière non appliquée. `-context` car App_Voyage a **deux** DbContext.",
+      "dar": "Add crée, Update applique, Remove kaymse7 lekhra. `-context` : jouj DbContext.",
+      "en": "Add creates, Update applies, Remove deletes the last unapplied one. `-context` because there are two DbContexts."
+     }
+    ],
+    [
+     {
+      "fr": "10. Migration, Scaffold ou rien ?",
+      "dar": "10. Migration, Scaffold, walou ?",
+      "en": "10. Migration, Scaffold or nothing?"
+     },
+     {
+      "fr": "(a) propriété dans une classe → **migration**. (b) colonne dans SQL Server → **Scaffold** (avec -f). (c) vue ou action → **rien**.",
+      "dar": "(a) migration · (b) Scaffold · (c) walou.",
+      "en": "(a) migration · (b) Scaffold · (c) nothing."
+     }
+    ],
+    [
+     {
+      "fr": "11. new DbContext / AddDbContext ?",
+      "dar": "11. new / AddDbContext ?",
+      "en": "11. new vs AddDbContext?"
+     },
+     {
+      "fr": "Avec `new` : chaque contrôleur crée et connaît le contexte, il faut tout reprendre. Avec AddDbContext : le conteneur le fournit. Vers SQLite : le package, la chaîne et `UseSqlite` à **un seul endroit**.",
+      "dar": "`new` : tbeddel f koll contrôleur. AddDbContext : **blassa wa7da** (`UseSqlite`).",
+      "en": "With `new`, every controller changes; with AddDbContext only **one place** (`UseSqlite`, package, string)."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**C. Contrôleurs, vues, validation**",
+    "dar": "**C. Contrôleurs, vues, validation**",
+    "en": "**C. Controllers, views, validation**"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse courte",
+     "dar": "Jawab",
+     "en": "Short answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "12. Model binding ?",
+      "dar": "12. Model binding ?",
+      "en": "12. Model binding?"
+     },
+     {
+      "fr": "Remplit automatiquement les paramètres avec le formulaire, la route et l'URL. `[Bind(\"…\")]` limite les propriétés acceptées ; `ModelState.IsValid` vérifie les annotations avant d'enregistrer.",
+      "dar": "Formulaire → objet. `[Bind]` kay7ded ; `IsValid` kayverifi.",
+      "en": "Fills parameters from form, route and URL. `[Bind]` limits properties; `IsValid` checks annotations."
+     }
+    ],
+    [
+     {
+      "fr": "13. Validation client / serveur ?",
+      "dar": "13. Client / serveur ?",
+      "en": "13. Client vs server validation?"
+     },
+     {
+      "fr": "Client : rapide, en JavaScript, mais **contournable**. Serveur : obligatoire, c'est la vraie protection. `[Required]`, `[StringLength(100)]`, `[EmailAddress]`, `[Range]`.",
+      "dar": "Client : sri3a, **katcontourna**. Serveur : darouri.",
+      "en": "Client: fast but **bypassable**. Server: mandatory. `[Required]`, `[StringLength]`, `[EmailAddress]`."
+     }
+    ],
+    [
+     {
+      "fr": "14. Delete et DeleteConfirmed ?",
+      "dar": "14. Delete, DeleteConfirmed ?",
+      "en": "14. Delete and DeleteConfirmed?"
+     },
+     {
+      "fr": "GET affiche la confirmation, POST supprime. Même signature (int id) interdite en C#, donc deux noms ; `[ActionName(\"Delete\")]` garde l'URL /Delete.",
+      "dar": "GET confirmation, POST suppression. `[ActionName]` : nefs URL.",
+      "en": "GET confirms, POST deletes. C# forbids identical signatures; `[ActionName]` keeps the URL."
+     }
+    ],
+    [
+     {
+      "fr": "15. ViewBag, ViewData, TempData ?",
+      "dar": "15. ViewBag, ViewData, TempData ?",
+      "en": "15. ViewBag, ViewData, TempData?"
+     },
+     {
+      "fr": "Voir le tableau de la section 3. Entre contrôleurs : **TempData**.",
+      "dar": "**TempData** bin contrôleurs.",
+      "en": "See section 3. Between controllers: **TempData**."
+     }
+    ],
+    [
+     {
+      "fr": "16. @model / Model ?",
+      "dar": "16. @model / Model ?",
+      "en": "16. @model vs Model?"
+     },
+     {
+      "fr": "`@model` déclare le **type** attendu (une fois, en haut) ; `Model` contient les **données**.",
+      "dar": "`@model` type ; `Model` data.",
+      "en": "`@model` declares the **type**; `Model` holds the **data**."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**D. LINQ**",
+    "dar": "**D. LINQ**",
+    "en": "**D. LINQ**"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse courte",
+     "dar": "Jawab",
+     "en": "Short answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "17. Trois avantages ?",
+      "dar": "17. 3 avantages ?",
+      "en": "17. Three benefits?"
+     },
+     {
+      "fr": "Syntaxe courte et lisible, types vérifiés à la compilation, traduction automatique en SQL avec EF Core.",
+      "dar": "Lisible, types vérifiés, SQL automatique.",
+      "en": "Readable, type-checked, translated to SQL."
+     }
+    ],
+    [
+     {
+      "fr": "18. Include / lazy loading ?",
+      "dar": "18. Include / lazy ?",
+      "en": "18. Include vs lazy loading?"
+     },
+     {
+      "fr": "Include charge tout avec la liste. Lazy charge à l'accès : 1 requête + N = **N+1**.",
+      "dar": "Include : kolchi. Lazy : **N+1**.",
+      "en": "Include loads together; lazy loads on access → **N+1**."
+     }
+    ],
+    [
+     {
+      "fr": "19. First, Single… ?",
+      "dar": "19. First, Single… ?",
+      "en": "19. First, Single…?"
+     },
+     {
+      "fr": "Voir le tableau de la section 1 : First prend le premier, Single exige l'unicité, …OrDefault renvoie null si rien.",
+      "dar": "Tableau section 1.",
+      "en": "See the section 1 table."
+     }
+    ],
+    [
+     {
+      "fr": "20. Casablanca ou Rabat, salaire décroissant ?",
+      "dar": "20. Casa wla Rabat ?",
+      "en": "20. Casablanca or Rabat, descending salary?"
+     },
+     {
+      "fr": "`_context.Pilotes.Where(p => p.VilleDomicile == \"Casablanca\" || p.VilleDomicile == \"Rabat\").OrderByDescending(p => p.Salaire)` → Brada, Midaoui, Zitouni, Karroum.",
+      "dar": "`Where(… || …).OrderByDescending(p => p.Salaire)` → Brada, Midaoui, Zitouni, Karroum.",
+      "en": "`Where(… || …).OrderByDescending(p => p.Salaire)` → Brada, Midaoui, Zitouni, Karroum."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**E. Identity**",
+    "dar": "**E. Identity**",
+    "en": "**E. Identity**"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse courte",
+     "dar": "Jawab",
+     "en": "Short answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "21. Authentification / autorisation ?",
+      "dar": "21. Authentification / autorisation ?",
+      "en": "21. Authentication vs authorisation?"
+     },
+     {
+      "fr": "Qui es-tu : page Login. Que peux-tu faire : /Pilotes réservé à Admin.",
+      "dar": "Login / Pilotes l Admin.",
+      "en": "Login page / Pilotes reserved for Admin."
+     }
+    ],
+    [
+     {
+      "fr": "22. Les trois Manager ?",
+      "dar": "22. 3 Manager ?",
+      "en": "22. The three managers?"
+     },
+     {
+      "fr": "UserManager : comptes. RoleManager : rôles. SignInManager : connexion.",
+      "dar": "Comptes, rôles, connexion.",
+      "en": "Users, roles, sign-in."
+     }
+    ],
+    [
+     {
+      "fr": "23. Quatre tables ?",
+      "dar": "23. 4 tables ?",
+      "en": "23. Four tables?"
+     },
+     {
+      "fr": "AspNetUsers (comptes), AspNetRoles (rôles), AspNetUserRoles (liens), AspNetUserClaims (informations ou droits en plus).",
+      "dar": "Users, Roles, UserRoles, UserClaims.",
+      "en": "AspNetUsers, AspNetRoles, AspNetUserRoles, AspNetUserClaims."
+     }
+    ],
+    [
+     {
+      "fr": "24. Pourquoi ApplicationUser ?",
+      "dar": "24. 3lach ApplicationUser ?",
+      "en": "24. Why ApplicationUser?"
+     },
+     {
+      "fr": "Pour ajouter des champs (Nom). Ensuite : migration + Update-Database, InputModel et OnPostAsync, puis le champ dans Register.cshtml.",
+      "dar": "Bach nzido Nom → migration → .cs → .cshtml.",
+      "en": "To add fields; then migration, .cs, .cshtml."
+     }
+    ],
+    [
+     {
+      "fr": "25. AddRazorPages, MapRazorPages ?",
+      "dar": "25. AddRazorPages, MapRazorPages ?",
+      "en": "25. AddRazorPages, MapRazorPages?"
+     },
+     {
+      "fr": "Enregistrer le service, puis créer les routes. Les pages Identity sont des Razor Pages : sans eux, Login et Register ne fonctionnent pas (404 sans MapRazorPages).",
+      "dar": "Bla bihom Login w Register ma khdamch (404).",
+      "en": "Without them the Identity pages do not work (404)."
+     }
+    ],
+    [
+     {
+      "fr": "26. AddDefaultIdentity / AddIdentity ?",
+      "dar": "26. AddDefaultIdentity / AddIdentity ?",
+      "en": "26. AddDefaultIdentity vs AddIdentity?"
+     },
+     {
+      "fr": "AddDefaultIdentity : interface et jetons inclus, **sans rôles** → `AddRoles`. AddIdentity : **rôles inclus**, sans interface → `AddDefaultUI()` (pages) et `AddDefaultTokenProviders()` (jetons).",
+      "dar": "Default : bla rôles → `AddRoles`. AddIdentity : bla UI → `AddDefaultUI`, `AddDefaultTokenProviders`.",
+      "en": "Default: UI and tokens, no roles. AddIdentity: roles, but add UI and token providers."
+     }
+    ],
+    [
+     {
+      "fr": "27. UseAuthentication, UseAuthorization ?",
+      "dar": "27. Ordre ?",
+      "en": "27. Order of the middlewares?"
+     },
+     {
+      "fr": "Le premier lit le cookie et identifie, le second vérifie les droits. Inversés, l'utilisateur est encore inconnu au moment du contrôle.",
+      "dar": "Lwel chkoun, tani wach 3andou l7e9.",
+      "en": "First identifies, second checks rights; reversed, the user is still unknown."
+     }
+    ],
+    [
+     {
+      "fr": "28. IsInRole / [Authorize] ?",
+      "dar": "28. IsInRole / [Authorize] ?",
+      "en": "28. IsInRole vs [Authorize]?"
+     },
+     {
+      "fr": "IsInRole : affichage. [Authorize] : blocage serveur. Lien masqué ≠ URL protégée.",
+      "dar": "Affichage / blocage.",
+      "en": "Display vs server-side blocking."
+     }
+    ],
+    [
+     {
+      "fr": "29. Attribut de Vols ?",
+      "dar": "29. Attribut Vols ?",
+      "en": "29. Attribute for Vols?"
+     },
+     {
+      "fr": "`[Authorize(Roles = \"Admin,User\")]`. User sur /Pilotes → **AccessDenied**. Non connecté → **Login**.",
+      "dar": "User → **AccessDenied** ; bla connexion → **Login**.",
+      "en": "User → **AccessDenied**; anonymous → **Login**."
+     }
+    ],
+    [
+     {
+      "fr": "30. Pourquoi PasswordHash ?",
+      "dar": "30. 3lach hash ?",
+      "en": "30. Why a PasswordHash?"
+     },
+     {
+      "fr": "Le hachage est à sens unique et salé : si la base fuit, les mots de passe ne sont pas lisibles.",
+      "dar": "Hash : base tsre9at, mots de passe ma kayt9rawch.",
+      "en": "One-way and salted: a leaked database does not reveal passwords."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**F. E-mail et mot de passe**",
+    "dar": "**F. Email w mot de passe**",
+    "en": "**F. E-mail and password**"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Réponse courte",
+     "dar": "Jawab",
+     "en": "Short answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "31. RequireConfirmedAccount ?",
+      "dar": "31. RequireConfirmedAccount ?",
+      "en": "31. RequireConfirmedAccount?"
+     },
+     {
+      "fr": "À true, un compte non confirmé **ne peut pas se connecter** : la page Login affiche un échec, même avec le bon mot de passe.",
+      "dar": "true : bla confirmation **ma kaydkhelch**.",
+      "en": "When true, an unconfirmed account **cannot sign in**."
+     }
+    ],
+    [
+     {
+      "fr": "32. IEmailSender et AddTransient ?",
+      "dar": "32. IEmailSender, AddTransient ?",
+      "en": "32. IEmailSender and AddTransient?"
+     },
+     {
+      "fr": "Le contrat d'envoi. AddTransient : quand on demande IEmailSender, donner une **nouvelle** instance d'EmailSender à chaque fois.",
+      "dar": "Contrat ; **instance jdida** koll merra.",
+      "en": "The contract; AddTransient gives a **new** EmailSender each time."
+     }
+    ],
+    [
+     {
+      "fr": "33. Pourquoi l'interface ?",
+      "dar": "33. 3lach interface ?",
+      "en": "33. Why the interface?"
+     },
+     {
+      "fr": "Pour changer d'implémentation sans toucher aux pages : **inversion des dépendances**.",
+      "dar": "**Inversion des dépendances**.",
+      "en": "**Dependency inversion**."
+     }
+    ],
+    [
+     {
+      "fr": "34. SMTP dans appsettings.json ?",
+      "dar": "34. SMTP f appsettings ?",
+      "en": "34. SMTP in appsettings.json?"
+     },
+     {
+      "fr": "Changer sans recompiler, et selon l'environnement. Risque GitHub : le mot de passe devient public et n'importe qui envoie des e-mails à ta place → user-secrets.",
+      "dar": "Bla recompiler. GitHub : mot de passe public → user-secrets.",
+      "en": "Change without recompiling. On GitHub the password leaks → user-secrets."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "La question 6 situe `Scaffold-DbContext` dans l'atelier 3 ; dans les fichiers du cours, la commande est dans l'**atelier 4**. La réponse reste Database First.",
+    "dar": "Q6 : Scaffold kayn f **atelier 4**. Jawab : Database First.",
+    "en": "Question 6 says workshop 3; the command is in **workshop 4**. The answer is still Database First."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dl-01",
+    "dl-02",
+    "dl-03",
+    "dl-04",
+    "dl-05",
+    "dl-06"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Where → OrderBy → ThenBy → ToListAsync.",
+   "dar": "Where → OrderBy → ThenBy → ToListAsync.",
+   "en": "Where → OrderBy → ThenBy → ToListAsync."
+  },
+  {
+   "fr": "Include évite N+1.",
+   "dar": "Include kay7ell N+1.",
+   "en": "Include avoids N+1."
+  },
+  {
+   "fr": "Single = exactement un, sinon exception.",
+   "dar": "Single = wa7ed bo7do.",
+   "en": "Single = exactly one."
+  },
+  {
+   "fr": "IEmailSender + AddTransient = on change la classe sans toucher aux pages.",
+   "dar": "IEmailSender + AddTransient.",
+   "en": "IEmailSender + AddTransient."
+  }
+ ]
+}

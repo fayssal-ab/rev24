@@ -1,0 +1,459 @@
+{
+ "id": "m-classification",
+ "module": "ml",
+ "order": 7,
+ "title": {
+  "fr": "Chap 2 — Classification : KNN et évaluation",
+  "dar": "Fasl 2 — Classification : KNN w évaluation",
+  "en": "Ch. 2 — Classification: KNN and evaluation"
+ },
+ "summary": {
+  "fr": "Distance euclidienne, vote des K voisins, choix de K (biais / variance), matrice de confusion, exactitude, précision, rappel. Exercices 1 et 2 du TD corrigés.",
+  "dar": "Distance, vote, choix de K, matrice de confusion, précision, rappel. Exos 1 w 2 dyal TD.",
+  "en": "Distance, voting, choosing K, confusion matrix, precision, recall. TD exercises 1 and 2 solved."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Classification** = prédire une **catégorie**. KNN : calculer les **distances**, garder les **K plus proches**, **voter**. On juge ensuite avec la matrice de confusion : **précision = TP/(TP + FP)**, **rappel = TP/(TP + FN)**.",
+    "dar": "KNN : **distances** → **K l9rab** → **vote**. Précision = TP/(TP + FP), rappel = TP/(TP + FN).",
+    "en": "KNN: **distances** → **K nearest** → **vote**. Precision = TP/(TP + FP), recall = TP/(TP + FN)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. KNN en trois étapes",
+    "dar": "1. KNN f 3 marahil",
+    "en": "1. KNN in three steps"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "formula",
+   "tex": "D(Z,A)=\\sqrt{(Z_{x_1}-A_{x_1})^2+(Z_{x_2}-A_{x_2})^2}",
+   "body": {
+    "fr": "Distance euclidienne entre le nouveau point Z et un exemple A.",
+    "dar": "Distance bin Z w A.",
+    "en": "Euclidean distance between Z and an example A."
+   }
+  },
+  {
+   "type": "animation",
+   "component": "KnnVote"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Rang",
+     "dar": "Rang",
+     "en": "Rank"
+    },
+    {
+     "fr": "Fruit",
+     "dar": "Fruit",
+     "en": "Fruit"
+    },
+    {
+     "fr": "Distance à Z(4 ; 4)",
+     "dar": "Distance",
+     "en": "Distance to Z(4, 4)"
+    },
+    {
+     "fr": "Classe",
+     "dar": "Classe",
+     "en": "Class"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     {
+      "fr": "**E** (4 ; 5)",
+      "dar": "**E** (4 ; 5)",
+      "en": "**E** (4 ; 5)"
+     },
+     "√1 = 1",
+     {
+      "fr": "Pas mûr",
+      "dar": "Pas mûr",
+      "en": "Unripe"
+     }
+    ],
+    [
+     "2",
+     {
+      "fr": "**C** (5 ; 3)",
+      "dar": "**C** (5 ; 3)",
+      "en": "**C** (5 ; 3)"
+     },
+     "√2 ≈ 1,41",
+     {
+      "fr": "Mûr",
+      "dar": "Mûr",
+      "en": "Ripe"
+     }
+    ],
+    [
+     "3",
+     {
+      "fr": "**A** (2 ; 4)",
+      "dar": "**A** (2 ; 4)",
+      "en": "**A** (2 ; 4)"
+     },
+     "√4 = 2",
+     {
+      "fr": "Mûr",
+      "dar": "Mûr",
+      "en": "Ripe"
+     }
+    ],
+    [
+     "4",
+     {
+      "fr": "**F** (7 ; 4)",
+      "dar": "**F** (7 ; 4)",
+      "en": "**F** (7 ; 4)"
+     },
+     "√9 = 3",
+     {
+      "fr": "Pas mûr",
+      "dar": "Pas mûr",
+      "en": "Unripe"
+     }
+    ],
+    [
+     "5",
+     {
+      "fr": "**B** (3 ; 7)",
+      "dar": "**B** (3 ; 7)",
+      "en": "**B** (3 ; 7)"
+     },
+     "√10 ≈ 3,16",
+     {
+      "fr": "Pas mûr",
+      "dar": "Pas mûr",
+      "en": "Unripe"
+     }
+    ],
+    [
+     "6",
+     {
+      "fr": "**D** (6 ; 7)",
+      "dar": "**D** (6 ; 7)",
+      "en": "**D** (6 ; 7)"
+     },
+     "√13 ≈ 3,61",
+     {
+      "fr": "Pas mûr",
+      "dar": "Pas mûr",
+      "en": "Unripe"
+     }
+    ],
+    [
+     "6",
+     {
+      "fr": "**G** (1 ; 6)",
+      "dar": "**G** (1 ; 6)",
+      "en": "**G** (1 ; 6)"
+     },
+     "√13 ≈ 3,61",
+     {
+      "fr": "Pas mûr",
+      "dar": "Pas mûr",
+      "en": "Unripe"
+     }
+    ],
+    [
+     "8",
+     {
+      "fr": "**H** (8 ; 1)",
+      "dar": "**H** (8 ; 1)",
+      "en": "**H** (8 ; 1)"
+     },
+     "√25 = 5",
+     {
+      "fr": "Mûr",
+      "dar": "Mûr",
+      "en": "Ripe"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Le même exercice avec scikit-learn",
+    "dar": "Nefs l-exo b scikit-learn",
+    "en": "Same exercise with scikit-learn"
+   },
+   "code": "from sklearn.neighbors import KNeighborsClassifier\nX = [[2,4],[3,7],[5,3],[6,7],[4,5],[7,4],[1,6],[8,1]]\ny = [\"Mûr\",\"Pas mûr\",\"Mûr\",\"Pas mûr\",\"Pas mûr\",\"Pas mûr\",\"Pas mûr\",\"Mûr\"]\nfor k in (1, 3, 5, 7):\n    print(k, KNeighborsClassifier(n_neighbors=k).fit(X, y).predict([[4, 4]])[0])",
+   "output": "1 Pas mûr\n3 Mûr\n5 Pas mûr\n7 Pas mûr"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Choisir K",
+    "dar": "2. Khtar K",
+    "en": "2. Choosing K"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "K",
+     "dar": "K",
+     "en": "K"
+    },
+    {
+     "fr": "Effet",
+     "dar": "Effet",
+     "en": "Effect"
+    },
+    {
+     "fr": "Problème",
+     "dar": "Mochkil",
+     "en": "Problem"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "trop petit (1)",
+      "dar": "sghir (1)",
+      "en": "too small (1)"
+     },
+     {
+      "fr": "biais faible, variance forte",
+      "dar": "biais sghir, variance kbira",
+      "en": "low bias, high variance"
+     },
+     {
+      "fr": "sur-apprentissage : suit le bruit",
+      "dar": "sur-apprentissage",
+      "en": "overfitting"
+     }
+    ],
+    [
+     {
+      "fr": "trop grand (15)",
+      "dar": "kbir (15)",
+      "en": "too large (15)"
+     },
+     {
+      "fr": "biais fort, variance faible",
+      "dar": "biais kbir, variance sghira",
+      "en": "high bias, low variance"
+     },
+     {
+      "fr": "sous-apprentissage : tout est lissé",
+      "dar": "sous-apprentissage",
+      "en": "underfitting"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "On teste plusieurs K sur un jeu de **validation** (Grid Search) et on garde le meilleur. K **impair** avec deux classes : pas d'égalité.",
+    "dar": "Jerreb K f **validation** (Grid Search), khod a7san wa7ed. K **impair**.",
+    "en": "Try several K on a **validation** set (Grid Search), keep the best. Use odd K for two classes."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "KNN compare des distances : si une variable va de 0 à 10 et l'autre de 0 à 10 000, la grande écrase la petite. **Standardiser** avant.",
+    "dar": "Ila variable kbira bzaf, katghelleb. **Standardiser** 9bel.",
+    "en": "A large-scale variable dominates the distance. **Standardise** first."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Évaluer : la matrice de confusion",
+    "dar": "3. Matrice de confusion",
+    "en": "3. The confusion matrix"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Réel \\ Prédit",
+     "dar": "Réel \\ Prédit",
+     "en": "Actual \\ Predicted"
+    },
+    {
+     "fr": "Prédit positif",
+     "dar": "Prédit positif",
+     "en": "Predicted positive"
+    },
+    {
+     "fr": "Prédit négatif",
+     "dar": "Prédit négatif",
+     "en": "Predicted negative"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "**Réel positif**",
+      "dar": "**Réel positif**",
+      "en": "**Actual positive**"
+     },
+     "TP",
+     {
+      "fr": "FN (raté)",
+      "dar": "FN (fletna)",
+      "en": "FN (missed)"
+     }
+    ],
+    [
+     {
+      "fr": "**Réel négatif**",
+      "dar": "**Réel négatif**",
+      "en": "**Actual negative**"
+     },
+     {
+      "fr": "FP (fausse alerte)",
+      "dar": "FP (fausse alerte)",
+      "en": "FP (false alarm)"
+     },
+     "TN"
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Métrique",
+     "dar": "Métrique",
+     "en": "Metric"
+    },
+    {
+     "fr": "Formule",
+     "dar": "Formule",
+     "en": "Formula"
+    },
+    {
+     "fr": "Question posée",
+     "dar": "So2al",
+     "en": "Question"
+    },
+    {
+     "fr": "Modèle A",
+     "dar": "Modèle A",
+     "en": "Model A"
+    },
+    {
+     "fr": "Modèle B",
+     "dar": "Modèle B",
+     "en": "Model B"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Exactitude",
+      "dar": "Exactitude",
+      "en": "Accuracy"
+     },
+     "(TP + TN) / total",
+     {
+      "fr": "Combien de réponses justes ?",
+      "dar": "Ch7al s7i7 ?",
+      "en": "How many right answers?"
+     },
+     "68,75 %",
+     "62,5 %"
+    ],
+    [
+     {
+      "fr": "Précision",
+      "dar": "Précision",
+      "en": "Precision"
+     },
+     "TP / (TP + FP)",
+     {
+      "fr": "Quand il dit « positif », a-t-il raison ?",
+      "dar": "Mli kaygoul positif, wach s7i7 ?",
+      "en": "When it says positive, is it right?"
+     },
+     "71,4 %",
+     "58,3 %"
+    ],
+    [
+     {
+      "fr": "Rappel",
+      "dar": "Rappel",
+      "en": "Recall"
+     },
+     "TP / (TP + FN)",
+     {
+      "fr": "Combien de vrais positifs trouvés ?",
+      "dar": "Ch7al mn positif l9a ?",
+      "en": "How many positives were found?"
+     },
+     "62,5 %",
+     {
+      "fr": "**87,5 %**",
+      "dar": "**87,5 %**",
+      "en": "**87,5 %**"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Dépistage → le faux négatif est grave → **rappel** (modèle B). Anti-spam → le faux positif est grave → **précision**. Toujours justifier par l'erreur la plus coûteuse.",
+    "dar": "Dépistage → FN khatir → **rappel**. Anti-spam → FP khatir → **précision**.",
+    "en": "Screening → **recall**. Spam → **precision**. Always justify by the costlier error."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mc-01",
+    "mc-02",
+    "mc-03",
+    "mc-04",
+    "mc-05",
+    "mc-06"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "KNN : distances → K plus proches → vote ; rien n'est appris à l'entraînement.",
+   "dar": "Distances → K l9rab → vote.",
+   "en": "Distances → K nearest → vote."
+  },
+  {
+   "fr": "K petit = variance forte ; K grand = biais fort ; choisir sur la validation.",
+   "dar": "K sghir variance, K kbir biais.",
+   "en": "Small K = variance, large K = bias."
+  },
+  {
+   "fr": "Précision = TP/(TP + FP) ; rappel = TP/(TP + FN).",
+   "dar": "Précision, rappel.",
+   "en": "Precision, recall."
+  },
+  {
+   "fr": "Classes déséquilibrées : l'exactitude seule est trompeuse.",
+   "dar": "Exactitude bo7dha katkdeb.",
+   "en": "Accuracy alone misleads on unbalanced classes."
+  }
+ ]
+}

@@ -78,5 +78,55 @@
    "dar": "KNN",
    "en": "KNN"
   }
+ },
+ {
+  "id": "r-mc-1",
+  "chapter": "m-classification",
+  "syntax": "Précision = TP/(TP+FP) · Rappel = TP/(TP+FN) · Exactitude = (TP+TN)/N",
+  "desc": {
+   "fr": "Métriques de classification",
+   "dar": "Métriques",
+   "en": "Classification metrics"
+  }
+ },
+ {
+  "id": "r-ma-1",
+  "chapter": "m-arbres",
+  "syntax": "H = −Σ pᵢ log₂ pᵢ · Gain = H(parent) − Σ (Nᵢ/N) H(enfantᵢ)",
+  "desc": {
+   "fr": "Entropie et gain",
+   "dar": "Entropie w gain",
+   "en": "Entropy and gain"
+  }
+ },
+ {
+  "id": "r-ma-2",
+  "chapter": "m-arbres",
+  "syntax": "DecisionTreeClassifier(criterion=\"entropy\", max_depth=2).fit(X, y)",
+  "desc": {
+   "fr": "Arbre scikit-learn",
+   "dar": "Arbre sklearn",
+   "en": "scikit-learn tree"
+  }
+ },
+ {
+  "id": "r-ms-1",
+  "chapter": "m-svm",
+  "syntax": "Marge = 2/‖w‖ · ξ = max(0, 1 − y·f(x)) · min ½‖w‖² + C Σξ",
+  "desc": {
+   "fr": "SVM",
+   "dar": "SVM",
+   "en": "SVM"
+  }
+ },
+ {
+  "id": "r-ms-2",
+  "chapter": "m-svm",
+  "syntax": "K = (⟨x,y⟩ + c)^d · K = exp(−γ‖x − y‖²) · SVC(kernel=\"rbf\", C=1, gamma=0.5)",
+  "desc": {
+   "fr": "Noyaux polynomial et RBF",
+   "dar": "Noyaux",
+   "en": "Polynomial and RBF kernels"
+  }
  }
 ]

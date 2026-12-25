@@ -1,0 +1,371 @@
+[
+ {
+  "id": "rd-01",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel niveau n'offre **aucune** tolérance de panne ?",
+   "dar": "Ina niveau **ma fih ta** tolérance ?",
+   "en": "Which level has **no** fault tolerance?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "RAID 0",
+     "dar": "RAID 0",
+     "en": "RAID 0"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "RAID 1",
+     "dar": "RAID 1",
+     "en": "RAID 1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "RAID 5",
+     "dar": "RAID 5",
+     "en": "RAID 5"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "RAID 0 répartit les données (stripping) sans copie ni parité : un disque perdu = **tout** est perdu.",
+   "dar": "RAID 0 : disque mcha = **kolchi** mcha.",
+   "en": "RAID 0 stripes data with no copy or parity: lose one disk, lose **everything**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "RAID 1 garde une copie complète.",
+    "dar": "Copie.",
+    "en": "It mirrors."
+   },
+   "c": {
+    "fr": "RAID 5 garde une parité.",
+    "dar": "Parité.",
+    "en": "It keeps parity."
+   }
+  },
+  "tags": [
+   "raid"
+  ]
+ },
+ {
+  "id": "rd-02",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "RAID 5 avec 4 disques de 1 Go : capacité utile (en Go) ?",
+   "dar": "RAID 5, 4 × 1 Go : capacité (Go) ?",
+   "en": "RAID 5 with four 1 GB disks: usable capacity (GB)?"
+  },
+  "answer": 3,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "(n − 1) × taille = (4 − 1) × 1 = **3 Go** : l'équivalent d'un disque sert à la parité.",
+   "dar": "(4 − 1) × 1 = **3**.",
+   "en": "(4 − 1) × 1 = **3 GB**."
+  },
+  "wrongExplanations": {
+   "2": {
+    "fr": "La parité coûte un seul disque.",
+    "dar": "Parité = 1 disque.",
+    "en": "Parity costs one disk only."
+   },
+   "4": {
+    "fr": "C'est la capacité d'un RAID 0.",
+    "dar": "Hadi RAID 0.",
+    "en": "That is RAID 0."
+   }
+  },
+  "tags": [
+   "raid",
+   "capacite"
+  ]
+ },
+ {
+  "id": "rd-03",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Crée `/dev/md1` en RAID 1 avec `/dev/sdd` et `/dev/sde`.",
+   "dar": "Creer `/dev/md1` RAID 1 b `/dev/sdd` w `/dev/sde`.",
+   "en": "Create `/dev/md1` as RAID 1 from `/dev/sdd` and `/dev/sde`."
+  },
+  "answer": [
+   "mdadm -C /dev/md1 -n 2 -l raid1 /dev/sdd /dev/sde",
+   "mdadm -C /dev/md1 -n 2 -l 1 /dev/sdd /dev/sde",
+   "mdadm -C /dev/md1 -l raid1 -n 2 /dev/sdd /dev/sde",
+   "mdadm -C /dev/md1 -l 1 -n 2 /dev/sdd /dev/sde",
+   "mdadm --create /dev/md1 --level=1 --raid-devices=2 /dev/sdd /dev/sde"
+  ],
+  "explanation": {
+   "fr": "`-C` créer, `-n` nombre de disques, `-l` niveau, puis les disques.",
+   "dar": "`-C` creer, `-n` 3adad, `-l` niveau.",
+   "en": "`-C` create, `-n` devices, `-l` level."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "raid",
+   "mdadm"
+  ]
+ },
+ {
+  "id": "rd-04",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans /proc/mdstat, un RAID 1 affiche `[2/1] [_U]`. Cela signifie :",
+   "dar": "/proc/mdstat : `[2/1] [_U]` ma3naha :",
+   "en": "/proc/mdstat shows `[2/1] [_U]` for a RAID 1. Meaning:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "2 disques prévus, 1 seul actif : volume dégradé",
+     "dar": "2 m7tajin, 1 khdam : dégradé",
+     "en": "2 expected, 1 active: degraded"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Tout fonctionne",
+     "dar": "Kolchi mezyan",
+     "en": "All good"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "2 disques en panne",
+     "dar": "2 disques khasrin",
+     "en": "2 failed disks"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`U` = up, `_` = absent. Le volume **reste accessible**, mais sans filet : il faut remplacer le disque.",
+   "dar": "`U` khdam, `_` ghayeb. Data ba9a, walakin beddel disque.",
+   "en": "`U` = up, `_` = missing. Data is still **available**, but replace the disk."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait [2/2] [UU].",
+    "dar": "[UU].",
+    "en": "That would be [UU]."
+   },
+   "c": {
+    "fr": "Un U est encore présent.",
+    "dar": "Ba9i U.",
+    "en": "One U remains."
+   }
+  },
+  "tags": [
+   "raid",
+   "mdstat"
+  ]
+ },
+ {
+  "id": "rd-05",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que fait un disque **spare** ?",
+   "dar": "Chno kaydir disque **spare** ?",
+   "en": "What does a **spare** disk do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Il attend, et remplace automatiquement un disque défaillant",
+     "dar": "Kaytsenna, w kay3awed disque khaser automatique",
+     "en": "It waits and automatically replaces a failed disk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Il augmente la capacité",
+     "dar": "Kayzid capacité",
+     "en": "It adds capacity"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il accélère les lectures",
+     "dar": "Kaysserre3",
+     "en": "It speeds up reads"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est la roue de secours : quand sdf est déclaré faulty, la reconstruction démarre seule sur sdg.",
+   "dar": "Roue de secours : sdf khser → sdg kaybda reconstruction.",
+   "en": "The spare wheel: when sdf fails, rebuilding starts on sdg."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La taille ne change pas.",
+    "dar": "Taille nefsha.",
+    "en": "Size is unchanged."
+   },
+   "c": {
+    "fr": "Il ne travaille pas tant qu'il est spare.",
+    "dar": "Ma kaykhdemch.",
+    "en": "It is idle while spare."
+   }
+  },
+  "tags": [
+   "raid",
+   "spare"
+  ]
+ },
+ {
+  "id": "rd-06",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le RAID remplace-t-il une sauvegarde ?",
+   "dar": "Wach RAID kay3awed sauvegarde ?",
+   "en": "Does RAID replace backups?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Non : un fichier supprimé l'est sur tous les disques",
+     "dar": "La : fichier mmsou7 kaytmse7 f kolchi",
+     "en": "No: a deleted file is deleted on every disk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Oui avec RAID 1",
+     "dar": "Ah m3a RAID 1",
+     "en": "Yes with RAID 1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Oui avec RAID 5",
+     "dar": "Ah m3a RAID 5",
+     "en": "Yes with RAID 5"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le RAID protège d'une **panne de disque**, pas d'une erreur humaine, d'un virus ou d'un incendie.",
+   "dar": "RAID : ghir **panne disque**.",
+   "en": "RAID protects from **disk failure**, not from mistakes or malware."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le miroir copie aussi la suppression.",
+    "dar": "Miroir kaymse7 ta howa.",
+    "en": "The mirror copies the deletion."
+   },
+   "c": {
+    "fr": "La parité suit aussi la suppression.",
+    "dar": "Nefs l7aja.",
+    "en": "Parity follows the deletion too."
+   }
+  },
+  "tags": [
+   "raid"
+  ]
+ },
+ {
+  "id": "rd-07",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Que faire pour qu'un RAID soit remonté automatiquement au démarrage ?",
+   "dar": "Chno khass bach RAID ytmonta f démarrage ?",
+   "en": "What makes a RAID mount automatically at boot?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Écrire mdadm --detail --scan dans /etc/mdadm.conf",
+     "dar": "mdadm --detail --scan f /etc/mdadm.conf",
+     "en": "Write mdadm --detail --scan to /etc/mdadm.conf"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Régénérer l'initramfs avec dracut",
+     "dar": "dracut",
+     "en": "Rebuild the initramfs with dracut"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Ajouter la ligne dans /etc/fstab",
+     "dar": "Ligne f /etc/fstab",
+     "en": "Add the line to /etc/fstab"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Reformater le volume à chaque démarrage",
+     "dar": "mkfs koll démarrage",
+     "en": "Reformat at each boot"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "mdadm.conf donne un nom stable à la grappe, l'initramfs le connaît tôt, fstab la monte.",
+   "dar": "mdadm.conf + dracut + fstab.",
+   "en": "mdadm.conf + dracut + fstab."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "mkfs efface tout.",
+    "dar": "mkfs kaymse7 kolchi.",
+    "en": "mkfs erases everything."
+   }
+  },
+  "tags": [
+   "raid",
+   "demarrage"
+  ]
+ }
+]

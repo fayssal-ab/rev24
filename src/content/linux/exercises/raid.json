@@ -1,0 +1,165 @@
+[
+ {
+  "id": "rd-x1",
+  "module": "linux",
+  "chapter": "raid",
+  "difficulty": 3,
+  "title": {
+   "fr": "RAID 5 : créer, casser, réparer",
+   "dar": "RAID 5 : creer, khesser, selle7",
+   "en": "RAID 5: create, break, repair"
+  },
+  "statement": {
+   "fr": "Quatre disques de 1 Go (/dev/sdb, sdc, sde, sdf). 1) Créer /dev/md5 en RAID 5 et le monter en ext4 sur /mnt/md5. 2) Quelle capacité, pourquoi ? 3) sdc tombe en panne : les fichiers sont-ils lisibles, que montre /proc/mdstat ? 4) Remplacer sdc par sdh. 5) Rendre la configuration permanente.",
+   "dar": "4 disques 1 Go (sdb, sdc, sde, sdf). 1) /dev/md5 RAID 5, ext4, /mnt/md5. 2) Capacité, 3lach ? 3) sdc khser : wach fichiers kayt9raw ? mdstat ? 4) Beddel sdc b sdh. 5) Permanent.",
+   "en": "Four 1 GB disks (sdb, sdc, sde, sdf). 1) Create /dev/md5 as RAID 5, mount as ext4 on /mnt/md5. 2) Capacity and why? 3) sdc fails: are files readable, what does /proc/mdstat show? 4) Replace sdc with sdh. 5) Make it permanent."
+  },
+  "hints": [
+   {
+    "fr": "La parité occupe l'équivalent d'un disque.",
+    "dar": "Parité = 1 disque.",
+    "en": "Parity takes one disk's worth."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Création",
+     "dar": "1. Création",
+     "en": "1. Create"
+    },
+    "body": {
+     "fr": "Commandes :",
+     "dar": "Les commandes :",
+     "en": "Commands:"
+    },
+    "code": "mdadm -C /dev/md5 -n 4 -l raid5 /dev/sdb /dev/sdc /dev/sde /dev/sdf\nmkfs -t ext4 /dev/md5\nmkdir /mnt/md5\nmount /dev/md5 /mnt/md5"
+   },
+   {
+    "title": {
+     "fr": "2. Capacité",
+     "dar": "2. Capacité",
+     "en": "2. Capacity"
+    },
+    "body": {
+     "fr": "(4 − 1) × 1 Go = **3 Go** : un disque sur quatre, réparti, sert à la parité.",
+     "dar": "**3 Go**.",
+     "en": "(4 − 1) × 1 GB = **3 GB**."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Panne",
+     "dar": "3. Panne",
+     "en": "3. Failure"
+    },
+    "body": {
+     "fr": "Oui, **lisibles** : le contenu de sdc est recalculé par la parité. mdstat affiche `[4/3] [U_UU]`, volume dégradé.",
+     "dar": "Ah, **kayt9raw** (parité). `[4/3] [U_UU]`.",
+     "en": "Yes, **readable** through parity. `[4/3] [U_UU]`, degraded."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Remplacement",
+     "dar": "4. Remplacement",
+     "en": "4. Replacement"
+    },
+    "body": {
+     "fr": "Puis suivre la reconstruction.",
+     "dar": "Tebbe3 reconstruction.",
+     "en": "Then watch the rebuild."
+    },
+    "code": "mdadm /dev/md5 --fail /dev/sdc\nmdadm --remove /dev/md5 /dev/sdc\nmdadm --add /dev/md5 /dev/sdh\ncat /proc/mdstat"
+   },
+   {
+    "title": {
+     "fr": "5. Permanent",
+     "dar": "5. Permanent",
+     "en": "5. Permanent"
+    },
+    "body": {
+     "fr": "Commandes :",
+     "dar": "Les commandes :",
+     "en": "Commands:"
+    },
+    "code": "echo \"/dev/md5 /mnt/md5 ext4 defaults,nofail,discard 0 0\" >> /etc/fstab\nmdadm --detail --scan > /etc/mdadm.conf\ndracut -H -f /boot/initramfs-$(uname -r).img $(uname -r)"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "3 Go utiles ; [U_UU] après la panne, données lisibles ; --fail, --remove, --add ; fstab + mdadm.conf + dracut.",
+   "dar": "3 Go ; [U_UU] ; --fail, --remove, --add.",
+   "en": "3 GB; [U_UU], data readable; --fail, --remove, --add."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Relancer mdadm -C sur une grappe dégradée : on risque d'écraser les données. On répare avec --add.",
+    "dar": "-C 3la grappe khassra kaymse7 ! Khdem b --add.",
+    "en": "Never re-run -C on a degraded array; repair with --add."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "mdadm -C … raid5",
+     "dar": "mdadm -C … raid5",
+     "en": "mdadm -C … raid5"
+    },
+    "any": [
+     "mdadm && -n 4 && raid5",
+     "mdadm && -n 4 && -l 5",
+     "mdadm && --level=5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "3 Go",
+     "dar": "3 Go",
+     "en": "3 GB"
+    },
+    "any": [
+     "3 go",
+     "3go",
+     "3 gb"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "--fail / --remove",
+     "dar": "--fail / --remove",
+     "en": "--fail / --remove"
+    },
+    "any": [
+     "--remove",
+     "-r /dev/sdc"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "--add /dev/sdh",
+     "dar": "--add /dev/sdh",
+     "en": "--add /dev/sdh"
+    },
+    "any": [
+     "--add && sdh",
+     "-a && sdh"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "mdadm.conf",
+     "dar": "mdadm.conf",
+     "en": "mdadm.conf"
+    },
+    "any": [
+     "mdadm.conf"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

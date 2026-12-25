@@ -1,0 +1,506 @@
+{
+ "id": "d-roles",
+ "module": "dotnet",
+ "order": 6,
+ "title": {
+  "fr": "Identity : rôles et autorisation (Atelier 6)",
+  "dar": "Identity : rôles w autorisation (Atelier 6)",
+  "en": "Identity: roles and authorisation (Workshop 6)"
+ },
+ "summary": {
+  "fr": "Architecture d'Identity, ApplicationUser personnalisé, migrations avec -context, rôles Admin et User, navbar selon le rôle, [Authorize], création de comptes par le code, @inject.",
+  "dar": "ApplicationUser, migrations, rôles, navbar, [Authorize], comptes b code.",
+  "en": "Identity architecture, custom ApplicationUser, migrations, roles, role-based navbar, [Authorize], seeding accounts, @inject."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Authentification** = qui es-tu ? (Login, cookie). **Autorisation** = que peux-tu faire ? (rôles). `User.IsInRole(\"Admin\")` **cache** un lien, `[Authorize(Roles = \"Admin\")]` **bloque** vraiment la page : il faut les deux.",
+    "dar": "**Authentification** = chkoun nta ? **Autorisation** = chno 3andek l7e9 ? `IsInRole` **kaykhebbi**, `[Authorize]` **kayblocki**. Khass bjouj.",
+    "en": "**Authentication** = who are you? **Authorisation** = what may you do? `IsInRole` **hides**, `[Authorize]` **blocks**: use both."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Qui fait quoi dans Identity",
+    "dar": "1. Chkoun kaydir chno",
+    "en": "1. Who does what in Identity"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Classe",
+     "dar": "Classe",
+     "en": "Class"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dawr",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`IdentityUser`",
+      "dar": "`IdentityUser`",
+      "en": "`IdentityUser`"
+     },
+     {
+      "fr": "un utilisateur (Id, UserName, Email, PasswordHash)",
+      "dar": "utilisateur",
+      "en": "a user"
+     }
+    ],
+    [
+     {
+      "fr": "`IdentityRole`",
+      "dar": "`IdentityRole`",
+      "en": "`IdentityRole`"
+     },
+     {
+      "fr": "un rôle (Admin, User)",
+      "dar": "rôle",
+      "en": "a role"
+     }
+    ],
+    [
+     {
+      "fr": "`UserManager<T>`",
+      "dar": "`UserManager<T>`",
+      "en": "`UserManager<T>`"
+     },
+     {
+      "fr": "créer, modifier, mot de passe, donner un rôle",
+      "dar": "comptes w rôles dyalhom",
+      "en": "create, edit, passwords, assign roles"
+     }
+    ],
+    [
+     {
+      "fr": "`RoleManager<T>`",
+      "dar": "`RoleManager<T>`",
+      "en": "`RoleManager<T>`"
+     },
+     {
+      "fr": "créer, supprimer, tester un rôle",
+      "dar": "les rôles",
+      "en": "create, delete, check roles"
+     }
+    ],
+    [
+     {
+      "fr": "`SignInManager<T>`",
+      "dar": "`SignInManager<T>`",
+      "en": "`SignInManager<T>`"
+     },
+     {
+      "fr": "connexion, déconnexion, cookie",
+      "dar": "connexion, cookie",
+      "en": "sign in, sign out, cookie"
+     }
+    ],
+    [
+     {
+      "fr": "`IdentityDbContext`",
+      "dar": "`IdentityDbContext`",
+      "en": "`IdentityDbContext`"
+     },
+     {
+      "fr": "le DbContext d'Identity (Users, Roles, UserRoles…)",
+      "dar": "DbContext dyal Identity",
+      "en": "the Identity DbContext"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Table",
+     "dar": "Table",
+     "en": "Table"
+    },
+    {
+     "fr": "Contenu",
+     "dar": "Chno fiha",
+     "en": "Content"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`AspNetUsers`",
+      "dar": "`AspNetUsers`",
+      "en": "`AspNetUsers`"
+     },
+     {
+      "fr": "les comptes, avec le mot de passe **haché**",
+      "dar": "comptes, mot de passe **haché**",
+      "en": "accounts, **hashed** password"
+     }
+    ],
+    [
+     {
+      "fr": "`AspNetRoles`",
+      "dar": "`AspNetRoles`",
+      "en": "`AspNetRoles`"
+     },
+     {
+      "fr": "les rôles",
+      "dar": "rôles",
+      "en": "roles"
+     }
+    ],
+    [
+     {
+      "fr": "`AspNetUserRoles`",
+      "dar": "`AspNetUserRoles`",
+      "en": "`AspNetUserRoles`"
+     },
+     {
+      "fr": "qui a quel rôle (UserId, RoleId)",
+      "dar": "chkoun 3andou ina rôle",
+      "en": "who has which role"
+     }
+    ],
+    [
+     {
+      "fr": "`AspNetUserLogins`",
+      "dar": "`AspNetUserLogins`",
+      "en": "`AspNetUserLogins`"
+     },
+     {
+      "fr": "connexions Google, Facebook…",
+      "dar": "Google, Facebook…",
+      "en": "external logins"
+     }
+    ],
+    [
+     {
+      "fr": "`AspNetUserTokens`",
+      "dar": "`AspNetUserTokens`",
+      "en": "`AspNetUserTokens`"
+     },
+     {
+      "fr": "jetons d'authentification",
+      "dar": "tokens",
+      "en": "tokens"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Ajouter Nom à l'utilisateur",
+    "dar": "2. Zid Nom",
+    "en": "2. Adding Nom to the user"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Parties 1 à 5",
+    "dar": "Parties 1 l 5",
+    "en": "Parts 1 to 5"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "ApplicationUser",
+      "dar": "ApplicationUser",
+      "en": "ApplicationUser"
+     },
+     "body": {
+      "fr": "Dans Areas/Identity/Data.",
+      "dar": "F Areas/Identity/Data.",
+      "en": "In Areas/Identity/Data."
+     },
+     "code": "public class ApplicationUser : IdentityUser\n{\n    [Required, StringLength(100)]\n    public string Nom { get; set; } = \"\";\n}"
+    },
+    {
+     "title": {
+      "fr": "Migration",
+      "dar": "Migration",
+      "en": "Migration"
+     },
+     "body": {
+      "fr": "Deux DbContext dans App_Voyage (métier et Identity) → il faut préciser lequel.",
+      "dar": "Jouj DbContext → khass `-context`.",
+      "en": "Two DbContexts → say which one."
+     },
+     "code": "Add-Migration AddNom -context YourDbIdentityContext\nUpdate-Database -context YourDbIdentityContext"
+    },
+    {
+     "title": {
+      "fr": "Register.cshtml.cs",
+      "dar": "Register.cshtml.cs",
+      "en": "Register.cshtml.cs"
+     },
+     "body": {
+      "fr": "Ajouter Nom dans InputModel, puis remplacer CreateUser().",
+      "dar": "Nom f InputModel, beddel CreateUser().",
+      "en": "Add Nom to InputModel, replace CreateUser()."
+     },
+     "code": "var user = new ApplicationUser\n{\n    UserName = Input.Email,\n    Email = Input.Email,\n    Nom = Input.Nom\n};"
+    },
+    {
+     "title": {
+      "fr": "Register.cshtml",
+      "dar": "Register.cshtml",
+      "en": "Register.cshtml"
+     },
+     "body": {
+      "fr": "Le champ et son message d'erreur.",
+      "dar": "Champ w message.",
+      "en": "The field and its error message."
+     },
+     "code": "<input asp-for=\"Input.Nom\" class=\"form-control\" />\n<label asp-for=\"Input.Nom\">Nom</label>\n<span asp-validation-for=\"Input.Nom\" class=\"text-danger\"></span>"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Activer les rôles",
+    "dar": "3. Activer les rôles",
+    "en": "3. Enabling roles"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "// Program.cs : remplace AddDefaultIdentity (ne jamais garder les deux)\nbuilder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>\n        options.SignIn.RequireConfirmedAccount = false)\n    .AddEntityFrameworkStores<YourDbIdentityContext>()\n    .AddDefaultUI()                  // pages Login / Register\n    .AddDefaultTokenProviders();     // jetons (e-mail, mot de passe)\n\nbuilder.Services.AddRazorPages();    // avant Build()\n// ...\napp.UseAuthentication();             // qui es-tu ?\napp.UseAuthorization();              // as-tu le droit ?\napp.MapRazorPages();                 // sinon /Identity/Account/Login = 404"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Autre solution, plus courte : garder `AddDefaultIdentity<ApplicationUser>()` et ajouter `.AddRoles<IdentityRole>()`. C'est celle de l'atelier 7.",
+    "dar": "Wla khelli `AddDefaultIdentity` w zid `.AddRoles<IdentityRole>()` (Atelier 7).",
+    "en": "Or keep `AddDefaultIdentity` and add `.AddRoles<IdentityRole>()` (Workshop 7)."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "À la main (parties 6 et 7) : ajouter Admin et User dans **AspNetRoles** (avec NormalizedName = ADMIN, USER), puis une ligne UserId / RoleId dans **AspNetUserRoles**. Se déconnecter puis se reconnecter : le rôle est lu à la connexion.",
+    "dar": "B yeddek : rôles f **AspNetRoles** (NormalizedName = ADMIN), UserId/RoleId f **AspNetUserRoles**, mn ba3d déconnexion / connexion.",
+    "en": "By hand: add roles in **AspNetRoles** (with NormalizedName), a row in **AspNetUserRoles**, then sign out and in again."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Navbar et protection",
+    "dar": "4. Navbar w protection",
+    "en": "4. Navbar and protection"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "xml",
+   "code": "@* _Layout.cshtml *@\n@if (User.IsInRole(\"Admin\"))\n{\n    <li><a asp-controller=\"Pilotes\" asp-action=\"Index\">Pilotes</a></li>\n    <li><a asp-controller=\"Avions\" asp-action=\"Index\">Avions</a></li>\n}\n@if (User.IsInRole(\"Admin\") || User.IsInRole(\"User\"))\n{\n    <li><a asp-controller=\"Vols\" asp-action=\"Index\">Vols</a></li>\n}"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Attribut",
+     "dar": "Attribut",
+     "en": "Attribute"
+    },
+    {
+     "fr": "Qui passe ?",
+     "dar": "Chkoun kaydouz ?",
+     "en": "Who gets in?"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`[Authorize]`",
+      "dar": "`[Authorize]`",
+      "en": "`[Authorize]`"
+     },
+     {
+      "fr": "tout utilisateur connecté",
+      "dar": "koll connecté",
+      "en": "any signed-in user"
+     }
+    ],
+    [
+     {
+      "fr": "`[Authorize(Roles = \"Admin\")]`",
+      "dar": "`[Authorize(Roles = \"Admin\")]`",
+      "en": "`[Authorize(Roles = \"Admin\")]`"
+     },
+     {
+      "fr": "Admin seul : Pilotes, Avions",
+      "dar": "Admin bo7do",
+      "en": "Admin only"
+     }
+    ],
+    [
+     {
+      "fr": "`[Authorize(Roles = \"Admin,User\")]`",
+      "dar": "`[Authorize(Roles = \"Admin,User\")]`",
+      "en": "`[Authorize(Roles = \"Admin,User\")]`"
+     },
+     {
+      "fr": "Admin **ou** User : Vols",
+      "dar": "Admin **wla** User",
+      "en": "Admin **or** User"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Qui ouvre /Pilotes ?",
+     "dar": "Chkoun 7el /Pilotes ?",
+     "en": "Who opens /Pilotes?"
+    },
+    {
+     "fr": "Résultat",
+     "dar": "Natija",
+     "en": "Result"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Admin",
+      "dar": "Admin",
+      "en": "Admin"
+     },
+     {
+      "fr": "la liste",
+      "dar": "liste",
+      "en": "the list"
+     }
+    ],
+    [
+     {
+      "fr": "User connecté",
+      "dar": "User connecté",
+      "en": "Signed-in User"
+     },
+     "AccessDenied"
+    ],
+    [
+     {
+      "fr": "Visiteur non connecté",
+      "dar": "Machi connecté",
+      "en": "Anonymous"
+     },
+     {
+      "fr": "page Login",
+      "dar": "Login",
+      "en": "Login page"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Rôles et comptes par le code",
+    "dar": "5. Rôles w comptes b code",
+    "en": "5. Roles and accounts in code"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "using (var scope = app.Services.CreateScope())\n{\n    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();\n    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();\n\n    foreach (var role in new[] { \"Admin\", \"User\", \"Gerant\", \"Vendeur\" })\n        if (!await roleManager.RoleExistsAsync(role))\n            await roleManager.CreateAsync(new IdentityRole(role));\n\n    async Task AjouterCompte(string email, string nom, string role, string motDePasse)\n    {\n        if (await userManager.FindByEmailAsync(email) != null) return;   // déjà créé\n        var user = new ApplicationUser { UserName = email, Email = email, Nom = nom, EmailConfirmed = true };\n        var resultat = await userManager.CreateAsync(user, motDePasse);\n        if (resultat.Succeeded) await userManager.AddToRoleAsync(user, role);\n    }\n\n    for (int i = 1; i <= 4; i++)\n    {\n        await AjouterCompte($\"gerant{i}@app.ma\", $\"Gerant {i}\", \"Gerant\", \"Gerant@123\");\n        await AjouterCompte($\"vendeur{i}@app.ma\", $\"Vendeur {i}\", \"Vendeur\", \"Vendeur@123\");\n    }\n}",
+   "caption": {
+    "fr": "Program.cs, après var app = builder.Build();",
+    "dar": "Program.cs, mor Build()",
+    "en": "Program.cs, after builder.Build()"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Mot de passe refusé = compte non créé **sans erreur visible** : teste `resultat.Succeeded`. Par défaut Identity exige majuscule, minuscule, chiffre et symbole ; `admin1*123` du cours n'a pas de majuscule, d'où `Password.RequireUppercase = false`.",
+    "dar": "Mot de passe da3if = compte ma t9adch **bla erreur** : chouf `Succeeded`. `admin1*123` bla majuscule → `RequireUppercase = false`.",
+    "en": "A rejected password silently creates nothing: check `Succeeded`. `admin1*123` has no uppercase, hence `RequireUppercase = false`."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Services dans une vue : @inject",
+    "dar": "6. @inject f vue",
+    "en": "6. Services in a view: @inject"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "xml",
+   "code": "@inject SignInManager<ApplicationUser> SignInManager\n@inject UserManager<ApplicationUser> UserManager\n\n@if (SignInManager.IsSignedIn(User))\n{\n    <p>Bonjour @UserManager.GetUserName(User) !</p>\n}"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Une vue n'a pas de constructeur : `@inject Type Nom` le remplace.",
+    "dar": "Vue ma 3andhach constructeur → `@inject`.",
+    "en": "A view has no constructor: `@inject Type Name` replaces it."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Pense à un hôtel : la réception vérifie ta carte d'identité (authentification), ta clé n'ouvre que certaines portes (autorisation). Enlever la pancarte « Piscine » n'empêche personne d'entrer : il faut une serrure.",
+    "dar": "Bhal hôtel : réception katchouf la carte (authentification), sarout kay7ell ghir ch bwab (autorisation). T7iyed panneau machi serrure.",
+    "en": "Like a hotel: reception checks your ID, your key opens only some doors. Removing the \"Pool\" sign is not a lock."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "did-01",
+    "did-02",
+    "did-03",
+    "did-04",
+    "did-05",
+    "did-06"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "IsInRole cache, [Authorize] protège.",
+   "dar": "IsInRole kaykhebbi, [Authorize] kay7mi.",
+   "en": "IsInRole hides, [Authorize] protects."
+  },
+  {
+   "fr": "UseAuthentication avant UseAuthorization.",
+   "dar": "UseAuthentication 9bel.",
+   "en": "UseAuthentication first."
+  },
+  {
+   "fr": "Deux DbContext → option -context.",
+   "dar": "Jouj DbContext → -context.",
+   "en": "Two DbContexts → -context."
+  },
+  {
+   "fr": "Virgule = OU ; attributs empilés = ET.",
+   "dar": "Virgule OU ; attributs ET.",
+   "en": "Comma = OR; stacked = AND."
+  }
+ ]
+}

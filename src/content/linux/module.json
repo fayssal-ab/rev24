@@ -6,9 +6,9 @@
   "en": "Unix / Linux administration (RHEL 9)"
  },
  "subtitle": {
-  "fr": "Pr Zbakh — installation, FHS, shell, démarrage (GRUB, systemd), paquets, utilisateurs et droits",
-  "dar": "Pr Zbakh — installation, FHS, shell, démarrage, paquets, users w droits",
-  "en": "Pr Zbakh — installation, FHS, shell, boot (GRUB, systemd), packages, users and permissions"
+  "fr": "Pr Zbakh — installation, FHS, shell, démarrage (GRUB, systemd), paquets, utilisateurs et droits, LVM, RAID",
+  "dar": "Pr Zbakh — installation, FHS, shell, démarrage, paquets, users w droits, LVM, RAID",
+  "en": "Pr Zbakh — installation, FHS, shell, boot (GRUB, systemd), packages, users and permissions, LVM, RAID"
  },
  "color": "#2d6a3e",
  "icon": "terminal",
@@ -21,7 +21,9 @@
   "grub",
   "systemd",
   "paquets",
-  "users"
+  "users",
+  "lvm",
+  "raid"
  ],
  "upcoming": [],
  "annales": [],
@@ -33,6 +35,8 @@
   "intro": 3,
   "tp1": 3,
   "paquets": 3,
-  "users": 4
+  "users": 4,
+  "lvm": 5,
+  "raid": 5
  }
 }

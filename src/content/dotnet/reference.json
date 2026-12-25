@@ -88,5 +88,55 @@
    "dar": "Migrations",
    "en": "EF Core migrations"
   }
+ },
+ {
+  "id": "r-did-1",
+  "chapter": "d-roles",
+  "syntax": "[Authorize(Roles = \"Admin,User\")] · User.IsInRole(\"Admin\")",
+  "desc": {
+   "fr": "Protéger une action · tester un rôle",
+   "dar": "Protéger · tester",
+   "en": "Protect · test a role"
+  }
+ },
+ {
+  "id": "r-did-2",
+  "chapter": "d-roles",
+  "syntax": "await userManager.AddToRoleAsync(user, \"Admin\");",
+  "desc": {
+   "fr": "Donner un rôle",
+   "dar": "3ti rôle",
+   "en": "Assign a role"
+  }
+ },
+ {
+  "id": "r-dl-1",
+  "chapter": "d-linq",
+  "syntax": "_context.Pilotes.Where(…).OrderBy(…).ThenBy(…).ToListAsync()",
+  "desc": {
+   "fr": "Filtrer et trier",
+   "dar": "Filtrer w retteb",
+   "en": "Filter and sort"
+  }
+ },
+ {
+  "id": "r-dl-2",
+  "chapter": "d-linq",
+  "syntax": "_context.Pilotes.Include(p => p.Vols)",
+  "desc": {
+   "fr": "Charger les vols avec les pilotes",
+   "dar": "Include",
+   "en": "Eager loading"
+  }
+ },
+ {
+  "id": "r-dl-3",
+  "chapter": "d-linq",
+  "syntax": "builder.Services.AddTransient<IEmailSender, EmailSender>();",
+  "desc": {
+   "fr": "Enregistrer l'envoi d'e-mails",
+   "dar": "Email service",
+   "en": "Register the e-mail sender"
+  }
  }
 ]

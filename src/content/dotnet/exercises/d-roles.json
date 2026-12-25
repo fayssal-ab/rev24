@@ -1,0 +1,267 @@
+[
+ {
+  "id": "did-x1",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 3,
+  "title": {
+   "fr": "Atelier 6 — Lecture seule pour User",
+   "dar": "Atelier 6 — Lecture seule l User",
+   "en": "Workshop 6 — Read-only for User"
+  },
+  "statement": {
+   "fr": "Dans App_Voyage, le rôle User doit pouvoir consulter la liste et les détails des Pilotes et des Avions, mais pas ajouter, modifier ni supprimer. Un visiteur non connecté ne voit rien. Donner les modifications du contrôleur et de la vue.",
+   "dar": "User y9der ychouf liste w détails dyal Pilotes w Avions, walakin la ajout, la modification, la suppression. Chno nbeddlo f contrôleur w vue ?",
+   "en": "In App_Voyage, role User may view the list and details of Pilotes and Avions but not create, edit or delete. Anonymous visitors see nothing. Give the controller and view changes."
+  },
+  "hints": [
+   {
+    "fr": "La règle générale sur la classe, la règle stricte sur chaque action d'écriture (GET **et** POST).",
+    "dar": "Classe : règle 3amma ; actions : règle stricte (GET **w** POST).",
+    "en": "General rule on the class, strict rule on each writing action (GET **and** POST)."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Contrôleur",
+     "dar": "1. Contrôleur",
+     "en": "1. Controller"
+    },
+    "body": {
+     "fr": "La classe s'ouvre à Admin et User ; Create, Edit, Delete et DeleteConfirmed restent à Admin.",
+     "dar": "Classe : Admin, User ; écriture : Admin.",
+     "en": "Class: Admin and User; writing actions: Admin only."
+    },
+    "code": "[Authorize(Roles = \"Admin,User\")]\npublic class PilotesController : Controller\n{\n    public async Task<IActionResult> Index() { ... }\n    public async Task<IActionResult> Details(int? id) { ... }\n\n    [Authorize(Roles = \"Admin\")]\n    public IActionResult Create() { ... }\n\n    [HttpPost]\n    [Authorize(Roles = \"Admin\")]\n    public async Task<IActionResult> Create(Pilote pilote) { ... }\n    // même attribut sur Edit (GET, POST), Delete (GET) et DeleteConfirmed (POST)\n}"
+   },
+   {
+    "title": {
+     "fr": "2. Vue Index",
+     "dar": "2. Vue Index",
+     "en": "2. Index view"
+    },
+    "body": {
+     "fr": "Cacher les liens inutiles pour User.",
+     "dar": "Khebbi les liens 3la User.",
+     "en": "Hide useless links from User."
+    },
+    "code": "@if (User.IsInRole(\"Admin\"))\n{\n    <a asp-action=\"Edit\" asp-route-id=\"@item.NumPil\">Modifier</a>\n    <a asp-action=\"Delete\" asp-route-id=\"@item.NumPil\">Supprimer</a>\n}\n<a asp-action=\"Details\" asp-route-id=\"@item.NumPil\">Détails</a>"
+   },
+   {
+    "title": {
+     "fr": "3. Menu et Avions",
+     "dar": "3. Menu w Avions",
+     "en": "3. Menu and Avions"
+    },
+    "body": {
+     "fr": "Même chose dans AvionsController, et afficher les liens Pilotes et Avions aussi pour User dans _Layout.cshtml.",
+     "dar": "Nefs l7aja f AvionsController w _Layout.",
+     "en": "Same in AvionsController; show the links to User in _Layout.cshtml."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Test",
+     "dar": "4. Test",
+     "en": "4. Test"
+    },
+    "body": {
+     "fr": "Connecté en User : /Pilotes s'ouvre, /Pilotes/Create → AccessDenied.",
+     "dar": "User : /Pilotes ok, /Pilotes/Create → AccessDenied.",
+     "en": "As User: /Pilotes opens, /Pilotes/Create → AccessDenied."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "[Authorize(Roles = \"Admin,User\")] sur la classe, [Authorize(Roles = \"Admin\")] sur les actions d'écriture, IsInRole dans la vue.",
+   "dar": "Classe Admin,User ; écriture Admin ; IsInRole f vue.",
+   "en": "Class Admin,User; writing Admin; IsInRole in the view."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Laisser [Authorize(Roles = \"Admin\")] sur la classe : les attributs se combinent par ET, User reste bloqué.",
+    "dar": "Ila khellit Admin 3la classe, User bloqué.",
+    "en": "Keeping Admin on the class still blocks User."
+   },
+   {
+    "fr": "Protéger seulement le GET : un POST direct passerait.",
+    "dar": "Ghir GET : POST kaydouz.",
+    "en": "Protecting only GET leaves POST open."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Classe Admin,User",
+     "dar": "Classe Admin,User",
+     "en": "Class Admin,User"
+    },
+    "any": [
+     "authorize(roles = \"admin,user\")",
+     "authorize(roles = \"admin, user\")",
+     "authorize && admin && user"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Actions Admin",
+     "dar": "Actions Admin",
+     "en": "Admin actions"
+    },
+    "any": [
+     "authorize(roles = \"admin\")"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Create, Edit, Delete",
+     "dar": "Create, Edit, Delete",
+     "en": "Create, Edit, Delete"
+    },
+    "any": [
+     "create && edit && delete"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "User.IsInRole",
+     "dar": "User.IsInRole",
+     "en": "User.IsInRole"
+    },
+    "any": [
+     "isinrole"
+    ],
+    "w": 1
+   }
+  ]
+ },
+ {
+  "id": "did-x2",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 3,
+  "title": {
+   "fr": "Atelier 6 (bonus) — Créer rôles et comptes par le code",
+   "dar": "Atelier 6 (bonus) — Rôles w comptes b code",
+   "en": "Workshop 6 (bonus) — Seed roles and accounts"
+  },
+  "statement": {
+   "fr": "1) Dans Program.cs, créer les rôles Gerant et Vendeur s'ils n'existent pas, puis 4 comptes Gerant (Gerant@123) et 4 comptes Vendeur (Vendeur@123). 2) Dans Register.cshtml.cs, donner automatiquement le rôle User à chaque nouvel inscrit.",
+   "dar": "1) Program.cs : rôles Gerant w Vendeur, 4 comptes l koll wa7ed. 2) Register.cshtml.cs : rôle User automatique.",
+   "en": "1) In Program.cs create roles Gerant and Vendeur if missing, then 4 accounts each. 2) In Register.cshtml.cs give every new user the User role."
+  },
+  "hints": [
+   {
+    "fr": "Toujours vérifier l'existence avant de créer : ce code tourne à chaque démarrage.",
+    "dar": "T2akked wach kayn 9bel : code kaykhdem koll démarrage.",
+    "en": "Check existence first: this runs at every start."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Program.cs, après builder.Build()",
+     "dar": "1. Program.cs, mor Build()",
+     "en": "1. Program.cs, after builder.Build()"
+    },
+    "body": {
+     "fr": "Une méthode locale évite de répéter huit fois le même code.",
+     "dar": "Méthode wa7da blast 8 merrat.",
+     "en": "One local method instead of repeating eight times."
+    },
+    "code": "using (var scope = app.Services.CreateScope())\n{\n    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();\n    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();\n\n    foreach (var role in new[] { \"Admin\", \"User\", \"Gerant\", \"Vendeur\" })\n        if (!await roleManager.RoleExistsAsync(role))\n            await roleManager.CreateAsync(new IdentityRole(role));\n\n    async Task AjouterCompte(string email, string nom, string role, string motDePasse)\n    {\n        if (await userManager.FindByEmailAsync(email) != null) return;   // déjà créé\n        var user = new ApplicationUser { UserName = email, Email = email, Nom = nom, EmailConfirmed = true };\n        var resultat = await userManager.CreateAsync(user, motDePasse);\n        if (resultat.Succeeded) await userManager.AddToRoleAsync(user, role);\n    }\n\n    for (int i = 1; i <= 4; i++)\n    {\n        await AjouterCompte($\"gerant{i}@app.ma\", $\"Gerant {i}\", \"Gerant\", \"Gerant@123\");\n        await AjouterCompte($\"vendeur{i}@app.ma\", $\"Vendeur {i}\", \"Vendeur\", \"Vendeur@123\");\n    }\n}"
+   },
+   {
+    "title": {
+     "fr": "2. Rôle User à l'inscription",
+     "dar": "2. Rôle User f inscription",
+     "en": "2. User role on registration"
+    },
+    "body": {
+     "fr": "Dans OnPostAsync, juste après la réussite de CreateAsync.",
+     "dar": "F OnPostAsync, mor CreateAsync.",
+     "en": "In OnPostAsync, right after CreateAsync succeeds."
+    },
+    "code": "var result = await _userManager.CreateAsync(user, Input.Password);\nif (result.Succeeded)\n{\n    await _userManager.AddToRoleAsync(user, \"User\");\n    // ... suite générée\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "RoleExistsAsync → CreateAsync(rôle) ; FindByEmailAsync → CreateAsync(user) → AddToRoleAsync ; AddToRoleAsync(user, \"User\") dans Register.",
+   "dar": "RoleExistsAsync, FindByEmailAsync, AddToRoleAsync.",
+   "en": "RoleExistsAsync, FindByEmailAsync, AddToRoleAsync."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Le rôle User doit exister **avant** l'inscription, sinon AddToRoleAsync lève une exception.",
+    "dar": "Rôle User khassou ykoun **9bel**.",
+    "en": "Role User must exist **first**, or AddToRoleAsync throws."
+   },
+   {
+    "fr": "Placer ce code avant builder.Build() : `app` n'existe pas encore.",
+    "dar": "9bel Build() `app` ma kaynch.",
+    "en": "Before Build(), `app` does not exist."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "CreateScope",
+     "dar": "CreateScope",
+     "en": "CreateScope"
+    },
+    "any": [
+     "createscope"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "RoleExistsAsync",
+     "dar": "RoleExistsAsync",
+     "en": "RoleExistsAsync"
+    },
+    "any": [
+     "roleexistsasync"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "FindByEmailAsync",
+     "dar": "FindByEmailAsync",
+     "en": "FindByEmailAsync"
+    },
+    "any": [
+     "findbyemailasync"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "CreateAsync",
+     "dar": "CreateAsync",
+     "en": "CreateAsync"
+    },
+    "any": [
+     "createasync"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "AddToRoleAsync",
+     "dar": "AddToRoleAsync",
+     "en": "AddToRoleAsync"
+    },
+    "any": [
+     "addtoroleasync"
+    ],
+    "w": 2
+   }
+  ]
+ }
+]

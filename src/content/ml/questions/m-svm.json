@@ -1,0 +1,345 @@
+[
+ {
+  "id": "ms-01",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "w = (1 ; 1), b = −4. Que vaut f(3 ; 2) ?",
+   "dar": "w = (1 ; 1), b = −4. f(3 ; 2) ?",
+   "en": "w = (1, 1), b = −4. f(3, 2)?"
+  },
+  "answer": 1,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "f(x) = w·x + b = 3 + 2 − 4 = **1** : le point est exactement sur la droite de marge.",
+   "dar": "3 + 2 − 4 = **1**.",
+   "en": "3 + 2 − 4 = **1**."
+  },
+  "wrongExplanations": {
+   "5": {
+    "fr": "Il manque b = −4.",
+    "dar": "Na9es b.",
+    "en": "b is missing."
+   }
+  },
+  "tags": [
+   "svm"
+  ]
+ },
+ {
+  "id": "ms-02",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "w = (1 ; 1). Largeur de la marge ? (2 décimales)",
+   "dar": "w = (1 ; 1). Marge ?",
+   "en": "w = (1, 1). Margin width?"
+  },
+  "answer": 1.41,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "‖w‖ = √(1² + 1²) = √2 ; marge = 2/√2 = √2 ≈ **1,41**.",
+   "dar": "2/√2 ≈ **1,41**.",
+   "en": "2/√2 ≈ **1.41**."
+  },
+  "wrongExplanations": {
+   "2": {
+    "fr": "Il faut diviser par ‖w‖ = √2.",
+    "dar": "T9sem 3la √2.",
+    "en": "Divide by ‖w‖."
+   },
+   "0.71": {
+    "fr": "C'est la demi-marge 1/‖w‖.",
+    "dar": "Hadi ness marge.",
+    "en": "That is half the margin."
+   }
+  },
+  "tags": [
+   "svm",
+   "marge"
+  ]
+ },
+ {
+  "id": "ms-03",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un vecteur de support est un point…",
+   "dar": "Vecteur de support howa point…",
+   "en": "A support vector is a point…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "tel que y·f(x) = 1, sur le bord de la marge",
+     "dar": "fih y·f(x) = 1, f bord dyal marge",
+     "en": "with y·f(x) = 1, on the margin edge"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le plus éloigné de la frontière",
+     "dar": "li b3id bzaf",
+     "en": "furthest from the boundary"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "situé au centre de sa classe",
+     "dar": "f west classe",
+     "en": "at the centre of its class"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "En marge rigide, seuls ces points fixent l'hyperplan. Retirer un autre point ne change rien.",
+   "dar": "Ghir homa li kay7eddou l'hyperplan.",
+   "en": "Only these points fix the hyperplane."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Les points éloignés n'ont aucune influence.",
+    "dar": "L-b3ad ma 3andhom ta dawr.",
+    "en": "Far points have no influence."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "svm"
+  ]
+ },
+ {
+  "id": "ms-04",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Marge souple : ξ = 0,5 signifie que le point est…",
+   "dar": "Soft margin : ξ = 0,5 ma3naha…",
+   "en": "Soft margin: ξ = 0.5 means the point is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "bien classé, mais dans la marge",
+     "dar": "classé mezyan, walakin west marge",
+     "en": "correctly classified but inside the margin"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "mal classé",
+     "dar": "mal classé",
+     "en": "misclassified"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "hors de la marge",
+     "dar": "berra marge",
+     "en": "outside the margin"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ξ = 0 : hors marge (ou au bord) · 0 < ξ < 1 : dans la marge, bien classé · ξ = 1 : sur la frontière · ξ > 1 : mal classé.",
+   "dar": "0 → berra · 0–1 → west marge · 1 → frontière · > 1 → mal classé.",
+   "en": "0 → outside · 0–1 → inside, correct · 1 → on the boundary · > 1 → misclassified."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Mal classé : ξ > 1.",
+    "dar": "ξ > 1.",
+    "en": "ξ > 1."
+   },
+   "c": {
+    "fr": "Hors marge : ξ = 0.",
+    "dar": "ξ = 0.",
+    "en": "ξ = 0."
+   }
+  },
+  "tags": [
+   "svm",
+   "soft"
+  ]
+ },
+ {
+  "id": "ms-05",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "C très grand entraîne…",
+   "dar": "C kbir bzaf…",
+   "en": "A very large C leads to…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "une marge étroite et un risque de sur-apprentissage",
+     "dar": "marge diye9a, sur-apprentissage",
+     "en": "a narrow margin and overfitting risk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une marge large et beaucoup d'erreurs tolérées",
+     "dar": "marge was3a, erreurs m9boulin",
+     "en": "a wide margin tolerating many errors"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "un noyau RBF",
+     "dar": "noyau RBF",
+     "en": "an RBF kernel"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C est le prix des erreurs. Grand C : on les évite à tout prix (proche de la marge rigide). Petit C : marge large, sous-apprentissage possible.",
+   "dar": "C = taman l-ghalta. Kbir → marge diye9a.",
+   "en": "C is the price of errors. Large C ≈ hard margin."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est un C petit.",
+    "dar": "Hada C sghir.",
+    "en": "That is a small C."
+   },
+   "c": {
+    "fr": "C et noyau sont deux choix séparés.",
+    "dar": "Jouj khtiyarat.",
+    "en": "C and kernel are separate choices."
+   }
+  },
+  "tags": [
+   "svm",
+   "C"
+  ]
+ },
+ {
+  "id": "ms-06",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Noyau polynomial c = 1, d = 2 : K(u, v) avec u = (1 ; 2), v = (3 ; 1) ?",
+   "dar": "Noyau poly c = 1, d = 2 : K((1 ; 2), (3 ; 1)) ?",
+   "en": "Polynomial kernel c = 1, d = 2: K((1, 2), (3, 1))?"
+  },
+  "answer": 36,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "⟨u, v⟩ = 3 + 2 = 5 ; (5 + 1)² = **36**.",
+   "dar": "(5 + 1)² = **36**.",
+   "en": "(5 + 1)² = **36**."
+  },
+  "wrongExplanations": {
+   "25": {
+    "fr": "Il manque c = 1.",
+    "dar": "Na9es c.",
+    "en": "c is missing."
+   },
+   "26": {
+    "fr": "(5 + 1)², pas 5² + 1.",
+    "dar": "(5 + 1)².",
+    "en": "(5 + 1)², not 5² + 1."
+   }
+  },
+  "tags": [
+   "noyau"
+  ]
+ },
+ {
+  "id": "ms-07",
+  "module": "ml",
+  "chapter": "m-svm",
+  "difficulty": 3,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Noyau RBF K(u, v) = exp(−γ‖u − v‖²). Vrai ?",
+   "dar": "Noyau RBF. Chno s7i7 ?",
+   "en": "RBF kernel K(u, v) = exp(−γ‖u − v‖²). True?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "K(u, u) = 1",
+     "dar": "K(u, u) = 1",
+     "en": "K(u, u) = 1"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "K tend vers 0 quand les points s'éloignent",
+     "dar": "K → 0 ila b3do",
+     "en": "K → 0 as points move apart"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "γ très grand → sur-apprentissage",
+     "dar": "γ kbir → sur-apprentissage",
+     "en": "very large γ → overfitting"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "K peut être négatif",
+     "dar": "K momkin négatif",
+     "en": "K can be negative"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "K mesure une **ressemblance** entre 0 et 1. Avec γ grand, chaque point n'influence que son voisinage immédiat : la frontière entoure les points un par un.",
+   "dar": "K = **chabah** bin 0 w 1. γ kbir → frontière dayra b koll point.",
+   "en": "K is a **similarity** in (0, 1]. Large γ wraps the boundary around single points."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Une exponentielle est toujours positive.",
+    "dar": "exp dima > 0.",
+    "en": "An exponential is always positive."
+   }
+  },
+  "tags": [
+   "noyau"
+  ]
+ }
+]

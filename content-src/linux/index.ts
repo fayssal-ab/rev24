@@ -10,23 +10,25 @@ import * as grub from './grub';
 import * as systemd from './systemd';
 import * as paquets from './paquets';
 import * as users from './users';
+import * as lvm from './lvm';
+import * as raid from './raid';
 import { missions as allMissions } from './missions';
 
 void [ccblanc, ccexams]; // CC terminé : tous les chapitres sont rouverts, examens blancs retirés
-const parts = [intro, tp1, installfhs, demarrage, grub, systemd, paquets, users];
+const parts = [intro, tp1, installfhs, demarrage, grub, systemd, paquets, users, lvm, raid];
 export const missions = allMissions;
 
 export const module: Module = {
   id: 'linux',
   title: L(['Administration Unix / Linux RHEL 9', 'Administration Unix / Linux RHEL 9', 'Unix / Linux administration (RHEL 9)']),
-  subtitle: L(['Pr Zbakh — installation, FHS, shell, démarrage (GRUB, systemd), paquets, utilisateurs et droits', 'Pr Zbakh — installation, FHS, shell, démarrage, paquets, users w droits', 'Pr Zbakh — installation, FHS, shell, boot (GRUB, systemd), packages, users and permissions']),
+  subtitle: L(['Pr Zbakh — installation, FHS, shell, démarrage (GRUB, systemd), paquets, utilisateurs et droits, LVM, RAID', 'Pr Zbakh — installation, FHS, shell, démarrage, paquets, users w droits, LVM, RAID', 'Pr Zbakh — installation, FHS, shell, boot (GRUB, systemd), packages, users and permissions, LVM, RAID']),
   color: '#2d6a3e',
   icon: 'terminal',
   theme: 'terminal',
   chapters: parts.map((p) => p.chapter.id),
   upcoming: [],
   annales: [],
-  weights: { demarrage: 6, 'install-fhs': 5, grub: 5, systemd: 5, intro: 3, tp1: 3, paquets: 3, users: 4 }
+  weights: { demarrage: 6, 'install-fhs': 5, grub: 5, systemd: 5, intro: 3, tp1: 3, paquets: 3, users: 4, lvm: 5, raid: 5 }
 };
 
 export const chapters = parts.map((p) => p.chapter);

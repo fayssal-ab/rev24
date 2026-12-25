@@ -1,0 +1,375 @@
+{
+ "id": "raid",
+ "module": "linux",
+ "order": 10,
+ "title": {
+  "fr": "TP8 — RAID logiciel (mdadm)",
+  "dar": "TP8 — RAID logiciel (mdadm)",
+  "en": "TP8 — Software RAID (mdadm)"
+ },
+ "summary": {
+  "fr": "RAID 0, 1 et 5 : principe, capacité, création avec mdadm, montage au démarrage, panne simulée, remplacement, disque de secours.",
+  "dar": "RAID 0, 1, 5 : capacité, mdadm, panne, remplacement, spare.",
+  "en": "RAID 0, 1 and 5: principle, capacity, mdadm, boot mount, simulated failure, replacement, spare."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**RAID 0** : vitesse, **aucune** sécurité. **RAID 1** : miroir, copie sur chaque disque. **RAID 5** : données + **parité** réparties, survit à **une** panne. Outil : `mdadm`, état : `cat /proc/mdstat`.",
+    "dar": "**RAID 0** : sor3a, bla sécurité. **RAID 1** : miroir. **RAID 5** : parité, kayste7mel panne **wa7da**. `mdadm` w `/proc/mdstat`.",
+    "en": "**RAID 0**: speed, no safety. **RAID 1**: mirror. **RAID 5**: striped data + **parity**, survives **one** failure. Tool: `mdadm`."
+   }
+  },
+  {
+   "type": "animation",
+   "component": "RaidLevels"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Niveau",
+     "dar": "Niveau",
+     "en": "Level"
+    },
+    {
+     "fr": "Disques min",
+     "dar": "Min disques",
+     "en": "Min disks"
+    },
+    {
+     "fr": "Capacité utile",
+     "dar": "Capacité",
+     "en": "Usable capacity"
+    },
+    {
+     "fr": "Pannes supportées",
+     "dar": "Pannes",
+     "en": "Failures survived"
+    },
+    {
+     "fr": "Dans le TP",
+     "dar": "F TP",
+     "en": "In the lab"
+    }
+   ],
+   "rows": [
+    [
+     "RAID 0",
+     "2",
+     "n × taille",
+     "0",
+     {
+      "fr": "2 × 1 Go → **2 Go**",
+      "dar": "2 × 1 Go → **2 Go**",
+      "en": "2 × 1 Go → **2 Go**"
+     }
+    ],
+    [
+     "RAID 1",
+     "2",
+     "1 × taille",
+     "n − 1",
+     {
+      "fr": "2 × 2 Go → **2 Go**",
+      "dar": "2 × 2 Go → **2 Go**",
+      "en": "2 × 2 Go → **2 Go**"
+     }
+    ],
+    [
+     "RAID 5",
+     "3",
+     "(n − 1) × taille",
+     "1",
+     {
+      "fr": "4 × 1 Go → **3 Go**",
+      "dar": "4 × 1 Go → **3 Go**",
+      "en": "4 × 1 Go → **3 Go**"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Créer un volume (même recette pour 0, 1, 5)",
+    "dar": "1. Creer volume (nefs recette)",
+    "en": "1. Creating a volume (same recipe for 0, 1, 5)"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Recette",
+    "dar": "Recette",
+    "en": "Recipe"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Installer et repérer",
+      "dar": "Installer w chouf",
+      "en": "Install and identify"
+     },
+     "body": {
+      "fr": "L'énoncé cite apt-get, mais sur RHEL c'est **dnf**.",
+      "dar": "F RHEL : **dnf**, machi apt-get.",
+      "en": "On RHEL use **dnf**, not apt-get."
+     },
+     "code": "dnf install mdadm\nlsblk"
+    },
+    {
+     "title": {
+      "fr": "Créer",
+      "dar": "Creer",
+      "en": "Create"
+     },
+     "body": {
+      "fr": "-C créer, -n nombre de disques, -l niveau.",
+      "dar": "-C, -n, -l.",
+      "en": "-C create, -n devices, -l level."
+     },
+     "code": "mdadm -C /dev/md0 -n 2 -l raid0 /dev/sdb1 /dev/sdc1\nmdadm -C /dev/md1 -n 2 -l raid1 /dev/sdd /dev/sde"
+    },
+    {
+     "title": {
+      "fr": "Vérifier",
+      "dar": "Vérifier",
+      "en": "Check"
+     },
+     "body": {
+      "fr": "Résumé, puis détails.",
+      "dar": "Résumé w détails.",
+      "en": "Summary, then details."
+     },
+     "code": "cat /proc/mdstat\nmdadm --detail /dev/md1"
+    },
+    {
+     "title": {
+      "fr": "Formater et monter",
+      "dar": "Formater w monter",
+      "en": "Format and mount"
+     },
+     "body": {
+      "fr": "Le volume md se traite comme un disque normal.",
+      "dar": "Bhal disque 3adi.",
+      "en": "Treat md like a normal disk."
+     },
+     "code": "mkfs -t ext4 /dev/md1\nmkdir /mnt/md1\nmount /dev/md1 /mnt/md1"
+    },
+    {
+     "title": {
+      "fr": "Rendre permanent",
+      "dar": "Permanent",
+      "en": "Make it permanent"
+     },
+     "body": {
+      "fr": "fstab + mdadm.conf + initramfs.",
+      "dar": "fstab + mdadm.conf + dracut.",
+      "en": "fstab + mdadm.conf + initramfs."
+     },
+     "code": "echo \"/dev/md1 /mnt/md1 ext4 defaults,nofail,discard 0 0\" >> /etc/fstab\nmdadm --detail --scan > /etc/mdadm.conf\ndracut -H -f /boot/initramfs-$(uname -r).img $(uname -r)"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "`nofail` : la machine démarre même si le RAID manque. Sans `mdadm.conf`, la grappe peut revenir sous un autre nom (/dev/md127).",
+    "dar": "`nofail` : kaydémarrer ta bla RAID. Bla `mdadm.conf` → /dev/md127.",
+    "en": "`nofail`: boot even if the array is missing. Without `mdadm.conf` it may come back as /dev/md127."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. RAID 0 : la panne",
+    "dar": "2. RAID 0 : panne",
+    "en": "2. RAID 0: failure"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "On retire sdb de la VM : la moitié des morceaux de chaque fichier manque, le volume est **indisponible**. Avec un disque neuf, il faut **tout recréer** : les données sont perdues.",
+    "dar": "N7iydo sdb → ness d les morceaux mcha → volume **mcha**. Khass n3awdo **kolchi**, data da3et.",
+    "en": "Remove sdb: half the chunks are gone, the volume is **unavailable**. You must **recreate** it; the data is lost."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. RAID 1 : panne et remède",
+    "dar": "3. RAID 1 : panne w dwa",
+    "en": "3. RAID 1: failure and fix"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "mdadm /dev/md1 --fail /dev/sdd          # déclarer sdd défaillant\ncat /proc/mdstat                         # (F) et [_U] : dégradé, mais les fichiers sont là\nmdadm --remove /dev/md1 /dev/sdd         # le retirer\n# éteindre, remplacer le disque, rallumer, lsblk\nmdadm --add /dev/md1 /dev/sdf            # ajouter le neuf\ncat /proc/mdstat                         # recovery = ... % : reconstruction"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "/proc/mdstat",
+     "dar": "/proc/mdstat",
+     "en": "/proc/mdstat"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`[2/2] [UU]`",
+      "dar": "`[2/2] [UU]`",
+      "en": "`[2/2] [UU]`"
+     },
+     {
+      "fr": "2 disques prévus, 2 actifs",
+      "dar": "kolchi khdam",
+      "en": "2 expected, 2 up"
+     }
+    ],
+    [
+     {
+      "fr": "`[2/1] [_U]`",
+      "dar": "`[2/1] [_U]`",
+      "en": "`[2/1] [_U]`"
+     },
+     {
+      "fr": "dégradé : le premier manque",
+      "dar": "dégradé",
+      "en": "degraded: first one missing"
+     }
+    ],
+    [
+     {
+      "fr": "`(F)`",
+      "dar": "`(F)`",
+      "en": "`(F)`"
+     },
+     {
+      "fr": "faulty, disque en panne",
+      "dar": "faulty",
+      "en": "faulty"
+     }
+    ],
+    [
+     {
+      "fr": "`(S)`",
+      "dar": "`(S)`",
+      "en": "`(S)`"
+     },
+     {
+      "fr": "spare, disque de secours",
+      "dar": "spare",
+      "en": "spare"
+     }
+    ],
+    [
+     {
+      "fr": "`recovery`",
+      "dar": "`recovery`",
+      "en": "`recovery`"
+     },
+     {
+      "fr": "reconstruction en cours",
+      "dar": "reconstruction",
+      "en": "rebuilding"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Disque de secours (spare)",
+    "dar": "4. Spare",
+    "en": "4. Spare disk"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "mdadm --add /dev/md1 /dev/sdg     # les 2 places sont prises → sdg devient (S)\nmdadm /dev/md1 -f /dev/sdf        # panne de sdf\ncat /proc/mdstat                  # la reconstruction démarre seule sur sdg"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. RAID 5",
+    "dar": "5. RAID 5",
+    "en": "5. RAID 5"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "umount /mnt/md0 /mnt/md1\nmdadm -S /dev/md0                 # -S : stopper une grappe\nmdadm -S /dev/md1\nmdadm -C /dev/md5 -n 4 -l raid5 /dev/sdb /dev/sdc /dev/sde /dev/sdf\ncat /proc/mdstat                  # synchronisation initiale de la parité\nmkfs -t ext4 /dev/md5\nmkdir /mnt/md5 && mount /dev/md5 /mnt/md5\nmdadm --detail /dev/md5           # Array Size : environ 3 Go"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Pour chaque bande, un disque garde la **parité** (un XOR des autres). Si un disque tombe, on recalcule son contenu : données A = 5 (101), B = 3 (011) → parité 101 ⊕ 011 = 110 ; B perdu = 101 ⊕ 110 = 011.",
+    "dar": "**Parité** = XOR. A = 101, B = 011 → P = 110. B da3 → 101 ⊕ 110 = 011.",
+    "en": "**Parity** is an XOR: A = 101, B = 011 → P = 110. Lose B → 101 ⊕ 110 = 011."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Après la panne, réinsérer le disque **ne suffit pas toujours** : s'il apparaît `removed` dans `mdadm --detail`, le remettre avec `mdadm --add /dev/md5 /dev/sdX`, puis suivre la reconstruction. Une 2ᵉ panne pendant ce temps = données perdues.",
+    "dar": "Disque rje3 walakin `removed` ? → `mdadm --add /dev/md5 /dev/sdX`. Panne 2 f reconstruction = kolchi da3.",
+    "en": "A reinserted disk may still show as `removed`: run `mdadm --add /dev/md5 /dev/sdX`. A second failure while rebuilding loses the data."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Le schéma de l'énoncé écrit « Volume RAID0 » au-dessus de /dev/md5 : c'est une coquille, c'est bien du **RAID 5**. Et retiens : RAID ≠ sauvegarde.",
+    "dar": "F schéma « RAID0 » 3la md5 = ghalta, howa **RAID 5**. RAID ≠ sauvegarde.",
+    "en": "The figure labels /dev/md5 \"RAID0\": a typo, it is **RAID 5**. RAID is not a backup."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "rd-01",
+    "rd-02",
+    "rd-03",
+    "rd-04",
+    "rd-05",
+    "rd-06",
+    "rd-07"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Capacité : RAID 0 = n, RAID 1 = 1, RAID 5 = n − 1 disques.",
+   "dar": "n · 1 · n − 1.",
+   "en": "n · 1 · n − 1 disks."
+  },
+  {
+   "fr": "mdadm -C (créer), --fail, --remove, --add, -S (stopper), --detail.",
+   "dar": "-C, --fail, --remove, --add, -S.",
+   "en": "-C, --fail, --remove, --add, -S."
+  },
+  {
+   "fr": "fstab + mdadm.conf + dracut pour le redémarrage.",
+   "dar": "fstab + mdadm.conf + dracut.",
+   "en": "fstab + mdadm.conf + dracut."
+  }
+ ]
+}

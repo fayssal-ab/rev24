@@ -1101,5 +1101,115 @@
    "dar": "Beddel user",
    "en": "Switch user"
   }
+ },
+ {
+  "id": "r-lvm-1",
+  "chapter": "lvm",
+  "syntax": "pvcreate /dev/sdX1 · vgcreate VG PV… · lvcreate -n LV -L 500M VG",
+  "desc": {
+   "fr": "Créer PV, VG, LV",
+   "dar": "Creer PV, VG, LV",
+   "en": "Create PV, VG, LV"
+  }
+ },
+ {
+  "id": "r-lvm-2",
+  "chapter": "lvm",
+  "syntax": "lvcreate -n LV -l 25%VG VG",
+  "desc": {
+   "fr": "LV en % du groupe (%FREE : de l'espace libre)",
+   "dar": "LV b %",
+   "en": "LV as % of the VG (%FREE: of free space)"
+  }
+ },
+ {
+  "id": "r-lvm-3",
+  "chapter": "lvm",
+  "syntax": "lvresize -r -L +200M /dev/VG/LV",
+  "desc": {
+   "fr": "Agrandir LV et FS à chaud",
+   "dar": "Kebber LV w FS",
+   "en": "Grow LV and FS online"
+  }
+ },
+ {
+  "id": "r-lvm-4",
+  "chapter": "lvm",
+  "syntax": "umount · e2fsck -f · resize2fs LV 400M · lvresize -L 500M LV · resize2fs LV",
+  "desc": {
+   "fr": "Réduire un LV ext4",
+   "dar": "N9es LV ext4",
+   "en": "Shrink an ext4 LV"
+  }
+ },
+ {
+  "id": "r-lvm-5",
+  "chapter": "lvm",
+  "syntax": "lvcreate -s -n snap1 -L 100M /dev/VG/LV",
+  "desc": {
+   "fr": "Créer un snapshot",
+   "dar": "Snapshot",
+   "en": "Create a snapshot"
+  }
+ },
+ {
+  "id": "r-lvm-6",
+  "chapter": "lvm",
+  "syntax": "pvs · vgs · lvs",
+  "desc": {
+   "fr": "État résumé",
+   "dar": "État",
+   "en": "Summary"
+  }
+ },
+ {
+  "id": "r-raid-1",
+  "chapter": "raid",
+  "syntax": "mdadm -C /dev/mdX -n N -l raid0|raid1|raid5 DISQUES",
+  "desc": {
+   "fr": "Créer un RAID",
+   "dar": "Creer RAID",
+   "en": "Create a RAID"
+  }
+ },
+ {
+  "id": "r-raid-2",
+  "chapter": "raid",
+  "syntax": "cat /proc/mdstat · mdadm --detail /dev/mdX",
+  "desc": {
+   "fr": "État du RAID",
+   "dar": "État",
+   "en": "RAID status"
+  }
+ },
+ {
+  "id": "r-raid-3",
+  "chapter": "raid",
+  "syntax": "mdadm /dev/mdX --fail D · --remove D · --add D",
+  "desc": {
+   "fr": "Panne, retrait, ajout (ou spare)",
+   "dar": "Panne, 7iyed, zid",
+   "en": "Fail, remove, add (or spare)"
+  }
+ },
+ {
+  "id": "r-raid-4",
+  "chapter": "raid",
+  "syntax": "mdadm --detail --scan > /etc/mdadm.conf",
+  "desc": {
+   "fr": "Enregistrer la configuration",
+   "dar": "mdadm.conf",
+   "en": "Save the configuration"
+  }
+ },
+ {
+  "id": "r-raid-5",
+  "chapter": "raid",
+  "syntax": "mdadm -S /dev/mdX",
+  "desc": {
+   "fr": "Stopper une grappe",
+   "dar": "Stop",
+   "en": "Stop an array"
+  }
  }
 ]

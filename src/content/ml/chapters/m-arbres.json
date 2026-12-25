@@ -1,0 +1,307 @@
+{
+ "id": "m-arbres",
+ "module": "ml",
+ "order": 8,
+ "title": {
+  "fr": "Chap 2 — Arbres de décision : entropie et élagage",
+  "dar": "Fasl 2 — Arbres de décision",
+  "en": "Ch. 2 — Decision trees: entropy and pruning"
+ },
+ "summary": {
+  "fr": "Entropie, gain d'information, seuils candidats, construction de l'arbre niveau par niveau, règles, surapprentissage, pré-élagage et post-élagage. Exercices 3 et 4 du TD corrigés.",
+  "dar": "Entropie, gain, seuils, arbre, élagage. Exos 3 w 4 dyal TD.",
+  "en": "Entropy, information gain, thresholds, building the tree, pruning. TD exercises 3 and 4 solved."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un arbre pose des **questions** « variable > seuil ». À chaque nœud on choisit celle qui a le **gain d'information maximal** ; on s'arrête quand le nœud est **pur** (H = 0). Trop profond → sur-apprentissage → **élaguer**.",
+    "dar": "Koll nœud : question b **gain max**. Nœud **pur** (H = 0) → stop. Ghari9 bzaf → **élagage**.",
+    "en": "At each node pick the question with **maximum gain**; stop when **pure** (H = 0). Too deep → **prune**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Mesurer le désordre : l'entropie",
+    "dar": "1. Entropie",
+    "en": "1. Measuring disorder: entropy"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "formula",
+   "tex": "H=-\\sum_i p_i\\log_2(p_i)\\qquad \\text{Gain}=H(\\text{parent})-\\sum_i\\frac{N_i}{N}H(\\text{enfant}_i)\\qquad \\theta_k=\\frac{x_k+x_{k+1}}{2}",
+   "body": {
+    "fr": "H = 0 : nœud pur ; H = 1 : deux classes à 50/50. Le gain dit combien de désordre la question enlève.",
+    "dar": "H = 0 pur ; H = 1 : 50/50. Gain = ch7al n9es mn l-fawda.",
+    "en": "H = 0: pure; H = 1: 50/50. Gain = disorder removed."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Oui / Non",
+     "dar": "Oui / Non",
+     "en": "Yes / No"
+    },
+    {
+     "fr": "H",
+     "dar": "H",
+     "en": "H"
+    },
+    {
+     "fr": "À retenir",
+     "dar": "3qel 3la",
+     "en": "Remember"
+    }
+   ],
+   "rows": [
+    [
+     "5 / 5",
+     "1",
+     {
+      "fr": "maximum",
+      "dar": "maximum",
+      "en": "maximum"
+     }
+    ],
+    [
+     "5 / 3",
+     "0,954",
+     "—"
+    ],
+    [
+     "2 / 1",
+     "0,918",
+     "—"
+    ],
+    [
+     "5 / 2",
+     "0,863",
+     "—"
+    ],
+    [
+     "5 / 1",
+     "0,650",
+     "—"
+    ],
+    [
+     "4 / 0",
+     "0",
+     {
+      "fr": "pur → feuille",
+      "dar": "pur → feuille",
+      "en": "pure → leaf"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Calculatrice sans log₂ : log₂(x) = ln(x) / ln(2).",
+    "dar": "log₂(x) = ln(x) / ln(2).",
+    "en": "log₂(x) = ln(x) / ln(2)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Construire l'arbre (prêt bancaire)",
+    "dar": "2. Nbniw l'arbre (prêt)",
+    "en": "2. Building the tree (bank loan)"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "La méthode",
+    "dar": "La méthode",
+    "en": "The method"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Entropie du nœud",
+      "dar": "Entropie dyal nœud",
+      "en": "Node entropy"
+     },
+     "body": {
+      "fr": "5 Oui / 5 Non → H = 1.",
+      "dar": "5/5 → H = 1.",
+      "en": "5/5 → H = 1."
+     }
+    },
+    {
+     "title": {
+      "fr": "Seuils candidats",
+      "dar": "Seuils",
+      "en": "Thresholds"
+     },
+     "body": {
+      "fr": "Trier chaque variable, prendre les milieux : crédits 0, 1, 2, 3 → 0,5 · 1,5 · 2,5.",
+      "dar": "Retteb w khod l-milieu.",
+      "en": "Sort and take midpoints."
+     }
+    },
+    {
+     "title": {
+      "fr": "Gain de chaque question",
+      "dar": "Gain",
+      "en": "Gain of each question"
+     },
+     "body": {
+      "fr": "Crédits > 1,5 : branches 0/4 (H = 0) et 5/1 (H = 0,650). Pondérée = 0,4 × 0 + 0,6 × 0,650 = 0,390.",
+      "dar": "Pondérée = 0,390.",
+      "en": "Weighted = 0.390."
+     },
+     "tex": "\\text{Gain}=1-0{,}390=0{,}610"
+    },
+    {
+     "title": {
+      "fr": "Garder le maximum",
+      "dar": "Khod l-max",
+      "en": "Keep the maximum"
+     },
+     "body": {
+      "fr": "0,610 bat 0,396 (Crédits > 0,5) et 0,236 (les autres) → **racine**.",
+      "dar": "0,610 a7san → **racine**.",
+      "en": "0.610 is the best → **root**."
+     }
+    },
+    {
+     "title": {
+      "fr": "Recommencer sur les nœuds impurs",
+      "dar": "3awd f nœuds impurs",
+      "en": "Repeat on impure nodes"
+     },
+     "body": {
+      "fr": "Reste 5/1 : Revenu > 3 sépare tout (gain 0,650) → arbre terminé.",
+      "dar": "Revenu > 3 → gain 0,650 → salina.",
+      "en": "Income > 3 separates everything → done."
+     }
+    }
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Le même arbre avec scikit-learn",
+    "dar": "Nefs l-arbre b scikit-learn",
+    "en": "Same tree with scikit-learn"
+   },
+   "code": "from sklearn.tree import DecisionTreeClassifier, export_text\nX = [[3,2],[5,0],[8,1],[4,3],[7,3],[9,0],[6,1],[2,1],[5,2],[4,0]]\ny = [\"Non\",\"Oui\",\"Oui\",\"Non\",\"Non\",\"Oui\",\"Oui\",\"Non\",\"Non\",\"Oui\"]\narbre = DecisionTreeClassifier(criterion=\"entropy\", random_state=0).fit(X, y)\nprint(export_text(arbre, feature_names=[\"Revenu\", \"Credits\"]))\nprint(arbre.predict([[6,2],[2.5,0],[4.5,1]]))",
+   "output": "|--- Credits <= 1.50\n|   |--- Revenu <= 3.00\n|   |   |--- class: Non\n|   |--- Revenu >  3.00\n|   |   |--- class: Oui\n|--- Credits >  1.50\n|   |--- class: Non\n\n['Non' 'Non' 'Oui']"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Élaguer",
+    "dar": "3. Élagage",
+    "en": "3. Pruning"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "Quand",
+     "dar": "Imta",
+     "en": "When"
+    },
+    {
+     "fr": "Comment",
+     "dar": "Kifach",
+     "en": "How"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "**Pré-élagage**",
+      "dar": "**Pré-élagage**",
+      "en": "**Pre-pruning**"
+     },
+     {
+      "fr": "pendant la construction",
+      "dar": "m3a l-bni",
+      "en": "while building"
+     },
+     {
+      "fr": "profondeur max, nombre min d'exemples, gain min",
+      "dar": "max_depth, min exemples, gain min",
+      "en": "max depth, min samples, min gain"
+     }
+    ],
+    [
+     {
+      "fr": "**Post-élagage**",
+      "dar": "**Post-élagage**",
+      "en": "**Post-pruning**"
+     },
+     {
+      "fr": "après, du bas vers le haut",
+      "dar": "mn ba3d, mn lte7t l lfo9",
+      "en": "afterwards, bottom-up"
+     },
+     {
+      "fr": "si erreur(feuille) ≤ erreur(sous-arbre) en validation → feuille",
+      "dar": "feuille ≤ sous-arbre → n9et3o",
+      "en": "if leaf error ≤ subtree error on validation → leaf"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "animation",
+   "component": "PruneTree"
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Pense à un étudiant qui apprend une règle spéciale pour chaque exercice corrigé : il connaît tout par cœur mais bloque au contrôle. Élaguer, c'est jeter les règles qui n'aident pas sur des exercices nouveaux.",
+    "dar": "Talib 7fed 9a3ida l koll exo : f contrôle kay7bes. Élagage = n7iydo les règles li ma kay3awnoch.",
+    "en": "A student memorising one rule per exercise fails on new ones. Pruning throws away rules that do not help on new data."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "ma-01",
+    "ma-02",
+    "ma-03",
+    "ma-04",
+    "ma-05"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "H = −Σ p log₂ p ; pur = 0, 50/50 = 1.",
+   "dar": "Pur 0, 50/50 → 1.",
+   "en": "Pure 0, 50/50 → 1."
+  },
+  {
+   "fr": "Gain = H(parent) − entropie pondérée des enfants ; on garde le maximum.",
+   "dar": "Gain max.",
+   "en": "Keep the maximum gain."
+  },
+  {
+   "fr": "Élaguer si erreur(feuille) ≤ erreur(sous-arbre) sur la validation.",
+   "dar": "Feuille ≤ sous-arbre → élaguer.",
+   "en": "Prune if leaf error ≤ subtree error."
+  }
+ ]
+}

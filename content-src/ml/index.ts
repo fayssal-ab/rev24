@@ -1,6 +1,8 @@
 import { setCtx, L, p, def, tip, trap, exam, key, table, code, steps, quiz, single, multi, num, order, ex, ref } from '../lib';
 import type { Module, Chapter, Question, Exercise, RefEntry } from '../../src/lib/schema';
 import { serieChapter, serieQuestions, serieExercises, serieFlashcards, serieReference, extraSections } from './serie';
+import { classifChapters, classifQuestions, classifExercises, classifReference } from './classification';
+import complements from './complements.json';
 
 /**
  * Machine Learning (Pr. Idrissi Zouggari) — rewritten from cours/ml/: Chapitre 1 (ML, régression simple,
@@ -265,22 +267,33 @@ const c5 = chap('m-knn', 5, ['TP : k plus proches voisins (iris)', 'TP KNN (iris
 export const module: Module = {
   id: 'ml',
   title: L(['Machine Learning', 'Machine Learning', 'Machine learning']),
-  subtitle: L(['Chap 1 : régression simple, coût, gradient, R², multiple, polynomiale, BIC · TP1, TP2 et KNN en Python · série corrigée', 'Régression, gradient, R², BIC · TP Python', 'Regression, gradient, R², BIC · Python labs']),
+  subtitle: L(['Chap 1 : régression, coût, gradient, R², BIC · Chap 2 : classification (KNN, arbres, SVM), TD corrigé · TP1, TP2 et KNN en Python', 'Régression, gradient, R², BIC · classification (KNN, arbres, SVM) · TP Python', 'Regression, gradient, R², BIC · classification (KNN, trees, SVM) · Python labs']),
   color: '#1f6f5c',
   icon: 'sparkles',
   theme: 'amber',
-  chapters: ['m-intro', 'm-simple', 'm-r2-bic', 'm-tp-regression', 'm-knn', 'm-serie'],
+  chapters: ['m-intro', 'm-simple', 'm-r2-bic', 'm-tp-regression', 'm-knn', 'm-serie', 'm-classification', 'm-arbres', 'm-svm'],
   upcoming: [
-    { id: 'm-classification', order: 7, title: L(['Chap 2 — Classification : KNN, SVM, arbres de décision', 'Fasl 2 — Classification', 'Ch. 2 — Classification']) },
-    { id: 'm-kmeans', order: 8, title: L(['Chap 3 — Non supervisé : k-means', 'Fasl 3 — k-means', 'Ch. 3 — k-means']) }
+    { id: 'm-kmeans', order: 10, title: L(['Chap 3 — Non supervisé : k-means', 'Fasl 3 — k-means', 'Ch. 3 — k-means']) }
   ],
   annales: [],
-  weights: { 'm-intro': 3, 'm-simple': 5, 'm-r2-bic': 5, 'm-tp-regression': 4, 'm-knn': 3, 'm-serie': 5 }
+  weights: { 'm-intro': 3, 'm-simple': 5, 'm-r2-bic': 5, 'm-tp-regression': 4, 'm-knn': 3, 'm-serie': 5, 'm-classification': 5, 'm-arbres': 5, 'm-svm': 5 }
 };
 for (const c of [c1, c2, c3, c4, c5]) c.sections.push(...(extraSections[c.id] ?? []));
-export const chapters = [c1, c2, c3, c4, c5, serieChapter];
-export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...serieQuestions];
-export const exercises = [...e2, ...e4, ...serieExercises];
+/** additions of 13/12 (annexe, résultats réels des TP) : positions in the final chapter, applied after extraSections */
+type Patch = Record<string, { remove: number[]; insert: { at: number; item: unknown }[] }>;
+const patch = <T>(list: T[], op?: Patch[string]): T[] => {
+  if (!op) return list;
+  const out = list.filter((_, i) => !op.remove.includes(i));
+  for (const { at, item } of op.insert) out.splice(at, 0, item as T);
+  return out;
+};
+for (const c of [c1, c2, c3, c4, c5, serieChapter]) {
+  c.sections = patch(c.sections, (complements.sections as Patch)[c.id]);
+  c.keyPoints = patch(c.keyPoints, (complements.keyPoints as Patch)[c.id]);
+}
+export const chapters = [c1, c2, c3, c4, c5, serieChapter, ...classifChapters];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...serieQuestions, ...(complements.questions as unknown as Question[]), ...classifQuestions];
+export const exercises = [...e2, ...e4, ...serieExercises, ...(complements.exercises as unknown as Exercise[]), ...classifExercises];
 export const flashcards = [...serieFlashcards];
 setCtx('ml', 'm-simple');
 const r1 = [ref('r-mq-1', 'MSE = (1/n) Σ (yᵢ − ŷᵢ)² · J = MSE/2 · A ← A − α ∂J/∂A', ['Coût et gradient', 'Coût, gradient', 'Cost and gradient'])];
@@ -288,5 +301,5 @@ setCtx('ml', 'm-r2-bic');
 const r2 = [ref('r-mq-2', 'R² = 1 − SSres/SStot · BIC = n ln(MSE) + K ln(n)', ['R² et BIC', 'R², BIC', 'R² and BIC'])];
 setCtx('ml', 'm-tp-regression');
 const r3 = [ref('r-mq-3', 'train_test_split(X, y, test_size=0.2, random_state=42) · LinearRegression().fit(X_train, y_train)', ['scikit-learn', 'sklearn', 'scikit-learn'])];
-export const reference: RefEntry[] = [...r1, ...r2, ...r3, ...serieReference];
+export const reference: RefEntry[] = [...r1, ...r2, ...r3, ...serieReference, ...classifReference];
 export const missions = [];

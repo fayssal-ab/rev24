@@ -6,6 +6,7 @@ import * as AL from '../src/i18n/animLinux';
 import * as AD from '../src/i18n/animData';
 import * as AO from '../src/i18n/animOracle';
 import * as AM from '../src/i18n/animMobile';
+import * as AS from '../src/i18n/animStorageMl';
 import { moduleDirs, readModuleFiles } from './load';
 
 const LANGS = ['fr', 'dar', 'en'] as const;
@@ -30,6 +31,7 @@ walk(AL, 'animLinux');
 walk(AD, 'animData');
 walk(AO, 'animOracle');
 walk(AM, 'animMobile');
+walk(AS, 'animStorageMl');
 for (const id of moduleDirs()) {
   const { module, files } = readModuleFiles(id);
   walk(module, `${id}/module.json`);

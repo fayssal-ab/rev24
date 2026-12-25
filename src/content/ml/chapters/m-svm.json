@@ -1,0 +1,263 @@
+{
+ "id": "m-svm",
+ "module": "ml",
+ "order": 9,
+ "title": {
+  "fr": "Chap 2 — SVM : marge, vecteurs de support, noyaux",
+  "dar": "Fasl 2 — SVM : marge w noyaux",
+  "en": "Ch. 2 — SVM: margin, support vectors, kernels"
+ },
+ "summary": {
+  "fr": "Hyperplan, marge 2/‖w‖, vecteurs de support, marge rigide et souple (ξ, C), kernel trick, noyaux polynomial et RBF. Exercices 5 et 6 du TD corrigés.",
+  "dar": "Hyperplan, marge, vecteurs de support, ξ, C, noyaux. Exos 5 w 6 dyal TD.",
+  "en": "Hyperplane, margin, support vectors, soft margin, kernels. TD exercises 5 and 6 solved."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Le SVM cherche la droite qui sépare les classes avec la **marge la plus large**. f(x) = w·x + b : le **signe** donne la classe. Seuls les **vecteurs de support** (y·f = 1) comptent. Erreurs tolérées → **marge souple** (C). Pas séparable par une droite → **noyau**.",
+    "dar": "Droite b **marge kbira**. Signe dyal f = classe. **Vecteurs de support** : y·f = 1. **C** = taman l-ghalta. Machi droite → **noyau**.",
+    "en": "Find the line with the **widest margin**. The sign of f gives the class. Only **support vectors** matter. Soft margin → **C**. Not linear → **kernel**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Hyperplan et marge",
+    "dar": "1. Hyperplan w marge",
+    "en": "1. Hyperplane and margin"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "formula",
+   "tex": "f(x)=w^Tx+b\\qquad y_i\\,(w^Tx_i+b)\\ge 1\\qquad \\text{Marge}=\\frac{2}{\\|w\\|}",
+   "body": {
+    "fr": "Marge maximale = ‖w‖ minimal, avec tous les points du bon côté.",
+    "dar": "Marge max = ‖w‖ min.",
+    "en": "Maximum margin = minimum ‖w‖."
+   }
+  },
+  {
+   "type": "animation",
+   "component": "SvmMargin"
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Exercice type (w = (1 ; 1), b = −4)",
+    "dar": "Exo type",
+    "en": "Typical exercise"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Frontière et marges",
+      "dar": "Frontière w marges",
+      "en": "Boundary and margins"
+     },
+     "body": {
+      "fr": "f = 0 : x₁ + x₂ = 4 · f = +1 : x₁ + x₂ = 5 · f = −1 : x₁ + x₂ = 3.",
+      "dar": "= 4 · = 5 · = 3.",
+      "en": "= 4 · = 5 · = 3."
+     }
+    },
+    {
+     "title": {
+      "fr": "Tester chaque point",
+      "dar": "Tester koll point",
+      "en": "Test each point"
+     },
+     "body": {
+      "fr": "P1(3 ; 2), y = +1 : f = 1, y·f = 1 → vecteur de support. P4(4 ; 4) : y·f = 4 → loin, sans influence.",
+      "dar": "P1 : y·f = 1 → support. P4 : 4 → b3id.",
+      "en": "P1: y·f = 1 → support. P4: 4 → no influence."
+     }
+    },
+    {
+     "title": {
+      "fr": "Largeur",
+      "dar": "Largeur",
+      "en": "Width"
+     },
+     "body": {
+      "fr": "‖w‖ = √2 → marge = 2/√2 ≈ 1,41.",
+      "dar": "≈ 1,41.",
+      "en": "≈ 1.41."
+     }
+    }
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Vérifié avec scikit-learn",
+    "dar": "Mverifi b scikit-learn",
+    "en": "Checked with scikit-learn"
+   },
+   "code": "from sklearn.svm import SVC\nX = [[3,2],[2,3],[4,3],[4,4],[2,1],[1,2],[0,1],[1,0]]\ny = [1, 1, 1, 1, -1, -1, -1, -1]\nsvm = SVC(kernel=\"linear\", C=1000).fit(X, y)   # C grand = marge rigide\nprint(svm.coef_.round(3), svm.intercept_.round(3))\nprint(svm.support_vectors_)",
+   "output": "[[1. 1.]] [-4.]\n[[2. 1.]\n [1. 2.]\n [3. 2.]\n [2. 3.]]"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Marge souple",
+    "dar": "2. Soft margin",
+    "en": "2. Soft margin"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "formula",
+   "tex": "\\min\\ \\tfrac12\\|w\\|^2+C\\sum_i\\xi_i\\qquad \\xi_i=\\max(0,\\,1-y_i f(x_i))",
+   "body": {
+    "fr": "ξ mesure de combien le point viole la marge ; C est le prix de ces violations.",
+    "dar": "ξ = ch7al dkhel f marge ; C = taman.",
+    "en": "ξ measures the violation; C is its price."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "ξ",
+     "dar": "ξ",
+     "en": "ξ"
+    },
+    {
+     "fr": "Situation",
+     "dar": "Situation",
+     "en": "Situation"
+    },
+    {
+     "fr": "Exemple du TD",
+     "dar": "Exemple",
+     "en": "TD example"
+    }
+   ],
+   "rows": [
+    [
+     "ξ = 0",
+     {
+      "fr": "bien classé, hors de la marge (ou au bord)",
+      "dar": "mezyan, berra marge",
+      "en": "correct, outside the margin (or on its edge)"
+     },
+     "R1, R4"
+    ],
+    [
+     "0 < ξ < 1",
+     {
+      "fr": "bien classé, dans la marge",
+      "dar": "mezyan, west marge",
+      "en": "correct, inside the margin"
+     },
+     "R2, R5"
+    ],
+    [
+     "ξ = 1",
+     {
+      "fr": "sur la frontière",
+      "dar": "f frontière",
+      "en": "on the boundary"
+     },
+     "R6"
+    ],
+    [
+     "ξ > 1",
+     {
+      "fr": "mal classé",
+      "dar": "mal classé",
+      "en": "misclassified"
+     },
+     "R3 (ξ = 2)"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "**C grand** → marge étroite, peu d'erreurs, sur-apprentissage. **C petit** → marge large, erreurs tolérées, sous-apprentissage.",
+    "dar": "**C kbir** → marge diye9a. **C sghir** → marge was3a.",
+    "en": "**Large C** → narrow margin. **Small C** → wide margin."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Noyaux",
+    "dar": "3. Noyaux",
+    "en": "3. Kernels"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Points sur une droite : +1 en −3, −2, 2, 3 et −1 en −1, 0, 1. Aucun seuil ne marche. On ajoute une dimension, φ(x) = (x, x²) : les +1 montent à 4 et 9, les −1 restent à 0 et 1, et une horizontale suffit.",
+    "dar": "+1 f −3, −2, 2, 3 ; −1 f −1, 0, 1. Nzido x² : +1 → 4, 9 ; −1 → 0, 1 → droite horizontale katfre9hom.",
+    "en": "No threshold separates them; adding x² lifts +1 to 4 and 9 while −1 stays at 0 and 1, so a horizontal line works."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "formula",
+   "tex": "K_{poly}(x_i,x_j)=(\\langle x_i,x_j\\rangle+c)^d\\qquad K_{RBF}(x_i,x_j)=e^{-\\gamma\\|x_i-x_j\\|^2}",
+   "body": {
+    "fr": "Kernel trick : obtenir le produit scalaire dans le grand espace sans calculer la projection.",
+    "dar": "Kernel trick : produit scalaire bla projection.",
+    "en": "Kernel trick: the inner product in the big space without projecting."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "RBF = **ressemblance** : 1 si les points sont identiques, proche de 0 s'ils sont éloignés. **γ grand** → influence très locale → frontière découpée → sur-apprentissage.",
+    "dar": "RBF = **chabah** : 1 nefs point, 0 b3id. **γ kbir** → sur-apprentissage.",
+    "en": "RBF = **similarity**: 1 if identical, near 0 if far. **Large γ** → overfitting."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Réflexe : calcule toujours **y·f(x)**, pas seulement f(x). ≥ 1 : contrainte respectée ; = 1 : vecteur de support ; entre 0 et 1 : dans la marge ; < 0 : mal classé.",
+    "dar": "Dima 7seb **y·f(x)** : ≥ 1 ok ; = 1 support ; 0–1 west marge ; < 0 ghalet.",
+    "en": "Always compute **y·f(x)**: ≥ 1 ok; = 1 support vector; 0–1 inside; < 0 misclassified."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "ms-01",
+    "ms-02",
+    "ms-03",
+    "ms-04",
+    "ms-05",
+    "ms-06",
+    "ms-07"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Marge = 2/‖w‖ ; vecteurs de support : y·f = 1.",
+   "dar": "Marge = 2/‖w‖.",
+   "en": "Margin = 2/‖w‖."
+  },
+  {
+   "fr": "ξ = max(0, 1 − y·f) ; objectif ½‖w‖² + C Σξ.",
+   "dar": "ξ, C.",
+   "en": "ξ, C."
+  },
+  {
+   "fr": "Noyau : séparer en dimension plus grande sans projeter.",
+   "dar": "Noyau bla projection.",
+   "en": "Kernels separate in a higher dimension without projecting."
+  }
+ ]
+}

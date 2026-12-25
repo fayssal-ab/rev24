@@ -1,0 +1,433 @@
+[
+ {
+  "id": "lv-01",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Remets les couches LVM dans l'ordre, du disque au dossier :",
+   "dar": "Retteb les couches LVM, mn disque l dossier :",
+   "en": "Order the LVM layers, from disk to folder:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Disque (/dev/sda)",
+     "dar": "Disque",
+     "en": "Disk (/dev/sda)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Partition de type 8e (/dev/sda1)",
+     "dar": "Partition 8e",
+     "en": "Type 8e partition"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Physical Volume (pvcreate)",
+     "dar": "PV",
+     "en": "Physical Volume"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Volume Group (vgcreate)",
+     "dar": "VG",
+     "en": "Volume Group"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Logical Volume (lvcreate)",
+     "dar": "LV",
+     "en": "Logical Volume"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Système de fichiers monté (mkfs, mount)",
+     "dar": "FS monté",
+     "en": "Mounted file system"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "Disque → partition → **PV** → **VG** → **LV** → système de fichiers → montage.",
+   "dar": "**PV → VG → LV** → mkfs → mount.",
+   "en": "**PV → VG → LV** → mkfs → mount."
+  },
+  "tags": [
+   "lvm"
+  ]
+ },
+ {
+  "id": "lv-02",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Crée le groupe de volumes `datavg` avec `/dev/sda1` et `/dev/sdb1`.",
+   "dar": "Creer VG `datavg` b `/dev/sda1` w `/dev/sdb1`.",
+   "en": "Create volume group `datavg` from `/dev/sda1` and `/dev/sdb1`."
+  },
+  "answer": [
+   "vgcreate datavg /dev/sda1 /dev/sdb1",
+   "vgcreate datavg /dev/sdb1 /dev/sda1"
+  ],
+  "explanation": {
+   "fr": "`vgcreate NOM PV1 PV2` : le nom d'abord, puis les PV.",
+   "dar": "`vgcreate NOM PV…`.",
+   "en": "`vgcreate NAME PV…`."
+  },
+  "wrongExplanations": {
+   "vgcreate /dev/sda1 /dev/sdb1": {
+    "fr": "Il manque le nom du groupe.",
+    "dar": "Na9es smiya.",
+    "en": "The group name is missing."
+   }
+  },
+  "tags": [
+   "lvm",
+   "vg"
+  ]
+ },
+ {
+  "id": "lv-03",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Crée dans `datavg` un volume logique `tp_lv1` de 500 Mo.",
+   "dar": "Creer LV `tp_lv1` 500M f `datavg`.",
+   "en": "Create a 500 MB logical volume `tp_lv1` in `datavg`."
+  },
+  "answer": [
+   "lvcreate -n tp_lv1 -L 500M datavg",
+   "lvcreate -L 500M -n tp_lv1 datavg"
+  ],
+  "explanation": {
+   "fr": "`-n` nom, `-L` taille absolue, puis le VG.",
+   "dar": "`-n` smiya, `-L` taille.",
+   "en": "`-n` name, `-L` absolute size."
+  },
+  "wrongExplanations": {
+   "lvcreate -n tp_lv1 -l 500M datavg": {
+    "fr": "`-l` minuscule attend des extents ou un %, pas des Mo.",
+    "dar": "`-l` = extents wla %.",
+    "en": "Lowercase `-l` takes extents or a %."
+   }
+  },
+  "tags": [
+   "lvm",
+   "lv"
+  ]
+ },
+ {
+  "id": "lv-04",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Après `lvresize -L +200M /dev/datavg/tp_lv1` (ext4), `df -h` affiche toujours l'ancienne taille. Pourquoi ?",
+   "dar": "Mor `lvresize -L +200M`, `df -h` ma tbeddelch. 3lach ?",
+   "en": "After `lvresize -L +200M` (ext4), `df -h` still shows the old size. Why?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le système de fichiers n'a pas été agrandi : il faut resize2fs",
+     "dar": "FS ma kberch : khass resize2fs",
+     "en": "The file system was not grown: run resize2fs"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Il faut redémarrer",
+     "dar": "Khass reboot",
+     "en": "A reboot is needed"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "La commande a échoué",
+     "dar": "Commande fachla",
+     "en": "The command failed"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "LV et FS sont deux couches. `resize2fs /dev/datavg/tp_lv1` agrandit ext4 à chaud ; ou directement `lvresize -r`.",
+   "dar": "LV ≠ FS. `resize2fs`, wla `lvresize -r`.",
+   "en": "LV and FS are two layers. Use `resize2fs`, or `lvresize -r`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Tout se fait à chaud.",
+    "dar": "Kolchi à chaud.",
+    "en": "It works online."
+   },
+   "c": {
+    "fr": "`lvdisplay` montre bien la nouvelle taille.",
+    "dar": "`lvdisplay` kaywerri jdid.",
+    "en": "`lvdisplay` shows the new size."
+   }
+  },
+  "tags": [
+   "lvm",
+   "resize"
+  ]
+ },
+ {
+  "id": "lv-05",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 3,
+  "kind": "order",
+  "prompt": {
+   "fr": "Réduire un LV ext4 sans perdre de données :",
+   "dar": "N9es LV ext4 bla ma ydi3o data :",
+   "en": "Shrink an ext4 LV without losing data:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "umount /mnt/tp1",
+     "dar": "umount /mnt/tp1",
+     "en": "umount /mnt/tp1"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "e2fsck -f /dev/datavg/tp_lv1",
+     "dar": "e2fsck -f …",
+     "en": "e2fsck -f /dev/datavg/tp_lv1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "resize2fs /dev/datavg/tp_lv1 400M",
+     "dar": "resize2fs … 400M",
+     "en": "resize2fs /dev/datavg/tp_lv1 400M"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "lvresize -L 500M /dev/datavg/tp_lv1",
+     "dar": "lvresize -L 500M …",
+     "en": "lvresize -L 500M /dev/datavg/tp_lv1"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "resize2fs /dev/datavg/tp_lv1",
+     "dar": "resize2fs …",
+     "en": "resize2fs /dev/datavg/tp_lv1"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "mount /dev/datavg/tp_lv1 /mnt/tp1",
+     "dar": "mount …",
+     "en": "mount /dev/datavg/tp_lv1 /mnt/tp1"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "Démonter → vérifier → réduire le **FS** (sous la cible) → réduire le **LV** → réétendre le FS → remonter. Réduire le LV en premier **coupe** la fin du FS : corruption.",
+   "dar": "**FS 9bel LV**, dima.",
+   "en": "**FS before LV**, always."
+  },
+  "tags": [
+   "lvm",
+   "reduction"
+  ]
+ },
+ {
+  "id": "lv-06",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Peut-on réduire un système de fichiers XFS ?",
+   "dar": "Wach XFS yt9der yn9es ?",
+   "en": "Can an XFS file system be shrunk this way?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Non, XFS sait seulement s'agrandir",
+     "dar": "La, XFS ghir kaykber",
+     "en": "No, XFS can only grow"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Oui, avec resize2fs",
+     "dar": "Ah, b resize2fs",
+     "en": "Yes, with resize2fs"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Oui, s'il est démonté",
+     "dar": "Ah, ila démonté",
+     "en": "Yes, once unmounted"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est pourquoi la manipulation 8 du TP se fait sur tp_lv1 (**ext4**). Pour XFS : sauvegarder, recréer plus petit, restaurer.",
+   "dar": "XFS : sauvegarde + recréer. Manip 8 3la **ext4**.",
+   "en": "That is why step 8 uses the **ext4** volume. For XFS: back up, recreate, restore."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "resize2fs = ext2/3/4 seulement.",
+    "dar": "resize2fs = ext.",
+    "en": "resize2fs is ext-only."
+   },
+   "c": {
+    "fr": "Même démonté, ce n'est pas l'usage prévu.",
+    "dar": "Ta démonté la.",
+    "en": "Unmounting does not help."
+   }
+  },
+  "tags": [
+   "lvm",
+   "xfs"
+  ]
+ },
+ {
+  "id": "lv-07",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que se passe-t-il si un snapshot de 100M se remplit complètement ?",
+   "dar": "Snapshot 100M 3mer kaml. Chno kaywe9e3 ?",
+   "en": "What if a 100M snapshot fills up completely?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Il devient invalide et inutilisable",
+     "dar": "Kaywelli invalide",
+     "en": "It becomes invalid and unusable"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Il s'agrandit tout seul par défaut",
+     "dar": "Kaykber bo7do",
+     "en": "It grows by itself by default"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Le volume source est effacé",
+     "dar": "Source kaytmse7",
+     "en": "The origin is erased"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le snapshot stocke les blocs **modifiés** de la source (copy-on-write). Plein, il ne peut plus garder l'ancien état : il est perdu, mais la source reste intacte.",
+   "dar": "Snapshot kay7fed ghir les blocs li **tbeddlo**. 3mer → da3. Source mezyana.",
+   "en": "It stores **changed** blocks (copy-on-write). When full it is lost; the origin is fine."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Seulement si l'extension automatique est configurée dans lvm.conf.",
+    "dar": "Ghir ila lvm.conf.",
+    "en": "Only if auto-extend is configured in lvm.conf."
+   },
+   "c": {
+    "fr": "La source n'est jamais touchée.",
+    "dar": "Source safi.",
+    "en": "The origin is untouched."
+   }
+  },
+  "tags": [
+   "lvm",
+   "snapshot"
+  ]
+ },
+ {
+  "id": "lv-08",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Un VG a 510 extents de 4 Mio. `lvcreate -l 25%VG` donne combien de Mio ? (extents entiers, arrondi en dessous)",
+   "dar": "VG 510 extents × 4 Mio. `-l 25%VG` = ch7al Mio ?",
+   "en": "A VG has 510 extents of 4 MiB. How many MiB does `-l 25%VG` give? (whole extents, rounded down)"
+  },
+  "answer": 508,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "25 % de 510 = 127,5 → 127 extents × 4 = **508 Mio**.",
+   "dar": "127 × 4 = **508**.",
+   "en": "127 × 4 = **508 MiB**."
+  },
+  "wrongExplanations": {
+   "510": {
+    "fr": "Un LV contient un nombre entier d'extents.",
+    "dar": "Extents kamlin.",
+    "en": "Whole extents only."
+   }
+  },
+  "tags": [
+   "lvm",
+   "extents"
+  ]
+ }
+]

@@ -1,0 +1,164 @@
+[
+ {
+  "id": "dl-x1",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 3,
+  "title": {
+   "fr": "Atelier 7 — Les 9 questions LINQ",
+   "dar": "Atelier 7 — 9 questions LINQ",
+   "en": "Workshop 7 — The 9 LINQ questions"
+  },
+  "statement": {
+   "fr": "Dans App_Voyage : 1) pilotes dont le nom contient « I » ; 2) pilotes de Rabat touchant plus de 18000 ; 3) vols de septembre 2017 ; 4) pilotes par salaire décroissant ; 5) pilotes casablancais à moins de 20000 ; 6) recherche d'un pilote par nom ; 7) bouton de tri ville puis salaire ; 8) tri des avions par capacité ; 9) recherche sur NomPil, PrenomPil, VilleDomicile, NumTel, Email, Salaire.",
+   "dar": "App_Voyage : 1) nom fih « I » ; 2) Rabat > 18000 ; 3) vols septembre 2017 ; 4) salaire décroissant ; 5) Casablanca < 20000 ; 6) recherche b nom ; 7) tri ville mn ba3d salaire ; 8) avions b capacité ; 9) recherche f les champs kamlin.",
+   "en": "In App_Voyage: 1) names containing \"I\"; 2) Rabat pilots over 18000; 3) flights in September 2017; 4) by descending salary; 5) Casablanca pilots under 20000; 6) search by name; 7) sort by city then salary; 8) planes by capacity; 9) search across all listed fields."
+  },
+  "hints": [
+   {
+    "fr": "Filtrer = Where, trier = OrderBy / OrderByDescending / ThenBy, puis ToListAsync().",
+    "dar": "Where, OrderBy, ThenBy, ToListAsync().",
+    "en": "Where, OrderBy, ThenBy, then ToListAsync()."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1 à 5. Filtres et tris",
+     "dar": "1 l 5. Filtres w tris",
+     "en": "1 to 5. Filters and sorts"
+    },
+    "body": {
+     "fr": "Résultats sur la base du TP : 1) Zitouni, Midaoui, Tagnaouti · 2) Brada, Midaoui · 3) vols 2, 3, 4 · 4) Brada, Midaoui, Zitouni, Karroum, Tagnaouti · 5) Karroum.",
+     "dar": "1) Zitouni, Midaoui, Tagnaouti · 2) Brada, Midaoui · 3) vols 2, 3, 4 · 4) Brada … Tagnaouti · 5) Karroum.",
+     "en": "1) Zitouni, Midaoui, Tagnaouti · 2) Brada, Midaoui · 3) flights 2, 3, 4 · 4) Brada … Tagnaouti · 5) Karroum."
+    },
+    "code": "_context.Pilotes.Where(p => p.NomPil.Contains(\"I\"))\n_context.Pilotes.Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)\n_context.Vols.Where(v => v.DateDepart >= new DateTime(2017, 9, 1) && v.DateDepart < new DateTime(2017, 10, 1))\n_context.Pilotes.OrderByDescending(p => p.Salaire)\n_context.Pilotes.Where(p => p.VilleDomicile == \"Casablanca\" && p.Salaire < 20000)"
+   },
+   {
+    "title": {
+     "fr": "6. Recherche par nom",
+     "dar": "6. Recherche b nom",
+     "en": "6. Search by name"
+    },
+    "body": {
+     "fr": "Le paramètre `nom` vient du formulaire GET (?nom=…).",
+     "dar": "`nom` jay mn formulaire GET.",
+     "en": "`nom` comes from the GET form."
+    },
+    "code": "public async Task<IActionResult> Index(string? nom)\n{\n    var pilotes = _context.Pilotes.AsQueryable();\n    if (!string.IsNullOrWhiteSpace(nom))\n        pilotes = pilotes.Where(p => p.NomPil.Contains(nom));\n    return View(await pilotes.ToListAsync());\n}\n\n<form asp-action=\"Index\" method=\"get\">\n    <input name=\"nom\" placeholder=\"Nom du pilote\" />\n    <button type=\"submit\">Rechercher</button>\n</form>"
+   },
+   {
+    "title": {
+     "fr": "7 et 8. Boutons de tri",
+     "dar": "7 w 8. Tri",
+     "en": "7 and 8. Sort buttons"
+    },
+    "body": {
+     "fr": "7) Casablanca (Karroum, Zitouni), Marrakech (Tagnaouti), Rabat (Midaoui, Brada). 8) Concorde129, A310, A300, Boeing200. On peut réutiliser la vue Index.",
+     "dar": "7) Karroum, Zitouni, Tagnaouti, Midaoui, Brada. 8) Concorde129, A310, A300, Boeing200.",
+     "en": "7) Karroum, Zitouni, Tagnaouti, Midaoui, Brada. 8) Concorde129, A310, A300, Boeing200."
+    },
+    "code": "// PilotesController\npublic async Task<IActionResult> TrierVilleSalaire() =>\n    View(\"Index\", await _context.Pilotes\n        .OrderBy(p => p.VilleDomicile).ThenBy(p => p.Salaire).ToListAsync());\n\n// AvionsController\npublic async Task<IActionResult> TrierCapacite() =>\n    View(\"Index\", await _context.Avions.OrderBy(a => a.Capacite).ToListAsync());\n\n<a asp-action=\"TrierVilleSalaire\" class=\"btn btn-secondary\">Trier ville / salaire</a>"
+   },
+   {
+    "title": {
+     "fr": "9. Recherche multi-champs",
+     "dar": "9. Recherche multi-champs",
+     "en": "9. Multi-field search"
+    },
+    "body": {
+     "fr": "Le salaire est un nombre : on essaie de convertir le texte saisi. Si NumTel est numérique dans ta base, écrire `p.NumTel.ToString()!.Contains(q)`.",
+     "dar": "Salaire ra9m : TryParse. NumTel ila kan ra9m → `ToString()`.",
+     "en": "Salary is a number: try to parse the text. If NumTel is numeric, use `ToString()`."
+    },
+    "code": "public async Task<IActionResult> Rechercher(string? q)\n{\n    var pilotes = _context.Pilotes.AsQueryable();\n    if (!string.IsNullOrWhiteSpace(q))\n    {\n        bool estNombre = decimal.TryParse(q, out var salaire);\n        pilotes = pilotes.Where(p =>\n            p.NomPil.Contains(q) || p.PrenomPil.Contains(q) ||\n            p.VilleDomicile.Contains(q) || p.NumTel.Contains(q) ||\n            p.Email.Contains(q) || (estNombre && p.Salaire == salaire));\n    }\n    return View(\"Index\", await pilotes.ToListAsync());\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Where + Contains, ==, &&, <, > ; OrderByDescending ; OrderBy().ThenBy() ; ToListAsync() à la fin.",
+   "dar": "Where, Contains, OrderBy, ThenBy, ToListAsync().",
+   "en": "Where, Contains, OrderBy, ThenBy, ToListAsync()."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Deux OrderBy à la suite : le premier tri est perdu.",
+    "dar": "2 OrderBy : lwel kaydi3.",
+    "en": "Two OrderBy: the first is lost."
+   },
+   {
+    "fr": "ToListAsync() avant Where : toute la table est chargée en mémoire.",
+    "dar": "ToListAsync() 9bel Where : table kamla f mémoire.",
+    "en": "ToListAsync() before Where loads the whole table."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Contains",
+     "dar": "Contains",
+     "en": "Contains"
+    },
+    "any": [
+     "contains"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Rabat et 18000",
+     "dar": "Rabat w 18000",
+     "en": "Rabat and 18000"
+    },
+    "any": [
+     "\"rabat\" && 18000"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Septembre 2017",
+     "dar": "Septembre 2017",
+     "en": "September 2017"
+    },
+    "any": [
+     "2017 && 9"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "OrderByDescending",
+     "dar": "OrderByDescending",
+     "en": "OrderByDescending"
+    },
+    "any": [
+     "orderbydescending"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "ThenBy",
+     "dar": "ThenBy",
+     "en": "ThenBy"
+    },
+    "any": [
+     "thenby"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "ToListAsync",
+     "dar": "ToListAsync",
+     "en": "ToListAsync"
+    },
+    "any": [
+     "tolistasync"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

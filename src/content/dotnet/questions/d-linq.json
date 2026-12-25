@@ -1,0 +1,358 @@
+[
+ {
+  "id": "dl-01",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pilotes de Rabat gagnant plus de 18000 :",
+   "dar": "Pilotes dyal Rabat ktar mn 18000 :",
+   "en": "Pilots in Rabat earning over 18000:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": ".Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)",
+     "dar": ".Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)",
+     "en": ".Where(p => p.VilleDomicile == \"Rabat\" && p.Salaire > 18000)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": ".Where(p => p.VilleDomicile = \"Rabat\" && p.Salaire > 18000)",
+     "dar": ".Where(p => p.VilleDomicile = \"Rabat\" && p.Salaire > 18000)",
+     "en": ".Where(p => p.VilleDomicile = \"Rabat\" && p.Salaire > 18000)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": ".OrderBy(p => p.VilleDomicile == \"Rabat\")",
+     "dar": ".OrderBy(p => p.VilleDomicile == \"Rabat\")",
+     "en": ".OrderBy(p => p.VilleDomicile == \"Rabat\")"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`Where` filtre, `==` compare, `&&` = ET. Résultat : Brada et Midaoui.",
+   "dar": "`Where` = filtre. Brada w Midaoui.",
+   "en": "`Where` filters. Result: Brada and Midaoui."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "`=` affecte, il faut `==`.",
+    "dar": "`=` affectation.",
+    "en": "`=` assigns; use `==`."
+   },
+   "c": {
+    "fr": "OrderBy trie, ne filtre pas.",
+    "dar": "OrderBy kayretteb.",
+    "en": "OrderBy sorts."
+   }
+  },
+  "tags": [
+   "linq"
+  ]
+ },
+ {
+  "id": "dl-02",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Trier par ville **puis** par salaire :",
+   "dar": "Retteb b ville **mn ba3d** salaire :",
+   "en": "Sort by city **then** by salary:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": ".OrderBy(p => p.VilleDomicile).ThenBy(p => p.Salaire)",
+     "dar": ".OrderBy(…).ThenBy(…)",
+     "en": ".OrderBy(…).ThenBy(…)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": ".OrderBy(p => p.VilleDomicile).OrderBy(p => p.Salaire)",
+     "dar": ".OrderBy(…).OrderBy(…)",
+     "en": ".OrderBy(…).OrderBy(…)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": ".ThenBy(p => p.VilleDomicile).OrderBy(p => p.Salaire)",
+     "dar": ".ThenBy(…).OrderBy(…)",
+     "en": ".ThenBy(…).OrderBy(…)"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un deuxième `OrderBy` **remplace** le premier tri ; `ThenBy` le complète.",
+   "dar": "`OrderBy` 2 kaymse7 lwel ; `ThenBy` kaykemmel.",
+   "en": "A second `OrderBy` replaces the first; `ThenBy` refines it."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le tri par ville est perdu.",
+    "dar": "Tri ville da3.",
+    "en": "The city sort is lost."
+   },
+   "c": {
+    "fr": "ThenBy exige un OrderBy avant.",
+    "dar": "ThenBy mor OrderBy.",
+    "en": "ThenBy needs OrderBy first."
+   }
+  },
+  "tags": [
+   "linq"
+  ]
+ },
+ {
+  "id": "dl-03",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Deux pilotes habitent Rabat. `Single(p => p.VilleDomicile == \"Rabat\")` :",
+   "dar": "Jouj pilotes f Rabat. `Single(…)` :",
+   "en": "Two pilots live in Rabat. `Single(…)`:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "lève InvalidOperationException",
+     "dar": "InvalidOperationException",
+     "en": "throws InvalidOperationException"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "renvoie le premier",
+     "dar": "kayrje3 lwel",
+     "en": "returns the first"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "renvoie null",
+     "dar": "null",
+     "en": "returns null"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`Single` exige **exactement un** élément. `SingleOrDefault` accepte 0 (null) mais pas 2.",
+   "dar": "`Single` = **wa7ed bo7do**. `SingleOrDefault` : 0 ok, 2 la.",
+   "en": "`Single` needs **exactly one**. `SingleOrDefault` accepts 0, not 2."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est First.",
+    "dar": "Hadi First.",
+    "en": "That is First."
+   },
+   "c": {
+    "fr": "null : FirstOrDefault ou SingleOrDefault quand il n'y a rien.",
+    "dar": "null ila ma kayn walou.",
+    "en": "null only when nothing matches, with …OrDefault."
+   }
+  },
+  "tags": [
+   "linq"
+  ]
+ },
+ {
+  "id": "dl-04",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le problème N+1, c'est…",
+   "dar": "Mochkil N+1 howa…",
+   "en": "The N+1 problem is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "1 requête pour la liste, puis 1 requête par élément",
+     "dar": "1 requête l liste, mn ba3d 1 l koll élément",
+     "en": "1 query for the list, then 1 per item"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une boucle qui dépasse le tableau",
+     "dar": "boucle fatet tableau",
+     "en": "an off-by-one loop"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une migration en trop",
+     "dar": "migration zayda",
+     "en": "one migration too many"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Avec le lazy loading, 100 pilotes = 101 requêtes. `Include(p => p.Vols)` charge tout d'un coup.",
+   "dar": "100 pilotes = 101 requêtes. `Include` kay7ellha.",
+   "en": "100 pilots = 101 queries. `Include` loads everything at once."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "ef",
+   "include"
+  ]
+ },
+ {
+  "id": "dl-05",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel objet transmet une donnée d'un contrôleur à un **autre** ?",
+   "dar": "Chno kaydouz data mn contrôleur l **akhor** ?",
+   "en": "Which passes data from one controller to **another**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "TempData",
+     "dar": "TempData",
+     "en": "TempData"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ViewData",
+     "dar": "ViewData",
+     "en": "ViewData"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ViewBag",
+     "dar": "ViewBag",
+     "en": "ViewBag"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "TempData survit à la redirection (jusqu'à sa lecture). ViewBag et ViewData : contrôleur → vue seulement.",
+   "dar": "TempData kayb9a mor redirection.",
+   "en": "TempData survives a redirect until read."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Perdu après la redirection.",
+    "dar": "Kaydi3.",
+    "en": "Lost on redirect."
+   },
+   "c": {
+    "fr": "Perdu après la redirection.",
+    "dar": "Kaydi3.",
+    "en": "Lost on redirect."
+   }
+  },
+  "tags": [
+   "razor"
+  ]
+ },
+ {
+  "id": "dl-06",
+  "module": "dotnet",
+  "chapter": "d-linq",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Passer de Gmail à Mailtrap. Que modifier ?",
+   "dar": "Mn Gmail l Mailtrap. Chno nbeddel ?",
+   "en": "Switch from Gmail to Mailtrap. What changes?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Seulement la section Smtp d'appsettings.json",
+     "dar": "Ghir Smtp f appsettings.json",
+     "en": "Only the Smtp section of appsettings.json"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Toutes les pages Identity",
+     "dar": "Les pages Identity kamlin",
+     "en": "All Identity pages"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "L'interface IEmailSender",
+     "dar": "IEmailSender",
+     "en": "The IEmailSender interface"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Même technologie (SMTP), autres paramètres. Pour passer à une API (SendGrid) : une nouvelle classe + une ligne dans Program.cs.",
+   "dar": "SMTP nefsou, paramètres jdad. API : classe jdida + 1 ligne.",
+   "en": "Same technology, other settings. For an API: a new class plus one line."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Elles ne connaissent que l'interface.",
+    "dar": "Kay3erfo ghir interface.",
+    "en": "They only know the interface."
+   },
+   "c": {
+    "fr": "Le contrat ne change pas.",
+    "dar": "Contrat nefsou.",
+    "en": "The contract stays."
+   }
+  },
+  "tags": [
+   "email",
+   "di"
+  ]
+ }
+]

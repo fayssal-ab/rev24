@@ -35,5 +35,10 @@ export const ANIMATIONS: Record<string, Anim> = {
   AndroidUnits: lazy(() => import('./mobile/AndroidUnits')),
   NavigationFlow: lazy(() => import('./mobile/NavigationFlow')),
   ConstraintReader: lazy(() => import('./mobile/ConstraintReader')),
-  RecyclerSim: lazy(() => import('./mobile/RecyclerSim'))
+  RecyclerSim: lazy(() => import('./mobile/RecyclerSim')),
+  LvmLayers: lazy(() => import('./linux/LvmLayers')),
+  RaidLevels: lazy(() => import('./linux/RaidLevels')),
+  KnnVote: lazy(() => import('./ml/KnnVote')),
+  SvmMargin: lazy(() => import('./ml/SvmMargin')),
+  PruneTree: lazy(() => import('./ml/PruneTree'))
 };

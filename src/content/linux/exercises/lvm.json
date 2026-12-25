@@ -1,0 +1,166 @@
+[
+ {
+  "id": "lv-x1",
+  "module": "linux",
+  "chapter": "lvm",
+  "difficulty": 2,
+  "title": {
+   "fr": "De deux disques vides à un volume monté",
+   "dar": "Mn jouj disques l volume monté",
+   "en": "From two empty disks to a mounted volume"
+  },
+  "statement": {
+   "fr": "Deux disques vides /dev/sdb et /dev/sdc portent chacun une partition de type 8e. Écrire les commandes pour créer le VG `appvg`, un LV `weblv` de 800 Mo en XFS, monté de façon permanente sur /srv/web, puis l'agrandir de 300 Mo en une seule commande.",
+   "dar": "sdb1 w sdc1 (8e) wajdin. Creer VG `appvg`, LV `weblv` 800M XFS, monté permanent f /srv/web, mn ba3d zidou 300M b commande wa7da.",
+   "en": "Partitions /dev/sdb1 and /dev/sdc1 (type 8e) are ready. Create VG `appvg`, an 800 MB XFS LV `weblv`, mount it permanently on /srv/web, then grow it by 300 MB with one command."
+  },
+  "hints": [
+   {
+    "fr": "-r redimensionne aussi le système de fichiers.",
+    "dar": "-r kaykebber FS.",
+    "en": "-r also resizes the file system."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "PV et VG",
+     "dar": "PV w VG",
+     "en": "PV and VG"
+    },
+    "body": {
+     "fr": "Préparer puis regrouper.",
+     "dar": "Wejjed w jme3.",
+     "en": "Prepare then pool."
+    },
+    "code": "pvcreate /dev/sdb1 /dev/sdc1\nvgcreate appvg /dev/sdb1 /dev/sdc1"
+   },
+   {
+    "title": {
+     "fr": "LV et format",
+     "dar": "LV w format",
+     "en": "LV and format"
+    },
+    "body": {
+     "fr": "Taille fixe → -L.",
+     "dar": "-L.",
+     "en": "Fixed size → -L."
+    },
+    "code": "lvcreate -n weblv -L 800M appvg\nmkfs.xfs /dev/appvg/weblv"
+   },
+   {
+    "title": {
+     "fr": "Montage permanent",
+     "dar": "Montage permanent",
+     "en": "Permanent mount"
+    },
+    "body": {
+     "fr": "fstab puis mount -a pour tester.",
+     "dar": "fstab w mount -a.",
+     "en": "fstab, then mount -a to test."
+    },
+    "code": "mkdir -p /srv/web\necho \"/dev/appvg/weblv /srv/web xfs defaults 0 0\" >> /etc/fstab\nmount -a"
+   },
+   {
+    "title": {
+     "fr": "Agrandir",
+     "dar": "Kebber",
+     "en": "Grow"
+    },
+    "body": {
+     "fr": "À chaud, LV et FS ensemble.",
+     "dar": "À chaud.",
+     "en": "Online, both layers."
+    },
+    "code": "lvresize -r -L +300M /dev/appvg/weblv\ndf -h /srv/web"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "pvcreate → vgcreate → lvcreate -L 800M → mkfs.xfs → fstab → lvresize -r -L +300M.",
+   "dar": "pvcreate → vgcreate → lvcreate → mkfs.xfs → fstab → lvresize -r.",
+   "en": "pvcreate → vgcreate → lvcreate → mkfs.xfs → fstab → lvresize -r."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Utiliser resize2fs sur XFS : c'est xfs_growfs (ou -r).",
+    "dar": "XFS : xfs_growfs, machi resize2fs.",
+    "en": "resize2fs does not work on XFS: use xfs_growfs or -r."
+   },
+   {
+    "fr": "Écrire > au lieu de >> : fstab est écrasé et la machine ne démarre plus correctement.",
+    "dar": "> kaymse7 fstab !",
+    "en": "Using > overwrites fstab."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "pvcreate",
+     "dar": "pvcreate",
+     "en": "pvcreate"
+    },
+    "any": [
+     "pvcreate"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "vgcreate appvg",
+     "dar": "vgcreate appvg",
+     "en": "vgcreate appvg"
+    },
+    "any": [
+     "vgcreate appvg"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "lvcreate -L 800M",
+     "dar": "lvcreate -L 800M",
+     "en": "lvcreate -L 800M"
+    },
+    "any": [
+     "lvcreate && 800m"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "mkfs.xfs",
+     "dar": "mkfs.xfs",
+     "en": "mkfs.xfs"
+    },
+    "any": [
+     "mkfs.xfs",
+     "mkfs -t xfs"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "/etc/fstab",
+     "dar": "/etc/fstab",
+     "en": "/etc/fstab"
+    },
+    "any": [
+     "/etc/fstab"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "lvresize -r +300M",
+     "dar": "lvresize -r +300M",
+     "en": "lvresize -r +300M"
+    },
+    "any": [
+     "lvresize && -r && +300m",
+     "lvextend && -r && +300m"
+    ],
+    "w": 2
+   }
+  ]
+ }
+]

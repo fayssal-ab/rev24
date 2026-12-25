@@ -1,0 +1,307 @@
+[
+ {
+  "id": "mc-01",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi dit-on que KNN est « paresseux » (lazy learning) ?",
+   "dar": "3lach KNN « paresseux » ?",
+   "en": "Why is KNN called a \"lazy\" learner?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Il mémorise les exemples et ne calcule qu'au moment de prédire",
+     "dar": "Kay7fed les exemples w kay7seb ghir f prédiction",
+     "en": "It stores the examples and only computes when predicting"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Il n'utilise que K exemples pour s'entraîner",
+     "dar": "Kaytentraîna ghir b K exemples",
+     "en": "It trains on K examples only"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Il est toujours plus rapide que les autres",
+     "dar": "Dima asra3",
+     "en": "It is always faster"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Aucun paramètre n'est appris : l'entraînement = stocker les données. Tout le coût (les distances) arrive à la **prédiction**.",
+   "dar": "Entraînement = stocker. L-khedma kolha f **prédiction**.",
+   "en": "Training = storing. All the cost is at **prediction** time."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il garde **tous** les exemples ; K sert au vote.",
+    "dar": "Kay7fed **kolchi** ; K ghir l vote.",
+    "en": "It keeps **all** examples; K is for voting."
+   },
+   "c": {
+    "fr": "Au contraire, la prédiction est lente sur beaucoup de données.",
+    "dar": "L3eks : prédiction t9ila.",
+    "en": "On the contrary, prediction is slow on large data."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mc-02",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Distance euclidienne entre Z(4 ; 4) et B(3 ; 7) ? (2 décimales)",
+   "dar": "Distance bin Z(4 ; 4) w B(3 ; 7) ?",
+   "en": "Euclidean distance between Z(4, 4) and B(3, 7)?"
+  },
+  "answer": 3.16,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "√((4 − 3)² + (4 − 7)²) = √(1 + 9) = √10 ≈ **3,16**.",
+   "dar": "√(1 + 9) = √10 ≈ **3,16**.",
+   "en": "√(1 + 9) = √10 ≈ **3.16**."
+  },
+  "wrongExplanations": {
+   "4": {
+    "fr": "C'est la distance de Manhattan (1 + 3).",
+    "dar": "Hadi Manhattan.",
+    "en": "That is the Manhattan distance."
+   },
+   "10": {
+    "fr": "Il manque la racine carrée.",
+    "dar": "Na9es racine.",
+    "en": "Square root missing."
+   }
+  },
+  "tags": [
+   "knn"
+  ]
+ },
+ {
+  "id": "mc-03",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "K = 1 donne en général…",
+   "dar": "K = 1 kay3ti ghaliban…",
+   "en": "K = 1 usually gives…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un biais faible et une variance forte (sur-apprentissage)",
+     "dar": "biais sghir, variance kbira (sur-apprentissage)",
+     "en": "low bias, high variance (overfitting)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un biais fort et une variance faible (sous-apprentissage)",
+     "dar": "biais kbir, variance sghira",
+     "en": "high bias, low variance (underfitting)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "toujours la meilleure exactitude de validation",
+     "dar": "dima a7san validation",
+     "en": "always the best validation accuracy"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un seul voisin décide : un point bruité suffit à changer la réponse. K trop **grand** fait l'inverse : tout est lissé.",
+   "dar": "Voisin wa7ed kay9errer : l-bruit kaybeddel l-jawab. K **kbir** : l3eks.",
+   "en": "A single neighbour decides, so noise matters. A **large** K does the opposite."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est le cas de K trop grand.",
+    "dar": "Hada K kbir.",
+    "en": "That is K too large."
+   },
+   "c": {
+    "fr": "Elle est de 100 % sur le **train**, pas sur la validation.",
+    "dar": "100 % ghir f **train**.",
+    "en": "It is 100% on **train**, not validation."
+   }
+  },
+  "tags": [
+   "knn",
+   "biais-variance"
+  ]
+ },
+ {
+  "id": "mc-04",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "TP = 5, FN = 3, FP = 2, TN = 6. Rappel (en %) ?",
+   "dar": "TP = 5, FN = 3, FP = 2, TN = 6. Rappel (%) ?",
+   "en": "TP = 5, FN = 3, FP = 2, TN = 6. Recall (%)?"
+  },
+  "answer": 62.5,
+  "tolerance": 0.1,
+  "explanation": {
+   "fr": "Rappel = TP/(TP + FN) = 5/8 = **62,5 %** : 3 malades sur 8 sont ratés.",
+   "dar": "5/8 = **62,5 %**.",
+   "en": "5/8 = **62.5%**."
+  },
+  "wrongExplanations": {
+   "71.4": {
+    "fr": "C'est la précision TP/(TP + FP).",
+    "dar": "Hadi précision.",
+    "en": "That is precision."
+   },
+   "68.75": {
+    "fr": "C'est l'exactitude.",
+    "dar": "Hadi exactitude.",
+    "en": "That is accuracy."
+   }
+  },
+  "tags": [
+   "metriques"
+  ]
+ },
+ {
+  "id": "mc-05",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Filtre anti-spam (positif = spam) : quelle métrique veut-on élevée en priorité ?",
+   "dar": "Anti-spam (positif = spam) : ina métrique lwla ?",
+   "en": "Spam filter (positive = spam): which metric matters most?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la précision",
+     "dar": "précision",
+     "en": "precision"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le rappel",
+     "dar": "rappel",
+     "en": "recall"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "l'exactitude",
+     "dar": "exactitude",
+     "en": "accuracy"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un faux positif = un vrai e-mail perdu dans les spams : c'est l'erreur grave, donc on veut peu de FP → **précision**.",
+   "dar": "FP = email mohim mcha l spam → **précision**.",
+   "en": "A false positive loses a real e-mail → **precision**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le rappel est prioritaire quand le faux **négatif** est grave (dépistage).",
+    "dar": "Rappel : ila FN khatir (dépistage).",
+    "en": "Recall matters when a false **negative** is serious."
+   },
+   "c": {
+    "fr": "Trompeuse quand les classes sont déséquilibrées.",
+    "dar": "Katkdeb ila classes machi équilibrées.",
+    "en": "Misleading on unbalanced classes."
+   }
+  },
+  "tags": [
+   "metriques"
+  ]
+ },
+ {
+  "id": "mc-06",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "1 000 personnes, 50 malades, un modèle répond toujours « Sain ». Exactitude et rappel ?",
+   "dar": "1 000 personnes, 50 mrad, modèle dima « Sain ». Exactitude w rappel ?",
+   "en": "1,000 people, 50 ill, a model always answers \"Healthy\". Accuracy and recall?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "95 % et 0 %",
+     "dar": "95 % w 0 %",
+     "en": "95% and 0%"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "95 % et 95 %",
+     "dar": "95 % w 95 %",
+     "en": "95% and 95%"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "50 % et 0 %",
+     "dar": "50 % w 0 %",
+     "en": "50% and 0%"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "950/1000 = **95 %** d'exactitude, mais 0/50 = **0 %** de rappel : le modèle est inutile. Classes déséquilibrées → ne jamais regarder l'exactitude seule.",
+   "dar": "95 % walakin rappel 0 % : modèle ma kayselle7 l walou.",
+   "en": "95% accuracy but 0% recall: useless model."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Aucun malade n'est détecté : TP = 0.",
+    "dar": "TP = 0.",
+    "en": "TP = 0."
+   },
+   "c": {
+    "fr": "950 réponses sur 1000 sont justes.",
+    "dar": "950/1000 s7a7.",
+    "en": "950 of 1000 answers are right."
+   }
+  },
+  "tags": [
+   "metriques"
+  ]
+ }
+]

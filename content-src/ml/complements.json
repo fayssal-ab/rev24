@@ -1,0 +1,1778 @@
+{
+ "sections": {
+  "m-intro": {
+   "remove": [
+    4
+   ],
+   "insert": [
+    {
+     "at": 4,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "Famille",
+        "dar": "Famille",
+        "en": "Family"
+       },
+       {
+        "fr": "Question",
+        "dar": "So2al",
+        "en": "Question"
+       },
+       {
+        "fr": "Algorithmes",
+        "dar": "Algorithmes",
+        "en": "Algorithms"
+       },
+       {
+        "fr": "Chapitre",
+        "dar": "Fasl",
+        "en": "Chapter"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "fr": "Régression",
+         "dar": "Régression",
+         "en": "Regression"
+        },
+        {
+         "fr": "Combien ?",
+         "dar": "Ch7al ?",
+         "en": "How much?"
+        },
+        {
+         "fr": "linéaire simple, multiple, polynomiale",
+         "dar": "linéaire",
+         "en": "linear"
+        },
+        "1"
+       ],
+       [
+        "Classification",
+        {
+         "fr": "Quelle catégorie ?",
+         "dar": "Ach mn catégorie ?",
+         "en": "Which class?"
+        },
+        "KNN, SVM, arbres de décision",
+        "2"
+       ],
+       [
+        {
+         "fr": "Non supervisé",
+         "dar": "Non supervisé",
+         "en": "Unsupervised"
+        },
+        {
+         "fr": "Quels groupes ?",
+         "dar": "Ach mn groupes ?",
+         "en": "Which groups?"
+        },
+        "k-means",
+        "3"
+       ],
+       [
+        {
+         "fr": "Préparation",
+         "dar": "Préparation",
+         "en": "Preparation"
+        },
+        {
+         "fr": "Mes données sont-elles propres ?",
+         "dar": "Data n9iya ?",
+         "en": "Is my data clean?"
+        },
+        {
+         "fr": "Analyse de données",
+         "dar": "Analyse de données",
+         "en": "Data analysis"
+        },
+        "4"
+       ],
+       [
+        {
+         "fr": "Ensemblistes",
+         "dar": "Ensemblistes",
+         "en": "Ensembles"
+        },
+        {
+         "fr": "Combiner des modèles ?",
+         "dar": "Njem3o modèles ?",
+         "en": "Combine models?"
+        },
+        {
+         "fr": "bagging, forêts aléatoires, boosting",
+         "dar": "bagging, boosting",
+         "en": "bagging, boosting"
+        },
+        "5"
+       ]
+      ]
+     }
+    },
+    {
+     "at": 15,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Programmation classique ou Machine Learning ?",
+       "dar": "Programmation classique wla ML ?",
+       "en": "Classic programming or ML?"
+      }
+     }
+    },
+    {
+     "at": 16,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "Critère",
+        "dar": "Critère",
+        "en": "Criterion"
+       },
+       {
+        "fr": "Programmation classique",
+        "dar": "Programmation classique",
+        "en": "Classic programming"
+       },
+       {
+        "fr": "Machine Learning",
+        "dar": "Machine Learning",
+        "en": "Machine learning"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "fr": "Schéma",
+         "dar": "Schéma",
+         "en": "Scheme"
+        },
+        {
+         "fr": "**Règles + Données → Réponses**",
+         "dar": "Règles + Données → Réponses",
+         "en": "Rules + Data → Answers"
+        },
+        {
+         "fr": "**Données + Réponses → Règles**",
+         "dar": "Données + Réponses → Règles",
+         "en": "Data + Answers → Rules"
+        }
+       ],
+       [
+        {
+         "fr": "Pomme ou citron ?",
+         "dar": "Pomme wla citron ?",
+         "en": "Apple or lemon?"
+        },
+        {
+         "fr": "on écrit « si rouge et rond → pomme ; si jaune et ovale → citron »",
+         "dar": "kan-ktbou les règles b yeddina",
+         "en": "we write if/then rules"
+        },
+        {
+         "fr": "on montre 1 000 fruits déjà identifiés (couleur, forme, poids) ; la machine trouve seule ce qui les distingue",
+         "dar": "kan-werriwha 1000 fruit m3a jawab dyalhom",
+         "en": "we show 1,000 labelled fruits"
+        }
+       ],
+       [
+        {
+         "fr": "Une pomme jaune arrive",
+         "dar": "Pomme sefra",
+         "en": "A yellow apple"
+        },
+        {
+         "fr": "la règle se trompe : on ajoute des cas particuliers, le programme grossit sans fin",
+         "dar": "kan-zidou règles bla nihaya",
+         "en": "add special cases forever"
+        },
+        {
+         "fr": "on ajoute de nouveaux exemples, sans réécrire une ligne de code",
+         "dar": "kan-zidou exemples ghir",
+         "en": "just add examples"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "at": 17,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Démarche d'un projet de Machine Learning",
+       "dar": "Les étapes dyal projet ML",
+       "en": "Steps of an ML project"
+      }
+     }
+    },
+    {
+     "at": 18,
+     "item": {
+      "type": "steps",
+      "title": {
+       "fr": "Les 5 étapes (toujours les mêmes, quel que soit l'algorithme)",
+       "dar": "5 étapes",
+       "en": "5 steps"
+      },
+      "items": [
+       {
+        "title": {
+         "fr": "1 · Collecter",
+         "dar": "1 · Collecter",
+         "en": "1 · Collect"
+        },
+        "body": {
+         "fr": "les données : un fichier, une base, des capteurs.",
+         "dar": "Jme3 data.",
+         "en": "Gather the data."
+        }
+       },
+       {
+        "title": {
+         "fr": "2 · Explorer et nettoyer",
+         "dar": "2 · Explorer w n9i",
+         "en": "2 · Explore and clean"
+        },
+        "body": {
+         "fr": "erreurs, valeurs manquantes, distributions, relations entre variables.",
+         "dar": "NaN, erreurs, graphes.",
+         "en": "Errors, missing values, plots."
+        }
+       },
+       {
+        "title": {
+         "fr": "3 · Préparer",
+         "dar": "3 · Préparer",
+         "en": "3 · Prepare"
+        },
+        "body": {
+         "fr": "encoder, mettre à l'échelle (standardiser), séparer train / test.",
+         "dar": "Encoder, standardiser, train/test.",
+         "en": "Encode, scale, split."
+        }
+       },
+       {
+        "title": {
+         "fr": "4 · Entraîner",
+         "dar": "4 · Entraîner",
+         "en": "4 · Train"
+        },
+        "body": {
+         "fr": "un modèle : régression, KNN, SVM, arbres…",
+         "dar": "fit dyal modèle.",
+         "en": "Fit a model."
+        }
+       },
+       {
+        "title": {
+         "fr": "5 · Évaluer",
+         "dar": "5 · Évaluer",
+         "en": "5 · Evaluate"
+        },
+        "body": {
+         "fr": "sur le jeu de test, avec une métrique (MSE, R², précision…).",
+         "dar": "3la test b métrique.",
+         "en": "On the test set with a metric."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "at": 19,
+     "item": {
+      "type": "callout",
+      "kind": "tip",
+      "body": {
+       "fr": "Le chapitre 1 se concentre sur les étapes **4 et 5**, plus deux préparations : supprimer les valeurs manquantes et standardiser (section 8). Dans un vrai projet, les étapes 1 à 3 prennent pourtant **la plus grande partie du temps** : un modèle n'est jamais meilleur que ses données.",
+       "dar": "Chapitre 1 = étapes 4 w 5. Walakin f projet 7a9i9i, 1–3 homa li kayakhdo ktar w9t.",
+       "en": "Ch. 1 focuses on steps 4–5; steps 1–3 take most of the time in practice."
+      }
+     }
+    }
+   ]
+  },
+  "m-simple": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 14,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Moindres carrés : la solution exacte (annexe « Rappel sur la dérivation »)",
+       "dar": "Moindres carrés : l-7al l-exact",
+       "en": "Least squares: the exact solution"
+      }
+     }
+    },
+    {
+     "at": 15,
+     "item": {
+      "type": "callout",
+      "kind": "def",
+      "body": {
+       "fr": "**Pourquoi le carré, et pas la somme ou la valeur absolue ?**\n1. **Σ résidus** : les erreurs positives et négatives se compensent. Exemple de l'annexe : résidus +2, −3, +1, −2 → somme −2, alors que le modèle se trompe sur les 4 points.\n2. **Σ |résidus|** = 8 : mieux, mais |e| n'est **pas dérivable en 0** (coin de la courbe), donc difficile à minimiser par calcul.\n3. **Σ résidus²** = 4 + 9 + 1 + 4 = 18 : toujours ≥ 0, **dérivable partout**, et **pénalise les grandes erreurs** (une erreur de 3 compte 9, une erreur de 10 compte 100).",
+       "dar": "Σ r katkhwi (±) ; |r| ma katdériva-ch f 0 ; r² dima ≥ 0, katdériva, w katkhalles l-ghaltat l-kbar ktar.",
+       "en": "Sum cancels out; |r| is not differentiable at 0; r² is positive, smooth and punishes big errors."
+      }
+     }
+    },
+    {
+     "at": 16,
+     "item": {
+      "type": "steps",
+      "title": {
+       "fr": "Trouver a et b par le calcul (annexe : β₀ = b, β₁ = a)",
+       "dar": "N7sbou a w b b dérivées",
+       "en": "Solve for a and b"
+      },
+      "items": [
+       {
+        "title": {
+         "fr": "1 · Le coût",
+         "dar": "1 · Le coût",
+         "en": "1 · Cost"
+        },
+        "body": {
+         "fr": "J(b, a) = Σ (yᵢ − b − a xᵢ)². On cherche le **fond du bol** : là où les deux dérivées partielles valent 0.",
+         "dar": "J = Σ (y − b − ax)², nlewjo 3la l-9a3.",
+         "en": "Find where both partial derivatives are 0."
+        }
+       },
+       {
+        "title": {
+         "fr": "2 · Règle de la chaîne",
+         "dar": "2 · Règle de la chaîne",
+         "en": "2 · Chain rule"
+        },
+        "body": {
+         "fr": "(u²)′ = 2u · u′. Avec u = yᵢ − b − a xᵢ : ∂u/∂b = −1 et ∂u/∂a = −xᵢ. Donc **∂J/∂b = −2 Σ (yᵢ − b − a xᵢ)** et **∂J/∂a = −2 Σ xᵢ (yᵢ − b − a xᵢ)**.",
+         "dar": "(u²)′ = 2u·u′.",
+         "en": "(u²)′ = 2u·u′."
+        }
+       },
+       {
+        "title": {
+         "fr": "3 · ∂J/∂b = 0",
+         "dar": "3 · ∂J/∂b = 0",
+         "en": "3 · ∂J/∂b = 0"
+        },
+        "body": {
+         "fr": "Σ yᵢ − n b − a Σ xᵢ = 0 → on divise par n : **b = ȳ − a x̄**.",
+         "dar": "b = ȳ − a x̄.",
+         "en": "b = ȳ − a x̄."
+        }
+       },
+       {
+        "title": {
+         "fr": "4 · ∂J/∂a = 0",
+         "dar": "4 · ∂J/∂a = 0",
+         "en": "4 · ∂J/∂a = 0"
+        },
+        "body": {
+         "fr": "On remplace b, puis on regroupe : **a = Σ (xᵢ − x̄)(yᵢ − ȳ) / Σ (xᵢ − x̄)² = Cov(x, y) / Var(x)**.",
+         "dar": "a = Cov / Var.",
+         "en": "a = Cov / Var."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "at": 17,
+     "item": {
+      "type": "callout",
+      "kind": "key",
+      "body": {
+       "fr": "Conséquence : la droite des moindres carrés passe **toujours par le point moyen (x̄ ; ȳ)**, car ȳ = a x̄ + b.",
+       "dar": "Droite dima katdouz mn (x̄ ; ȳ).",
+       "en": "The line always goes through (x̄, ȳ)."
+      }
+     }
+    },
+    {
+     "at": 18,
+     "item": {
+      "type": "text",
+      "body": {
+       "fr": "Exemple sur les trois points des exercices 3.1 et 3.2 : (1 ; 2), (2 ; 2), (3 ; 5). x̄ = 2 et ȳ = 3.",
+       "dar": "Les 3 points (1;2), (2;2), (3;5) : x̄ = 2, ȳ = 3.",
+       "en": "Points (1;2), (2;2), (3;5): x̄ = 2, ȳ = 3."
+      }
+     }
+    },
+    {
+     "at": 19,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "x",
+        "dar": "x",
+        "en": "x"
+       },
+       {
+        "fr": "y",
+        "dar": "y",
+        "en": "y"
+       },
+       {
+        "fr": "x − x̄",
+        "dar": "x − x̄",
+        "en": "x − x̄"
+       },
+       {
+        "fr": "y − ȳ",
+        "dar": "y − ȳ",
+        "en": "y − ȳ"
+       },
+       {
+        "fr": "(x − x̄)(y − ȳ)",
+        "dar": "(x − x̄)(y − ȳ)",
+        "en": "(x − x̄)(y − ȳ)"
+       },
+       {
+        "fr": "(x − x̄)²",
+        "dar": "(x − x̄)²",
+        "en": "(x − x̄)²"
+       }
+      ],
+      "rows": [
+       [
+        "1",
+        "2",
+        "−1",
+        "−1",
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "0",
+        "−1",
+        "0",
+        "0"
+       ],
+       [
+        "3",
+        "5",
+        "1",
+        "2",
+        "2",
+        "1"
+       ],
+       [
+        {
+         "fr": "**Σ**",
+         "dar": "**Σ**",
+         "en": "**Σ**"
+        },
+        "—",
+        "—",
+        "—",
+        "**3**",
+        "**2**"
+       ]
+      ]
+     }
+    },
+    {
+     "at": 20,
+     "item": {
+      "type": "callout",
+      "kind": "example",
+      "body": {
+       "fr": "a = 3 / 2 = **1,5** et b = ȳ − a x̄ = 3 − 1,5 × 2 = **0** → ŷ = 1,5X : c'est bien **M₂**, le meilleur modèle de l'exercice 3.2 (J = 0,25).",
+       "dar": "a = 1,5 ; b = 0 → M₂.",
+       "en": "a = 1.5, b = 0 → M₂."
+      }
+     }
+    },
+    {
+     "at": 21,
+     "item": {
+      "type": "callout",
+      "kind": "tip",
+      "body": {
+       "fr": "Formule exacte ou descente de gradient ? Pour la régression linéaire, la formule donne directement le minimum : c'est ce que calcule `LinearRegression().fit()`. La **descente de gradient** sert quand il n'existe pas de formule simple (beaucoup de paramètres, autres modèles) ou quand les données sont trop nombreuses.",
+       "dar": "LinearRegression katst3mel formule exacte ; gradient mli ma kaynach formule.",
+       "en": "fit() uses the exact solution; gradient descent when no closed form."
+      }
+     }
+    },
+    {
+     "at": 22,
+     "item": {
+      "type": "callout",
+      "kind": "darija",
+      "body": {
+       "fr": "F darija : bach tl9a a w b bla gradient : 7seb x̄ w ȳ, dir tableau (x − x̄), (y − ȳ), produit w (x − x̄)². a = Σ produit / Σ (x − x̄)², w b = ȳ − a x̄. Droite dima katdouz mn (x̄ ; ȳ).",
+       "dar": "a = Σ produit / Σ (x − x̄)², b = ȳ − a x̄.",
+       "en": "a = Σ products / Σ (x − x̄)², b = ȳ − a x̄."
+      }
+     }
+    },
+    {
+     "at": 23,
+     "item": {
+      "type": "miniQuiz",
+      "questionIds": [
+       "mq-100",
+       "mq-101"
+      ]
+     }
+    }
+   ]
+  },
+  "m-r2-bic": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 17,
+     "item": {
+      "type": "callout",
+      "kind": "trap",
+      "body": {
+       "fr": "**Attention à K dans le BIC.** Le **cours** (diapos, exercice 7.2 et code de la section 8) prend **K = d** (le degré). L'**énoncé du TP2** prend **K = d + 1** (les d coefficients + l'intercept b). Passer de d à d + 1 ajoute la même valeur ln(n) à **tous** les BIC : le degré choisi ne change pas. À l'examen, utilisez la définition donnée dans l'énoncé ; sinon, celle du cours.",
+       "dar": "Cours : K = d. TP2 : K = d + 1. Nefs degré f l-akhir. F l-examen tba3 l-énoncé.",
+       "en": "Course: K = d. TP2: K = d + 1. Same chosen degree. Follow the exam statement."
+      }
+     }
+    },
+    {
+     "at": 18,
+     "item": {
+      "type": "miniQuiz",
+      "questionIds": [
+       "mq-105"
+      ]
+     }
+    }
+   ]
+  },
+  "m-tp-regression": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 9,
+     "item": {
+      "type": "callout",
+      "kind": "trap",
+      "body": {
+       "fr": "Graphiques : les diapos de la section 8 tracent les salaires **en milliers** (`/ 1000`, kDHS). L'énoncé du **TP1** demande le contraire : « Tous les salaires et axes doivent être exprimés en **DHS**. Ne divisez pas les salaires par 1 000. » Dans le TP, on garde les DHS.",
+       "dar": "Diapos : / 1000. TP1 : la, khalli DHS.",
+       "en": "Slides divide by 1000; TP1 says keep DHS."
+      }
+     }
+    },
+    {
+     "at": 10,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Résultats réels obtenus en exécutant TP1 et TP2",
+       "dar": "Natayej dyal TP1 w TP2",
+       "en": "Actual TP1 and TP2 results"
+      }
+     }
+    },
+    {
+     "at": 11,
+     "item": {
+      "type": "text",
+      "body": {
+       "fr": "Exécution avec scikit-learn sur `employes_ml_demo.csv` (80 lignes → 77 après `dropna()`, 61 train / 16 test, `random_state=42`).",
+       "dar": "scikit-learn, 77 ligne, 61/16.",
+       "en": "scikit-learn, 77 rows, 61/16 split."
+      }
+     }
+    },
+    {
+     "at": 12,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "TP1 · élément",
+        "dar": "TP1",
+        "en": "TP1 item"
+       },
+       {
+        "fr": "Valeur",
+        "dar": "Valeur",
+        "en": "Value"
+       },
+       {
+        "fr": "Lecture",
+        "dar": "Ma3na",
+        "en": "Meaning"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "fr": "Valeurs manquantes",
+         "dar": "NaN",
+         "en": "Missing"
+        },
+        {
+         "fr": "Age 1, Level 1, Salary 1",
+         "dar": "3",
+         "en": "3"
+        },
+        {
+         "fr": "3 lignes supprimées",
+         "dar": "3 lignes",
+         "en": "3 rows dropped"
+        }
+       ],
+       [
+        {
+         "fr": "Pente a",
+         "dar": "a",
+         "en": "Slope a"
+        },
+        "4 117,23",
+        {
+         "fr": "+4 117 DHS par année d'expérience",
+         "dar": "+4117/3am",
+         "en": "+4,117 per year"
+        }
+       ],
+       [
+        {
+         "fr": "Ordonnée b",
+         "dar": "b",
+         "en": "Intercept b"
+        },
+        "39 296,85",
+        {
+         "fr": "salaire prédit à 0 an",
+         "dar": "salaire débutant",
+         "en": "starting salary"
+        }
+       ],
+       [
+        {
+         "fr": "Prédictions 3 / 8,5 / 12 ans",
+         "dar": "Prédictions",
+         "en": "Predictions"
+        },
+        "51 649 · 74 293 · 88 704",
+        {
+         "fr": "écart = a × écart d'années",
+         "dar": "a × Δ",
+         "en": "a × Δ"
+        }
+       ],
+       [
+        {
+         "fr": "MSE test",
+         "dar": "MSE",
+         "en": "Test MSE"
+        },
+        {
+         "fr": "66 031 951 DHS²",
+         "dar": "DHS²",
+         "en": "DHS²"
+        },
+        {
+         "fr": "RMSE ≈ 8 126 DHS",
+         "dar": "RMSE",
+         "en": "RMSE"
+        }
+       ],
+       [
+        {
+         "fr": "R² test / train",
+         "dar": "R²",
+         "en": "R²"
+        },
+        "0,848 / 0,898",
+        {
+         "fr": "le train est optimiste",
+         "dar": "train optimiste",
+         "en": "train is optimistic"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "at": 13,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "TP2 · élément",
+        "dar": "TP2",
+        "en": "TP2 item"
+       },
+       {
+        "fr": "Valeur",
+        "dar": "Valeur",
+        "en": "Value"
+       },
+       {
+        "fr": "Lecture",
+        "dar": "Ma3na",
+        "en": "Meaning"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "fr": "Multiple",
+         "dar": "Multiple",
+         "en": "Multiple"
+        },
+        {
+         "fr": "ŷ = 39 459 + 4 254,70·Exp − 309,89·Âge + 5 348,62·Niveau",
+         "dar": "3 coefficients",
+         "en": "3 coefficients"
+        },
+        {
+         "fr": "âge négatif : corrélation avec l'expérience, pas une causalité",
+         "dar": "machi causalité",
+         "en": "not causal"
+        }
+       ],
+       [
+        {
+         "fr": "Standardisation",
+         "dar": "Standardisation",
+         "en": "Scaling"
+        },
+        {
+         "fr": "μ = 9,62 / 35,07 / 1,75 ; σ = 4,66 / 5,27 / 0,82",
+         "dar": "μ, σ dyal train",
+         "en": "train μ, σ"
+        },
+        {
+         "fr": "prédictions identiques (écart 3·10⁻¹¹)",
+         "dar": "nefs prédictions",
+         "en": "same predictions"
+        }
+       ],
+       [
+        {
+         "fr": "Polynôme d = 2",
+         "dar": "d = 2",
+         "en": "d = 2"
+        },
+        "ŷ = 33 711 + 6 005,95x − 110,17x²",
+        {
+         "fr": "x² négatif : courbe concave",
+         "dar": "concave",
+         "en": "concave"
+        }
+       ],
+       [
+        {
+         "fr": "BIC (K = d + 1)",
+         "dar": "BIC",
+         "en": "BIC"
+        },
+        "1078,69 · **1076,79** · 1080,30 · 1083,39 · 1089,74 · 1098,75",
+        {
+         "fr": "minimum pour **d = 2**",
+         "dar": "d = 2",
+         "en": "d = 2"
+        }
+       ],
+       [
+        {
+         "fr": "Test : simple",
+         "dar": "Simple",
+         "en": "Simple"
+        },
+        {
+         "fr": "RMSE 8 126 · R² 0,848",
+         "dar": "0,848",
+         "en": "0.848"
+        },
+        {
+         "fr": "référence",
+         "dar": "référence",
+         "en": "baseline"
+        }
+       ],
+       [
+        {
+         "fr": "Test : multiple",
+         "dar": "Multiple",
+         "en": "Multiple"
+        },
+        {
+         "fr": "**RMSE 6 345 · R² 0,907**",
+         "dar": "0,907",
+         "en": "0.907"
+        },
+        {
+         "fr": "meilleur modèle",
+         "dar": "a7ssan",
+         "en": "best"
+        }
+       ],
+       [
+        {
+         "fr": "Test : polynôme d = 2",
+         "dar": "Poly",
+         "en": "Poly"
+        },
+        {
+         "fr": "RMSE 6 964 · R² 0,888",
+         "dar": "0,888",
+         "en": "0.888"
+        },
+        {
+         "fr": "courbe concave",
+         "dar": "concave",
+         "en": "concave"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "at": 14,
+     "item": {
+      "type": "callout",
+      "kind": "tip",
+      "body": {
+       "fr": "Si vous calculez le BIC avec `PolynomialFeatures` sur l'expérience **brute**, le MSE train remonte pour d = 5 et 6 (15,5⁶ ≈ 1,4·10⁷ : erreurs d'arrondi). En théorie il ne peut que baisser. Le code du cours évite le problème en standardisant d'abord (`sc.transform(X_tr)`). Le degré 2 reste le meilleur dans les deux cas.",
+       "dar": "MSE kayTla3 f d = 5, 6 ghir b sabab l-arrondi ; standardiser 9bel.",
+       "en": "Rising MSE at d = 5, 6 is rounding; scale first."
+      }
+     }
+    },
+    {
+     "at": 15,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Réponses courtes aux questions des énoncés",
+       "dar": "Jwab 9sir 3la les questions",
+       "en": "Short answers to the lab questions"
+      }
+     }
+    },
+    {
+     "at": 16,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "Question",
+        "dar": "So2al",
+        "en": "Question"
+       },
+       {
+        "fr": "Réponse",
+        "dar": "Jawab",
+        "en": "Answer"
+       }
+      ],
+      "rows": [
+       [
+        {
+         "fr": "Pourquoi une régression et pas une classification ?",
+         "dar": "3lach régression ?",
+         "en": "Why regression?"
+        },
+        {
+         "fr": "y (Salary) est un nombre continu, pas une catégorie.",
+         "dar": "y ra9m.",
+         "en": "y is a number."
+        }
+       ],
+       [
+        {
+         "fr": "Pourquoi contrôler les NaN avant `fit()` ?",
+         "dar": "3lach NaN 9bel fit ?",
+         "en": "Why check NaN?"
+        },
+        {
+         "fr": "`fit()` refuse les NaN (ValueError) et une ligne sans salaire n'apprend rien.",
+         "dar": "fit kayrfed NaN.",
+         "en": "fit rejects NaN."
+        }
+       ],
+       [
+        {
+         "fr": "Pourquoi `df[[\"YearsExperience\"]]` ?",
+         "dar": "3lach [[ ]] ?",
+         "en": "Why [[ ]]?"
+        },
+        {
+         "fr": "X doit être un tableau 2D (n × p), même avec une seule colonne ; y est une Series 1D.",
+         "dar": "X 2D.",
+         "en": "X must be 2D."
+        }
+       ],
+       [
+        {
+         "fr": "La droite doit-elle passer par tous les points ?",
+         "dar": "Droite f ga3 points ?",
+         "en": "Through all points?"
+        },
+        {
+         "fr": "Non : elle minimise la somme des carrés ; le salaire dépend d'autres facteurs. Passer par tous = sur-apprentissage.",
+         "dar": "La, moindres carrés.",
+         "en": "No: least squares."
+        }
+       ],
+       [
+        {
+         "fr": "Pourquoi les prédictions 3, 8,5 et 12 ans diffèrent ?",
+         "dar": "3lach ykhtalfo ?",
+         "en": "Why different?"
+        },
+        {
+         "fr": "ŷ = aX + b : l'écart vaut a × écart d'années (9 × 4 117 ≈ 37 055).",
+         "dar": "a × Δ.",
+         "en": "a × Δ."
+        }
+       ],
+       [
+        {
+         "fr": "Unité du MSE ? Pourquoi pas seulement train ?",
+         "dar": "Unité MSE ?",
+         "en": "MSE unit?"
+        },
+        {
+         "fr": "DHS² (RMSE en DHS). Le train a servi à apprendre : score optimiste ; le test mesure la généralisation.",
+         "dar": "DHS² ; test.",
+         "en": "DHS²; use test."
+        }
+       ],
+       [
+        {
+         "fr": "Le signe d'un coefficient prouve-t-il une causalité ?",
+         "dar": "Causalité ?",
+         "en": "Causality?"
+        },
+        {
+         "fr": "Non : association « toutes choses égales par ailleurs », influencée par les corrélations entre variables.",
+         "dar": "La.",
+         "en": "No."
+        }
+       ],
+       [
+        {
+         "fr": "Pourquoi `fit_transform(X_test)` est faux ?",
+         "dar": "fit_transform test ?",
+         "en": "fit_transform on test?"
+        },
+        {
+         "fr": "Fuite de données : μ et σ du test serviraient à préparer le modèle ; train et test n'auraient plus la même échelle.",
+         "dar": "Fuite.",
+         "en": "Leakage."
+        }
+       ],
+       [
+        {
+         "fr": "Polynomiale : plus de variables ou plus de puissances ?",
+         "dar": "Variables wla puissances ?",
+         "en": "Features or powers?"
+        },
+        {
+         "fr": "Plus de puissances de la même variable (x, x²) ; le modèle reste linéaire en ses coefficients.",
+         "dar": "Puissances.",
+         "en": "Powers."
+        }
+       ],
+       [
+        {
+         "fr": "Pourquoi bon sur train mais mauvais sur test ?",
+         "dar": "Train mzyan, test khayb ?",
+         "en": "Good train, bad test?"
+        },
+        {
+         "fr": "Sur-apprentissage : le modèle apprend le bruit des données d'entraînement.",
+         "dar": "Sur-apprentissage.",
+         "en": "Overfitting."
+        }
+       ],
+       [
+        {
+         "fr": "Limite du codage 1/2/3 ?",
+         "dar": "Codage 1/2/3 ?",
+         "en": "1/2/3 coding?"
+        },
+        {
+         "fr": "Il impose des écarts égaux entre niveaux ; alternative : one-hot (`pd.get_dummies(..., drop_first=True)`).",
+         "dar": "One-hot.",
+         "en": "One-hot."
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "at": 17,
+     "item": {
+      "type": "miniQuiz",
+      "questionIds": [
+       "mq-104"
+      ]
+     }
+    }
+   ]
+  },
+  "m-knn": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 8,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Le code du TP, ligne par ligne",
+       "dar": "Code ligne b ligne",
+       "en": "The code line by line"
+      }
+     }
+    },
+    {
+     "at": 9,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "Ligne",
+        "dar": "Ligne",
+        "en": "Line"
+       },
+       {
+        "fr": "Rôle",
+        "dar": "Dor",
+        "en": "Role"
+       }
+      ],
+      "rows": [
+       [
+        "`plt.axis('equal')`",
+        {
+         "fr": "repère orthonormé : les distances du dessin sont les vraies distances",
+         "dar": "repère orthonormé",
+         "en": "equal axes"
+        }
+       ],
+       [
+        "`x[lab==0]`",
+        {
+         "fr": "sélectionne seulement les iris de l'espèce 0 (setosa)",
+         "dar": "ghir setosa",
+         "en": "only setosa"
+        }
+       ],
+       [
+        "`d = list(zip(x, y))`",
+        {
+         "fr": "regroupe les deux listes en couples : [(1.4, 0.2), (1.4, 0.2), …]",
+         "dar": "couples (x, y)",
+         "en": "pairs (x, y)"
+        }
+       ],
+       [
+        "`model.fit(d, lab)`",
+        {
+         "fr": "associe chaque couple à son étiquette (mémorise les exemples)",
+         "dar": "kay7fd",
+         "en": "stores examples"
+        }
+       ],
+       [
+        "`model.predict([[2.5, 0.75]])`",
+        {
+         "fr": "renvoie un **tableau** d'un seul élément → `prediction[0]` donne l'étiquette",
+         "dar": "prediction[0]",
+         "en": "prediction[0]"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "at": 10,
+     "item": {
+      "type": "heading",
+      "body": {
+       "fr": "Résultats obtenus (iris.csv : 150 iris, 50 par espèce)",
+       "dar": "Natayej (150 iris)",
+       "en": "Results (150 irises)"
+      }
+     }
+    },
+    {
+     "at": 11,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "Rang",
+        "dar": "Rang",
+        "en": "Rank"
+       },
+       {
+        "fr": "Voisin de (2,5 ; 0,75)",
+        "dar": "Voisin",
+        "en": "Neighbour"
+       },
+       {
+        "fr": "Espèce",
+        "dar": "Espèce",
+        "en": "Species"
+       },
+       {
+        "fr": "Distance",
+        "dar": "Distance",
+        "en": "Distance"
+       }
+      ],
+      "rows": [
+       [
+        "1",
+        "(3,0 ; 1,1)",
+        "versicolor",
+        "0,610"
+       ],
+       [
+        "2",
+        "(1,9 ; 0,4)",
+        "setosa",
+        "0,695"
+       ],
+       [
+        "3",
+        "(1,9 ; 0,2)",
+        "setosa",
+        "0,814"
+       ],
+       [
+        "4",
+        "(3,3 ; 1,0)",
+        "versicolor",
+        "0,838"
+       ],
+       [
+        "5",
+        "(3,3 ; 1,0)",
+        "versicolor",
+        "0,838"
+       ]
+      ]
+     }
+    },
+    {
+     "at": 12,
+     "item": {
+      "type": "table",
+      "headers": [
+       {
+        "fr": "k",
+        "dar": "k",
+        "en": "k"
+       },
+       {
+        "fr": "Votes setosa / versicolor",
+        "dar": "Votes",
+        "en": "Votes"
+       },
+       {
+        "fr": "Prédiction",
+        "dar": "Prédiction",
+        "en": "Prediction"
+       }
+      ],
+      "rows": [
+       [
+        "1",
+        "0 / 1",
+        "versicolor"
+       ],
+       [
+        "3",
+        "2 / 1",
+        "**setosa**"
+       ],
+       [
+        "5",
+        "2 / 3",
+        "**versicolor**"
+       ],
+       [
+        "7",
+        "4 / 3",
+        "setosa"
+       ],
+       [
+        "9",
+        "6 / 3",
+        "setosa"
+       ],
+       [
+        "11",
+        "8 / 3",
+        "setosa"
+       ],
+       [
+        "15",
+        "10 / 5",
+        "setosa"
+       ]
+      ]
+     }
+    },
+    {
+     "at": 13,
+     "item": {
+      "type": "callout",
+      "kind": "key",
+      "body": {
+       "fr": "Le **même iris** change d'espèce selon k : setosa pour k = 3, **versicolor pour k = 5** (les deux nouveaux voisins sont versicolor, vote 3 contre 2), puis setosa de façon stable à partir de k = 7. L'iris facile (2 ; 0,5) est setosa pour tous les k testés.",
+       "dar": "k = 3 → setosa, k = 5 → versicolor, k ≥ 7 → setosa.",
+       "en": "k = 3 setosa, k = 5 versicolor, k ≥ 7 setosa."
+      }
+     }
+    },
+    {
+     "at": 14,
+     "item": {
+      "type": "callout",
+      "kind": "tip",
+      "body": {
+       "fr": "Choisir k : un k **impair** évite les égalités entre deux classes ; en pratique, on choisit k en mesurant la précision sur un jeu de test ou par validation croisée.",
+       "dar": "k impair, w khtar b test.",
+       "en": "Odd k; choose with a test set."
+      }
+     }
+    },
+    {
+     "at": 15,
+     "item": {
+      "type": "callout",
+      "kind": "darija",
+      "body": {
+       "fr": "F darija : KNN ma kayt3allem walou f fit, ghir kay7fd. F predict kay7seb distance m3a ga3 les points, kayakhod k l9rab w kaydir vote. (2,5 ; 0,75) : k=3 setosa, k=5 versicolor : donc k mohim bzaf.",
+       "dar": "k kaybeddel l-jawab.",
+       "en": "k changes the answer."
+      }
+     }
+    },
+    {
+     "at": 16,
+     "item": {
+      "type": "miniQuiz",
+      "questionIds": [
+       "mq-102",
+       "mq-103"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "keyPoints": {
+  "m-intro": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 3,
+     "item": {
+      "fr": "Projet ML : collecter → explorer/nettoyer → préparer → entraîner → évaluer.",
+      "dar": "5 étapes.",
+      "en": "5 steps."
+     }
+    }
+   ]
+  },
+  "m-simple": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 3,
+     "item": {
+      "fr": "Moindres carrés : a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², b = ȳ − a x̄ ; la droite passe par (x̄ ; ȳ).",
+      "dar": "a = Cov/Var, b = ȳ − a x̄.",
+      "en": "a = Cov/Var, b = ȳ − a x̄."
+     }
+    }
+   ]
+  },
+  "m-knn": {
+   "remove": [],
+   "insert": [
+    {
+     "at": 3,
+     "item": {
+      "fr": "(2,5 ; 0,75) : k = 3 → setosa, k = 5 → versicolor (vote 3 contre 2).",
+      "dar": "k=3 setosa, k=5 versicolor.",
+      "en": "k=3 setosa, k=5 versicolor."
+     }
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "mq-102",
+   "module": "ml",
+   "chapter": "m-knn",
+   "difficulty": 2,
+   "kind": "single",
+   "prompt": {
+    "fr": "TP KNN (150 iris) : iris (2,5 ; 0,75) avec **k = 5**. Prédiction ?",
+    "dar": "k = 5 : prédiction ?",
+    "en": "k = 5: prediction?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "fr": "setosa",
+      "dar": "setosa",
+      "en": "setosa"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "fr": "versicolor",
+      "dar": "versicolor",
+      "en": "versicolor"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "fr": "virginica",
+      "dar": "virginica",
+      "en": "virginica"
+     }
+    }
+   ],
+   "answer": "b",
+   "explanation": {
+    "fr": "Les 5 voisins : 3 versicolor (0,610 ; 0,838 ; 0,838) et 2 setosa (0,695 ; 0,814) → **versicolor**, alors que k = 3 donnait setosa.",
+    "dar": "3 versicolor vs 2 setosa.",
+    "en": "3 vs 2."
+   },
+   "wrongExplanations": {
+    "a": {
+     "fr": "C'est la réponse pour k = 3, pas pour k = 5.",
+     "dar": "Hadi dyal k = 3.",
+     "en": "That is k = 3."
+    },
+    "c": {
+     "fr": "Aucun des 5 voisins n'est virginica : les virginica ont des pétales bien plus grands.",
+     "dar": "Ta wa7ed virginica.",
+     "en": "No virginica among them."
+    }
+   },
+   "tags": [
+    "knn"
+   ]
+  },
+  {
+   "id": "mq-103",
+   "module": "ml",
+   "chapter": "m-knn",
+   "difficulty": 1,
+   "kind": "single",
+   "prompt": {
+    "fr": "Pourquoi écrit-on `prediction[0]` après `model.predict([[longueur, largeur]])` ?",
+    "dar": "3lach prediction[0] ?",
+    "en": "Why prediction[0]?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "fr": "predict renvoie un tableau (un élément par point demandé)",
+      "dar": "predict kayrj3 tableau",
+      "en": "predict returns an array"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "fr": "pour prendre le voisin le plus proche",
+      "dar": "a9rab voisin",
+      "en": "nearest neighbour"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "fr": "pour choisir l'espèce 0 (setosa)",
+      "dar": "espèce 0",
+      "en": "species 0"
+     }
+    }
+   ],
+   "answer": "a",
+   "explanation": {
+    "fr": "On peut prédire plusieurs points d'un coup : predict renvoie un tableau. Avec un seul point, l'étiquette est l'élément 0.",
+    "dar": "Tableau d'un seul élément.",
+    "en": "One-element array."
+   },
+   "wrongExplanations": {
+    "b": {
+     "fr": "Les voisins sont donnés par kneighbors(), pas par predict().",
+     "dar": "Voisins b kneighbors().",
+     "en": "Neighbours come from kneighbors()."
+    },
+    "c": {
+     "fr": "L'indice 0 désigne la première prédiction, pas l'espèce 0.",
+     "dar": "0 = awel prédiction.",
+     "en": "Index 0 = first prediction."
+    }
+   },
+   "tags": [
+    "knn",
+    "python"
+   ]
+  },
+  {
+   "id": "mq-105",
+   "module": "ml",
+   "chapter": "m-r2-bic",
+   "difficulty": 2,
+   "kind": "single",
+   "prompt": {
+    "fr": "Le cours prend K = d, le TP2 prend K = d + 1. Effet sur le degré choisi par le BIC (même n) ?",
+    "dar": "K = d wla d + 1 : ach kaytbeddel f degré ?",
+    "en": "K = d vs d + 1: effect on the chosen degree?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "fr": "Aucun : on ajoute la même valeur ln(n) à tous les BIC",
+      "dar": "Walou",
+      "en": "None"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "fr": "Le TP2 choisit toujours un degré plus petit",
+      "dar": "Degré sghir",
+      "en": "Smaller degree"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "fr": "Le TP2 choisit toujours un degré plus grand",
+      "dar": "Degré kbir",
+      "en": "Larger degree"
+     }
+    }
+   ],
+   "answer": "a",
+   "explanation": {
+    "fr": "BIC(d) + ln(n) pour tous les d : le minimum reste au même degré. Sur les données du TP2, d = 2 dans les deux cas.",
+    "dar": "Nefs constante → nefs minimum.",
+    "en": "Same constant, same minimum."
+   },
+   "wrongExplanations": {
+    "b": {
+     "fr": "La constante ln(n) s'ajoute à tous les degrés : l'ordre des BIC ne change pas.",
+     "dar": "Nefs constante.",
+     "en": "Same constant for all."
+    },
+    "c": {
+     "fr": "Ajouter la même valeur partout ne déplace pas le minimum.",
+     "dar": "Minimum ma kaytbeddelch.",
+     "en": "Minimum does not move."
+    }
+   },
+   "tags": [
+    "bic"
+   ]
+  },
+  {
+   "id": "mq-100",
+   "module": "ml",
+   "chapter": "m-simple",
+   "difficulty": 2,
+   "kind": "numeric",
+   "prompt": {
+    "fr": "Points (1 ; 2), (2 ; 2), (3 ; 5). Par les moindres carrés, a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)². Valeur de a ?",
+    "dar": "(1;2), (2;2), (3;5) : a = Σ produit / Σ (x − x̄)² ?",
+    "en": "(1;2), (2;2), (3;5): least-squares slope a?"
+   },
+   "answer": 1.5,
+   "tolerance": 0.01,
+   "explanation": {
+    "fr": "x̄ = 2, ȳ = 3 ; Σ(x − x̄)(y − ȳ) = 1 + 0 + 2 = 3 ; Σ(x − x̄)² = 2 → a = **1,5**, puis b = 3 − 1,5 × 2 = 0 : c'est M₂.",
+    "dar": "3 / 2 = 1,5.",
+    "en": "3 / 2 = 1.5."
+   },
+   "wrongExplanations": {
+    "3": {
+     "fr": "Tu as oublié de diviser par Σ(x − x̄)² = 2.",
+     "dar": "9sem 3la 2.",
+     "en": "Divide by 2."
+    }
+   },
+   "tags": [
+    "moindres-carrés"
+   ]
+  },
+  {
+   "id": "mq-101",
+   "module": "ml",
+   "chapter": "m-simple",
+   "difficulty": 1,
+   "kind": "single",
+   "prompt": {
+    "fr": "La droite des moindres carrés passe toujours par…",
+    "dar": "Droite dima katdouz mn…",
+    "en": "The least-squares line always goes through…"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "fr": "le point moyen (x̄ ; ȳ)",
+      "dar": "(x̄ ; ȳ)",
+      "en": "(x̄, ȳ)"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "fr": "l'origine (0 ; 0)",
+      "dar": "(0 ; 0)",
+      "en": "(0, 0)"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "fr": "le premier point du tableau",
+      "dar": "awel point",
+      "en": "the first point"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "fr": "le point de salaire maximal",
+      "dar": "max",
+      "en": "the max point"
+     }
+    }
+   ],
+   "answer": "a",
+   "explanation": {
+    "fr": "∂J/∂b = 0 donne b = ȳ − a x̄, donc ȳ = a x̄ + b : le point (x̄ ; ȳ) est sur la droite.",
+    "dar": "b = ȳ − a x̄.",
+    "en": "b = ȳ − a x̄."
+   },
+   "wrongExplanations": {
+    "b": {
+     "fr": "Seulement si b = 0, ce qui n'est pas général.",
+     "dar": "Ghir ila b = 0.",
+     "en": "Only if b = 0."
+    },
+    "c": {
+     "fr": "Rien n'oblige la droite à passer par un point particulier du tableau.",
+     "dar": "Machi daroura.",
+     "en": "Not required."
+    },
+    "d": {
+     "fr": "Le point de salaire maximal est souvent loin de la droite.",
+     "dar": "Machi daroura.",
+     "en": "Not required."
+    }
+   },
+   "tags": [
+    "moindres-carrés"
+   ]
+  },
+  {
+   "id": "mq-104",
+   "module": "ml",
+   "chapter": "m-tp-regression",
+   "difficulty": 1,
+   "kind": "numeric",
+   "prompt": {
+    "fr": "TP1 : ŷ = 4 117,23 × Expérience + 39 296,85. Salaire prédit (DHS/an, arrondi à l'unité) pour 8,5 ans ?",
+    "dar": "ŷ = 4117,23X + 39296,85, X = 8,5 ?",
+    "en": "ŷ = 4117.23X + 39296.85, X = 8.5?"
+   },
+   "answer": 74293,
+   "tolerance": 1,
+   "explanation": {
+    "fr": "4 117,23 × 8,5 = 34 996,46 ; + 39 296,85 = **74 293 DHS/an**.",
+    "dar": "34 996 + 39 297.",
+    "en": "34,996 + 39,297."
+   },
+   "wrongExplanations": {
+    "34996": {
+     "fr": "Tu as oublié b.",
+     "dar": "Nsiti b.",
+     "en": "You forgot b."
+    }
+   },
+   "tags": [
+    "tp1"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "mx-24",
+   "module": "ml",
+   "chapter": "m-simple",
+   "difficulty": 3,
+   "title": {
+    "fr": "Moindres carrés à la main (données de l'exercice 5.1)",
+    "dar": "Moindres carrés b l-yed",
+    "en": "Least squares by hand"
+   },
+   "statement": {
+    "fr": "X = 1, 2, 3, 4 (années) ; Y = 20, 40, 50, 90 (milliers de DHS).\n1. Calculer x̄ et ȳ.\n2. Calculer a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², puis b = ȳ − a x̄.\n3. Calculer les prédictions, SSres, puis le R² (SStot = 2 600).\n4. Comparer avec le modèle ŷ = 20X de l'exercice 5.1 (R² ≈ 92,3 %).",
+    "dar": "X = 1..4, Y = 20, 40, 50, 90 : a, b, R², comparer m3a ŷ = 20X.",
+    "en": "X = 1..4, Y = 20, 40, 50, 90: a, b, R², compare with ŷ = 20X."
+   },
+   "hints": [
+    {
+     "fr": "Fais le tableau x − x̄, y − ȳ, produit, (x − x̄)².",
+     "dar": "Dir tableau.",
+     "en": "Build the table."
+    }
+   ],
+   "solutionSteps": [
+    {
+     "title": {
+      "fr": "1. Moyennes",
+      "dar": "1. Moyennes",
+      "en": "1. Means"
+     },
+     "body": {
+      "fr": "x̄ = 10 / 4 = **2,5** ; ȳ = 200 / 4 = **50**.",
+      "dar": "2,5 w 50.",
+      "en": "2.5 and 50."
+     }
+    },
+    {
+     "title": {
+      "fr": "2. a et b",
+      "dar": "2. a w b",
+      "en": "2. a and b"
+     },
+     "body": {
+      "fr": "x − x̄ = −1,5 ; −0,5 ; 0,5 ; 1,5 et y − ȳ = −30 ; −10 ; 0 ; 40. Produits : 45 + 5 + 0 + 60 = **110**. Σ(x − x̄)² = 2,25 + 0,25 + 0,25 + 2,25 = **5**. a = 110 / 5 = **22** ; b = 50 − 22 × 2,5 = **−5** → ŷ = 22X − 5.",
+      "dar": "a = 22, b = −5.",
+      "en": "a = 22, b = −5."
+     }
+    },
+    {
+     "title": {
+      "fr": "3. R²",
+      "dar": "3. R²",
+      "en": "3. R²"
+     },
+     "body": {
+      "fr": "ŷ = 17, 39, 61, 83 ; résidus 3, 1, −11, 7 ; SSres = 9 + 1 + 121 + 49 = **180** ; R² = 1 − 180 / 2 600 ≈ **93,1 %**.",
+      "dar": "R² ≈ 93,1 %.",
+      "en": "R² ≈ 93.1 %."
+     }
+    },
+    {
+     "title": {
+      "fr": "4. Comparer",
+      "dar": "4. Comparer",
+      "en": "4. Compare"
+     },
+     "body": {
+      "fr": "93,1 % > 92,3 % : la droite des moindres carrés a le **plus petit SSres possible** (180 < 200), donc le meilleur R² sur ces données. Elle passe bien par (2,5 ; 50) : 22 × 2,5 − 5 = 50.",
+      "dar": "180 < 200.",
+      "en": "180 < 200."
+     }
+    }
+   ],
+   "finalAnswer": {
+    "fr": "ŷ = 22X − 5 ; SSres = 180 ; R² ≈ 93,1 % (meilleur que ŷ = 20X).",
+    "dar": "ŷ = 22X − 5, R² 93,1 %.",
+    "en": "ŷ = 22X − 5, R² 93.1 %."
+   },
+   "commonMistakes": [
+    {
+     "fr": "Diviser par n au lieu de Σ(x − x̄)².",
+     "dar": "9sem 3la Σ(x − x̄)².",
+     "en": "Divide by Σ(x − x̄)², not n."
+    },
+    {
+     "fr": "Oublier le signe de b (−5).",
+     "dar": "b = −5.",
+     "en": "b is −5."
+    }
+   ],
+   "rubric": [
+    {
+     "label": {
+      "fr": "a = 22",
+      "dar": "a = 22",
+      "en": "a = 22"
+     },
+     "any": [
+      "22"
+     ],
+     "w": 2
+    },
+    {
+     "label": {
+      "fr": "b = −5",
+      "dar": "b = −5",
+      "en": "b = −5"
+     },
+     "any": [
+      "-5",
+      "−5"
+     ],
+     "w": 2
+    },
+    {
+     "label": {
+      "fr": "SSres = 180",
+      "dar": "SSres = 180",
+      "en": "SSres = 180"
+     },
+     "any": [
+      "180"
+     ],
+     "w": 1
+    },
+    {
+     "label": {
+      "fr": "R² ≈ 93,1 %",
+      "dar": "R² ≈ 93,1 %",
+      "en": "R² ≈ 93.1 %"
+     },
+     "any": [
+      "93,1",
+      "93.1",
+      "0,931",
+      "0.931"
+     ],
+     "w": 2
+    }
+   ]
+  }
+ ]
+}

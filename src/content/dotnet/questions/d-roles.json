@@ -1,0 +1,374 @@
+[
+ {
+  "id": "did-01",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "« Es-tu bien Sara ? » puis « Sara a-t-elle le droit d'ouvrir /Pilotes ? » : ce sont…",
+   "dar": "« Nti Sara ? » mn ba3d « Wach Sara 3andha l7e9 f /Pilotes ? » :",
+   "en": "\"Are you Sara?\" then \"May Sara open /Pilotes?\" are…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "authentification puis autorisation",
+     "dar": "authentification, mn ba3d autorisation",
+     "en": "authentication then authorisation"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "autorisation puis authentification",
+     "dar": "autorisation, mn ba3d authentification",
+     "en": "authorisation then authentication"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "deux fois l'authentification",
+     "dar": "authentification jouj merrat",
+     "en": "authentication twice"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Authentification = **qui es-tu ?** Autorisation = **que peux-tu faire ?** L'ordre est obligatoire.",
+   "dar": "**Chkoun nta ?** mn ba3d **chno 3andek l7e9 ?**",
+   "en": "**Who are you?** then **what may you do?**"
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il faut savoir qui avant de décider des droits.",
+    "dar": "Khass n3erfo chkoun lwel.",
+    "en": "You must know who first."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "identity"
+  ]
+ },
+ {
+  "id": "did-02",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels services Identity correspondent à leur rôle ?",
+   "dar": "Ina services s7a7 ?",
+   "en": "Which Identity services match their role?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "UserManager : créer un compte, lui donner un rôle",
+     "dar": "UserManager : compte, rôle",
+     "en": "UserManager: create a user, assign a role"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "RoleManager : créer un rôle",
+     "dar": "RoleManager : rôle",
+     "en": "RoleManager: create a role"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "SignInManager : connecter et déconnecter",
+     "dar": "SignInManager : connexion",
+     "en": "SignInManager: sign in and out"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "RoleManager : hacher les mots de passe",
+     "dar": "RoleManager : hash",
+     "en": "RoleManager: hash passwords"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "`AddToRoleAsync` est dans **UserManager** (on modifie l'utilisateur), `CreateAsync(new IdentityRole(…))` dans **RoleManager**.",
+   "dar": "`AddToRoleAsync` → **UserManager**.",
+   "en": "`AddToRoleAsync` belongs to **UserManager**."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Les mots de passe sont gérés par UserManager.",
+    "dar": "UserManager.",
+    "en": "UserManager handles passwords."
+   }
+  },
+  "tags": [
+   "identity"
+  ]
+ },
+ {
+  "id": "did-03",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un utilisateur User ne voit pas le lien Pilotes (User.IsInRole), mais tape /Pilotes. Sans [Authorize] :",
+   "dar": "User ma kaychoufch lien Pilotes, walakin kteb /Pilotes. Bla [Authorize] :",
+   "en": "A User does not see the Pilotes link but types /Pilotes. Without [Authorize]:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la page s'ouvre",
+     "dar": "page katt7el",
+     "en": "the page opens"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "accès refusé",
+     "dar": "accès refusé",
+     "en": "access denied"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "erreur 404",
+     "dar": "404",
+     "en": "404 error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Masquer un lien = affichage seulement. La sécurité est **côté serveur** : `[Authorize(Roles = \"Admin\")]`.",
+   "dar": "Khebbi lien ≠ sécurité. Khass `[Authorize]`.",
+   "en": "Hiding a link is display only; use `[Authorize]` on the server."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Seulement avec [Authorize].",
+    "dar": "Ghir b [Authorize].",
+    "en": "Only with [Authorize]."
+   },
+   "c": {
+    "fr": "La route existe toujours.",
+    "dar": "Route kayna.",
+    "en": "The route exists."
+   }
+  },
+  "tags": [
+   "autorisation"
+  ]
+ },
+ {
+  "id": "did-04",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`[Authorize(Roles = \"Admin\")]` sur Pilotes. Un **visiteur non connecté** ouvre /Pilotes :",
+   "dar": "Visiteur **machi connecté** 7el /Pilotes :",
+   "en": "An **anonymous visitor** opens /Pilotes:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "redirigé vers /Identity/Account/Login",
+     "dar": "kaymchi l Login",
+     "en": "redirected to Login"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "redirigé vers AccessDenied",
+     "dar": "kaymchi l AccessDenied",
+     "en": "redirected to AccessDenied"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la page s'ouvre",
+     "dar": "page katt7el",
+     "en": "the page opens"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Non connecté → **Login** (on ne sait pas qui il est). Connecté sans le rôle → **AccessDenied**.",
+   "dar": "Machi connecté → **Login** ; connecté bla rôle → **AccessDenied**.",
+   "en": "Anonymous → **Login**; signed in without the role → **AccessDenied**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est pour un connecté sans le rôle.",
+    "dar": "Hada l connecté.",
+    "en": "That is for a signed-in user."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "autorisation"
+  ]
+ },
+ {
+  "id": "did-05",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Ajouter le champ Nom à l'inscription :",
+   "dar": "Zid champ Nom f inscription :",
+   "en": "Add a Nom field to registration:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Propriété Nom dans ApplicationUser",
+     "dar": "Nom f ApplicationUser",
+     "en": "Nom property in ApplicationUser"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Add-Migration AddNom -context …",
+     "dar": "Add-Migration",
+     "en": "Add-Migration AddNom -context …"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Update-Database -context …",
+     "dar": "Update-Database",
+     "en": "Update-Database -context …"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Nom dans InputModel et dans OnPostAsync (Register.cshtml.cs)",
+     "dar": "InputModel w OnPostAsync",
+     "en": "Nom in InputModel and OnPostAsync"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Champ Nom dans Register.cshtml",
+     "dar": "Champ f Register.cshtml",
+     "en": "Nom field in Register.cshtml"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Classe → migration → base → logique → formulaire.",
+   "dar": "Classe → migration → base → logique → formulaire.",
+   "en": "Class → migration → database → logic → form."
+  },
+  "tags": [
+   "identity",
+   "migration"
+  ]
+ },
+ {
+  "id": "did-06",
+  "module": "dotnet",
+  "chapter": "d-roles",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "`[Authorize(Roles=\"Admin,User\")]` sur la classe **et** `[Authorize(Roles=\"Admin\")]` sur Delete. Qui peut supprimer ?",
+   "dar": "Classe : \"Admin,User\", Delete : \"Admin\". Chkoun y9der ymse7 ?",
+   "en": "Class: \"Admin,User\"; Delete: \"Admin\". Who can delete?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Admin seulement",
+     "dar": "Admin bo7do",
+     "en": "Admin only"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Admin et User",
+     "dar": "Admin w User",
+     "en": "Admin and User"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Personne",
+     "dar": "Ta wa7ed",
+     "en": "Nobody"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Deux attributs empilés se combinent par **ET**. À l'intérieur d'un même attribut, la virgule veut dire **OU**.",
+   "dar": "Jouj attributs = **ET** ; virgule = **OU**.",
+   "en": "Stacked attributes are **AND**; the comma is **OR**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Delete exige aussi Admin.",
+    "dar": "Delete khassou Admin.",
+    "en": "Delete also requires Admin."
+   },
+   "c": {
+    "fr": "Admin respecte les deux.",
+    "dar": "Admin 3andou jouj.",
+    "en": "Admin satisfies both."
+   }
+  },
+  "tags": [
+   "autorisation"
+  ]
+ }
+]

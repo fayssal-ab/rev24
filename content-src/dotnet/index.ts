@@ -1,6 +1,7 @@
 import { setCtx, L, h, p, def, tip, trap, exam, key, table, code, steps, quiz, single, multi, cmd, order, ex, ref } from '../lib';
 import type { Module, Chapter, Question, Exercise, RefEntry } from '../../src/lib/schema';
 import { efChapters, efQuestions, efExercises, efReference } from './ef';
+import { idChapters, idQuestions, idExercises, idReference } from './identity';
 
 /**
  * .NET (Mme N. Bensalah) — rewritten from cours/dotnet/: C# et POO (classes, visibilité, propriétés,
@@ -213,18 +214,18 @@ const c3 = chap('d-ateliers', 3, ['Ateliers ASP.NET MVC : contrôleurs, vues et 
 export const module: Module = {
   id: 'dotnet',
   title: L(['.NET (C# et ASP.NET MVC)', '.NET (C# w ASP.NET MVC)', '.NET (C# and ASP.NET MVC)']),
-  subtitle: L(['POO en C#, architecture .NET, patron MVC, routage · ateliers 1 à 5 (contrôleurs, vues, CRUD, Entity Framework, EF Core, Identity)', 'POO C#, .NET, MVC, routage · ateliers 1 à 5 (EF, EF Core, Identity)', 'C# OOP, .NET architecture, MVC, routing · workshops 1 to 5 (EF, EF Core, Identity)']),
+  subtitle: L(['POO en C#, architecture .NET, patron MVC, routage · ateliers 1 à 7 (contrôleurs, vues, CRUD, Entity Framework, EF Core, Identity, rôles, LINQ, e-mail)', 'POO C#, .NET, MVC, routage · ateliers 1 à 7 (EF, EF Core, Identity, rôles, LINQ, email)', 'C# OOP, .NET architecture, MVC, routing · workshops 1 to 7 (EF, EF Core, Identity, roles, LINQ, e-mail)']),
   color: '#5c3d99',
   icon: 'code',
   theme: 'violet',
-  chapters: ['d-poo', 'd-mvc', 'd-ateliers', 'd-ef', 'd-core'],
+  chapters: ['d-poo', 'd-mvc', 'd-ateliers', 'd-ef', 'd-core', 'd-roles', 'd-linq'],
   upcoming: [],
   annales: [],
-  weights: { 'd-poo': 5, 'd-mvc': 4, 'd-ateliers': 4, 'd-ef': 4, 'd-core': 5 }
+  weights: { 'd-poo': 5, 'd-mvc': 4, 'd-ateliers': 4, 'd-ef': 4, 'd-core': 5, 'd-roles': 5, 'd-linq': 5 }
 };
-export const chapters = [c1, c2, c3, ...efChapters];
-export const questions = [...q1, ...q2, ...q3, ...efQuestions];
-export const exercises = [...e1, ...e3, ...efExercises];
+export const chapters = [c1, c2, c3, ...efChapters, ...idChapters];
+export const questions = [...q1, ...q2, ...q3, ...efQuestions, ...idQuestions];
+export const exercises = [...e1, ...e3, ...efExercises, ...idExercises];
 export const flashcards = [];
 setCtx('dotnet', 'd-poo');
 const r1 = [ref('r-dq-1', 'class Fille : Mere { public override string ToString() => base.ToString() + …; }', ['Héritage et redéfinition', 'Héritage', 'Inheritance']), ref('r-dq-2', 'public int Age { get; set; }', ['Propriété auto-implémentée', 'Propriété', 'Auto-property'])];
@@ -232,5 +233,5 @@ setCtx('dotnet', 'd-mvc');
 const r2 = [ref('r-dq-3', '{controller=Home}/{action=Index}/{id?}', ['Route par défaut', 'Route', 'Default route'])];
 setCtx('dotnet', 'd-ateliers');
 const r3 = [ref('r-dq-4', '[HttpPost] public ActionResult Edit(Student s) { …; return RedirectToAction("Index"); }', ['Action POST', 'POST', 'POST action'])];
-export const reference: RefEntry[] = [...r1, ...r2, ...r3, ...efReference];
+export const reference: RefEntry[] = [...r1, ...r2, ...r3, ...efReference, ...idReference];
 export const missions = [];

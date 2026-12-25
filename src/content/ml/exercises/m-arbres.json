@@ -1,0 +1,413 @@
+[
+ {
+  "id": "ma-x1",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 3,
+  "title": {
+   "fr": "TD Exercice 3 — Construire un arbre avec l'entropie",
+   "dar": "TD Exo 3 — Arbre b entropie",
+   "en": "TD Exercise 3 — Build a tree with entropy"
+  },
+  "statement": {
+   "fr": "Prêt accordé selon (revenu en k MAD ; crédits en cours) : P1(3 ; 2) Non · P2(5 ; 0) Oui · P3(8 ; 1) Oui · P4(4 ; 3) Non · P5(7 ; 3) Non · P6(9 ; 0) Oui · P7(6 ; 1) Oui · P8(2 ; 1) Non · P9(5 ; 2) Non · P10(4 ; 0) Oui.\n1) Cible et variables. 2) Entropie de la racine. 3) Seuils candidats. 4) Gains de Revenu > 3,5, Revenu > 7,5, Crédits > 0,5, > 1,5, > 2,5. 5–6) Racine et branches. 7–8) Niveau 2 : gains de Revenu > 3, Revenu > 5,5, Crédits > 0,5. 9) Arbre, profondeur, règles. 10) Prédire (6 ; 2), (2,5 ; 0), (4,5 ; 1).",
+   "dar": "Prêt 3la 7sab (revenu k MAD ; crédits) : P1(3 ; 2) Non · P2(5 ; 0) Oui · P3(8 ; 1) Oui · P4(4 ; 3) Non · P5(7 ; 3) Non · P6(9 ; 0) Oui · P7(6 ; 1) Oui · P8(2 ; 1) Non · P9(5 ; 2) Non · P10(4 ; 0) Oui.\n1) Cible w variables. 2) Entropie racine. 3) Seuils. 4) Gains : Revenu > 3,5, > 7,5, Crédits > 0,5, > 1,5, > 2,5. 5–6) Racine. 7–8) Niveau 2 : Revenu > 3, > 5,5, Crédits > 0,5. 9) Arbre w règles. 10) Prédire (6 ; 2), (2,5 ; 0), (4,5 ; 1).",
+   "en": "Loan granted from (income in k MAD, open loans): P1(3, 2) No · P2(5, 0) Yes · P3(8, 1) Yes · P4(4, 3) No · P5(7, 3) No · P6(9, 0) Yes · P7(6, 1) Yes · P8(2, 1) No · P9(5, 2) No · P10(4, 0) Yes.\n1) Target and features. 2) Root entropy. 3) Candidate thresholds. 4) Gains of Income > 3.5, > 7.5, Loans > 0.5, > 1.5, > 2.5. 5–6) Root and branches. 7–8) Level 2: Income > 3, > 5.5, Loans > 0.5. 9) Tree, depth, rules. 10) Predict (6, 2), (2.5, 0), (4.5, 1)."
+  },
+  "hints": [
+   {
+    "fr": "Seuil = milieu de deux valeurs distinctes qui se suivent.",
+    "dar": "Seuil = ness bin jouj valeurs.",
+    "en": "Threshold = midpoint of two consecutive distinct values."
+   },
+   {
+    "fr": "Une branche pure a H = 0 : il ne reste qu'un terme à calculer.",
+    "dar": "Branche pure : H = 0.",
+    "en": "A pure branch has H = 0."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Variables",
+     "dar": "1. Variables",
+     "en": "1. Variables"
+    },
+    "body": {
+     "fr": "Cible : **prêt accordé** (Oui/Non). Explicatives : **revenu** et **crédits en cours**.",
+     "dar": "Cible : prêt. Explicatives : revenu, crédits.",
+     "en": "Target: loan. Features: income, open loans."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Racine",
+     "dar": "2. Racine",
+     "en": "2. Root"
+    },
+    "body": {
+     "fr": "5 Oui, 5 Non.",
+     "dar": "5 Oui, 5 Non.",
+     "en": "5 Yes, 5 No."
+    },
+    "tex": "H=-\\tfrac12\\log_2\\tfrac12-\\tfrac12\\log_2\\tfrac12=1"
+   },
+   {
+    "title": {
+     "fr": "3. Seuils",
+     "dar": "3. Seuils",
+     "en": "3. Thresholds"
+    },
+    "body": {
+     "fr": "Revenu 2, 3, 4, 5, 6, 7, 8, 9 → 2,5 · 3,5 · 4,5 · 5,5 · 6,5 · 7,5 · 8,5. Crédits 0, 1, 2, 3 → 0,5 · 1,5 · 2,5.",
+     "dar": "Revenu : 2,5 … 8,5. Crédits : 0,5 · 1,5 · 2,5.",
+     "en": "Income: 2.5 … 8.5. Loans: 0.5 · 1.5 · 2.5."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Gains",
+     "dar": "4. Gains",
+     "en": "4. Gains"
+    },
+    "body": {
+     "fr": "(Oui/Non dans chaque branche, entropie pondérée, gain)\nRevenu > 3,5 : 5/3 (0,954) et 0/2 (0) → 0,764 → **0,236**\nRevenu > 7,5 : 2/0 (0) et 3/5 (0,954) → 0,764 → **0,236**\nCrédits > 0,5 : 2/5 (0,863) et 3/0 (0) → 0,604 → **0,396**\nCrédits > 1,5 : 0/4 (0) et 5/1 (0,650) → 0,390 → **0,610**\nCrédits > 2,5 : 0/2 (0) et 5/3 (0,954) → 0,764 → **0,236**",
+     "dar": "Revenu > 3,5 : **0,236** · Revenu > 7,5 : **0,236** · Crédits > 0,5 : **0,396** · Crédits > 1,5 : **0,610** · Crédits > 2,5 : **0,236**.",
+     "en": "Income > 3.5: **0.236** · > 7.5: **0.236** · Loans > 0.5: **0.396** · > 1.5: **0.610** · > 2.5: **0.236**."
+    }
+   },
+   {
+    "title": {
+     "fr": "5–6. Racine",
+     "dar": "5–6. Racine",
+     "en": "5–6. Root"
+    },
+    "body": {
+     "fr": "**Crédits > 1,5** (gain maximal). Branche Oui = {P1, P4, P5, P9}, tous Non : **pure → feuille Non**. Branche Non : impure, on continue.",
+     "dar": "**Crédits > 1,5**. Branche Oui pure → feuille **Non**. Lokhra nkemlo.",
+     "en": "**Loans > 1.5**. The Yes branch is pure → leaf **No**. Continue on the other."
+    }
+   },
+   {
+    "title": {
+     "fr": "7. Nœud impur",
+     "dar": "7. Nœud impur",
+     "en": "7. Impure node"
+    },
+    "body": {
+     "fr": "{P2, P3, P6, P7, P8, P10} : 5 Oui, 1 Non (P8).",
+     "dar": "5 Oui, 1 Non (P8).",
+     "en": "5 Yes, 1 No (P8)."
+    },
+    "tex": "H=-\\tfrac56\\log_2\\tfrac56-\\tfrac16\\log_2\\tfrac16\\approx 0{,}650"
+   },
+   {
+    "title": {
+     "fr": "8. Gains niveau 2",
+     "dar": "8. Gains niveau 2",
+     "en": "8. Level-2 gains"
+    },
+    "body": {
+     "fr": "Revenu > 3 : 5/0 et 0/1 → 0 → gain **0,650** (tout l'entropie). Revenu > 5,5 : 3/0 et 2/1 (0,918) → 0,459 → **0,191**. Crédits > 0,5 : 2/1 et 3/0 → 0,459 → **0,191**. On retient **Revenu > 3**.",
+     "dar": "Revenu > 3 : **0,650** · Revenu > 5,5 : **0,191** · Crédits > 0,5 : **0,191** → **Revenu > 3**.",
+     "en": "Income > 3: **0.650** · > 5.5: **0.191** · Loans > 0.5: **0.191** → **Income > 3**."
+    }
+   },
+   {
+    "title": {
+     "fr": "9. Règles",
+     "dar": "9. Règles",
+     "en": "9. Rules"
+    },
+    "body": {
+     "fr": "Profondeur **2**, 3 feuilles.",
+     "dar": "Profondeur **2**, 3 feuilles.",
+     "en": "Depth **2**, 3 leaves."
+    },
+    "code": "Si Crédits > 1,5                  alors Non\nSi Crédits <= 1,5 et Revenu > 3   alors Oui\nSi Crédits <= 1,5 et Revenu <= 3  alors Non"
+   },
+   {
+    "title": {
+     "fr": "10. Prédictions",
+     "dar": "10. Prédictions",
+     "en": "10. Predictions"
+    },
+    "body": {
+     "fr": "(6 ; 2) → crédits > 1,5 → **Non**. (2,5 ; 0) → revenu ≤ 3 → **Non**. (4,5 ; 1) → **Oui**.",
+     "dar": "**Non**, **Non**, **Oui**.",
+     "en": "**No**, **No**, **Yes**."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Racine Crédits > 1,5 (gain 0,610), puis Revenu > 3 (gain 0,650) ; prédictions : Non, Non, Oui.",
+   "dar": "Crédits > 1,5 (0,610) → Revenu > 3 (0,650) ; Non, Non, Oui.",
+   "en": "Loans > 1.5 (0.610), then Income > 3 (0.650); No, No, Yes."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Faire la moyenne simple des deux entropies au lieu de pondérer par Nᵢ/N.",
+    "dar": "Moyenne simple f blast pondération.",
+    "en": "Averaging entropies without weights."
+   },
+   {
+    "fr": "Garder H = 1 comme parent au niveau 2 : le parent est maintenant 0,650.",
+    "dar": "Parent niveau 2 = 0,650, machi 1.",
+    "en": "At level 2 the parent entropy is 0.650, not 1."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Racine H = 1",
+     "dar": "H = 1",
+     "en": "H = 1"
+    },
+    "any": [
+     "h = 1",
+     "h=1",
+     "= 1"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Gain 0,61",
+     "dar": "Gain 0,61",
+     "en": "Gain 0.61"
+    },
+    "any": [
+     "0,61",
+     "0.61"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Crédits > 1,5",
+     "dar": "Crédits > 1,5",
+     "en": "Loans > 1.5"
+    },
+    "any": [
+     "1,5",
+     "1.5"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "H nœud 0,65",
+     "dar": "0,65",
+     "en": "0.65"
+    },
+    "any": [
+     "0,65",
+     "0.65"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Revenu > 3",
+     "dar": "Revenu > 3",
+     "en": "Income > 3"
+    },
+    "any": [
+     "revenu > 3",
+     "income > 3"
+    ],
+    "w": 2
+   }
+  ]
+ },
+ {
+  "id": "ma-x2",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 3,
+  "title": {
+   "fr": "TD Exercice 4 — Surapprentissage et élagage",
+   "dar": "TD Exo 4 — Élagage",
+   "en": "TD Exercise 4 — Overfitting and pruning"
+  },
+  "statement": {
+   "fr": "Arbre : N1 (racine) → N2, N3 ; N2 → F1, F2 ; N3 → F3, N4 ; N4 → F4, F5. Train 100 %, validation 80 % (40 exemples).\nErreurs des feuilles : F1 2/7, F2 1/9, F3 1/10, F4 3/6, F5 1/8. Erreurs si le nœud devient feuille : N1 18/40, N2 3/16, N3 9/24, N4 3/14.\n1) Vérifier 80 %. 2) Que traduit l'écart ? 3) Trois critères de pré-élagage. 4) Quel max_depth empêche de diviser N4 ? 5) Réduction d'erreur dans l'ordre N4, N2, N3, N1. 6) Arbre final, feuilles, exactitude. 7) Pourquoi un ensemble de validation ?",
+   "dar": "Arbre : N1 → N2, N3 ; N2 → F1, F2 ; N3 → F3, N4 ; N4 → F4, F5. Train 100 %, validation 80 % (40).\nErreurs feuilles : F1 2/7, F2 1/9, F3 1/10, F4 3/6, F5 1/8. Ila nœud wella feuille : N1 18/40, N2 3/16, N3 9/24, N4 3/14.\n1) T2akked 80 %. 2) L'écart ? 3) 3 critères pré-élagage. 4) max_depth bach N4 ma yt9semch ? 5) N4, N2, N3, N1. 6) Arbre final. 7) 3lach validation ?",
+   "en": "Tree: N1 (root) → N2, N3; N2 → F1, F2; N3 → F3, N4; N4 → F4, F5. Train 100%, validation 80% (40 examples).\nLeaf errors: F1 2/7, F2 1/9, F3 1/10, F4 3/6, F5 1/8. Errors if the node becomes a leaf: N1 18/40, N2 3/16, N3 9/24, N4 3/14.\n1) Check 80%. 2) What does the gap mean? 3) Three pre-pruning criteria. 4) Which max_depth stops N4 splitting? 5) Reduced-error pruning, order N4, N2, N3, N1. 6) Final tree, leaves, accuracy. 7) Why a validation set?"
+  },
+  "hints": [
+   {
+    "fr": "Après avoir élagué N4, utilise sa **nouvelle** erreur pour N3.",
+    "dar": "Mor N4, khdem b erreur **jdida** f N3.",
+    "en": "After pruning N4, use its **new** error for N3."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Exactitude",
+     "dar": "1. Exactitude",
+     "en": "1. Accuracy"
+    },
+    "body": {
+     "fr": "Erreurs : 2 + 1 + 1 + 3 + 1 = 8 sur 40 → 1 − 8/40 = **80 %**.",
+     "dar": "8/40 → **80 %**.",
+     "en": "8/40 → **80%**."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Écart",
+     "dar": "2. Écart",
+     "en": "2. Gap"
+    },
+    "body": {
+     "fr": "**Sur-apprentissage** : sans limite, l'arbre se divise jusqu'à des feuilles pures et apprend le bruit.",
+     "dar": "**Sur-apprentissage** : arbre bla limite kay7fed l-bruit.",
+     "en": "**Overfitting**: an unlimited tree splits until leaves are pure and learns noise."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Pré-élagage",
+     "dar": "3. Pré-élagage",
+     "en": "3. Pre-pruning"
+    },
+    "body": {
+     "fr": "**Profondeur maximale** (max_depth) : on arrête à un niveau donné. **Nombre minimal d'exemples** pour diviser un nœud (min_samples_split) ou par feuille (min_samples_leaf). **Gain minimal** : on ne divise pas si le gain est trop faible.",
+     "dar": "**Profondeur max** · **exemples min** (nœud wla feuille) · **gain min**.",
+     "en": "**Max depth** · **min samples** (per split or leaf) · **min gain**."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. max_depth",
+     "dar": "4. max_depth",
+     "en": "4. max_depth"
+    },
+    "body": {
+     "fr": "N1 est à 0, N3 à 1, N4 à 2 : avec **max_depth = 2**, N4 reste une feuille.",
+     "dar": "N4 f profondeur 2 → **max_depth = 2**.",
+     "en": "N4 is at depth 2 → **max_depth = 2**."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Post-élagage",
+     "dar": "5. Post-élagage",
+     "en": "5. Post-pruning"
+    },
+    "body": {
+     "fr": "**N4** : sous-arbre 3 + 1 = 4, feuille 3 → **élaguer**.\n**N2** : 2 + 1 = 3, feuille 3 → égalité → **élaguer** (plus simple, même erreur).\n**N3** : F3 + N4 élagué = 1 + 3 = 4, feuille 9 → **conserver**.\n**N1** : 3 + 4 = 7, feuille 18 → **conserver**.",
+     "dar": "N4 : 4 vs 3 → **n9et3o** · N2 : 3 vs 3 → **n9et3o** · N3 : 4 vs 9 → **nkhelliw** · N1 : 7 vs 18 → **nkhelliw**.",
+     "en": "N4: 4 vs 3 → **prune** · N2: 3 vs 3 → **prune** · N3: 4 vs 9 → **keep** · N1: 7 vs 18 → **keep**."
+    }
+   },
+   {
+    "title": {
+     "fr": "6. Résultat",
+     "dar": "6. Résultat",
+     "en": "6. Result"
+    },
+    "body": {
+     "fr": "N1 → (N2 feuille, N3 → (F3, N4 feuille)) : **3 feuilles** au lieu de 5, 7 erreurs sur 40 → **82,5 %**.",
+     "dar": "**3 feuilles**, 7/40 → **82,5 %**.",
+     "en": "**3 leaves**, 7/40 → **82.5%**."
+    }
+   },
+   {
+    "title": {
+     "fr": "7. Validation",
+     "dar": "7. Validation",
+     "en": "7. Validation"
+    },
+    "body": {
+     "fr": "Sur le train, l'arbre complet a 0 erreur : aucun nœud ne serait jamais élagué. Il faut des données **jamais vues** pour voir les divisions inutiles.",
+     "dar": "F train 0 erreur → ma n9et3o walou. Khass data **jdida**.",
+     "en": "On train data the full tree has 0 errors, so nothing would be pruned. **Unseen** data is needed."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "N4 et N2 élagués, N3 et N1 conservés : 3 feuilles, 82,5 % en validation.",
+   "dar": "N4 w N2 mchaw : 3 feuilles, 82,5 %.",
+   "en": "N4 and N2 pruned: 3 leaves, 82.5%."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Utiliser encore 4 erreurs pour N4 en testant N3 (on trouve 5 au lieu de 4).",
+    "dar": "Tkhdem b 4 f N4 mor ma t9et3at.",
+    "en": "Still counting 4 errors for N4 when testing N3."
+   },
+   {
+    "fr": "Conserver N2 en cas d'égalité : à erreur égale, on préfère l'arbre le plus simple.",
+    "dar": "Égalité → l-arbre sehl.",
+    "en": "On a tie, prefer the simpler tree."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "8 / 40",
+     "dar": "8/40",
+     "en": "8/40"
+    },
+    "any": [
+     "8/40",
+     "8 / 40",
+     "8 sur 40"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Sur-apprentissage",
+     "dar": "Sur-apprentissage",
+     "en": "Overfitting"
+    },
+    "any": [
+     "surapprentissage",
+     "sur-apprentissage",
+     "overfitting"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "max_depth = 2",
+     "dar": "max_depth = 2",
+     "en": "max_depth = 2"
+    },
+    "any": [
+     "max_depth = 2",
+     "max_depth=2"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "3 feuilles",
+     "dar": "3 feuilles",
+     "en": "3 leaves"
+    },
+    "any": [
+     "3 feuilles",
+     "3 leaves"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "82,5 %",
+     "dar": "82,5 %",
+     "en": "82.5%"
+    },
+    "any": [
+     "82,5",
+     "82.5"
+    ],
+    "w": 2
+   }
+  ]
+ }
+]

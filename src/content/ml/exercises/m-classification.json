@@ -1,0 +1,348 @@
+[
+ {
+  "id": "mc-x1",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 2,
+  "title": {
+   "fr": "TD Exercice 1 — Classer un fruit avec KNN",
+   "dar": "TD Exo 1 — Classer fruit b KNN",
+   "en": "TD Exercise 1 — Classify a fruit with KNN"
+  },
+  "statement": {
+   "fr": "Huit fruits (sucre x₁ ; fermeté x₂) : A(2 ; 4) Mûr · B(3 ; 7) Pas mûr · C(5 ; 3) Mûr · D(6 ; 7) Pas mûr · E(4 ; 5) Pas mûr · F(7 ; 4) Pas mûr · G(1 ; 6) Pas mûr · H(8 ; 1) Mûr. Nouveau fruit Z(4 ; 4).\n1) Que signifie « paresseux » ? 2) Distances de Z aux huit fruits. 3) Les classer. 4) Classe prédite pour K = 1, 3, 5, 7. 5) Que constate-t-on, pourquoi K impair ? 6) Validation : K = 1 → 78 %, 3 → 86 %, 5 → 91 %, 7 → 93 %, 9 → 90 %, 15 → 82 %. Quel K retenir ? Pourquoi 1 et 15 sont-ils mauvais ? Pourquoi ne pas choisir K sur l'entraînement ?",
+   "dar": "8 fruits (sucre ; fermeté) : A(2 ; 4) Mûr · B(3 ; 7) Pas mûr · C(5 ; 3) Mûr · D(6 ; 7) Pas mûr · E(4 ; 5) Pas mûr · F(7 ; 4) Pas mûr · G(1 ; 6) Pas mûr · H(8 ; 1) Mûr. Fruit jdid Z(4 ; 4).\n1) Chno ma3na « paresseux » ? 2) Les distances. 3) Rettebhom. 4) Classe l K = 1, 3, 5, 7. 5) Chno katlahed, 3lach K impair ? 6) Validation : 1 → 78 %, 3 → 86 %, 5 → 91 %, 7 → 93 %, 9 → 90 %, 15 → 82 %. Ina K ? 3lach 1 w 15 khaybin ? 3lach machi 3la train ?",
+   "en": "Eight fruits (sugar, firmness): A(2, 4) Ripe · B(3, 7) Unripe · C(5, 3) Ripe · D(6, 7) Unripe · E(4, 5) Unripe · F(7, 4) Unripe · G(1, 6) Unripe · H(8, 1) Ripe. New fruit Z(4, 4).\n1) What does \"lazy\" mean? 2) Distances. 3) Rank them. 4) Class for K = 1, 3, 5, 7. 5) What do you notice, why odd K? 6) Validation: 1 → 78%, 3 → 86%, 5 → 91%, 7 → 93%, 9 → 90%, 15 → 82%. Which K? Why are 1 and 15 poor? Why not use training accuracy?"
+  },
+  "hints": [
+   {
+    "fr": "D = √((4 − x₁)² + (4 − x₂)²). Garde les carrés pour classer, la racine à la fin.",
+    "dar": "Khdem b les carrés bach tretteb, racine f lekher.",
+    "en": "Rank with the squares, take the root at the end."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Paresseux",
+     "dar": "1. Paresseux",
+     "en": "1. Lazy"
+    },
+    "body": {
+     "fr": "Pas de calcul à l'entraînement : KNN **mémorise** les huit fruits. Les distances sont calculées à chaque prédiction.",
+     "dar": "Entraînement = **7fed** les 8 fruits. Les distances f prédiction.",
+     "en": "Training only **stores** the fruits; distances are computed at prediction."
+    }
+   },
+   {
+    "title": {
+     "fr": "2–3. Distances triées",
+     "dar": "2–3. Distances mrettbin",
+     "en": "2–3. Sorted distances"
+    },
+    "body": {
+     "fr": "E √1 = **1** · C √2 = **1,41** · A √4 = **2** · F √9 = **3** · B √10 = **3,16** · D et G √13 = **3,61** (égalité) · H √25 = **5**.",
+     "dar": "E 1 · C 1,41 · A 2 · F 3 · B 3,16 · D = G 3,61 · H 5.",
+     "en": "E 1 · C 1.41 · A 2 · F 3 · B 3.16 · D = G 3.61 · H 5."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Votes",
+     "dar": "4. Votes",
+     "en": "4. Votes"
+    },
+    "body": {
+     "fr": "K = 1 : {E} → **Pas mûr**. K = 3 : {E, C, A} → 2 Mûr / 1 → **Mûr**. K = 5 : {E, C, A, F, B} → 2 Mûr / 3 Pas mûr → **Pas mûr**. K = 7 : + D, G → 2 / 5 → **Pas mûr**.",
+     "dar": "K = 1 Pas mûr · K = 3 Mûr (2/1) · K = 5 Pas mûr (3/2) · K = 7 Pas mûr (5/2).",
+     "en": "K = 1 Unripe · K = 3 Ripe (2/1) · K = 5 Unripe (3/2) · K = 7 Unripe (5/2)."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Constat",
+     "dar": "5. Constat",
+     "en": "5. Observation"
+    },
+    "body": {
+     "fr": "La prédiction **dépend de K**. Avec deux classes, un K impair rend l'égalité des votes impossible.",
+     "dar": "Prédiction **katbeddel m3a K**. K impair → ma kaynch égalité.",
+     "en": "The prediction **depends on K**; odd K avoids ties between two classes."
+    }
+   },
+   {
+    "title": {
+     "fr": "6. Choix de K",
+     "dar": "6. Choix de K",
+     "en": "6. Choosing K"
+    },
+    "body": {
+     "fr": "**K = 7** (93 %, le maximum de validation). K = 1 : variance forte, on suit le bruit. K = 15 : biais fort, on moyenne des fruits trop éloignés. Sur l'entraînement, K = 1 aurait toujours 100 % (chaque point est son propre voisin) : ce score ne mesure pas la généralisation.",
+     "dar": "**K = 7** (93 %). K = 1 : variance kbira. K = 15 : biais kbir. F train, K = 1 dima 100 % (koll point voisin dyal rasso).",
+     "en": "**K = 7** (93%). K = 1: high variance. K = 15: high bias. On training data K = 1 always scores 100% (each point is its own neighbour)."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "K = 1 → Pas mûr, K = 3 → Mûr, K = 5 et 7 → Pas mûr ; on retient K = 7.",
+   "dar": "K = 1 Pas mûr, 3 Mûr, 5 w 7 Pas mûr ; nkhtaro K = 7.",
+   "en": "K = 1 Unripe, 3 Ripe, 5 and 7 Unripe; keep K = 7."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier l'égalité D/G : ici elle est sans effet car les deux entrent avec K = 7.",
+    "dar": "Nsyan égalité D/G : hna ma kat2etterch.",
+    "en": "Missing the D/G tie: harmless here, both enter at K = 7."
+   },
+   {
+    "fr": "Choisir le K qui « donne la bonne réponse » pour Z au lieu de celui de la validation.",
+    "dar": "Tkhtar K 3la 7sab Z machi validation.",
+    "en": "Choosing K from Z instead of validation."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "Distances",
+     "dar": "Distances",
+     "en": "Distances"
+    },
+    "any": [
+     "1,41 && 3,16",
+     "1.41 && 3.16"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "K = 3 → Mûr",
+     "dar": "K = 3 → Mûr",
+     "en": "K = 3 → Ripe"
+    },
+    "any": [
+     "mur",
+     "ripe"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "K = 7 retenu",
+     "dar": "K = 7",
+     "en": "K = 7 kept"
+    },
+    "any": [
+     "k = 7",
+     "k=7"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Biais / variance",
+     "dar": "Biais / variance",
+     "en": "Bias / variance"
+    },
+    "any": [
+     "biais && variance",
+     "bias && variance"
+    ],
+    "w": 2
+   }
+  ]
+ },
+ {
+  "id": "mc-x2",
+  "module": "ml",
+  "chapter": "m-classification",
+  "difficulty": 2,
+  "title": {
+   "fr": "TD Exercice 2 — Évaluer un modèle de dépistage",
+   "dar": "TD Exo 2 — Évaluer modèle dyal dépistage",
+   "en": "TD Exercise 2 — Evaluate a screening model"
+  },
+  "statement": {
+   "fr": "Classe positive = Malade, 16 patients (réel → prédit) : 1 M→M, 2 S→S, 3 M→S, 4 S→M, 5 M→M, 6 S→S, 7 M→M, 8 S→S, 9 M→S, 10 S→S, 11 M→M, 12 S→M, 13 M→S, 14 S→S, 15 M→M, 16 S→S.\n1) Matrice de confusion du modèle A. 2) Exactitude, précision, rappel. 3) Sens de la précision et du rappel. 4) Modèle B : TP = 7, FN = 1, FP = 5, TN = 3 : ses métriques. 5) Quelle erreur est la plus grave, quel modèle retenir ? 6) Un cas où l'on veut une précision élevée. 7) 1 000 personnes, 50 malades, modèle « toujours Sain » : exactitude, rappel, conclusion.",
+   "dar": "Positif = Malade, 16 patients (réel → prédit) : 1 M→M, 2 S→S, 3 M→S, 4 S→M, 5 M→M, 6 S→S, 7 M→M, 8 S→S, 9 M→S, 10 S→S, 11 M→M, 12 S→M, 13 M→S, 14 S→S, 15 M→M, 16 S→S.\n1) Matrice de confusion A. 2) Exactitude, précision, rappel. 3) Ma3nahom. 4) Modèle B : TP = 7, FN = 1, FP = 5, TN = 3. 5) Ina ghalta khtar, ina modèle ? 6) Exemple fin bghina précision. 7) 1 000 personnes, 50 mrad, dima « Sain ».",
+   "en": "Positive = Ill, 16 patients (actual → predicted; M = ill, S = healthy): 1 M→M, 2 S→S, 3 M→S, 4 S→M, 5 M→M, 6 S→S, 7 M→M, 8 S→S, 9 M→S, 10 S→S, 11 M→M, 12 S→M, 13 M→S, 14 S→S, 15 M→M, 16 S→S.\n1) Confusion matrix of A. 2) Accuracy, precision, recall. 3) Their meaning. 4) Model B: TP = 7, FN = 1, FP = 5, TN = 3. 5) Which error is worse, which model? 6) A case needing high precision. 7) 1,000 people, 50 ill, always \"Healthy\"."
+  },
+  "hints": [
+   {
+    "fr": "Compte d'abord les 8 vrais malades : combien sont prédits Malade ?",
+    "dar": "7seb lwel 8 mrad : ch7al prédits Malade ?",
+    "en": "Count the 8 ill patients first."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "1. Matrice A",
+     "dar": "1. Matrice A",
+     "en": "1. Matrix A"
+    },
+    "body": {
+     "fr": "TP = **5** (1, 5, 7, 11, 15) · FN = **3** (3, 9, 13) · FP = **2** (4, 12) · TN = **6**. Total 16.",
+     "dar": "TP 5 · FN 3 · FP 2 · TN 6.",
+     "en": "TP 5 · FN 3 · FP 2 · TN 6."
+    }
+   },
+   {
+    "title": {
+     "fr": "2. Métriques A",
+     "dar": "2. Métriques A",
+     "en": "2. Metrics of A"
+    },
+    "body": {
+     "fr": "Exactitude 11/16 = **68,75 %** · précision 5/7 ≈ **71,4 %** · rappel 5/8 = **62,5 %**.",
+     "dar": "68,75 % · 71,4 % · 62,5 %.",
+     "en": "68.75% · 71.4% · 62.5%."
+    }
+   },
+   {
+    "title": {
+     "fr": "3. Sens",
+     "dar": "3. Ma3na",
+     "en": "3. Meaning"
+    },
+    "body": {
+     "fr": "Précision : parmi les patients **annoncés** malades, la part qui l'est vraiment. Rappel : parmi les **vrais** malades, la part détectée.",
+     "dar": "Précision : mn li **9olna** mrad, ch7al b sse7. Rappel : mn li mrad **b sse7**, ch7al l9ina.",
+     "en": "Precision: of those **declared** ill, how many are. Recall: of the **truly** ill, how many are found."
+    }
+   },
+   {
+    "title": {
+     "fr": "4. Métriques B",
+     "dar": "4. Métriques B",
+     "en": "4. Metrics of B"
+    },
+    "body": {
+     "fr": "Exactitude 10/16 = **62,5 %** · précision 7/12 ≈ **58,3 %** · rappel 7/8 = **87,5 %**.",
+     "dar": "62,5 % · 58,3 % · 87,5 %.",
+     "en": "62.5% · 58.3% · 87.5%."
+    }
+   },
+   {
+    "title": {
+     "fr": "5. Choix",
+     "dar": "5. Choix",
+     "en": "5. Choice"
+    },
+    "body": {
+     "fr": "Le **faux négatif** est le plus grave : un malade renvoyé chez lui sans soins (un faux positif coûte un examen de plus). On retient **B** : meilleur rappel, malgré une exactitude plus faible.",
+     "dar": "**FN** khtar : mrid mcha bla dwa. Nkhtaro **B** (rappel 87,5 %).",
+     "en": "**False negatives** are worse. Keep **B**: higher recall despite lower accuracy."
+    }
+   },
+   {
+    "title": {
+     "fr": "6. Précision",
+     "dar": "6. Précision",
+     "en": "6. Precision"
+    },
+    "body": {
+     "fr": "Filtre anti-spam : classer un vrai e-mail en spam (FP) est l'erreur à éviter.",
+     "dar": "Anti-spam : FP = email mohim dda3.",
+     "en": "Spam filter: a false positive hides a real e-mail."
+    }
+   },
+   {
+    "title": {
+     "fr": "7. Modèle naïf",
+     "dar": "7. Modèle naïf",
+     "en": "7. Naive model"
+    },
+    "body": {
+     "fr": "Exactitude 950/1000 = **95 %**, rappel 0/50 = **0 %**. Avec des classes déséquilibrées, l'exactitude seule est trompeuse.",
+     "dar": "95 % w rappel 0 % : exactitude bo7dha katkdeb.",
+     "en": "95% accuracy, 0% recall: accuracy alone is misleading on unbalanced classes."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "A : 68,75 % / 71,4 % / 62,5 % ; B : 62,5 % / 58,3 % / 87,5 % ; pour un dépistage on retient B.",
+   "dar": "A : 68,75 / 71,4 / 62,5 ; B : 62,5 / 58,3 / 87,5 → B.",
+   "en": "A: 68.75 / 71.4 / 62.5; B: 62.5 / 58.3 / 87.5; keep B."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Inverser FN et FP : la 2ᵉ lettre est la **prédiction** (N = prédit négatif).",
+    "dar": "Tkhallet FN w FP : 7arf 2 = **prédiction**.",
+    "en": "Swapping FN and FP: the 2nd letter is the **prediction**."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "TP, FN, FP, TN",
+     "dar": "TP, FN, FP, TN",
+     "en": "TP, FN, FP, TN"
+    },
+    "any": [
+     "5 && 3 && 2 && 6"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "Rappel A 62,5 %",
+     "dar": "Rappel A",
+     "en": "Recall A"
+    },
+    "any": [
+     "62,5",
+     "62.5"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Précision A 71,4 %",
+     "dar": "Précision A",
+     "en": "Precision A"
+    },
+    "any": [
+     "71,4",
+     "71.4"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Rappel B 87,5 %",
+     "dar": "Rappel B",
+     "en": "Recall B"
+    },
+    "any": [
+     "87,5",
+     "87.5"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "Faux négatif",
+     "dar": "Faux négatif",
+     "en": "False negative"
+    },
+    "any": [
+     "faux negatif",
+     "false negative",
+     "fn"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "95 % et 0 %",
+     "dar": "95 % w 0 %",
+     "en": "95% and 0%"
+    },
+    "any": [
+     "95 && 0"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,355 @@
+{
+ "id": "lvm",
+ "module": "linux",
+ "order": 9,
+ "title": {
+  "fr": "TP7 — Volumes logiques (LVM)",
+  "dar": "TP7 — Volumes logiques (LVM)",
+  "en": "TP7 — Logical volumes (LVM)"
+ },
+ "summary": {
+  "fr": "PV, VG, LV, extents, ext4 et XFS, montage permanent, agrandir et réduire un volume, snapshots.",
+  "dar": "PV, VG, LV, ext4 w XFS, fstab, kebber w n9es, snapshots.",
+  "en": "PV, VG, LV, extents, ext4 and XFS, permanent mount, growing and shrinking, snapshots."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "LVM met plusieurs disques dans **un seul réservoir** : **PV** (disque préparé) → **VG** (réservoir) → **LV** (part du réservoir, qu'on formate et qu'on monte). Avantage : on **agrandit à chaud**.",
+    "dar": "LVM : **PV** (disque) → **VG** (khzan) → **LV** (tarf mn khzan). Kat9der **tkebber à chaud**.",
+    "en": "LVM pools disks: **PV** → **VG** (pool) → **LV** (slice you format and mount). You can **grow it online**."
+   }
+  },
+  {
+   "type": "animation",
+   "component": "LvmLayers"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Couche",
+     "dar": "Couche",
+     "en": "Layer"
+    },
+    {
+     "fr": "Créer",
+     "dar": "Creer",
+     "en": "Create"
+    },
+    {
+     "fr": "Voir",
+     "dar": "Chouf",
+     "en": "View"
+    },
+    {
+     "fr": "Supprimer",
+     "dar": "Mse7",
+     "en": "Remove"
+    }
+   ],
+   "rows": [
+    [
+     "PV",
+     {
+      "fr": "`pvcreate /dev/sda1`",
+      "dar": "`pvcreate /dev/sda1`",
+      "en": "`pvcreate /dev/sda1`"
+     },
+     {
+      "fr": "`pvs` · `pvdisplay`",
+      "dar": "`pvs` · `pvdisplay`",
+      "en": "`pvs` · `pvdisplay`"
+     },
+     {
+      "fr": "`pvremove`",
+      "dar": "`pvremove`",
+      "en": "`pvremove`"
+     }
+    ],
+    [
+     "VG",
+     {
+      "fr": "`vgcreate datavg …`",
+      "dar": "`vgcreate datavg …`",
+      "en": "`vgcreate datavg …`"
+     },
+     {
+      "fr": "`vgs` · `vgdisplay`",
+      "dar": "`vgs` · `vgdisplay`",
+      "en": "`vgs` · `vgdisplay`"
+     },
+     {
+      "fr": "`vgremove`",
+      "dar": "`vgremove`",
+      "en": "`vgremove`"
+     }
+    ],
+    [
+     "LV",
+     {
+      "fr": "`lvcreate -n … -L … datavg`",
+      "dar": "`lvcreate -n … -L … datavg`",
+      "en": "`lvcreate -n … -L … datavg`"
+     },
+     {
+      "fr": "`lvs` · `lvdisplay`",
+      "dar": "`lvs` · `lvdisplay`",
+      "en": "`lvs` · `lvdisplay`"
+     },
+     {
+      "fr": "`lvremove`",
+      "dar": "`lvremove`",
+      "en": "`lvremove`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Avant tout `fdisk`, vérifie avec `lsblk` quel est le disque **système**. L'énoncé utilise /dev/sda et /dev/sdb comme disques vides ; chez toi le système est souvent sur sda (ou nvme0n1) : adapte les noms.",
+    "dar": "`lsblk` 9bel `fdisk` ! F l'énoncé sda w sdb khawyin ; 3andek sda y9der ykoun **système**.",
+    "en": "Run `lsblk` before `fdisk`: the lab assumes sda and sdb are empty, but sda is often your **system** disk."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Partitions, PV, VG",
+    "dar": "1. Partitions, PV, VG",
+    "en": "1. Partitions, PV, VG"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "lsblk                       # repérer les disques vides\nrpm -q lvm2                 # LVM est installé ?\nfdisk /dev/sda              # n, p, 1, Entrée, Entrée, t, 8e, w\nfdisk /dev/sdb              # pareil\npvcreate /dev/sda1 /dev/sdb1\npvs\nvgcreate datavg /dev/sda1 /dev/sdb1\nvgdisplay datavg | grep \"PE Size\"     # taille d'un extent (4 MiB par défaut)\nvgdisplay datavg | grep \"Free\"        # espace libre"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Touche fdisk",
+     "dar": "Touche fdisk",
+     "en": "fdisk key"
+    },
+    {
+     "fr": "Effet",
+     "dar": "Effet",
+     "en": "Effect"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`n`",
+      "dar": "`n`",
+      "en": "`n`"
+     },
+     {
+      "fr": "nouvelle partition",
+      "dar": "partition jdida",
+      "en": "new partition"
+     }
+    ],
+    [
+     {
+      "fr": "`p` `1`",
+      "dar": "`p` `1`",
+      "en": "`p` `1`"
+     },
+     {
+      "fr": "primaire, numéro 1",
+      "dar": "primaire, 1",
+      "en": "primary, number 1"
+     }
+    ],
+    [
+     {
+      "fr": "Entrée × 2",
+      "dar": "Entrée × 2",
+      "en": "Enter × 2"
+     },
+     {
+      "fr": "tout le disque",
+      "dar": "disque kaml",
+      "en": "whole disk"
+     }
+    ],
+    [
+     {
+      "fr": "`t` `8e`",
+      "dar": "`t` `8e`",
+      "en": "`t` `8e`"
+     },
+     {
+      "fr": "type « Linux LVM »",
+      "dar": "type Linux LVM",
+      "en": "type \"Linux LVM\""
+     }
+    ],
+    [
+     {
+      "fr": "`w`",
+      "dar": "`w`",
+      "en": "`w`"
+     },
+     {
+      "fr": "écrire et quitter",
+      "dar": "kteb w khrej",
+      "en": "write and quit"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. LV, format, montage",
+    "dar": "2. LV, format, montage",
+    "en": "2. LV, format, mount"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "lvcreate -n tp_lv1 -L 500M datavg      # -L : taille fixe\nlvcreate -n tp_lv2 -l 25%VG datavg     # -l : pourcentage ou nombre d'extents\nmkfs.ext4 /dev/datavg/tp_lv1\nmkfs.xfs  /dev/datavg/tp_lv2\nmkdir /mnt/tp1 /mnt/tp2\nmount /dev/datavg/tp_lv1 /mnt/tp1      # temporaire : perdu au redémarrage\nmount /dev/datavg/tp_lv2 /mnt/tp2\necho \"/dev/datavg/tp_lv1 /mnt/tp1 ext4 defaults 0 0\" >> /etc/fstab\necho \"/dev/datavg/tp_lv2 /mnt/tp2 xfs defaults 0 0\"  >> /etc/fstab\nmount -a                               # teste fstab sans redémarrer\ndf -h | grep tp"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`25%VG` = 25 % de la taille **totale** du groupe (l'énoncé parle d'espace libre : pour ça c'est `25%FREE`). Et la figure écrit « 25 Go » pour tp_lv2 : avec deux disques de 1 Go, on obtient environ **508 Mio**.",
+    "dar": "`25%VG` = 25 % mn **total** ; espace libre = `%FREE`. « 25 Go » f l'énoncé ghalta : ~**508 Mio**.",
+    "en": "`25%VG` is 25% of the **total** VG size (`%FREE` is for free space). The \"25 GB\" in the lab text should be about **508 MiB**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Agrandir",
+    "dar": "3. Kebber",
+    "en": "3. Growing"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "lvresize -L +200M /dev/datavg/tp_lv1     # le LV grandit, pas le FS\nresize2fs /dev/datavg/tp_lv1             # ext4 : prend toute la place, à chaud\nlvresize -L +200M -r /dev/datavg/tp_lv2  # -r : LV + FS en une commande (ext4 et XFS)\ndf -h /mnt/tp1 /mnt/tp2"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "`+200M` **ajoute** 200 Mo ; `200M` sans le + **fixe** la taille à 200 Mo (donc réduit !).",
+    "dar": "`+200M` = zid ; `200M` = **rje3** l 200 Mo !",
+    "en": "`+200M` **adds**; `200M` **sets** the size (and may shrink it)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Réduire (dangereux)",
+    "dar": "4. N9es (khatar)",
+    "en": "4. Shrinking (dangerous)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "umount /mnt/tp1\ne2fsck -f /dev/datavg/tp_lv1          # obligatoire\nresize2fs /dev/datavg/tp_lv1 400M     # 1) FS plus petit que la cible\nlvresize -L 500M /dev/datavg/tp_lv1   # 2) puis le LV\nresize2fs /dev/datavg/tp_lv1          # 3) le FS reprend les 500 Mo\nmount /dev/datavg/tp_lv1 /mnt/tp1"
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Le FS est un tapis posé dans une pièce (le LV). Pour agrandir : on pousse le mur, puis on déroule le tapis. Pour réduire : on replie **d'abord** le tapis, sinon le mur le coupe.",
+    "dar": "FS = zerbiya, LV = bit. Tkebber : 7eyyed l-7it 3ad fresh zerbiya. Tn9es : twi zerbiya **lwla**, wla l-7it y9et3ha.",
+    "en": "The FS is a carpet, the LV is the room. To shrink, fold the carpet **first**, or the wall cuts it."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Agrandir : **LV puis FS**. Réduire : **FS puis LV**. XFS ne se réduit pas.",
+    "dar": "Kebber : **LV → FS**. N9es : **FS → LV**. XFS ma kayn9esch.",
+    "en": "Grow: **LV then FS**. Shrink: **FS then LV**. XFS cannot shrink."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Snapshot",
+    "dar": "5. Snapshot",
+    "en": "5. Snapshot"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "lvcreate -n snap_source -L 300M datavg\nmkfs.ext4 /dev/datavg/snap_source\nmkdir /mnt/snap_source /mnt/snap1\nmount /dev/datavg/snap_source /mnt/snap_source\ndd if=/dev/urandom of=/mnt/snap_source/datafile bs=1M count=100\nlvcreate -s -n snap1 -L 100M /dev/datavg/snap_source   # -s = snapshot\nmount -o ro /dev/datavg/snap1 /mnt/snap1               # lecture seule\ndiff -r /mnt/snap_source /mnt/snap1                    # rien affiché = identiques"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Un snapshot est une **photo** du volume : il ne garde que les blocs modifiés depuis. Usages : sauvegarde cohérente, test, retour arrière avant une mise à jour. `lvs` (colonne Data%) montre son remplissage.",
+    "dar": "Snapshot = **teswira** : kay7fed ghir li tbeddel. `lvs` → Data%.",
+    "en": "A snapshot is a **photo**: it stores only the blocks changed since. `lvs` (Data%) shows how full it is."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Nettoyer",
+    "dar": "6. N99i",
+    "en": "6. Cleaning up"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "umount /mnt/tp1 /mnt/tp2\nsed -i '/tp[12]/d' /etc/fstab          # sinon erreur au prochain démarrage\nlvremove /dev/datavg/tp_lv1 /dev/datavg/tp_lv2"
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "lv-01",
+    "lv-02",
+    "lv-03",
+    "lv-04",
+    "lv-05",
+    "lv-06",
+    "lv-07",
+    "lv-08"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "PV → VG → LV → mkfs → mount → fstab.",
+   "dar": "PV → VG → LV → mkfs → mount → fstab.",
+   "en": "PV → VG → LV → mkfs → mount → fstab."
+  },
+  {
+   "fr": "Agrandir : LV puis FS (ou -r). Réduire : FS puis LV, démonté.",
+   "dar": "Kebber LV → FS ; n9es FS → LV.",
+   "en": "Grow LV then FS; shrink FS then LV, unmounted."
+  },
+  {
+   "fr": "-L = taille, -l = extents ou %.",
+   "dar": "-L taille, -l %.",
+   "en": "-L size, -l extents or %."
+  },
+  {
+   "fr": "Snapshot = copie des blocs modifiés ; plein = invalide.",
+   "dar": "Snapshot 3mer = da3.",
+   "en": "A full snapshot becomes invalid."
+  }
+ ]
+}

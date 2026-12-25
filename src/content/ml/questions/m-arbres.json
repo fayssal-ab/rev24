@@ -1,0 +1,247 @@
+[
+ {
+  "id": "ma-01",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Entropie d'un nœud avec 5 Oui et 5 Non ?",
+   "dar": "Entropie dyal nœud 5 Oui / 5 Non ?",
+   "en": "Entropy of a node with 5 Yes and 5 No?"
+  },
+  "answer": 1,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "p = 0,5 pour chaque classe : H = −2 × 0,5 × log₂(0,5) = **1**, le maximum pour deux classes.",
+   "dar": "H = **1** (max l jouj classes).",
+   "en": "H = **1**, the maximum for two classes."
+  },
+  "wrongExplanations": {
+   "0": {
+    "fr": "0 = nœud pur.",
+    "dar": "0 = pur.",
+    "en": "0 = pure node."
+   },
+   "0.5": {
+    "fr": "log₂(0,5) = −1, et il y a deux termes.",
+    "dar": "Kaynin 2 termes.",
+    "en": "There are two terms."
+   }
+  },
+  "tags": [
+   "entropie"
+  ]
+ },
+ {
+  "id": "ma-02",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Racine H = 1. La question envoie 4 exemples (H = 0) et 6 exemples (H = 0,65). Gain ?",
+   "dar": "H = 1. 4 exemples (H = 0) w 6 (H = 0,65). Gain ?",
+   "en": "Root H = 1. Split: 4 examples (H = 0) and 6 (H = 0.65). Gain?"
+  },
+  "answer": 0.61,
+  "tolerance": 0.005,
+  "explanation": {
+   "fr": "Entropie pondérée = (4/10)·0 + (6/10)·0,65 = 0,39 ; gain = 1 − 0,39 = **0,61**.",
+   "dar": "1 − 0,6 × 0,65 = **0,61**.",
+   "en": "1 − 0.6 × 0.65 = **0.61**."
+  },
+  "wrongExplanations": {
+   "0.39": {
+    "fr": "C'est l'entropie pondérée ; il faut 1 − 0,39.",
+    "dar": "Hadi pondérée.",
+    "en": "That is the weighted entropy."
+   },
+   "0.35": {
+    "fr": "Il faut pondérer par la taille des branches.",
+    "dar": "Khass pondération.",
+    "en": "Weight by branch size."
+   }
+  },
+  "tags": [
+   "gain"
+  ]
+ },
+ {
+  "id": "ma-03",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quelle question place-t-on à la racine ?",
+   "dar": "Ina question f racine ?",
+   "en": "Which question goes at the root?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "celle de gain d'information maximal",
+     "dar": "gain maximal",
+     "en": "the one with maximum gain"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "celle d'entropie pondérée maximale",
+     "dar": "entropie pondérée maximale",
+     "en": "the one with maximum weighted entropy"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la première variable du tableau",
+     "dar": "variable lwla",
+     "en": "the first variable"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Gain max = entropie pondérée **min** = branches les plus pures.",
+   "dar": "Gain max = entropie pondérée **min**.",
+   "en": "Max gain = **min** weighted entropy."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est l'inverse.",
+    "dar": "L3eks.",
+    "en": "The opposite."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "gain"
+  ]
+ },
+ {
+  "id": "ma-04",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un arbre a 100 % sur le train et 80 % en validation. Diagnostic ?",
+   "dar": "100 % train, 80 % validation. Diagnostic ?",
+   "en": "100% on train, 80% on validation. Diagnosis?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Sur-apprentissage : l'arbre est trop profond",
+     "dar": "Sur-apprentissage : arbre ghari9",
+     "en": "Overfitting: the tree is too deep"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Sous-apprentissage : l'arbre est trop petit",
+     "dar": "Sous-apprentissage",
+     "en": "Underfitting: too small"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Tout va bien",
+     "dar": "Kolchi mezyan",
+     "en": "All fine"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Construit sans limite, l'arbre crée une feuille pour chaque cas particulier, bruit compris. Remède : l'**élagage**.",
+   "dar": "Bla limite, kay7fed ta l-bruit. L7ell : **élagage**.",
+   "en": "Without limits it memorises noise. Remedy: **pruning**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Un arbre trop petit aurait aussi un mauvais score de train.",
+    "dar": "Train ghadi ykoun khayeb.",
+    "en": "Train score would be low too."
+   },
+   "c": {
+    "fr": "20 points d'écart, c'est beaucoup.",
+    "dar": "Écart kbir.",
+    "en": "A 20-point gap is large."
+   }
+  },
+  "tags": [
+   "elagage"
+  ]
+ },
+ {
+  "id": "ma-05",
+  "module": "ml",
+  "chapter": "m-arbres",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Réduction d'erreur : le sous-arbre de N4 fait 4 erreurs de validation, la feuille 3. On…",
+   "dar": "Sous-arbre N4 : 4 erreurs, feuille : 3. Chno ndiro ?",
+   "en": "Reduced-error pruning: N4 subtree makes 4 validation errors, the leaf 3. We…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "élague : N4 devient une feuille",
+     "dar": "n9et3o : N4 feuille",
+     "en": "prune: N4 becomes a leaf"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "conserve N4",
+     "dar": "nkhelliw N4",
+     "en": "keep N4"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "élague la racine",
+     "dar": "n9et3o racine",
+     "en": "prune the root"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On élague quand l'erreur de la feuille est **≤** à celle du sous-arbre : 3 ≤ 4.",
+   "dar": "Feuille **≤** sous-arbre → n9et3o.",
+   "en": "Prune when leaf error **≤** subtree error."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il ferait plus d'erreurs et serait plus complexe.",
+    "dar": "Ktar erreurs.",
+    "en": "More errors and more complex."
+   },
+   "c": {
+    "fr": "Chaque nœud est testé séparément, du bas vers le haut.",
+    "dar": "Koll nœud bo7do.",
+    "en": "Nodes are tested one by one, bottom-up."
+   }
+  },
+  "tags": [
+   "elagage"
+  ]
+ }
+]

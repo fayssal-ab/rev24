@@ -8,7 +8,7 @@ const ids = (features: string[]) => projectsFor(features).map((p) => p.id);
 
 describe('project pages access', () => {
   it('shows each admin only their own part', () => {
-    expect(ids(f('Fayssal', true, true))).toEqual(['restaurant', 'dentagest', 'oracle-tp', 'hyperv']);
+    expect(ids(f('Fayssal', true, true))).toEqual(['restaurant', 'dentagest', 'ithelp', 'hyperv']);
     expect(ids(f('EL HARRAK Ilyass'))).toEqual(['restaurant-ilyass', 'ithelp-ilyass', 'dentagest-ilyass', 'hyperv']);
     expect(ids(f('aymane rabi'))).toEqual(['restaurant-aymane', 'ithelp-aymane', 'hyperv']);
   });

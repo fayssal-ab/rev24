@@ -6,14 +6,14 @@ const ILYASS = 'projects:ilyass';
 const AYMANE = 'projects:aymane';
 
 export const PROJETS: Projet[] = [
-  { id: 'restaurant', title: 'Gestion du restaurant', icon: 'food', for: [FAYSSAL] },
-  { id: 'dentagest', title: 'DentaGest — Cabinet dentaire', icon: 'file', for: [FAYSSAL] },
-  { id: 'oracle-tp', title: 'Oracle — TP2 et TP3 expliqués', icon: 'layers', for: [FAYSSAL] },
-  { id: 'restaurant-ilyass', title: 'Restaurant — Réservations et tables', icon: 'food', for: [ILYASS] },
-  { id: 'ithelp-ilyass', title: 'IT Help — Problèmes et recherche', icon: 'layers', for: [ILYASS] },
-  { id: 'dentagest-ilyass', title: 'DentaGest — Utilisateurs et accueil', icon: 'file', for: [ILYASS] },
-  { id: 'restaurant-aymane', title: 'Restaurant — Ma partie', icon: 'food', for: [AYMANE] },
-  { id: 'ithelp-aymane', title: 'IT Help — Réponses et administration', icon: 'layers', for: [AYMANE] },
+  { id: 'restaurant', title: '.NET — Gestion du restaurant', icon: 'food', for: [FAYSSAL] },
+  { id: 'dentagest', title: 'Java — DentaGest, cabinet dentaire', icon: 'file', for: [FAYSSAL] },
+  { id: 'ithelp', title: 'NoSQL — IT Help Community', icon: 'layers', for: [FAYSSAL] },
+  { id: 'restaurant-ilyass', title: '.NET — Restaurant, réservations et tables', icon: 'food', for: [ILYASS] },
+  { id: 'ithelp-ilyass', title: 'NoSQL — IT Help, problèmes et recherche', icon: 'layers', for: [ILYASS] },
+  { id: 'dentagest-ilyass', title: 'Java — DentaGest, utilisateurs et accueil', icon: 'file', for: [ILYASS] },
+  { id: 'restaurant-aymane', title: '.NET — Restaurant, ma partie', icon: 'food', for: [AYMANE] },
+  { id: 'ithelp-aymane', title: 'NoSQL — IT Help, réponses et administration', icon: 'layers', for: [AYMANE] },
   { id: 'hyperv', title: 'Virtualisation — Hyper-V et KVM', icon: 'layers', for: [FAYSSAL, ILYASS, AYMANE] }
 ];
 

@@ -1,0 +1,211 @@
+[
+ {
+  "id": "mp-x1",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 3,
+  "title": {
+   "fr": "TP IoT — Occupation d'une salle : valeurs de contrôle",
+   "dar": "TP IoT — Salle occupée : valeurs de contrôle",
+   "en": "IoT lab — Room occupancy: check values"
+  },
+  "statement": {
+   "fr": "Fais le TP IoT avec `donnees_salle.csv` (600 relevés ; température, CO₂, humidité, ratio d'humidité, heure ; cible `occupee`), puis compare tes résultats et rédige l'interprétation.",
+   "dar": "Dir TP IoT b `donnees_salle.csv` (600 relevés ; cible `occupee`), 9aren résultats dyalek w kteb l'interprétation.",
+   "en": "Do the IoT lab with `donnees_salle.csv` (600 readings; temperature, CO₂, humidity, humidity ratio, hour; target `occupee`), then compare your results and write the interpretation."
+  },
+  "hints": [
+   {
+    "fr": "79 % / 21 % : l'accuracy seule est trompeuse.",
+    "dar": "79 % / 21 % : accuracy bo7dha katghelt.",
+    "en": "79% / 21%: accuracy alone is misleading."
+   },
+   {
+    "fr": "L'arbre s'évalue sur X_test, les autres sur X_test_s.",
+    "dar": "Arbre 3la X_test, lakhrin 3la X_test_s.",
+    "en": "Evaluate the tree on X_test, the others on X_test_s."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "A · Données",
+     "dar": "A · Data",
+     "en": "A · Data"
+    },
+    "body": {
+     "fr": "473 libres, 127 occupées (0,788 / 0,212), aucune valeur manquante, (360, 5) (120, 5) (120, 5).",
+     "dar": "473 libres, 127 occupées (0,788 / 0,212), walou manquant, (360, 5) (120, 5) (120, 5).",
+     "en": "473 free, 127 occupied (0.788 / 0.212), nothing missing, (360, 5) (120, 5) (120, 5)."
+    }
+   },
+   {
+    "title": {
+     "fr": "B · KNN",
+     "dar": "B · KNN",
+     "en": "B · KNN"
+    },
+    "body": {
+     "fr": "K = 1, rappel de validation 1,000. Test : accuracy 0,967, rappel 0,880, matrice [[94, 1], [3, 22]].",
+     "dar": "K = 1, rappel validation 1,000. Test : accuracy 0,967, rappel 0,880, [[94, 1], [3, 22]].",
+     "en": "K = 1, validation recall 1.000. Test: accuracy 0.967, recall 0.880, matrix [[94, 1], [3, 22]]."
+    }
+   },
+   {
+    "title": {
+     "fr": "C · Arbre",
+     "dar": "C · Arbre",
+     "en": "C · Tree"
+    },
+    "body": {
+     "fr": "Avant : profondeur 6, 11 feuilles. Après : (3, 1), 7 feuilles. Validation 1,000 dans les deux cas : l'arbre simple fait **aussi bien**.",
+     "dar": "9bel : profondeur 6, 11 feuilles. Mor : (3, 1), 7 feuilles. Validation 1,000 bjouj : arbre sahel **b7al b7al**.",
+     "en": "Before: depth 6, 11 leaves. After: (3, 1), 7 leaves. Validation 1.000 both times: the simple tree does **just as well**."
+    }
+   },
+   {
+    "title": {
+     "fr": "D · SVM",
+     "dar": "D · SVM",
+     "en": "D · SVM"
+    },
+    "body": {
+     "fr": "Linéaire C = 1 (0,920) ; poly C = 0,1, d = 3, c = 1 (1,000) ; RBF C = 1, γ = 1 (1,000). Égalité : `max` garde le premier du dictionnaire, le polynomial.",
+     "dar": "Linéaire C = 1 (0,920) ; poly C = 0,1, d = 3, c = 1 (1,000) ; RBF C = 1, γ = 1 (1,000). T3adlo : `max` kaykhelli lowel, poly.",
+     "en": "Linear C = 1 (0.920); poly C = 0.1, d = 3, c = 1 (1.000); RBF C = 1, γ = 1 (1.000). Tie: `max` keeps the first in the dictionary, the polynomial."
+    }
+   },
+   {
+    "title": {
+     "fr": "E · Coût 10 × FN + FP",
+     "dar": "E · Coût 10 × FN + FP",
+     "en": "E · Cost 10 × FN + FP"
+    },
+    "body": {
+     "fr": "KNN 31, **arbre 1**, linéaire 53, poly 31, RBF 32. L'arbre ne rate **aucune** salle occupée. Nouvelle observation : l'arbre répond 1, les quatre autres 0.",
+     "dar": "KNN 31, **arbre 1**, linéaire 53, poly 31, RBF 32. Arbre ma kayfewwet **7ta** salle occupée. Observation jdida : arbre 1, lakhrin 0.",
+     "en": "KNN 31, **tree 1**, linear 53, poly 31, RBF 32. The tree misses **no** occupied room. New observation: the tree says 1, the other four say 0."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "L'arbre est le moins coûteux ici : 0 FN. Une salle occupée se reconnaît par des seuils simples, ce qu'un arbre fait très bien.",
+   "dar": "Arbre howa l-rkhiss hna : 0 FN. Salle occupée katban b seuils sahlin, w hadchi li kaydir arbre.",
+   "en": "The tree is cheapest here: 0 FN. An occupied room shows through simple thresholds, which trees handle well."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Conclure « rappel de validation 1,000 donc modèle parfait » : il n'y a que 25 salles occupées en validation.",
+    "dar": "Tgoul « 1,000 donc parfait » : kaynin ghir 25 salles occupées f validation.",
+    "en": "Concluding \"validation recall 1.000, so perfect\": there are only 25 occupied rooms in validation."
+   },
+   {
+    "fr": "Refaire un fit du scaler sur la nouvelle observation.",
+    "dar": "fit jdid dyal scaler.",
+    "en": "Refitting the scaler on the new observation."
+   }
+  ]
+ },
+ {
+  "id": "mp-x2",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 3,
+  "title": {
+   "fr": "TP Vin — Qualité d'un vin : valeurs de contrôle",
+   "dar": "TP Vin — Qualité dyal vin : valeurs de contrôle",
+   "en": "Wine lab — Wine quality: check values"
+  },
+  "statement": {
+   "fr": "Fais le TP Vin avec `donnees_qualite.csv` (600 vins ; alcool, acidité volatile, sulfates, SO₂ total, densité ; cible `insuffisant`), puis explique pourquoi les scores sont plus bas que dans le TP IoT.",
+   "dar": "Dir TP Vin b `donnees_qualite.csv` (600 vins ; cible `insuffisant`), w chre7 3lach scores 9ell mn TP IoT.",
+   "en": "Do the wine lab with `donnees_qualite.csv` (600 wines; alcohol, volatile acidity, sulphates, total SO₂, density; target `insuffisant`), then explain why scores are lower than in the IoT lab."
+  },
+  "hints": [
+   {
+    "fr": "Regarde le nuage alcool / acidité : les classes sont-elles séparées ?",
+    "dar": "Chouf nuage alcool / acidité : wach classes mferr9in ?",
+    "en": "Look at the alcohol / acidity plot: are the classes separated?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "A · Données",
+     "dar": "A · Data",
+     "en": "A · Data"
+    },
+    "body": {
+     "fr": "317 satisfaisants, 283 insuffisants (0,528 / 0,472) : classes presque équilibrées.",
+     "dar": "317 / 283 (0,528 / 0,472) : ta9riban équilibrées.",
+     "en": "317 satisfactory, 283 insufficient (0.528 / 0.472): nearly balanced."
+    }
+   },
+   {
+    "title": {
+     "fr": "B · KNN",
+     "dar": "B · KNN",
+     "en": "B · KNN"
+    },
+    "body": {
+     "fr": "K = 1 : Train 1,000 mais Validation **0,643** : surapprentissage net. Test : [[44, 19], [19, 38]].",
+     "dar": "K = 1 : Train 1,000 walakin Validation **0,643** : surapprentissage bayn. Test : [[44, 19], [19, 38]].",
+     "en": "K = 1: Train 1.000 but Validation **0.643**: clear overfitting. Test: [[44, 19], [19, 38]]."
+    }
+   },
+   {
+    "title": {
+     "fr": "C · Arbre",
+     "dar": "C · Arbre",
+     "en": "C · Tree"
+    },
+    "body": {
+     "fr": "Avant : profondeur 16, 69 feuilles, 1,000 / 0,732. Après : (2, 1), 4 feuilles, 0,876 / **0,768**. L'élagage aide vraiment.",
+     "dar": "9bel : profondeur 16, 69 feuilles, 1,000 / 0,732. Mor : (2, 1), 4 feuilles, 0,876 / **0,768**. Élagage nfe3.",
+     "en": "Before: depth 16, 69 leaves, 1.000 / 0.732. After: (2, 1), 4 leaves, 0.876 / **0.768**. Pruning really helps."
+    }
+   },
+   {
+    "title": {
+     "fr": "D · SVM",
+     "dar": "D · SVM",
+     "en": "D · SVM"
+    },
+    "body": {
+     "fr": "Linéaire C = 0,01 (0,732) ; poly C = 0,1, d = 4, c = 2 (0,750) ; RBF C = 100, γ = 0,1 (0,750). Beaucoup de vecteurs de support (266, 189, 208 sur 360) : les classes se mélangent.",
+     "dar": "Linéaire C = 0,01 (0,732) ; poly C = 0,1, d = 4, c = 2 (0,750) ; RBF C = 100, γ = 0,1 (0,750). Vecteurs de support bzaf (266, 189, 208 / 360) : classes mkhelltin.",
+     "en": "Linear C = 0.01 (0.732); poly C = 0.1, d = 4, c = 2 (0.750); RBF C = 100, γ = 0.1 (0.750). Many support vectors (266, 189, 208 of 360): the classes overlap."
+    }
+   },
+   {
+    "title": {
+     "fr": "E · Coût 10 × FN + FP",
+     "dar": "E · Coût 10 × FN + FP",
+     "en": "E · Cost 10 × FN + FP"
+    },
+    "body": {
+     "fr": "KNN 209, **arbre 123**, linéaire 152, poly 162, RBF 158. L'arbre a la plus faible accuracy (0,650) mais rate le moins de mauvais vins (9 FN).",
+     "dar": "KNN 209, **arbre 123**, linéaire 152, poly 162, RBF 158. Arbre 3ando a9ell accuracy (0,650) walakin kayfewwet a9ell vins khaybin (9 FN).",
+     "en": "KNN 209, **tree 123**, linear 152, poly 162, RBF 158. The tree has the lowest accuracy (0.650) but misses the fewest poor wines (9 FN)."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Les classes se chevauchent (la note d'un vin est un avis humain et 5 mesures ne suffisent pas) : aucun modèle ne dépasse 0,73 d'accuracy. Le meilleur choix dépend du coût des FN.",
+   "dar": "Classes mkhelltin (note dyal vin ra2y dyal nass, w 5 mesures ma kafyach) : 7ta modèle ma fat 0,73. L-ikhtiyar 3la 7sab coût dyal FN.",
+   "en": "The classes overlap (a wine score is a human opinion and 5 measurements are not enough): no model beats 0.73 accuracy. The best choice depends on the FN cost."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Choisir l'arbre « parce qu'il est premier au coût sur Test » : le coût décrit, la validation choisit.",
+    "dar": "Tkhtar b Test : la, validation li katkhtar.",
+    "en": "Choosing from the Test cost: cost describes, validation chooses."
+   },
+   {
+    "fr": "Croire qu'un score bas vient forcément d'une erreur de code.",
+    "dar": "Score na9es machi dima ghalta f code.",
+    "en": "Assuming a low score must be a code bug."
+   }
+  ]
+ }
+]

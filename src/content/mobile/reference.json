@@ -1,5 +1,35 @@
 [
  {
+  "id": "r-mob-17",
+  "chapter": "flutter",
+  "syntax": "final r = await Navigator.push<T>(context, MaterialPageRoute<T>(builder: (_) => Ecran())); · Navigator.pop(context, v);",
+  "desc": {
+   "fr": "Flutter : ouvrir et recevoir une réponse",
+   "dar": "Flutter : 7ell w khod jawab",
+   "en": "Flutter: open and get an answer"
+  }
+ },
+ {
+  "id": "r-mob-18",
+  "chapter": "flutter",
+  "syntax": "ListView.builder(itemCount: l.length, itemBuilder: (context, i) => ListTile(title: Text(l[i].titre)))",
+  "desc": {
+   "fr": "Flutter : liste",
+   "dar": "Flutter : liste",
+   "en": "Flutter: list"
+  }
+ },
+ {
+  "id": "r-mob-19",
+  "chapter": "films",
+  "syntax": "edt.addTextChangedListener(new TextWatcher() { … onTextChanged(…) { filtrer(); } })",
+  "desc": {
+   "fr": "Recherche pendant la frappe",
+   "dar": "Recherche w nta katkteb",
+   "en": "Search while typing"
+  }
+ },
+ {
   "id": "r-mob-1",
   "chapter": "listes",
   "syntax": "setContentView(R.layout.activity_main);",

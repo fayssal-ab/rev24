@@ -1,0 +1,166 @@
+[
+ {
+  "id": "dk-x1",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "title": {
+   "fr": "Un disque de sauvegarde monté au démarrage",
+   "dar": "Disque dyal sauvegarde monté f démarrage",
+   "en": "A backup disk mounted at boot"
+  },
+  "statement": {
+   "fr": "Un disque vide /dev/sdb de 5 Go est ajouté. Crée une seule partition, formate-la en ext4, monte-la de façon permanente sur /srv/backup par UUID, sans bloquer le démarrage si le disque est absent.",
+   "dar": "Disque khawi /dev/sdb 5 Go. Dir partition wa7da, ext4, montage permanent f /srv/backup b UUID, bla ma y7bess démarrage ila disque ma kaynch.",
+   "en": "An empty 5 GB disk /dev/sdb is added. Create one partition, format it as ext4, mount it permanently on /srv/backup by UUID, without blocking the boot if the disk is missing."
+  },
+  "hints": [
+   {
+    "fr": "L'option fstab qui tolère un disque absent est nofail.",
+    "dar": "Option : nofail.",
+    "en": "The fstab option for a missing disk is nofail."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Partition",
+     "dar": "Partition",
+     "en": "Partition"
+    },
+    "body": {
+     "fr": "n, p, 1, Entrée, Entrée, w.",
+     "dar": "n, p, 1, Entrée, Entrée, w.",
+     "en": "n, p, 1, Enter, Enter, w."
+    },
+    "code": "lsblk\nsudo fdisk /dev/sdb"
+   },
+   {
+    "title": {
+     "fr": "Format et UUID",
+     "dar": "Format w UUID",
+     "en": "Format and UUID"
+    },
+    "body": {
+     "fr": "On formate avant de lire l'UUID.",
+     "dar": "Formati 9bel ma t9ra UUID.",
+     "en": "Format before reading the UUID."
+    },
+    "code": "sudo mkfs.ext4 /dev/sdb1\nsudo blkid /dev/sdb1"
+   },
+   {
+    "title": {
+     "fr": "fstab",
+     "dar": "fstab",
+     "en": "fstab"
+    },
+    "body": {
+     "fr": "Une ligne, 6 colonnes.",
+     "dar": "Ster wa7ed, 6 colonnes.",
+     "en": "One line, 6 columns."
+    },
+    "code": "sudo mkdir -p /srv/backup\nUUID=<uuid>  /srv/backup  ext4  defaults,nofail  0 2"
+   },
+   {
+    "title": {
+     "fr": "Test",
+     "dar": "Test",
+     "en": "Test"
+    },
+    "body": {
+     "fr": "Avant tout redémarrage.",
+     "dar": "9bel ay reboot.",
+     "en": "Before any reboot."
+    },
+    "code": "sudo mount -a\nfindmnt /srv/backup"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "fdisk → mkfs.ext4 → blkid → fstab (UUID, nofail) → mount -a.",
+   "dar": "fdisk → mkfs.ext4 → blkid → fstab → mount -a.",
+   "en": "fdisk → mkfs.ext4 → blkid → fstab (UUID, nofail) → mount -a."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Formater après avoir copié l'UUID : il change.",
+    "dar": "Tformati mor ma copiti UUID : kaytbeddel.",
+    "en": "Formatting after copying the UUID: it changes."
+   },
+   {
+    "fr": "Mettre des guillemets autour de l'UUID dans fstab.",
+    "dar": "Guillemets f UUID.",
+    "en": "Putting quotes around the UUID in fstab."
+   }
+  ],
+  "rubric": [
+   {
+    "label": {
+     "fr": "fdisk",
+     "dar": "fdisk",
+     "en": "fdisk"
+    },
+    "any": [
+     "fdisk /dev/sdb"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "mkfs.ext4 /dev/sdb1",
+     "dar": "mkfs.ext4 /dev/sdb1",
+     "en": "mkfs.ext4 /dev/sdb1"
+    },
+    "any": [
+     "mkfs.ext4 /dev/sdb1",
+     "mkfs -t ext4 /dev/sdb1"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "blkid",
+     "dar": "blkid",
+     "en": "blkid"
+    },
+    "any": [
+     "blkid",
+     "lsblk -f"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "UUID + /srv/backup",
+     "dar": "UUID + /srv/backup",
+     "en": "UUID + /srv/backup"
+    },
+    "any": [
+     "uuid= && /srv/backup"
+    ],
+    "w": 2
+   },
+   {
+    "label": {
+     "fr": "nofail",
+     "dar": "nofail",
+     "en": "nofail"
+    },
+    "any": [
+     "nofail"
+    ],
+    "w": 1
+   },
+   {
+    "label": {
+     "fr": "mount -a",
+     "dar": "mount -a",
+     "en": "mount -a"
+    },
+    "any": [
+     "mount -a"
+    ],
+    "w": 1
+   }
+  ]
+ }
+]

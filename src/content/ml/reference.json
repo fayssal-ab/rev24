@@ -128,5 +128,45 @@
    "dar": "Noyaux",
    "en": "Polynomial and RBF kernels"
   }
+ },
+ {
+  "id": "r-mp-1",
+  "chapter": "m-python",
+  "syntax": "train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)",
+  "desc": {
+   "fr": "Découpage stratifié",
+   "dar": "Découpage stratifié",
+   "en": "Stratified split"
+  }
+ },
+ {
+  "id": "r-mp-2",
+  "chapter": "m-python",
+  "syntax": "scaler.fit_transform(X_train) · scaler.transform(X_val)",
+  "desc": {
+   "fr": "Standardiser sans fuite",
+   "dar": "Standardiser bla fuite",
+   "en": "Leak-free scaling"
+  }
+ },
+ {
+  "id": "r-mp-3",
+  "chapter": "m-python",
+  "syntax": "K[scores_val.index(max(scores_val))]",
+  "desc": {
+   "fr": "Meilleur hyperparamètre",
+   "dar": "A7sen hyperparamètre",
+   "en": "Best hyperparameter"
+  }
+ },
+ {
+  "id": "r-mp-4",
+  "chapter": "m-python",
+  "syntax": "vn, fp, fn, vp = confusion_matrix(y_test, pred).ravel()",
+  "desc": {
+   "fr": "Lire la matrice de confusion",
+   "dar": "9ra matrice",
+   "en": "Unpack the confusion matrix"
+  }
  }
 ]

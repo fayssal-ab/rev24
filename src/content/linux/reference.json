@@ -1103,6 +1103,46 @@
   }
  },
  {
+  "id": "r-dk-1",
+  "chapter": "disques",
+  "syntax": "lsblk -f · fdisk -l /dev/sdX · blkid · df -h · findmnt",
+  "desc": {
+   "fr": "Inspecter les disques",
+   "dar": "Chouf les disques",
+   "en": "Inspect disks"
+  }
+ },
+ {
+  "id": "r-dk-2",
+  "chapter": "disques",
+  "syntax": "fdisk /dev/sdX : n p 1 … +700M · p · w (q = annuler)",
+  "desc": {
+   "fr": "Partitionner",
+   "dar": "Partitionner",
+   "en": "Partition"
+  }
+ },
+ {
+  "id": "r-dk-3",
+  "chapter": "disques",
+  "syntax": "mkfs.ext4 /dev/sdX1 · mount /dev/sdX1 /dossier · umount /dossier",
+  "desc": {
+   "fr": "Formater, monter, démonter",
+   "dar": "Format, mount, umount",
+   "en": "Format, mount, unmount"
+  }
+ },
+ {
+  "id": "r-dk-4",
+  "chapter": "disques",
+  "syntax": "UUID=… /dossier ext4 defaults 0 0 · mount -a",
+  "desc": {
+   "fr": "Ligne fstab et test",
+   "dar": "Ster fstab w test",
+   "en": "fstab line and test"
+  }
+ },
+ {
   "id": "r-lvm-1",
   "chapter": "lvm",
   "syntax": "pvcreate /dev/sdX1 · vgcreate VG PV… · lvcreate -n LV -L 500M VG",

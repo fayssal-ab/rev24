@@ -6,9 +6,9 @@
   "en": "Mobile development"
  },
  "subtitle": {
-  "fr": "Android natif (Java) : outils, fichiers d'un écran, cycle de vie, unités et dimensions, navigation et passage de données, ConstraintLayout, ListView et RecyclerView",
-  "dar": "Android natif (Java) : outils, fichiers dyal écran, cycle de vie, unités w dimensions, navigation w passage dyal data, ConstraintLayout, ListView w RecyclerView",
-  "en": "Native Android (Java): tools, screen files, lifecycle, units and dimensions, navigation and data passing, ConstraintLayout, ListView and RecyclerView"
+  "fr": "Android natif (Java) : outils, fichiers d'un écran, cycle de vie, unités et dimensions, navigation et passage de données, ConstraintLayout, ListView et RecyclerView · Flutter : widgets, navigation, état · TP Ma liste de films",
+  "dar": "Android natif (Java) : outils, fichiers dyal écran, cycle de vie, unités w dimensions, navigation w passage dyal data, ConstraintLayout, ListView w RecyclerView · Flutter : widgets, navigation, état · TP Ma liste de films",
+  "en": "Native Android (Java): tools, screen files, lifecycle, units and dimensions, navigation and data passing, ConstraintLayout, ListView and RecyclerView · Flutter: widgets, navigation, state · film list lab"
  },
  "color": "#0f6f8f",
  "icon": "phone",
@@ -20,7 +20,9 @@
   "navigation",
   "constraint",
   "listes",
-  "traces"
+  "traces",
+  "flutter",
+  "films"
  ],
  "upcoming": [
   {
@@ -41,6 +43,8 @@
   "traces": 4,
   "constraint": 4,
   "ecran": 4,
-  "dimensions": 4
+  "dimensions": 4,
+  "flutter": 5,
+  "films": 5
  }
 }

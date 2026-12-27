@@ -1,0 +1,78 @@
+[
+ {
+  "id": "mob-x-21",
+  "module": "mobile",
+  "chapter": "films",
+  "difficulty": 3,
+  "title": {
+   "fr": "Ajouter un filtre « Vus » dans Ma liste",
+   "dar": "Zid filtre « Vus » f Ma liste",
+   "en": "Add a \"Seen\" filter to My list"
+  },
+  "statement": {
+   "fr": "Dans `MaListeActivity`, ajoute un bouton qui affiche seulement les films vus, puis tous les films au clic suivant. Les compteurs doivent continuer à porter sur toute la liste.",
+   "dar": "F `MaListeActivity`, zid bouton kaywerri ghir films vus, w ga3 les films f click tani. Compteurs khasshom yb9aw 3la liste kamla.",
+   "en": "In `MaListeActivity`, add a button showing only seen films, then all films on the next tap. The counters must still cover the whole list."
+  },
+  "hints": [
+   {
+    "fr": "Ne modifie pas DataManager.getMaListe() : construis une seconde liste.",
+    "dar": "Ma tbeddelch getMaListe() : saweb liste tanya.",
+    "en": "Do not alter DataManager.getMaListe(): build a second list."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "L'état du filtre",
+     "dar": "État dyal filtre",
+     "en": "The filter state"
+    },
+    "body": {
+     "fr": "Un booléen dans l'Activity.",
+     "dar": "Boolean f Activity.",
+     "en": "A boolean in the Activity."
+    },
+    "code": "private boolean seulementVus = false;\n\n// dans onCreate()\nfindViewById(R.id.btn_filtre_vus).setOnClickListener(v -> {\n    seulementVus = !seulementVus;\n    rafraichirEcran();\n});"
+   },
+   {
+    "title": {
+     "fr": "La liste affichée",
+     "dar": "Liste li katban",
+     "en": "The displayed list"
+    },
+    "body": {
+     "fr": "Une copie filtrée ; `maListe` reste intacte.",
+     "dar": "Copie filtrée ; `maListe` ma kat9assch.",
+     "en": "A filtered copy; `maListe` is untouched."
+    },
+    "code": "List<Film> affiches = new ArrayList<>();\nfor (Film f : maListe) {\n    if (!seulementVus || f.isEstVu()) affiches.add(f);\n}"
+   },
+   {
+    "title": {
+     "fr": "L'adaptateur",
+     "dar": "Adaptateur",
+     "en": "The adapter"
+    },
+    "body": {
+     "fr": "Il reçoit `affiches` ; les compteurs parcourent toujours `maListe`.",
+     "dar": "Kayakhod `affiches` ; compteurs dima mn `maListe`.",
+     "en": "It takes `affiches`; the counters still loop over `maListe`."
+    },
+    "code": "new ArrayAdapter<Film>(this, R.layout.item_ma_liste, affiches) { … }"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Une liste filtrée pour l'affichage, la liste complète pour les compteurs.",
+   "dar": "Liste filtrée l affichage, kamla l compteurs.",
+   "en": "A filtered list for display, the full one for counters."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Supprimer les films non vus de maListe pour filtrer : ils sont perdus.",
+    "dar": "Tmse7 films mn maListe : kaydi3o.",
+    "en": "Removing unseen films from maListe to filter: they are lost."
+   }
+  ]
+ }
+]

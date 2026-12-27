@@ -6,9 +6,9 @@
   "en": "Oracle Administration 1 (DBA1)"
  },
  "subtitle": {
-  "fr": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, TP3 paramètres (PFILE/SPFILE)",
-  "dar": "Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1, TP3 paramètres",
-  "en": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1, lab 3 parameters (PFILE/SPFILE)"
+  "fr": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, paramètres (PFILE/SPFILE) et TP3, redo logs",
+  "dar": "Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1, paramètres w TP3, redo logs",
+  "en": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1, parameters (PFILE/SPFILE) and lab 3, redo logs"
  },
  "color": "#163460",
  "icon": "layers",
@@ -17,7 +17,9 @@
   "architecture",
   "instance",
   "tp1",
-  "tp3"
+  "o-params",
+  "tp3",
+  "o-redo"
  ],
  "upcoming": [
   {
@@ -27,15 +29,6 @@
     "fr": "Chap 1 — Introduction et installation",
     "dar": "Fasl 1 — Installation",
     "en": "Ch. 1 — Introduction and installation"
-   }
-  },
-  {
-   "id": "o-redo",
-   "order": 5,
-   "title": {
-    "fr": "Chap 5 — Fichiers de journalisation",
-    "dar": "Fasl 5 — Redo logs",
-    "en": "Ch. 5 — Redo log files"
    }
   },
   {
@@ -71,6 +64,8 @@
   "instance": 5,
   "architecture": 4,
   "tp1": 3,
-  "tp3": 4
+  "tp3": 4,
+  "o-params": 4,
+  "o-redo": 5
  }
 }

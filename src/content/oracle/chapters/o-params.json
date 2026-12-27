@@ -1,0 +1,465 @@
+{
+ "id": "o-params",
+ "module": "oracle",
+ "order": 3.8,
+ "title": {
+  "fr": "Chap 4 — Paramètres et fichiers de paramètres",
+  "dar": "Fasl 4 — Paramètres w fichiers de paramètres",
+  "en": "Ch. 4 — Parameters and parameter files"
+ },
+ "summary": {
+  "fr": "Le cours à lire avant le TP3 : SPFILE et PFILE, ordre de priorité, paramètres basiques et avancés, statique ou dynamique, niveaux session / système / PDB, clause SCOPE.",
+  "dar": "L-cours li khassek t9rah 9bel TP3 : SPFILE w PFILE, tertib, paramètres basiques w avancés, statique wla dynamique, session / système / PDB, SCOPE.",
+  "en": "The lesson to read before Lab 3: SPFILE and PFILE, lookup order, basic and advanced parameters, static or dynamic, session / system / PDB level, SCOPE clause."
+ },
+ "estimatedMinutes": 25,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Au démarrage (**NOMOUNT**), l'instance lit un **fichier de paramètres** : taille mémoire, nombre de processus, emplacement des fichiers. Deux formats : **SPFILE** (binaire, modifié par `ALTER SYSTEM`) et **PFILE** (texte, modifié à la main).",
+    "dar": "F démarrage (**NOMOUNT**), instance kat9ra **fichier de paramètres** : ch7al mémoire, ch7al processus, fin les fichiers. Jouj formats : **SPFILE** (binaire, b `ALTER SYSTEM`) w **PFILE** (texte, b yeddik).",
+    "en": "At startup (**NOMOUNT**) the instance reads a **parameter file**: memory size, number of processes, file locations. Two formats: **SPFILE** (binary, changed with `ALTER SYSTEM`) and **PFILE** (text, edited by hand)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. SPFILE et PFILE",
+    "dar": "1. SPFILE w PFILE",
+    "en": "1. SPFILE and PFILE"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "SPFILE",
+     "dar": "SPFILE",
+     "en": "SPFILE"
+    },
+    {
+     "fr": "PFILE",
+     "dar": "PFILE",
+     "en": "PFILE"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Format",
+      "dar": "Format",
+      "en": "Format"
+     },
+     {
+      "fr": "**binaire**",
+      "dar": "**binaire**",
+      "en": "**binary**"
+     },
+     {
+      "fr": "**texte**",
+      "dar": "**texte**",
+      "en": "**text**"
+     }
+    ],
+    [
+     {
+      "fr": "Accès par la base",
+      "dar": "Chno kaddir fih base",
+      "en": "Database access"
+     },
+     {
+      "fr": "lecture et écriture",
+      "dar": "kat9ra w katkteb",
+      "en": "read and write"
+     },
+     {
+      "fr": "lecture seule",
+      "dar": "kat9ra ghir",
+      "en": "read only"
+     }
+    ],
+    [
+     {
+      "fr": "Comment le modifier",
+      "dar": "Kifach tbeddlo",
+      "en": "How to change it"
+     },
+     {
+      "fr": "`ALTER SYSTEM`, jamais à la main",
+      "dar": "`ALTER SYSTEM`, 3emmrek b yeddik",
+      "en": "`ALTER SYSTEM`, never by hand"
+     },
+     {
+      "fr": "éditeur de texte, puis redémarrage",
+      "dar": "éditeur de texte, w restart",
+      "en": "text editor, then restart"
+     }
+    ],
+    [
+     {
+      "fr": "Création",
+      "dar": "Chkoun kaysawbo",
+      "en": "Creation"
+     },
+     {
+      "fr": "par DBCA avec la base",
+      "dar": "DBCA m3a base",
+      "en": "by DBCA with the database"
+     },
+     {
+      "fr": "`CREATE PFILE FROM SPFILE;`",
+      "dar": "`CREATE PFILE FROM SPFILE;`",
+      "en": "`CREATE PFILE FROM SPFILE;`"
+     }
+    ],
+    [
+     {
+      "fr": "Nom par défaut",
+      "dar": "Smiya",
+      "en": "Default name"
+     },
+     {
+      "fr": "`spfile<SID>.ora`",
+      "dar": "`spfile<SID>.ora`",
+      "en": "`spfile<SID>.ora`"
+     },
+     {
+      "fr": "`init<SID>.ora`",
+      "dar": "`init<SID>.ora`",
+      "en": "`init<SID>.ora`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "spfile<SID>.ora   →   spfile.ora   →   init<SID>.ora\n   (1er choix)         (2e choix)       (PFILE, dernier recours)",
+   "caption": {
+    "fr": "Ordre de recherche au démarrage",
+    "dar": "Tertib dyal ta9lib f démarrage",
+    "en": "Lookup order at startup"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "ini",
+   "code": "db_name=sample\ncontrol_files=/disk1/oradata/sample_cf.dbf\ndb_block_size=8192\nopen_cursors=52\nundo_management=auto\nshared_pool_size=280M\npga_aggregate_target=29M",
+   "caption": {
+    "fr": "Exemple de PFILE (diapo 6)",
+    "dar": "Mital dyal PFILE (diapo 6)",
+    "en": "Sample PFILE (slide 6)"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Le PFILE est une **feuille de réglages** écrite au stylo : tu la corriges, puis tu relances la machine. Le SPFILE est le **menu Réglages** de la machine : tu changes depuis l'intérieur, et elle s'en souvient.",
+    "dar": "PFILE b7al **wer9a** dyal réglages : tsell7ha b stylo w t3awed tch3el l-machine. SPFILE b7al **menu Réglages** : katbeddel mn dakhel w hiya kat3qel.",
+    "en": "The PFILE is a handwritten **settings sheet**: fix it, then restart the machine. The SPFILE is the **Settings menu**: change it from inside and it remembers."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. À quoi servent les paramètres",
+    "dar": "2. 3lach les paramètres",
+    "en": "2. What parameters are for"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "Combien",
+     "dar": "Ch7al",
+     "en": "How many"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "**Basiques**",
+      "dar": "**Basiques**",
+      "en": "**Basic**"
+     },
+     {
+      "fr": "une trentaine",
+      "dar": "~30",
+      "en": "about 30"
+     },
+     {
+      "fr": "suffisent pour des performances raisonnables",
+      "dar": "kafyin bach base tkhdem mezyan",
+      "en": "enough for reasonable performance"
+     }
+    ],
+    [
+     {
+      "fr": "**Avancés**",
+      "dar": "**Avancés**",
+      "en": "**Advanced**"
+     },
+     {
+      "fr": "environ 300",
+      "dar": "~300",
+      "en": "about 300"
+     },
+     {
+      "fr": "facultatifs, rarement nécessaires : réglage fin",
+      "dar": "facultatifs, 9lil fach t7taj lihom",
+      "en": "optional, rarely needed: fine tuning"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Ils fixent des **limites** (processus, mémoire), des **emplacements** (fichiers de contrôle) et les **performances**. Seul `DB_NAME` est obligatoire.",
+    "dar": "Kay7eddo **limites** (processus, mémoire), **blayes** (fichiers de contrôle) w **performances**. Ghir `DB_NAME` li darori.",
+    "en": "They set **limits** (processes, memory), **locations** (control files) and **performance**. Only `DB_NAME` is mandatory."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Statique ou dynamique",
+    "dar": "3. Statique wla dynamique",
+    "en": "3. Static or dynamic"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Statique",
+     "dar": "Statique",
+     "en": "Static"
+    },
+    {
+     "fr": "Dynamique",
+     "dar": "Dynamique",
+     "en": "Dynamic"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Prise en compte",
+      "dar": "Imta kaykhdem",
+      "en": "Takes effect"
+     },
+     {
+      "fr": "au prochain redémarrage",
+      "dar": "mor restart",
+      "en": "at the next restart"
+     },
+     {
+      "fr": "base ouverte, sans redémarrer",
+      "dar": "w base ma7loula",
+      "en": "while the database is open"
+     }
+    ],
+    [
+     {
+      "fr": "`ISSYS_MODIFIABLE`",
+      "dar": "`ISSYS_MODIFIABLE`",
+      "en": "`ISSYS_MODIFIABLE`"
+     },
+     {
+      "fr": "`FALSE`",
+      "dar": "`FALSE`",
+      "en": "`FALSE`"
+     },
+     {
+      "fr": "`IMMEDIATE` ou `DEFERRED`",
+      "dar": "`IMMEDIATE` wla `DEFERRED`",
+      "en": "`IMMEDIATE` or `DEFERRED`"
+     }
+    ],
+    [
+     {
+      "fr": "SCOPE autorisé",
+      "dar": "SCOPE li mesmou7",
+      "en": "Allowed SCOPE"
+     },
+     {
+      "fr": "`SPFILE` uniquement",
+      "dar": "`SPFILE` ghir",
+      "en": "`SPFILE` only"
+     },
+     {
+      "fr": "`MEMORY`, `SPFILE`, `BOTH`",
+      "dar": "`MEMORY`, `SPFILE`, `BOTH`",
+      "en": "`MEMORY`, `SPFILE`, `BOTH`"
+     }
+    ],
+    [
+     {
+      "fr": "Exemples",
+      "dar": "Amtila",
+      "en": "Examples"
+     },
+     {
+      "fr": "`db_name`, `db_block_size`, `control_files`, `processes`, `compatible`",
+      "dar": "`db_name`, `db_block_size`, `control_files`, `processes`, `compatible`",
+      "en": "`db_name`, `db_block_size`, `control_files`, `processes`, `compatible`"
+     },
+     {
+      "fr": "`open_cursors`, `undo_retention`, `memory_target`, `sort_area_size`",
+      "dar": "`open_cursors`, `undo_retention`, `memory_target`, `sort_area_size`",
+      "en": "`open_cursors`, `undo_retention`, `memory_target`, `sort_area_size`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "def",
+   "body": {
+    "fr": "**IMMEDIATE** : toutes les sessions en cours sont touchées tout de suite. **DEFERRED** : seulement les sessions ouvertes **après** la commande (ex. `sort_area_size`).",
+    "dar": "**IMMEDIATE** : ga3 sessions li ma7loulin daba. **DEFERRED** : ghir sessions li ghadi yt7ello **mn b3d** (b7al `sort_area_size`).",
+    "en": "**IMMEDIATE**: every running session is affected at once. **DEFERRED**: only sessions opened **after** the command (e.g. `sort_area_size`)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Où changer : session, système, PDB",
+    "dar": "4. Fin tbeddel : session, système, PDB",
+    "en": "4. Where to change: session, system, PDB"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Colonne de `v$parameter`",
+     "dar": "Colonne dyal `v$parameter`",
+     "en": "`v$parameter` column"
+    },
+    {
+     "fr": "Question à laquelle elle répond",
+     "dar": "So2al li katjaweb 3lih",
+     "en": "Question it answers"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`ISSES_MODIFIABLE`",
+      "dar": "`ISSES_MODIFIABLE`",
+      "en": "`ISSES_MODIFIABLE`"
+     },
+     {
+      "fr": "Puis-je le changer pour **ma session** (`ALTER SESSION`) ?",
+      "dar": "N9der nbeddlo f **session dyali** (`ALTER SESSION`) ?",
+      "en": "Can I change it for **my session** (`ALTER SESSION`)?"
+     }
+    ],
+    [
+     {
+      "fr": "`ISSYS_MODIFIABLE`",
+      "dar": "`ISSYS_MODIFIABLE`",
+      "en": "`ISSYS_MODIFIABLE`"
+     },
+     {
+      "fr": "**Quand** le changement système s'applique-t-il (`ALTER SYSTEM`) ?",
+      "dar": "**Imta** kaykhdem tbdil système (`ALTER SYSTEM`) ?",
+      "en": "**When** does a system change apply (`ALTER SYSTEM`)?"
+     }
+    ],
+    [
+     {
+      "fr": "`ISPDB_MODIFIABLE`",
+      "dar": "`ISPDB_MODIFIABLE`",
+      "en": "`ISPDB_MODIFIABLE`"
+     },
+     {
+      "fr": "Puis-je le changer dans **une PDB** seulement ?",
+      "dar": "N9der nbeddlo f **PDB** wa7da ?",
+      "en": "Can I change it inside **one PDB**?"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "SHOW PARAMETER                      -- tous les paramètres\nSHOW PARAMETER open_cursors         -- un seul (type et valeur actuelle)\nSELECT name, value, isses_modifiable, issys_modifiable, ispdb_modifiable\nFROM v$parameter WHERE name = 'open_cursors';\n\nALTER SESSION SET nls_date_format = 'DD/MM/YYYY';       -- ma session\nALTER SYSTEM  SET open_cursors = 400 SCOPE = BOTH;      -- tout le monde, maintenant et après\nALTER SYSTEM  SET processes = 300 SCOPE = SPFILE;       -- statique : après redémarrage",
+   "caption": {
+    "fr": "Afficher et modifier",
+    "dar": "Werri w beddel",
+    "en": "Show and change"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Deux points des diapos à corriger : la commande s'écrit `ALTER SYSTEM SET …` (la diapo 12 a oublié **SYSTEM**), et `SCOPE=SPFILE` n'est **pas** immédiat : le fichier est écrit tout de suite, mais la valeur ne s'applique qu'au redémarrage.",
+    "dar": "Jouj 7wayej khasshom tes7i7 f diapos : l-commande hiya `ALTER SYSTEM SET …` (diapo 12 nsat **SYSTEM**), w `SCOPE=SPFILE` **machi** immédiat : l-fichier kaytkteb daba, walakin l-valeur kheddama ghir mor restart.",
+    "en": "Two slide points to correct: the command is `ALTER SYSTEM SET …` (slide 12 dropped **SYSTEM**), and `SCOPE=SPFILE` is **not** immediate: the file is written now but the value applies only after a restart."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Méthode en 2 étapes : 1) lis `ISSYS_MODIFIABLE` ; 2) FALSE → `SCOPE=SPFILE` + redémarrage, sinon `SCOPE=BOTH`. La pratique complète est dans le **TP3**, juste après.",
+    "dar": "Tari9a f 2 marahil : 1) 9ra `ISSYS_MODIFIABLE` ; 2) FALSE → `SCOPE=SPFILE` + restart, sinon `SCOPE=BOTH`. T-tatbi9 kaml f **TP3**, mora had l-fasl.",
+    "en": "Two steps: 1) read `ISSYS_MODIFIABLE`; 2) FALSE → `SCOPE=SPFILE` + restart, otherwise `SCOPE=BOTH`. Full practice is in **Lab 3**, next."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-100",
+    "or-101",
+    "or-102",
+    "or-103"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "SPFILE = binaire, ALTER SYSTEM ; PFILE = texte, à la main.",
+   "dar": "SPFILE binaire ; PFILE texte.",
+   "en": "SPFILE = binary, ALTER SYSTEM; PFILE = text, by hand."
+  },
+  {
+   "fr": "Ordre : spfile<SID>.ora → spfile.ora → init<SID>.ora.",
+   "dar": "Tertib : spfile<SID>.ora → spfile.ora → init<SID>.ora.",
+   "en": "Order: spfile<SID>.ora → spfile.ora → init<SID>.ora."
+  },
+  {
+   "fr": "Statique (FALSE) : SCOPE=SPFILE puis redémarrage. Dynamique : IMMEDIATE ou DEFERRED.",
+   "dar": "Statique : SPFILE + restart. Dynamique : IMMEDIATE wla DEFERRED.",
+   "en": "Static (FALSE): SCOPE=SPFILE then restart. Dynamic: IMMEDIATE or DEFERRED."
+  }
+ ]
+}

@@ -1,0 +1,495 @@
+{
+ "id": "disques",
+ "module": "linux",
+ "order": 8.5,
+ "title": {
+  "fr": "TP6 — Disques, partitions et /etc/fstab",
+  "dar": "TP6 — Disques, partitions w /etc/fstab",
+  "en": "TP6 — Disks, partitions and /etc/fstab"
+ },
+ "summary": {
+  "fr": "Le cours puis les 25 questions du TP : lsblk, MBR et GPT, fdisk, mkfs, mount et umount, fstab, UUID, déplacer /home sur sa propre partition.",
+  "dar": "L-cours w mn b3d 25 so2al dyal TP : lsblk, MBR w GPT, fdisk, mkfs, mount w umount, fstab, UUID, /home f partition dyalo.",
+  "en": "The lesson, then the 25 lab questions: lsblk, MBR and GPT, fdisk, mkfs, mount and umount, fstab, UUID, moving /home to its own partition."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un disque neuf ne sert à rien tel quel. Il faut le **découper** (partition), le **formater** (système de fichiers), puis l'**accrocher** à un dossier (montage). `/etc/fstab` refait l'accrochage à chaque démarrage.",
+    "dar": "Disque jdid bo7do ma kaysle7 l walou. Khassek t**9et3o** (partition), t**formatih** (système de fichiers), w t**3el9o** f dossier (montage). `/etc/fstab` kay3awed l-montage f kol démarrage.",
+    "en": "A new disk is useless as is. **Slice** it (partition), **format** it (file system), then **attach** it to a folder (mount). `/etc/fstab` redoes the mount at every boot."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Le disque est un **terrain**. Partitionner = poser les clôtures. Formater = construire les étagères. Monter = ouvrir une porte depuis ta maison (`/`) vers cette pièce.",
+    "dar": "Disque = **ard**. Partitionner = dir l-7dada. Formater = rekkeb l-étagères. Monter = 7ell bab mn darek (`/`) l dik l-bit.",
+    "en": "The disk is a **plot of land**. Partitioning = fences. Formatting = shelves. Mounting = opening a door from your house (`/`) into that room."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Reconnaître les noms",
+    "dar": "1. 3ref les noms",
+    "en": "1. Reading device names"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Nom",
+     "dar": "Smiya",
+     "en": "Name"
+    },
+    {
+     "fr": "Ce que c'est",
+     "dar": "Chno hiya",
+     "en": "What it is"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`/dev/sda`",
+      "dar": "`/dev/sda`",
+      "en": "`/dev/sda`"
+     },
+     {
+      "fr": "1er disque SATA/SCSI, **entier**",
+      "dar": "disque lowel SATA/SCSI, **kaml**",
+      "en": "first SATA/SCSI disk, **whole**"
+     }
+    ],
+    [
+     {
+      "fr": "`/dev/sda1`",
+      "dar": "`/dev/sda1`",
+      "en": "`/dev/sda1`"
+     },
+     {
+      "fr": "1re partition de sda",
+      "dar": "partition 1 dyal sda",
+      "en": "first partition of sda"
+     }
+    ],
+    [
+     {
+      "fr": "`/dev/nvme0n1`",
+      "dar": "`/dev/nvme0n1`",
+      "en": "`/dev/nvme0n1`"
+     },
+     {
+      "fr": "disque NVMe entier",
+      "dar": "disque NVMe kaml",
+      "en": "whole NVMe disk"
+     }
+    ],
+    [
+     {
+      "fr": "`/dev/nvme0n1p1`",
+      "dar": "`/dev/nvme0n1p1`",
+      "en": "`/dev/nvme0n1p1`"
+     },
+     {
+      "fr": "sa 1re partition (avec un **p**)",
+      "dar": "partition 1 dyalo (b **p**)",
+      "en": "its first partition (with a **p**)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "lsblk                    # arbre des disques et partitions\nlsblk -f                 # + système de fichiers, UUID, point de montage\nfdisk -l /dev/sda        # table des partitions d'un disque\ndf -h                    # espace utilisé des systèmes montés\nblkid /dev/sda1          # UUID et type\nfindmnt /home            # qui est monté ici ?"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. MBR ou GPT",
+    "dar": "2. MBR wla GPT",
+    "en": "2. MBR or GPT"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "MBR",
+     "dar": "MBR",
+     "en": "MBR"
+    },
+    {
+     "fr": "GPT",
+     "dar": "GPT",
+     "en": "GPT"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Taille max du disque",
+      "dar": "Taille max",
+      "en": "Max disk size"
+     },
+     {
+      "fr": "2 To",
+      "dar": "2 To",
+      "en": "2 TB"
+     },
+     {
+      "fr": "très au-delà",
+      "dar": "ktar bzaf",
+      "en": "far beyond"
+     }
+    ],
+    [
+     {
+      "fr": "Partitions",
+      "dar": "Partitions",
+      "en": "Partitions"
+     },
+     {
+      "fr": "4 primaires, ou 3 primaires + 1 étendue (logiques dedans)",
+      "dar": "4 primaires, wla 3 + 1 étendue (logiques f west)",
+      "en": "4 primary, or 3 primary + 1 extended (holding logical ones)"
+     },
+     {
+      "fr": "128 par défaut",
+      "dar": "128",
+      "en": "128 by default"
+     }
+    ],
+    [
+     {
+      "fr": "Sécurité",
+      "dar": "Sécurité",
+      "en": "Safety"
+     },
+     {
+      "fr": "une seule table, 1er secteur",
+      "dar": "table wa7da, secteur lowel",
+      "en": "one table, first sector"
+     },
+     {
+      "fr": "copie en fin de disque + contrôle CRC",
+      "dar": "copie f lekher + CRC",
+      "en": "copy at disk end + CRC check"
+     }
+    ],
+    [
+     {
+      "fr": "Démarrage",
+      "dar": "Démarrage",
+      "en": "Boot"
+     },
+     "BIOS",
+     "UEFI"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Partitionner avec fdisk (Q1 à Q8)",
+    "dar": "3. Partitionner b fdisk (Q1 → Q8)",
+    "en": "3. Partitioning with fdisk (Q1 to Q8)"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Vérifie **deux fois** le nom avec `lsblk`. Dans le TP le système est sur `nvme0n1` et le disque ajouté est `sda` ; sur une autre VM, `sda` peut être le **système**.",
+    "dar": "Vérifi **jouj merrat** smiya b `lsblk`. F TP système f `nvme0n1` w disque jdid howa `sda` ; f VM khra, `sda` y9der ykoun **système**.",
+    "en": "Check the name **twice** with `lsblk`. In the lab the system is on `nvme0n1` and the added disk is `sda`; on another VM `sda` may be the **system**."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "sudo fdisk /dev/sda\nn  p  1  Entrée  +700M      # partition 1\nn  p  2  Entrée  +300M      # partition 2\nn  p  3  Entrée  Entrée     # partition 3 : tout le reste (environ 1 Go)\np                           # relire avant d'écrire\nw                           # écrire et quitter   (q = quitter sans rien écrire)\n\nsudo fdisk -l /dev/sda      # vérifier : sda1, sda2, sda3"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Tant que tu n'as pas tapé `w`, rien n'est modifié : `q` annule tout.",
+    "dar": "7ta tkteb `w` walou ma tbeddel : `q` kat annuler kolchi.",
+    "en": "Nothing changes until you type `w`: `q` cancels everything."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Formater et monter (Q9 à Q18)",
+    "dar": "4. Formater w monter (Q9 → Q18)",
+    "en": "4. Formatting and mounting (Q9 to Q18)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "sudo mkfs.ext4 /dev/sda1\nlsblk -f                              # sda1 : ext4 + UUID\nsudo mkdir -p /media/dd2\nsudo mount /dev/sda1 /media/dd2\ncd /media/dd2\nsudo mkdir nopartages\nsudo umount /dev/sda1                 # ERREUR : la cible est active\ncd /                                  # on sort du dossier\nsudo umount /dev/sda1                 # OK\n\nsudo mkdir -p /media/dd_partages\nsudo mount /dev/sda1 /media/dd_partages\nls -la /media/dd2                     # vide : simple dossier\nls -la /media/dd_partages             # lost+found  nopartages"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "`lost+found` est créé par mkfs.ext4 : `fsck` y range les fichiers retrouvés après une réparation. Ne le supprime pas.",
+    "dar": "`lost+found` kaysawbo mkfs.ext4 : `fsck` kay7et fih fichiers li l9a mor réparation. Ma tmse7och.",
+    "en": "`lost+found` is created by mkfs.ext4: `fsck` puts recovered files there. Leave it."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Monter une partition sur un dossier qui contient déjà des fichiers les **cache** (sans les effacer) : ils réapparaissent après `umount`.",
+    "dar": "Ila montiti partition f dossier fih deja fichiers, kay**tkhebbaw** (ma kaytmes7ouch) : kayrej3o mor `umount`.",
+    "en": "Mounting over a folder that already has files **hides** them (nothing is erased): they return after `umount`."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. /etc/fstab : montage automatique (Q19 à Q24)",
+    "dar": "5. /etc/fstab : montage automatique (Q19 → Q24)",
+    "en": "5. /etc/fstab: automatic mounting (Q19 to Q24)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "ini",
+   "code": "# périphérique   point de montage     type  options   dump  fsck\n/dev/sda1        /media/dd_partages   ext4  defaults  0     0\n/dev/sda2        /mnt/home            ext4  defaults  0     0",
+   "caption": {
+    "fr": "Les 6 colonnes",
+    "dar": "6 colonnes",
+    "en": "The 6 columns"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Colonne",
+     "dar": "Colonne",
+     "en": "Column"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     {
+      "fr": "quoi monter : `/dev/sda1` ou `UUID=…`",
+      "dar": "chno tmonti : `/dev/sda1` wla `UUID=…`",
+      "en": "what to mount: `/dev/sda1` or `UUID=…`"
+     }
+    ],
+    [
+     "2",
+     {
+      "fr": "où (le dossier doit exister)",
+      "dar": "fin (dossier khasso ykoun kayn)",
+      "en": "where (the folder must exist)"
+     }
+    ],
+    [
+     "3",
+     {
+      "fr": "type : ext4, xfs, swap…",
+      "dar": "type : ext4, xfs, swap…",
+      "en": "type: ext4, xfs, swap…"
+     }
+    ],
+    [
+     "4",
+     {
+      "fr": "options : `defaults`, `ro`, `noexec`, `nofail`…",
+      "dar": "options : `defaults`, `ro`, `noexec`, `nofail`…",
+      "en": "options: `defaults`, `ro`, `noexec`, `nofail`…"
+     }
+    ],
+    [
+     "5",
+     {
+      "fr": "dump : sauvegarde ancienne, toujours 0",
+      "dar": "dump : 9dim, dima 0",
+      "en": "dump: legacy backup, always 0"
+     }
+    ],
+    [
+     "6",
+     {
+      "fr": "ordre de vérification fsck : 0 = jamais, 1 = `/`, 2 = les autres",
+      "dar": "fsck : 0 = la, 1 = `/`, 2 = lakhrin",
+      "en": "fsck order: 0 = never, 1 = `/`, 2 = others"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "sudo mkfs.ext4 /dev/sda2\nsudo mkdir -p /mnt/home\nsudo nano /etc/fstab            # ajouter la ligne de sda2\nsudo systemctl daemon-reload    # systemd relit fstab\nsudo mount /mnt/home            # le reste est lu dans fstab\nfindmnt /mnt/home ; df -h"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Une ligne fausse dans fstab bloque le démarrage (**emergency mode**). Toujours tester avec `mount -a` avant de redémarrer, et ajouter `nofail` pour un disque amovible.",
+    "dar": "Ster ghalet f fstab kay7bess démarrage (**emergency mode**). Dima tester b `mount -a` 9bel reboot, w zid `nofail` l disque amovible.",
+    "en": "A wrong fstab line blocks the boot (**emergency mode**). Always test with `mount -a` before rebooting, and add `nofail` for a removable disk."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. /home sur sa propre partition, par UUID (Q25)",
+    "dar": "6. /home f partition dyalo, b UUID (Q25)",
+    "en": "6. /home on its own partition, by UUID (Q25)"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Formater",
+      "dar": "Formati",
+      "en": "Format"
+     },
+     "body": {
+      "fr": "La 3e partition reçoit un système de fichiers.",
+      "dar": "Partition 3 b ext4.",
+      "en": "Give partition 3 a file system."
+     },
+     "code": "sudo mkfs.ext4 /dev/sda3"
+    },
+    {
+     "title": {
+      "fr": "Lire l'UUID",
+      "dar": "9ra UUID",
+      "en": "Read the UUID"
+     },
+     "body": {
+      "fr": "À copier exactement.",
+      "dar": "Copieh b7al ma howa.",
+      "en": "Copy it exactly."
+     },
+     "code": "sudo blkid /dev/sda3"
+    },
+    {
+     "title": {
+      "fr": "Copier les données",
+      "dar": "Copi data",
+      "en": "Copy the data"
+     },
+     "body": {
+      "fr": "Montage temporaire, puis copie avec droits (`-a`), ACL (`-A`) et attributs SELinux (`-X`).",
+      "dar": "Montage temporaire, w copie b droits (`-a`), ACL (`-A`) w SELinux (`-X`).",
+      "en": "Temporary mount, then copy with permissions (`-a`), ACLs (`-A`) and SELinux attributes (`-X`)."
+     },
+     "code": "sudo mkdir -p /mnt/newhome\nsudo mount /dev/sda3 /mnt/newhome\nsudo rsync -aAX /home/ /mnt/newhome/"
+    },
+    {
+     "title": {
+      "fr": "fstab",
+      "dar": "fstab",
+      "en": "fstab"
+     },
+     "body": {
+      "fr": "L'UUID remplace le nom du périphérique, **sans guillemets**.",
+      "dar": "UUID f blasset smiya, **bla guillemets**.",
+      "en": "The UUID replaces the device name, **no quotes**."
+     },
+     "code": "UUID=<uuid de sda3>  /home  ext4  defaults  0 0"
+    },
+    {
+     "title": {
+      "fr": "Basculer et vérifier",
+      "dar": "Bascule w vérifi",
+      "en": "Switch and check"
+     },
+     "body": {
+      "fr": "Tester, redémarrer, contrôler.",
+      "dar": "Tester, reboot, vérifi.",
+      "en": "Test, reboot, check."
+     },
+     "code": "sudo umount /mnt/newhome\nsudo mount -a\nsudo reboot\nfindmnt /home      # /dev/sda3 ext4"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Le `/` à la fin de `/home/` compte pour rsync : il copie le **contenu** de /home. Sans lui, tu obtiendrais /mnt/newhome/home.",
+    "dar": "`/` f lekher dyal `/home/` mohim f rsync : kaycopi **li f west**. Blah ghadi tl9a /mnt/newhome/home.",
+    "en": "The trailing `/` in `/home/` matters to rsync: it copies the **content**. Without it you get /mnt/newhome/home."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Questions classiques : différence MBR / GPT, pourquoi « cible active », où passent les fichiers après `umount`, les 6 colonnes de fstab, pourquoi l'UUID.",
+    "dar": "As2ila ma3roufin : MBR / GPT, 3lach « cible active », fin kaymchiw fichiers mor `umount`, 6 colonnes dyal fstab, 3lach UUID.",
+    "en": "Typical questions: MBR vs GPT, why \"target is busy\", where files go after `umount`, the 6 fstab columns, why the UUID."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dk-01",
+    "dk-02",
+    "dk-03",
+    "dk-04",
+    "dk-05",
+    "dk-06",
+    "dk-07",
+    "dk-08",
+    "dk-09",
+    "dk-10"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "lsblk → fdisk → mkfs → mkdir → mount → fstab.",
+   "dar": "lsblk → fdisk → mkfs → mkdir → mount → fstab.",
+   "en": "lsblk → fdisk → mkfs → mkdir → mount → fstab."
+  },
+  {
+   "fr": "Les données sont dans la partition, pas dans le point de montage.",
+   "dar": "Data f partition, machi f point de montage.",
+   "en": "Data lives in the partition, not in the mount point."
+  },
+  {
+   "fr": "« Cible active » : sortir du dossier (cd /) puis umount.",
+   "dar": "« Cible active » : cd / w umount.",
+   "en": "\"Target is busy\": cd / then umount."
+  },
+  {
+   "fr": "fstab : tester avec mount -a avant de redémarrer ; préférer l'UUID.",
+   "dar": "fstab : mount -a 9bel reboot ; UUID 7sen.",
+   "en": "fstab: test with mount -a before rebooting; prefer the UUID."
+  }
+ ]
+}

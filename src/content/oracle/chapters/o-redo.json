@@ -1,0 +1,512 @@
+{
+ "id": "o-redo",
+ "module": "oracle",
+ "order": 5,
+ "title": {
+  "fr": "Chap 5 — Fichiers de journalisation (redo logs)",
+  "dar": "Fasl 5 — Fichiers de journalisation (redo logs)",
+  "en": "Ch. 5 — Redo log files"
+ },
+ "summary": {
+  "fr": "Rôle des redo logs, groupes et membres, log switch, numéro de séquence et SCN, vues V$, ajouter, supprimer, agrandir et déplacer.",
+  "dar": "Dor dyal redo logs, groupes w membres, log switch, séquence w SCN, vues V$, zid, mse7, kebber w 7erek.",
+  "en": "What redo logs do, groups and members, log switch, sequence number and SCN, V$ views, adding, dropping, resizing and moving."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Chaque modification est d'abord notée dans un **journal** (redo log). Les journaux sont rangés en **groupes** utilisés à tour de rôle ; chaque groupe a des **membres** identiques sur des disques différents. Après une panne, Oracle **rejoue** le journal.",
+    "dar": "Kol tbdil kaytkteb lowel f **journal** (redo log). Les journaux f **groupes** kaykhedmo b nouba ; kol groupe fih **membres** b7al b7al f disques mkhtalfin. Mor panne, Oracle **kay3awed** l-journal.",
+    "en": "Every change is first written to a **log** (redo log). Logs are arranged in **groups** used in turn; each group has identical **members** on different disks. After a crash Oracle **replays** the log."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "C'est le **cahier du caissier** : il note chaque opération avant de ranger l'argent. Si le courant coupe, on relit le cahier et on sait exactement où on en était. Trois cahiers qui tournent = trois groupes ; une photocopie de chaque = deux membres.",
+    "dar": "B7al **kennach dyal l-caissier** : kaykteb kol 3amaliya 9bel ma yrettab l-flous. Ila t9te3 dow, kan9raw l-kennach w kan3erfo fin wselna. 3 knanech b nouba = 3 groupes ; photocopie l kol wa7ed = 2 membres.",
+    "en": "It is the **cashier's notebook**: each operation is noted before the money is put away. After a power cut you read it back. Three notebooks in rotation = three groups; one photocopy of each = two members."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Groupes, membres, log switch",
+    "dar": "1. Groupes, membres, log switch",
+    "en": "1. Groups, members, log switch"
+   }
+  },
+  {
+   "type": "animation",
+   "component": "RedoLogCycle"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Mot",
+     "dar": "Kelma",
+     "en": "Word"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Groupe",
+      "dar": "Groupe",
+      "en": "Group"
+     },
+     {
+      "fr": "ensemble de fichiers écrits ensemble ; il en faut **au moins 2**",
+      "dar": "majmo3a dyal fichiers li kaytktebo m3a b3d ; khass **3la l-a9ell 2**",
+      "en": "files written together; **at least 2** groups are required"
+     }
+    ],
+    [
+     {
+      "fr": "Membre",
+      "dar": "Membre",
+      "en": "Member"
+     },
+     {
+      "fr": "copie miroir dans un groupe : même contenu, même séquence, même taille",
+      "dar": "copie miroir : nefs contenu, séquence, taille",
+      "en": "mirror copy in a group: same content, sequence and size"
+     }
+    ],
+    [
+     "Log switch",
+     {
+      "fr": "groupe plein → LGWR passe au suivant",
+      "dar": "groupe 3mer → LGWR kaydouz l li morah",
+      "en": "group full → LGWR moves to the next"
+     }
+    ],
+    [
+     {
+      "fr": "Séquence",
+      "dar": "Séquence",
+      "en": "Sequence"
+     },
+     {
+      "fr": "numéro unique donné à **chaque utilisation** d'un groupe (1, 2, 3…)",
+      "dar": "ra9m wa7id l **kol isti3mal** dyal groupe",
+      "en": "unique number given to **each use** of a group"
+     }
+    ],
+    [
+     "SCN",
+     {
+      "fr": "*System Change Number* : numéro de chaque changement validé, il augmente toujours",
+      "dar": "*System Change Number* : ra9m dyal kol tbdil, dima kaytla3",
+      "en": "*System Change Number*: numbers each change, always increasing"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Quand le tour est fini, le groupe 1 est **écrasé**. Sans archivage (chapitre 6), les anciennes modifications sont perdues : on peut réparer un arrêt brutal, mais pas restaurer une vieille sauvegarde jusqu'à aujourd'hui.",
+    "dar": "Mlli tkmel dora, groupe 1 **kaytmse7**. Bla archivage (fasl 6), tbdilat l9dam kaydi3o : t9der tsell7 arrêt brutal, walakin ma t9derch trejje3 sauvegarde 9dima 7ta l lyoum.",
+    "en": "After a full round, group 1 is **overwritten**. Without archiving (chapter 6) older changes are gone: a crash can be recovered, but an old backup cannot be rolled forward to today."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Du COMMIT au disque",
+    "dar": "2. Mn COMMIT l disque",
+    "en": "2. From COMMIT to disk"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "UPDATE",
+      "dar": "UPDATE",
+      "en": "UPDATE"
+     },
+     "body": {
+      "fr": "Le processus serveur note le changement dans le **Redo Log Buffer** (SGA).",
+      "dar": "Processus serveur kaykteb tbdil f **Redo Log Buffer** (SGA).",
+      "en": "The server process records the change in the **Redo Log Buffer** (SGA)."
+     }
+    },
+    {
+     "title": {
+      "fr": "COMMIT",
+      "dar": "COMMIT",
+      "en": "COMMIT"
+     },
+     "body": {
+      "fr": "**LGWR** écrit le buffer dans **tous les membres** du groupe CURRENT, puis Oracle répond « validé ».",
+      "dar": "**LGWR** kaykteb f **ga3 membres** dyal groupe CURRENT, 3ad Oracle kaygoul « validé ».",
+      "en": "**LGWR** writes the buffer to **every member** of the CURRENT group, then Oracle answers \"committed\"."
+     }
+    },
+    {
+     "title": {
+      "fr": "Plus tard",
+      "dar": "Mn b3d",
+      "en": "Later"
+     },
+     "body": {
+      "fr": "**DBW0** écrit les blocs dans les fichiers de données (checkpoint).",
+      "dar": "**DBW0** kaykteb les blocs f fichiers de données (checkpoint).",
+      "en": "**DBW0** writes the blocks to the data files (checkpoint)."
+     },
+     "why": {
+      "fr": "Écrire un petit journal à la suite est beaucoup plus rapide que mettre à jour des blocs partout sur le disque.",
+      "dar": "Ktaba f journal b tertib asra3 bzaf mn tbdil blocs f kol blassa.",
+      "en": "Appending to a small log is much faster than updating blocks all over the disk."
+     }
+    },
+    {
+     "title": {
+      "fr": "Panne",
+      "dar": "Panne",
+      "en": "Crash"
+     },
+     "body": {
+      "fr": "Au STARTUP, **SMON** compare le SCN des fichiers de données aux plages de SCN des journaux et rejoue les séquences utiles, dans l'ordre.",
+      "dar": "F STARTUP, **SMON** kay9aren SCN dyal fichiers de données m3a les journaux w kay3awed les séquences b tertib.",
+      "en": "At STARTUP **SMON** compares the data files SCN with the logs SCN ranges and replays the needed sequences in order."
+     }
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Les 4 vues à connaître",
+    "dar": "3. 4 vues li khassek t3ref",
+    "en": "3. The 4 views to know"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "SELECT thread#, status, groups, sequence# FROM v$thread;\n-- 1  OPEN  3  14              → 3 groupes, séquence en cours : 14\n\nSELECT group#, sequence#, bytes, members, status FROM v$log;\n-- 1  13  52428800  1  INACTIVE\n-- 2  14  52428800  1  CURRENT   → LGWR écrit ici (52428800 octets = 50 Mo)\n-- 3  12  52428800  1  INACTIVE\n\nSELECT group#, type, member FROM v$logfile ORDER BY group#;   -- chemins\nSELECT sequence#, first_change#, next_change# FROM v$log_history;\nSELECT current_scn FROM v$database;",
+   "caption": {
+    "fr": "Résultats des diapos 10 et 11",
+    "dar": "Résultats dyal diapos 10 w 11",
+    "en": "Results from slides 10 and 11"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "STATUS de `V$LOG`",
+     "dar": "STATUS f `V$LOG`",
+     "en": "`V$LOG` STATUS"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    },
+    {
+     "fr": "Supprimable ?",
+     "dar": "Yt9der ytmse7 ?",
+     "en": "Droppable?"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`CURRENT`",
+      "dar": "`CURRENT`",
+      "en": "`CURRENT`"
+     },
+     {
+      "fr": "LGWR écrit dedans maintenant",
+      "dar": "LGWR kaykteb fih daba",
+      "en": "LGWR is writing to it now"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "`ACTIVE`",
+      "dar": "`ACTIVE`",
+      "en": "`ACTIVE`"
+     },
+     {
+      "fr": "plus écrit, mais encore utile pour une récupération",
+      "dar": "ma b9ach kaytkteb, walakin mazal lazem l récupération",
+      "en": "no longer written, still needed for recovery"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "`INACTIVE`",
+      "dar": "`INACTIVE`",
+      "en": "`INACTIVE`"
+     },
+     {
+      "fr": "plus nécessaire à la récupération de l'instance",
+      "dar": "ma b9ach lazem",
+      "en": "no longer needed for instance recovery"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "`UNUSED`",
+      "dar": "`UNUSED`",
+      "en": "`UNUSED`"
+     },
+     {
+      "fr": "jamais utilisé (vient d'être créé)",
+      "dar": "3emmro ma tkhdem (yallah tsaweb)",
+      "en": "never used (just created)"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Ajouter",
+    "dar": "4. Zid",
+    "en": "4. Adding"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "-- un groupe de 2 membres, sur 2 disques\nALTER DATABASE ADD LOGFILE GROUP 3\n  ('/u01/oradata/Disk1/redo3a.log',\n   '/u01/oradata/Disk2/redo3b.log') SIZE 10M;\n\n-- un membre de plus dans les groupes 1 et 2 (pas de SIZE !)\nALTER DATABASE ADD LOGFILE MEMBER\n  '/u01/oradata/Disk3/redo1c.log' TO GROUP 1,\n  '/u01/oradata/Disk3/redo2c.log' TO GROUP 2;"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Un nouveau **membre** n'a pas de `SIZE` : il prend la taille de son groupe. Il apparaît `INVALID` dans `V$LOGFILE` jusqu'à sa première écriture : fais un `ALTER SYSTEM SWITCH LOGFILE;` par groupe.",
+    "dar": "**Membre** jdid ma 3andoch `SIZE` : kayakhod taille dyal groupe. Kayban `INVALID` f `V$LOGFILE` 7ta ytkteb fih : dir `ALTER SYSTEM SWITCH LOGFILE;`.",
+    "en": "A new **member** takes no `SIZE`: it uses its group size. It shows `INVALID` in `V$LOGFILE` until first written: run `ALTER SYSTEM SWITCH LOGFILE;` for each group."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Supprimer",
+    "dar": "5. Mse7",
+    "en": "5. Dropping"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "ALTER SYSTEM SWITCH LOGFILE;      -- si le groupe est CURRENT\nALTER SYSTEM CHECKPOINT;          -- ACTIVE → INACTIVE\nALTER DATABASE DROP LOGFILE GROUP 3;\nALTER DATABASE DROP LOGFILE MEMBER '/u01/oradata/Disk3/redo1c.log';"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Refus",
+     "dar": "Rafd",
+     "en": "Refusal"
+    },
+    {
+     "fr": "Erreur",
+     "dar": "Erreur",
+     "en": "Error"
+    },
+    {
+     "fr": "Que faire",
+     "dar": "Chno tdir",
+     "en": "What to do"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "groupe CURRENT",
+      "dar": "groupe CURRENT",
+      "en": "CURRENT group"
+     },
+     "ORA-01623",
+     {
+      "fr": "`SWITCH LOGFILE`",
+      "dar": "`SWITCH LOGFILE`",
+      "en": "`SWITCH LOGFILE`"
+     }
+    ],
+    [
+     {
+      "fr": "groupe ACTIVE",
+      "dar": "groupe ACTIVE",
+      "en": "ACTIVE group"
+     },
+     "ORA-01624",
+     {
+      "fr": "`CHECKPOINT`",
+      "dar": "`CHECKPOINT`",
+      "en": "`CHECKPOINT`"
+     }
+    ],
+    [
+     {
+      "fr": "il resterait moins de 2 groupes",
+      "dar": "ghadi yb9a 9ell mn 2 groupes",
+      "en": "fewer than 2 groups left"
+     },
+     "ORA-01567",
+     {
+      "fr": "ajouter un groupe d'abord",
+      "dar": "zid groupe lowel",
+      "en": "add a group first"
+     }
+    ],
+    [
+     {
+      "fr": "dernier membre du groupe",
+      "dar": "akhir membre f groupe",
+      "en": "last member of the group"
+     },
+     "ORA-00361",
+     {
+      "fr": "supprimer le groupe entier",
+      "dar": "mse7 groupe kaml",
+      "en": "drop the whole group"
+     }
+    ],
+    [
+     {
+      "fr": "membre du groupe CURRENT",
+      "dar": "membre dyal groupe CURRENT",
+      "en": "member of the CURRENT group"
+     },
+     "ORA-01609",
+     {
+      "fr": "`SWITCH LOGFILE`",
+      "dar": "`SWITCH LOGFILE`",
+      "en": "`SWITCH LOGFILE`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`DROP LOGFILE` n'efface **pas** les fichiers du disque : il les retire seulement du fichier de contrôle. En mode ARCHIVELOG, un groupe pas encore archivé est aussi refusé.",
+    "dar": "`DROP LOGFILE` **ma kaymse7ch** les fichiers mn disque : ghir kay7eyyedhom mn fichier de contrôle. F ARCHIVELOG, groupe li mazal ma tarchiva kaytrfed 7ta howa.",
+    "en": "`DROP LOGFILE` does **not** delete the files from disk: it only removes them from the control file. In ARCHIVELOG mode, a group not archived yet is refused too."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Changer la taille, déplacer",
+    "dar": "6. Beddel taille, 7erek",
+    "en": "6. Resizing and moving"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Taille** : impossible de redimensionner. On ajoute un groupe à la bonne taille, on bascule, puis on supprime l'ancien.",
+    "dar": "**Taille** : ma ymkench tbeddelha. Zid groupe b taille li bghiti, dir switch, w mse7 l9dim.",
+    "en": "**Size**: a group cannot be resized. Add one with the right size, switch, then drop the old one."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "SHUTDOWN IMMEDIATE\nHOST move C:\\oradata\\Disk4\\redo2a.log C:\\oradata\\Disk5\\redo2a.log\nSTARTUP MOUNT\nALTER DATABASE RENAME FILE 'C:\\oradata\\Disk4\\redo2a.log'\n                        TO 'C:\\oradata\\Disk5\\redo2a.log';\nALTER DATABASE OPEN;",
+   "caption": {
+    "fr": "Déplacer un membre",
+    "dar": "7erek membre",
+    "en": "Moving a member"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`RENAME FILE` change seulement le **pointeur** dans le fichier de contrôle. Le nouveau fichier doit **déjà exister** : on le copie d'abord avec le système.",
+    "dar": "`RENAME FILE` kaybeddel ghir **pointeur** f fichier de contrôle. Fichier jdid khasso ykoun **deja kayn** : copieh lowel.",
+    "en": "`RENAME FILE` only changes the **pointer** in the control file. The new file must **already exist**: copy it first with the OS."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "À savoir par cœur : schéma groupes/membres/disques, minimum 2 groupes, rôle de LGWR, les 4 statuts, les commandes ADD et DROP (GROUP et MEMBER), SWITCH LOGFILE.",
+    "dar": "7fed : schéma groupes/membres/disques, 2 groupes 3la l-a9ell, LGWR, 4 statuts, ADD w DROP (GROUP w MEMBER), SWITCH LOGFILE.",
+    "en": "Know by heart: groups/members/disks diagram, minimum 2 groups, LGWR, the 4 statuses, ADD and DROP (GROUP and MEMBER), SWITCH LOGFILE."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-110",
+    "or-111",
+    "or-112",
+    "or-113",
+    "or-114",
+    "or-115",
+    "or-116",
+    "or-117",
+    "or-118",
+    "or-119"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Redo log = journal des modifications, écrit par LGWR, rejoué après une panne.",
+   "dar": "Redo log = journal, LGWR kaykteb, kayt3awed mor panne.",
+   "en": "Redo log = change journal, written by LGWR, replayed after a crash."
+  },
+  {
+   "fr": "Au moins 2 groupes ; les membres sont des miroirs sur des disques différents.",
+   "dar": "2 groupes 3la l-a9ell ; membres = miroir.",
+   "en": "At least 2 groups; members are mirrors on different disks."
+  },
+  {
+   "fr": "`V$LOG` = groupes ; `V$LOGFILE` = membres (chemins).",
+   "dar": "`V$LOG` groupes ; `V$LOGFILE` membres.",
+   "en": "`V$LOG` = groups; `V$LOGFILE` = members (paths)."
+  },
+  {
+   "fr": "On ne supprime qu'un groupe INACTIVE ou UNUSED ; les fichiers restent sur le disque.",
+   "dar": "Mse7 ghir INACTIVE wla UNUSED ; fichiers kayb9aw.",
+   "en": "Only INACTIVE or UNUSED groups can be dropped; files stay on disk."
+  }
+ ]
+}

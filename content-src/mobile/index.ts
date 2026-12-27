@@ -1,5 +1,6 @@
 import { c1, c2, c3, c4, c5, c6, c7, c8, c9, c10 } from './course';
 import { setCtx, L, single, multi, cmd, order, ex, fc, ref } from '../lib';
+import { filmsChapters, filmsQuestions, filmsExercises, filmsReference } from './films';
 import type { Module } from '../../src/lib/schema';
 
 const NO = ['Non.', 'La.', 'No.'] as [string, string, string];
@@ -541,28 +542,29 @@ export const module: Module = {
   id: 'mobile',
   title: L(['Développement mobile', 'Développement mobile', 'Mobile development']),
   subtitle: L([
-    "Android natif (Java) : outils, fichiers d'un écran, cycle de vie, unités et dimensions, navigation et passage de données, ConstraintLayout, ListView et RecyclerView",
-    "Android natif (Java) : outils, fichiers dyal écran, cycle de vie, unités w dimensions, navigation w passage dyal data, ConstraintLayout, ListView w RecyclerView",
-    'Native Android (Java): tools, screen files, lifecycle, units and dimensions, navigation and data passing, ConstraintLayout, ListView and RecyclerView'
+    "Android natif (Java) : outils, fichiers d'un écran, cycle de vie, unités et dimensions, navigation et passage de données, ConstraintLayout, ListView et RecyclerView · Flutter : widgets, navigation, état · TP Ma liste de films",
+    "Android natif (Java) : outils, fichiers dyal écran, cycle de vie, unités w dimensions, navigation w passage dyal data, ConstraintLayout, ListView w RecyclerView · Flutter : widgets, navigation, état · TP Ma liste de films",
+    'Native Android (Java): tools, screen files, lifecycle, units and dimensions, navigation and data passing, ConstraintLayout, ListView and RecyclerView · Flutter: widgets, navigation, state · film list lab'
   ]),
   color: '#0f6f8f',
   icon: 'phone',
   theme: 'violet',
-  chapters: ['ecran', 'cycle', 'dimensions', 'navigation', 'constraint', 'listes', 'traces'],
+  chapters: ['ecran', 'cycle', 'dimensions', 'navigation', 'constraint', 'listes', 'traces', 'flutter', 'films'],
   upcoming: [
     { id: 'mob-prep-suite', order: 10, title: L(["Suite de la préparation (diapos restantes)", "Tkmila dyal préparation (diapos li ba9in)", 'Rest of the preparation (remaining slides)']) }
   ],
   annales: [],
-  weights: { cycle: 5, navigation: 5, listes: 5, traces: 4, constraint: 4, ecran: 4, dimensions: 4 }
+  weights: { cycle: 5, navigation: 5, listes: 5, traces: 4, constraint: 4, ecran: 4, dimensions: 4, flutter: 5, films: 5 }
 };
 
 void [c8, c9, c10]; // contrôle terminé : annale, rattrapage et QCM du prof retirés
-export const chapters = [c1, c2, c3, c4, c5, c6, c7];
-export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8].filter((q) => !['annale', 'rattrapage', 'qcm-prof'].includes(q.chapter));
+export const chapters = [c1, c2, c3, c4, c5, c6, c7, ...filmsChapters];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8, ...filmsQuestions].filter((q) => !['annale', 'rattrapage', 'qcm-prof'].includes(q.chapter));
 void [qRatt, qProf];
-export const exercises = exs;
+export const exercises = [...exs, ...filmsExercises];
 export const flashcards = fcs;
 export const reference = [
+  ...filmsReference,
   ref('r-mob-1', 'setContentView(R.layout.activity_main);', ["Charger l'interface dans onCreate()", "Chargi l'interface", 'Load the interface in onCreate()']),
   ref('r-mob-2', 'findViewById(R.id.x) · getString(R.string.x)', ["Lire une vue / un texte depuis Java", "Vue / texte mn Java", 'Read a view / string from Java']),
   ref('r-mob-3', '@string/x · @+id/x · @layout/x', ["Références de ressources dans le XML", "Références f XML", 'Resource references in XML']),

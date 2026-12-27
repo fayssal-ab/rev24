@@ -1,0 +1,385 @@
+{
+ "id": "films",
+ "module": "mobile",
+ "order": 9,
+ "title": {
+  "fr": "TP — De Flutter à Android natif : Ma liste de films",
+  "dar": "TP — Mn Flutter l Android natif : Ma liste de films",
+  "en": "Lab — From Flutter to native Android: My film list"
+ },
+ "summary": {
+  "fr": "Traduire l'application du CC1 en Java et XML : 3 Activities, Intent, ListView et ArrayAdapter personnalisé, données partagées, onResume. Avec les morceaux de code coupés dans le PDF.",
+  "dar": "Terjem application dyal CC1 l Java w XML : 3 Activities, Intent, ListView w ArrayAdapter, data mochtaraka, onResume. M3a tarf dyal code li m9to3 f PDF.",
+  "en": "Translate the CC1 app to Java and XML: 3 Activities, Intent, ListView and a custom ArrayAdapter, shared data, onResume. Includes the code cut off in the PDF."
+ },
+ "estimatedMinutes": 60,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Même application, autre langage. **Écran** = une Activity (`.java` + `.xml`). **Navigation** = `Intent`. **Liste** = `ListView` + adaptateur. **Mise à jour au retour** = `onResume()`.",
+    "dar": "Nefs application, langage akhor. **Écran** = Activity (`.java` + `.xml`). **Navigation** = `Intent`. **Liste** = `ListView` + adaptateur. **Mise à jour f rjou3** = `onResume()`.",
+    "en": "Same app, other language. **Screen** = an Activity (`.java` + `.xml`). **Navigation** = `Intent`. **List** = `ListView` + adapter. **Refresh on return** = `onResume()`."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Le dictionnaire Flutter → Android",
+    "dar": "1. 9amous Flutter → Android",
+    "en": "1. The Flutter → Android dictionary"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Flutter",
+     "dar": "Flutter",
+     "en": "Flutter"
+    },
+    {
+     "fr": "Android natif",
+     "dar": "Android natif",
+     "en": "Native Android"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`Scaffold` dans un widget",
+      "dar": "`Scaffold` f widget",
+      "en": "`Scaffold` in a widget"
+     },
+     {
+      "fr": "`Activity` + layout XML",
+      "dar": "`Activity` + layout XML",
+      "en": "`Activity` + XML layout"
+     }
+    ],
+    [
+     {
+      "fr": "`Navigator.push(… film)`",
+      "dar": "`Navigator.push(… film)`",
+      "en": "`Navigator.push(… film)`"
+     },
+     {
+      "fr": "`Intent` + `putExtra(\"FILM_ID\", id)`",
+      "dar": "`Intent` + `putExtra(\"FILM_ID\", id)`",
+      "en": "`Intent` + `putExtra(\"FILM_ID\", id)`"
+     }
+    ],
+    [
+     {
+      "fr": "`ListView.builder`",
+      "dar": "`ListView.builder`",
+      "en": "`ListView.builder`"
+     },
+     {
+      "fr": "`ListView` + `ArrayAdapter`",
+      "dar": "`ListView` + `ArrayAdapter`",
+      "en": "`ListView` + `ArrayAdapter`"
+     }
+    ],
+    [
+     {
+      "fr": "`setState()` au retour",
+      "dar": "`setState()` f rjou3",
+      "en": "`setState()` on return"
+     },
+     {
+      "fr": "`onResume()`",
+      "dar": "`onResume()`",
+      "en": "`onResume()`"
+     }
+    ],
+    [
+     {
+      "fr": "variable partagée",
+      "dar": "variable mochtaraka",
+      "en": "shared variable"
+     },
+     {
+      "fr": "classe `DataManager`, listes `static`",
+      "dar": "classe `DataManager`, listes `static`",
+      "en": "`DataManager` class, `static` lists"
+     }
+    ],
+    [
+     {
+      "fr": "`onChanged` (TextField)",
+      "dar": "`onChanged` (TextField)",
+      "en": "`onChanged` (TextField)"
+     },
+     {
+      "fr": "`TextWatcher.onTextChanged` (EditText)",
+      "dar": "`TextWatcher.onTextChanged` (EditText)",
+      "en": "`TextWatcher.onTextChanged` (EditText)"
+     }
+    ],
+    [
+     {
+      "fr": "`onTap`",
+      "dar": "`onTap`",
+      "en": "`onTap`"
+     },
+     {
+      "fr": "`setOnItemClickListener` / `setOnClickListener`",
+      "dar": "`setOnItemClickListener` / `setOnClickListener`",
+      "en": "`setOnItemClickListener` / `setOnClickListener`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Les fichiers",
+    "dar": "2. Les fichiers",
+    "en": "2. The files"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "java/com.example.malistedefilm/\n  Film.java            modèle : id, titre, genre, resume, estVu\n  DataManager.java     les 6 films + maListe (static)\n  MainActivity.java    écran 1 : catalogue, recherche, filtres\n  DetailActivity.java  écran 2 : fiche, ajouter / retirer\n  MaListeActivity.java écran 3 : statuts et compteurs\nres/layout/\n  activity_main.xml  activity_detail.xml  activity_ma_liste.xml\n  item_ma_liste.xml    une ligne de « Ma liste »"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Projet : **Empty Views Activity**, langage **Java**, API 24. Le manifeste doit déclarer les 3 Activities ; seule `MainActivity` a le filtre MAIN / LAUNCHER. Avec un Android Studio récent, enlève `package=\"…\"` du manifeste : le nom est déjà dans `namespace` (build.gradle).",
+    "dar": "Projet : **Empty Views Activity**, **Java**, API 24. Manifeste fih 3 Activities ; ghir `MainActivity` b MAIN / LAUNCHER. F Android Studio jdid, 7eyyed `package=\"…\"` mn manifeste : smiya deja f `namespace` (build.gradle).",
+    "en": "Project: **Empty Views Activity**, **Java**, API 24. The manifest declares the 3 Activities; only `MainActivity` has the MAIN / LAUNCHER filter. With a recent Android Studio, remove `package=\"…\"` from the manifest: the name is already in `namespace` (build.gradle)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. DataManager : la mémoire commune",
+    "dar": "3. DataManager : mémoire mochtaraka",
+    "en": "3. DataManager: the shared memory"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "public class DataManager {\n    private static List<Film> catalogue = new ArrayList<>();\n    private static List<Film> maListe   = new ArrayList<>();\n    private static boolean estInitialise = false;\n\n    public static void initialiserDonnees() {\n        if (estInitialise) return;          // sinon 6 films de plus à chaque rotation\n        catalogue.add(new Film(\"1\", \"Coco\", \"Animation\", \"…\"));\n        // … 5 autres\n        estInitialise = true;\n    }\n    public static boolean estDansMaListe(String id) {\n        for (Film f : maListe) if (f.getId().equals(id)) return true;\n        return false;\n    }\n    public static void ajouterAMaListe(Film film) {\n        if (!estDansMaListe(film.getId())) {   // pas de doublon\n            film.setEstVu(false);\n            maListe.add(film);\n        }\n    }\n    public static void retirerDeMaListe(String id) {\n        maListe.removeIf(f -> f.getId().equals(id));\n    }\n}"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "En Java, on compare deux textes avec `equals`, **pas** avec `==` (qui compare les objets).",
+    "dar": "F Java, texte kayt9aren b `equals`, **machi** b `==`.",
+    "en": "In Java compare text with `equals`, **not** `==` (which compares objects)."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Écran 1 : catalogue, recherche et filtre",
+    "dar": "4. Écran 1 : catalogue, recherche w filtre",
+    "en": "4. Screen 1: catalogue, search and filter"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "private void filtrerCatalogue() {\n    String recherche = edtRecherche.getText().toString().toLowerCase().trim();\n    filmsAffiches.clear();\n    for (Film f : DataManager.getCatalogue()) {\n        boolean okGenre = genreSelectionne.equals(\"Tous\") || f.getGenre().equals(genreSelectionne);\n        boolean okTitre = recherche.isEmpty() || f.getTitre().toLowerCase().contains(recherche);\n        if (okGenre && okTitre) filmsAffiches.add(f);\n    }\n    // vide → message visible, liste GONE ; sinon l'inverse, puis setAdapter(...)\n}"
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "**Attention, le code du PDF est coupé** entre les pages 9 et 10 : il manque le contenu du clic et la fin de `onCreate()`. Sans cela, le projet ne compile pas. Voici la partie manquante :",
+    "dar": "**Redd balek, l-code f PDF m9to3** bin page 9 w 10 : na9es li f west click w lekher dyal `onCreate()`. Blah projet ma kaycompilich. Hahowa li na9es :",
+    "en": "**Careful, the PDF code is cut** between pages 9 and 10: the click body and the end of `onCreate()` are missing. Without them the project does not compile. Here is the missing part:"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "        listCatalogue.setOnItemClickListener((parent, view, position, id) -> {\n            Intent intent = new Intent(MainActivity.this, DetailActivity.class);\n            intent.putExtra(\"FILM_ID\", filmsAffiches.get(position).getId());\n            startActivity(intent);\n        });\n\n        filtrerCatalogue();     // premier affichage : sans cet appel, l'écran est vide\n    }                           // fin de onCreate()",
+   "caption": {
+    "fr": "MainActivity.java : à ajouter",
+    "dar": "MainActivity.java : zid hadchi",
+    "en": "MainActivity.java: add this"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Écran 2 : la fiche",
+    "dar": "5. Écran 2 : fiche",
+    "en": "5. Screen 2: the film page"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "String filmId = getIntent().getStringExtra(\"FILM_ID\");\nfilmCourant = DataManager.getFilmById(filmId);\n\nbtnActionListe.setOnClickListener(v -> {\n    if (DataManager.estDansMaListe(filmCourant.getId())) {\n        DataManager.retirerDeMaListe(filmCourant.getId());\n        Toast.makeText(this, \"Retiré de votre liste\", Toast.LENGTH_SHORT).show();\n    } else {\n        DataManager.ajouterAMaListe(filmCourant);\n        Toast.makeText(this, \"Ajouté à votre liste\", Toast.LENGTH_SHORT).show();\n    }\n    mettreAJourBouton();    // change le texte du bouton\n});"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "6. Écran 3 : Ma liste",
+    "dar": "6. Écran 3 : Ma liste",
+    "en": "6. Screen 3: My list"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chaque ligne a 4 vues et 3 actions : `simple_list_item_1` ne suffit plus. On crée un `ArrayAdapter` et on redéfinit `getView()`, qui fabrique **une ligne**.",
+    "dar": "Kol ster fih 4 vues w 3 actions : `simple_list_item_1` ma kafich. Kansaybo `ArrayAdapter` w kanbeddlo `getView()`, li kaysaweb **ster wa7ed**.",
+    "en": "Each row has 4 views and 3 actions: `simple_list_item_1` is not enough. Create an `ArrayAdapter` and override `getView()`, which builds **one row**."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "@Override protected void onResume() {\n    super.onResume();\n    rafraichirEcran();      // au premier affichage ET à chaque retour\n}\n\n// dans rafraichirEcran() :\nint aVoir = 0, vu = 0;\nfor (Film f : maListe) { if (f.isEstVu()) vu++; else aVoir++; }\ntxtCompteurs.setText(aVoir + \" à voir • \" + vu + \" vu\");\n\nArrayAdapter<Film> adapter = new ArrayAdapter<Film>(this, R.layout.item_ma_liste, maListe) {\n    @NonNull @Override\n    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {\n        if (convertView == null)        // recycler la ligne si possible\n            convertView = getLayoutInflater().inflate(R.layout.item_ma_liste, parent, false);\n        Film film = getItem(position);\n        // … findViewById, setText …\n        btnToggle.setOnClickListener(v -> { film.setEstVu(!film.isEstVu()); rafraichirEcran(); });\n        btnRetirer.setOnClickListener(v -> {\n            DataManager.retirerDeMaListe(film.getId());\n            rafraichirEcran();\n        });\n        return convertView;             // ← coupé dans le PDF (page 17)\n    }\n};\nlistPersonnelle.setAdapter(adapter);    // ← coupé aussi : sans lui, la liste reste vide"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Deuxième coupure du PDF, page 17 : il manque `return convertView;`, les accolades et `listPersonnelle.setAdapter(adapter);`.",
+    "dar": "9et3a tanya f PDF, page 17 : na9es `return convertView;`, les accolades w `listPersonnelle.setAdapter(adapter);`.",
+    "en": "Second cut in the PDF, page 17: `return convertView;`, the closing braces and `listPersonnelle.setAdapter(adapter);` are missing."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "7. Les 4 scénarios de validation",
+    "dar": "7. 4 scénarios",
+    "en": "7. The 4 validation scenarios"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "N°",
+     "dar": "N°",
+     "en": "No."
+    },
+    {
+     "fr": "Action",
+     "dar": "Action",
+     "en": "Action"
+    },
+    {
+     "fr": "Attendu",
+     "dar": "Khassou ykoun",
+     "en": "Expected"
+    },
+    {
+     "fr": "Ce que ça teste",
+     "dar": "Chno kaytester",
+     "en": "What it tests"
+    }
+   ],
+   "rows": [
+    [
+     "A",
+     {
+      "fr": "Ajouter Coco et Ratatouille, marquer Coco vu",
+      "dar": "Zid Coco w Ratatouille, Coco vu",
+      "en": "Add Coco and Ratatouille, mark Coco seen"
+     },
+     "2 à voir • 0 vu → 1 à voir • 1 vu",
+     {
+      "fr": "compteurs",
+      "dar": "compteurs",
+      "en": "counters"
+     }
+    ],
+    [
+     "B",
+     {
+      "fr": "Anim. + « RAT », toucher le résultat",
+      "dar": "Anim. + « RAT », click",
+      "en": "Anim. + \"RAT\", tap the result"
+     },
+     {
+      "fr": "la fiche de Ratatouille",
+      "dar": "fiche dyal Ratatouille",
+      "en": "the Ratatouille page"
+     },
+     {
+      "fr": "id et non position",
+      "dar": "id machi position",
+      "en": "id, not position"
+     }
+    ],
+    [
+     "C",
+     {
+      "fr": "Chercher « xyz », puis effacer",
+      "dar": "« xyz », w mse7",
+      "en": "Search \"xyz\", then clear"
+     },
+     {
+      "fr": "« Aucun film trouvé », puis 6 films",
+      "dar": "« Aucun film trouvé », w 6 films",
+      "en": "\"Aucun film trouvé\", then 6 films"
+     },
+     {
+      "fr": "liste vide",
+      "dar": "liste khawya",
+      "en": "empty list"
+     }
+    ],
+    [
+     "D",
+     {
+      "fr": "Coco à voir, retirer Ratatouille puis Coco",
+      "dar": "Coco à voir, 7eyyed Ratatouille w Coco",
+      "en": "Coco to watch, remove Ratatouille then Coco"
+     },
+     "1 à voir • 0 vu → 0 à voir • 0 vu",
+     {
+      "fr": "retrait",
+      "dar": "7eyyed",
+      "en": "removal"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mob-70",
+    "mob-71",
+    "mob-72",
+    "mob-73",
+    "mob-74"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Intent + putExtra(id) pour ouvrir ; getStringExtra puis getFilmById pour lire.",
+   "dar": "Intent + putExtra(id) ; getStringExtra w getFilmById.",
+   "en": "Intent + putExtra(id) to open; getStringExtra then getFilmById to read."
+  },
+  {
+   "fr": "onResume() rafraîchit l'écran à chaque retour.",
+   "dar": "onResume() kay7eyyen l'écran f kol rjou3.",
+   "en": "onResume() refreshes the screen on each return."
+  },
+  {
+   "fr": "Ligne complexe = ArrayAdapter + getView() + return convertView + setAdapter.",
+   "dar": "Ster m39ed = ArrayAdapter + getView() + return convertView + setAdapter.",
+   "en": "Complex row = ArrayAdapter + getView() + return convertView + setAdapter."
+  },
+  {
+   "fr": "PDF coupé pages 9 et 17 : ajouter les deux morceaux.",
+   "dar": "PDF m9to3 f 9 w 17 : zid jouj tarfat.",
+   "en": "PDF cut on pages 9 and 17: add both pieces."
+  }
+ ]
+}

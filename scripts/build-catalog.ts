@@ -39,7 +39,10 @@ const DRIVE_DATES: Record<string, string> = {
   'mobile/05 - Annexe - Préparation au contrôle Android.pdf': '2026-11-21',
   'mobile/06 - Contrôle - Contrôle Mobile 2025.pdf': '2026-11-21',
   'mobile/07 - Contrôle - Contrôle de rattrapage Mobile 2025.pdf': '2026-11-21',
-  'ro/05 - Contrôle - Contrôle continu RO 2025.pdf': '2025-11-28'
+  'ro/05 - Contrôle - Contrôle continu RO 2025.pdf': '2025-11-28',
+  'oracle/06 - Cours - Chapitre 5 - Fichiers de journalisation.pdf': '2026-12-19',
+  "ml/09 - TP - S6 - Occupation d'une salle (IoT).pdf": '2026-12-21',
+  "ml/10 - TP - S7 - Contrôle qualité d'un vin (agroalimentaire).pdf": '2026-12-21'
 };
 
 const root = 'cours';

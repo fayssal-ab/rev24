@@ -1,0 +1,237 @@
+[
+ {
+  "id": "or-100",
+  "module": "oracle",
+  "chapter": "o-params",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Au STARTUP, dans quel ordre Oracle cherche-t-il le fichier de paramètres ?",
+   "dar": "F STARTUP, b ach mn tertib Oracle kay9elleb 3la fichier de paramètres ?",
+   "en": "At STARTUP, in which order does Oracle look for the parameter file?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "spfile<SID>.ora",
+     "dar": "spfile<SID>.ora",
+     "en": "spfile<SID>.ora"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "spfile.ora",
+     "dar": "spfile.ora",
+     "en": "spfile.ora"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "init<SID>.ora",
+     "dar": "init<SID>.ora",
+     "en": "init<SID>.ora"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Le SPFILE est prioritaire ; le PFILE `init<SID>.ora` n'est utilisé que si aucun SPFILE n'est trouvé.",
+   "dar": "SPFILE howa lowel ; PFILE ghir ila ma l9ach SPFILE.",
+   "en": "The SPFILE comes first; the PFILE is used only when no SPFILE is found."
+  },
+  "tags": [
+   "spfile"
+  ]
+ },
+ {
+  "id": "or-101",
+  "module": "oracle",
+  "chapter": "o-params",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel paramètre le fichier de paramètres doit-il contenir **au minimum** ?",
+   "dar": "Chno howa paramètre li **darori** ykoun f fichier ?",
+   "en": "Which parameter must the parameter file contain **at least**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "DB_NAME",
+     "dar": "DB_NAME",
+     "en": "DB_NAME"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "SGA_TARGET",
+     "dar": "SGA_TARGET",
+     "en": "SGA_TARGET"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "OPEN_CURSORS",
+     "dar": "OPEN_CURSORS",
+     "en": "OPEN_CURSORS"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Seul **DB_NAME** est obligatoire : tous les autres paramètres ont une valeur par défaut.",
+   "dar": "Ghir **DB_NAME** darori ; lakhrin 3andhom valeur par défaut.",
+   "en": "Only **DB_NAME** is mandatory; the others have defaults."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il a une valeur par défaut.",
+    "dar": "3ando valeur par défaut.",
+    "en": "It has a default."
+   },
+   "c": {
+    "fr": "Il a une valeur par défaut.",
+    "dar": "3ando valeur par défaut.",
+    "en": "It has a default."
+   }
+  },
+  "tags": [
+   "parametres"
+  ]
+ },
+ {
+  "id": "or-102",
+  "module": "oracle",
+  "chapter": "o-params",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`ISSES_MODIFIABLE = 'TRUE'` signifie que le paramètre…",
+   "dar": "`ISSES_MODIFIABLE = 'TRUE'` kat3ni…",
+   "en": "`ISSES_MODIFIABLE = 'TRUE'` means the parameter…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "peut être changé pour la session courante avec ALTER SESSION",
+     "dar": "yt9der ytbeddel l session dyalek b ALTER SESSION",
+     "en": "can be changed for the current session with ALTER SESSION"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ne peut être changé qu'après un redémarrage",
+     "dar": "ghir mor restart",
+     "en": "needs a restart"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "est un paramètre de base",
+     "dar": "paramètre de base",
+     "en": "is a basic parameter"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le changement est immédiat, ne touche que **ta** session et disparaît quand elle se termine.",
+   "dar": "Tbdil daba, ghir f session **dyalek**, w kaymchi mlli tsedd session.",
+   "en": "The change is immediate, affects only **your** session and ends with it."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est `ISSYS_MODIFIABLE = 'FALSE'`.",
+    "dar": "Hadak `ISSYS_MODIFIABLE = 'FALSE'`.",
+    "en": "That is `ISSYS_MODIFIABLE = 'FALSE'`."
+   },
+   "c": {
+    "fr": "Ça, c'est `ISBASIC`.",
+    "dar": "Hadak `ISBASIC`.",
+    "en": "That is `ISBASIC`."
+   }
+  },
+  "tags": [
+   "v$parameter"
+  ]
+ },
+ {
+  "id": "or-103",
+  "module": "oracle",
+  "chapter": "o-params",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels paramètres sont **statiques** ?",
+   "dar": "Chmen paramètres **statiques** ?",
+   "en": "Which parameters are **static**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "db_block_size",
+     "dar": "db_block_size",
+     "en": "db_block_size"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "processes",
+     "dar": "processes",
+     "en": "processes"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "open_cursors",
+     "dar": "open_cursors",
+     "en": "open_cursors"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "control_files",
+     "dar": "control_files",
+     "en": "control_files"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Statiques du cours : `db_name`, `db_block_size`, `control_files`, `processes`, `compatible`. Ils décrivent la structure de l'instance, lue **une seule fois** au NOMOUNT.",
+   "dar": "Statiques : `db_name`, `db_block_size`, `control_files`, `processes`, `compatible`. Kayt9raw **merra wa7da** f NOMOUNT.",
+   "en": "Static ones: `db_name`, `db_block_size`, `control_files`, `processes`, `compatible`. They are read **once**, at NOMOUNT."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "`open_cursors` est dynamique (IMMEDIATE).",
+    "dar": "`open_cursors` dynamique.",
+    "en": "`open_cursors` is dynamic (IMMEDIATE)."
+   }
+  },
+  "tags": [
+   "statique"
+  ]
+ }
+]

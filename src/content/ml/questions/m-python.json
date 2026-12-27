@@ -1,0 +1,431 @@
+[
+ {
+  "id": "mp-01",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Le protocole complet, dans l'ordre :",
+   "dar": "Protocole kaml, b tertib :",
+   "en": "The full protocol, in order:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Séparer Train / Validation / Test",
+     "dar": "9sem Train / Validation / Test",
+     "en": "Split Train / Validation / Test"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Ajuster le scaler sur Train",
+     "dar": "fit scaler 3la Train",
+     "en": "Fit the scaler on Train"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Entraîner chaque candidat sur Train",
+     "dar": "Entraîni kol candidat 3la Train",
+     "en": "Train each candidate on Train"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Choisir le meilleur sur Validation",
+     "dar": "Khtar l-7sen b Validation",
+     "en": "Pick the best on Validation"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Évaluer une seule fois sur Test",
+     "dar": "Évalui merra wa7da 3la Test",
+     "en": "Evaluate once on Test"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Train **apprend**, Validation **choisit**, Test **juge**.",
+   "dar": "Train **kayt3ellem**, Validation **katkhtar**, Test **kay7kem**.",
+   "en": "Train **learns**, Validation **chooses**, Test **judges**."
+  },
+  "tags": [
+   "protocole"
+  ]
+ },
+ {
+  "id": "mp-02",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "569 lignes, premier découpage `test_size=0.2`, puis `test_size=0.25` sur le reste. Quel pourcentage du total va à la validation ?",
+   "dar": "569 lignes, `test_size=0.2`, w mn b3d `test_size=0.25` 3la li b9a. Ch7al f lmya l validation ?",
+   "en": "569 rows, first split `test_size=0.2`, then `test_size=0.25` on the rest. What percentage of the total is validation?"
+  },
+  "answer": 20,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "0,25 × 80 % = **20 %**. Il reste 60 % pour Train.",
+   "dar": "0,25 × 80 % = **20 %**. Train = 60 %.",
+   "en": "0.25 × 80% = **20%**, leaving 60% for Train."
+  },
+  "wrongExplanations": {
+   "25": {
+    "fr": "25 % du **reste** (80 %), pas du total.",
+    "dar": "25 % mn **li b9a** (80 %).",
+    "en": "25% of the **rest** (80%), not of the total."
+   }
+  },
+  "tags": [
+   "split"
+  ]
+ },
+ {
+  "id": "mp-03",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi `scaler.transform(X_val)` et pas `fit_transform(X_val)` ?",
+   "dar": "3lach `scaler.transform(X_val)` machi `fit_transform(X_val)` ?",
+   "en": "Why `scaler.transform(X_val)` and not `fit_transform(X_val)`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la validation doit utiliser la moyenne et l'écart-type de Train",
+     "dar": "validation khassha moyenne w écart-type dyal Train",
+     "en": "validation must use the Train mean and standard deviation"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "fit_transform est plus lent",
+     "dar": "fit_transform b9el",
+     "en": "fit_transform is slower"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "X_val n'a pas de moyenne",
+     "dar": "X_val ma 3andhach moyenne",
+     "en": "X_val has no mean"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Sinon il y a **fuite de données** : on se sert d'informations qu'on n'est pas censé connaître. C'est normal que la moyenne de Validation ne soit pas exactement 0.",
+   "dar": "Sinon **fuite de données** : kansta3mlo ma3loumat li ma khasnach n3erfohom. 3adi moyenne dyal Validation ma tkounch 0 b dabt.",
+   "en": "Otherwise there is **data leakage**. It is normal for the Validation mean not to be exactly 0."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce n'est pas la raison.",
+    "dar": "Machi hada sabab.",
+    "en": "That is not the reason."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "standardisation"
+  ]
+ },
+ {
+  "id": "mp-04",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel modèle s'entraîne sur les données **brutes** ?",
+   "dar": "Chmen modèle kaytentraîna 3la data **brute** ?",
+   "en": "Which model is trained on the **raw** data?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'arbre de décision",
+     "dar": "arbre de décision",
+     "en": "the decision tree"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "KNN",
+     "dar": "KNN",
+     "en": "KNN"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "SVM",
+     "dar": "SVM",
+     "en": "SVM"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "L'arbre pose des questions sur **une** variable à la fois (`rayon ≤ 15`) : l'échelle ne change rien. KNN et SVM calculent des distances ou des produits entre toutes les variables.",
+   "dar": "Arbre kaysewwel 3la variable **wa7da** f merra (`rayon ≤ 15`) : l'échelle ma kat2etterch. KNN w SVM kay7sbo distances.",
+   "en": "The tree asks about **one** variable at a time (`rayon ≤ 15`), so scale does not matter. KNN and SVM compute distances or products across variables."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Distances → standardiser.",
+    "dar": "Distances → standardiser.",
+    "en": "Distances → standardise."
+   },
+   "c": {
+    "fr": "Marge → standardiser.",
+    "dar": "Marge → standardiser.",
+    "en": "Margin → standardise."
+   }
+  },
+  "tags": [
+   "standardisation"
+  ]
+ },
+ {
+  "id": "mp-05",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Matrice de confusion [[67, 5], [4, 38]] : quel est le rappel ? (3 décimales)",
+   "dar": "Matrice [[67, 5], [4, 38]] : ch7al rappel ? (3 décimales)",
+   "en": "Confusion matrix [[67, 5], [4, 38]]: what is the recall? (3 decimals)"
+  },
+  "answer": 0.905,
+  "tolerance": 0.002,
+  "explanation": {
+   "fr": "Lignes = réalité. VP = 38, FN = 4 → 38 / 42 = **0,905**.",
+   "dar": "Lignes = réalité. VP = 38, FN = 4 → 38 / 42 = **0,905**.",
+   "en": "Rows = truth. TP = 38, FN = 4 → 38 / 42 = **0.905**."
+  },
+  "wrongExplanations": {
+   "0.884": {
+    "fr": "C'est la précision : 38 / (38 + 5).",
+    "dar": "Hadi précision : 38 / 43.",
+    "en": "That is precision: 38 / (38 + 5)."
+   }
+  },
+  "tags": [
+   "metriques"
+  ]
+ },
+ {
+  "id": "mp-06",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "K = 3 et K = 9 ont le même meilleur rappel de validation. Que renvoie `K[scores_val.index(max(scores_val))]` ?",
+   "dar": "K = 3 w K = 9 3andhom nefs a7sen rappel. Chno kayrje3 `K[scores_val.index(max(scores_val))]` ?",
+   "en": "K = 3 and K = 9 share the best validation recall. What does `K[scores_val.index(max(scores_val))]` return?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "3",
+     "dar": "3",
+     "en": "3"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "9",
+     "dar": "9",
+     "en": "9"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "[3, 9]",
+     "dar": "[3, 9]",
+     "en": "[3, 9]"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`index()` renvoie la **première** position trouvée.",
+   "dar": "`index()` kat3ti l-position **lowla**.",
+   "en": "`index()` returns the **first** position found."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il faudrait chercher depuis la fin.",
+    "dar": "Khassek t9elleb mn lekher.",
+    "en": "You would have to search from the end."
+   },
+   "c": {
+    "fr": "index() renvoie un seul nombre.",
+    "dar": "index() = ra9m wa7ed.",
+    "en": "index() returns one number."
+   }
+  },
+  "tags": [
+   "python"
+  ]
+ },
+ {
+  "id": "mp-07",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 3,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels signes montrent un **surapprentissage** ?",
+   "dar": "Chno kaybeyyen **surapprentissage** ?",
+   "en": "Which signs show **overfitting**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "rappel Train 1,00 et Validation 0,64",
+     "dar": "Train 1,00 w Validation 0,64",
+     "en": "Train recall 1.00 and Validation 0.64"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "arbre de profondeur 16 avec 69 feuilles pour 360 lignes",
+     "dar": "arbre profondeur 16, 69 feuilles, 360 lignes",
+     "en": "a depth-16 tree with 69 leaves for 360 rows"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "gamma = 100 : Train 1,00 et Validation 0,02",
+     "dar": "gamma = 100 : Train 1,00, Validation 0,02",
+     "en": "gamma = 100: Train 1.00, Validation 0.02"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Train 0,28 et Validation 0,27",
+     "dar": "Train 0,28, Validation 0,27",
+     "en": "Train 0.28 and Validation 0.27"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Parfait sur Train, mauvais sur Validation : le modèle a appris **par cœur**.",
+   "dar": "Kamel f Train, khayb f Validation : modèle **7fed** w safi.",
+   "en": "Perfect on Train, poor on Validation: the model **memorised**."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Les deux sont faibles : **sous**-apprentissage.",
+    "dar": "Bjouj da3fin : **sous**-apprentissage.",
+    "en": "Both are low: **under**fitting."
+   }
+  },
+  "tags": [
+   "surapprentissage"
+  ]
+ },
+ {
+  "id": "mp-08",
+  "module": "ml",
+  "chapter": "m-python",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Le SVM polynomial gagne sur Validation, mais le RBF est meilleur sur Test. Lequel retenir ?",
+   "dar": "SVM poly rba7 f Validation, walakin RBF 7sen f Test. Chmen wa7ed nkhtaro ?",
+   "en": "The polynomial SVM wins on Validation but RBF is better on Test. Which one do you keep?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le polynomial : le choix se fait sur Validation uniquement",
+     "dar": "poly : l-ikhtiyar ghir b Validation",
+     "en": "the polynomial one: selection uses Validation only"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le RBF, il est meilleur sur Test",
+     "dar": "RBF, 7sen f Test",
+     "en": "RBF, it is better on Test"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "on change C jusqu'à ce que le Test soit bon",
+     "dar": "nbeddlo C 7ta Test ywelli mezyan",
+     "en": "tweak C until Test looks good"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Choisir avec le Test, c'est le transformer en deuxième validation : il ne mesure plus rien d'honnête.",
+   "dar": "Ila khterti b Test, wella validation tanya : ma b9ach kay7seb b sse7.",
+   "en": "Choosing with Test turns it into a second validation set: it no longer measures anything honestly."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le Test ne sert qu'à constater.",
+    "dar": "Test ghir bach tchouf.",
+    "en": "Test is only for reporting."
+   },
+   "c": {
+    "fr": "C'est de la triche involontaire.",
+    "dar": "Hadi triche.",
+    "en": "That is unintentional cheating."
+   }
+  },
+  "tags": [
+   "protocole"
+  ]
+ }
+]

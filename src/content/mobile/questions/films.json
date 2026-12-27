@@ -1,0 +1,316 @@
+[
+ {
+  "id": "mob-70",
+  "module": "mobile",
+  "chapter": "films",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel modèle choisir dans Android Studio pour avoir du **Java et du XML** ?",
+   "dar": "Chmen modèle f Android Studio bach ykoun **Java w XML** ?",
+   "en": "Which Android Studio template gives **Java and XML**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Empty Views Activity",
+     "dar": "Empty Views Activity",
+     "en": "Empty Views Activity"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Empty Activity",
+     "dar": "Empty Activity",
+     "en": "Empty Activity"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "No Activity",
+     "dar": "No Activity",
+     "en": "No Activity"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "« Empty Activity » crée un projet Kotlin / Compose, **sans** fichiers XML.",
+   "dar": "« Empty Activity » = Kotlin / Compose, **bla** XML.",
+   "en": "\"Empty Activity\" creates a Kotlin / Compose project **without** XML files."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Compose : pas de XML.",
+    "dar": "Compose : bla XML.",
+    "en": "Compose: no XML."
+   },
+   "c": {
+    "fr": "Il faudrait tout créer et déclarer à la main.",
+    "dar": "Khassek dir kolchi b yeddik.",
+    "en": "You would create and declare everything by hand."
+   }
+  },
+  "tags": [
+   "projet"
+  ]
+ },
+ {
+  "id": "mob-71",
+  "module": "mobile",
+  "chapter": "films",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi rafraîchir « Ma liste » dans `onResume()` et pas dans `onCreate()` ?",
+   "dar": "3lach n3awdo « Ma liste » f `onResume()` machi f `onCreate()` ?",
+   "en": "Why refresh \"My list\" in `onResume()` rather than `onCreate()`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "en revenant de la fiche, onCreate() n'est pas rappelée, onResume() oui",
+     "dar": "mlli kanrej3o mn fiche, onCreate() ma kat3awedch, onResume() ah",
+     "en": "coming back from the page, onCreate() is not called again but onResume() is"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "onCreate() ne peut pas lire des données",
+     "dar": "onCreate() ma t9derch t9ra data",
+     "en": "onCreate() cannot read data"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "onResume() est plus rapide",
+     "dar": "onResume() asra3",
+     "en": "onResume() is faster"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`onResume()` s'exécute au premier affichage **et** à chaque retour. C'est l'équivalent du `setState()` au retour d'un écran Flutter.",
+   "dar": "`onResume()` katkhdem f lowel **w** f kol rjou3. B7al `setState()` mor rjou3 f Flutter.",
+   "en": "`onResume()` runs on first display **and** on every return. It plays the part of `setState()` after coming back in Flutter."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Elle le peut.",
+    "dar": "T9der.",
+    "en": "It can."
+   },
+   "c": {
+    "fr": "Ce n'est pas une question de vitesse.",
+    "dar": "Machi vitesse.",
+    "en": "Speed is not the point."
+   }
+  },
+  "tags": [
+   "cycle"
+  ]
+ },
+ {
+  "id": "mob-72",
+  "module": "mobile",
+  "chapter": "films",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi les listes de `DataManager` sont-elles `static` ?",
+   "dar": "3lach les listes dyal `DataManager` `static` ?",
+   "en": "Why are the `DataManager` lists `static`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "les trois Activities partagent les mêmes données",
+     "dar": "3 Activities kaychtarko nefs data",
+     "en": "the three Activities share the same data"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "pour les sauvegarder sur le téléphone",
+     "dar": "bach ytsauvegardaw f téléphone",
+     "en": "to save them on the phone"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "parce que ListView l'exige",
+     "dar": "7it ListView kaytlebha",
+     "en": "because ListView requires it"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un champ `static` appartient à la **classe** : une seule copie pour toute l'application, tant que le processus vit.",
+   "dar": "`static` dyal **classe** : copie wa7da l application kamla, ma7ed processus 7ay.",
+   "en": "A `static` field belongs to the **class**: one copy for the whole app while the process is alive."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Si le processus est tué, tout est perdu.",
+    "dar": "Ila processus tue, kolchi kaydi3.",
+    "en": "If the process is killed, everything is lost."
+   },
+   "c": {
+    "fr": "ListView veut seulement un adaptateur.",
+    "dar": "ListView baghya ghir adaptateur.",
+    "en": "ListView only needs an adapter."
+   }
+  },
+  "tags": [
+   "static"
+  ]
+ },
+ {
+  "id": "mob-73",
+  "module": "mobile",
+  "chapter": "films",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Du clic sur un film filtré à la bonne fiche :",
+   "dar": "Mn click 3la film filtré l fiche s7i7a :",
+   "en": "From tapping a filtered film to the right page:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "filmsAffiches.get(position)",
+     "dar": "filmsAffiches.get(position)",
+     "en": "filmsAffiches.get(position)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": ".getId()",
+     "dar": ".getId()",
+     "en": ".getId()"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "intent.putExtra(\"FILM_ID\", id)",
+     "dar": "intent.putExtra(\"FILM_ID\", id)",
+     "en": "intent.putExtra(\"FILM_ID\", id)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "startActivity(intent)",
+     "dar": "startActivity(intent)",
+     "en": "startActivity(intent)"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "getIntent().getStringExtra(\"FILM_ID\")",
+     "dar": "getIntent().getStringExtra(\"FILM_ID\")",
+     "en": "getIntent().getStringExtra(\"FILM_ID\")"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "DataManager.getFilmById(id)",
+     "dar": "DataManager.getFilmById(id)",
+     "en": "DataManager.getFilmById(id)"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "On transmet l'**identifiant**, jamais la position : elle change avec le filtre.",
+   "dar": "Kansifto **id**, machi position : hiya katbeddel m3a filtre.",
+   "en": "Pass the **id**, never the position: it changes with the filter."
+  },
+  "tags": [
+   "intent"
+  ]
+ },
+ {
+  "id": "mob-74",
+  "module": "mobile",
+  "chapter": "films",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans « Ma liste », chaque ligne contient des boutons. Pourquoi mettre le clic sur `zone_info_film` plutôt que `setOnItemClickListener` ?",
+   "dar": "F « Ma liste », kol ster fih boutons. 3lach click f `zone_info_film` machi `setOnItemClickListener` ?",
+   "en": "Each \"My list\" row has buttons. Why put the click on `zone_info_film` instead of `setOnItemClickListener`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un bouton dans la ligne prend le focus et bloque le clic de la ligne",
+     "dar": "bouton f ster kayakhod focus w kay7bess click dyal ster",
+     "en": "a button in the row takes focus and blocks the row click"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "ListView n'a pas de clic",
+     "dar": "ListView ma fihach click",
+     "en": "ListView has no click"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "c'est plus joli",
+     "dar": "zwin ktar",
+     "en": "it looks better"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Problème classique de ListView : un `Button` focusable dans la ligne empêche `onItemClick`. On pose donc un écouteur par vue, dans `getView()`.",
+   "dar": "Mochkil ma3rouf : `Button` f ster kaymne3 `onItemClick`. Donc écouteur l kol vue f `getView()`.",
+   "en": "A classic ListView issue: a focusable `Button` in the row stops `onItemClick`. So set one listener per view in `getView()`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il existe et sert dans le catalogue.",
+    "dar": "Kayn, sta3melnah f catalogue.",
+    "en": "It exists and is used in the catalogue."
+   },
+   "c": {
+    "fr": "C'est fonctionnel, pas esthétique.",
+    "dar": "Machi l zwaq.",
+    "en": "It is about behaviour, not looks."
+   }
+  },
+  "tags": [
+   "listview"
+  ]
+ }
+]

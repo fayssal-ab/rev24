@@ -120,6 +120,46 @@
   }
  },
  {
+  "id": "r-or-14",
+  "chapter": "o-redo",
+  "syntax": "SELECT group#, sequence#, members, status FROM v$log; · SELECT group#, member FROM v$logfile;",
+  "desc": {
+   "fr": "État des redo logs",
+   "dar": "L'état dyal redo logs",
+   "en": "Redo log state"
+  }
+ },
+ {
+  "id": "r-or-15",
+  "chapter": "o-redo",
+  "syntax": "ALTER DATABASE ADD LOGFILE GROUP n ('a','b') SIZE 50M; · ADD LOGFILE MEMBER 'c' TO GROUP n;",
+  "desc": {
+   "fr": "Ajouter un groupe / un membre",
+   "dar": "Zid groupe / membre",
+   "en": "Add a group / member"
+  }
+ },
+ {
+  "id": "r-or-16",
+  "chapter": "o-redo",
+  "syntax": "ALTER DATABASE DROP LOGFILE GROUP n; · DROP LOGFILE MEMBER 'c';",
+  "desc": {
+   "fr": "Supprimer un groupe / un membre",
+   "dar": "Mse7 groupe / membre",
+   "en": "Drop a group / member"
+  }
+ },
+ {
+  "id": "r-or-17",
+  "chapter": "o-redo",
+  "syntax": "ALTER SYSTEM SWITCH LOGFILE; · ALTER SYSTEM CHECKPOINT;",
+  "desc": {
+   "fr": "Changer de groupe · passer en INACTIVE",
+   "dar": "Switch · INACTIVE",
+   "en": "Switch group · make INACTIVE"
+  }
+ },
+ {
   "id": "r-or-9",
   "chapter": "architecture",
   "syntax": "v$session · v$sgainfo · v$sgastat · v$instance · v$pdbs · dba_users",

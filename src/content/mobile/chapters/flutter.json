@@ -1,0 +1,419 @@
+{
+ "id": "flutter",
+ "module": "mobile",
+ "order": 8,
+ "title": {
+  "fr": "Flutter : widgets, listes, navigation, état",
+  "dar": "Flutter : widgets, listes, navigation, état",
+  "en": "Flutter: widgets, lists, navigation, state"
+ },
+ "summary": {
+  "fr": "Le cours derrière les exercices DartPad, les TP3 et TP4 et le CC1 « Ma liste de films » : widgets, ListView.builder, Navigator, setState, recherche et filtre.",
+  "dar": "L-cours li mora exercices DartPad, TP3, TP4 w CC1 « Ma liste de films » : widgets, ListView.builder, Navigator, setState, recherche w filtre.",
+  "en": "The lesson behind the DartPad exercises, labs 3 and 4 and the CC1 \"My film list\": widgets, ListView.builder, Navigator, setState, search and filter."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "En Flutter, **tout est widget** : un texte, un bouton, un écran. On décrit l'écran dans `build()`. Quand une donnée change, `setState()` relance `build()` et l'écran se met à jour.",
+    "dar": "F Flutter, **kolchi widget** : texte, bouton, écran. kanwesfo l'écran f `build()`. Mlli data katbeddel, `setState()` kat3awed `build()` w l'écran kaytbeddel.",
+    "en": "In Flutter **everything is a widget**: a text, a button, a screen. You describe the screen in `build()`. When data changes, `setState()` runs `build()` again and the screen updates."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Le squelette",
+    "dar": "1. Squelette",
+    "en": "1. The skeleton"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "import 'package:flutter/material.dart';\n\nvoid main() => runApp(const MonApplication());\n\nclass MonApplication extends StatelessWidget {\n  const MonApplication({super.key});\n  @override\n  Widget build(BuildContext context) =>\n      const MaterialApp(home: CatalogueScreen());\n}",
+   "caption": {
+    "fr": "main.dart",
+    "dar": "main.dart",
+    "en": "main.dart"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Widget",
+     "dar": "Widget",
+     "en": "Widget"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`MaterialApp`",
+      "dar": "`MaterialApp`",
+      "en": "`MaterialApp`"
+     },
+     {
+      "fr": "l'application : thème, premier écran (`home`)",
+      "dar": "application : thème, écran lowel (`home`)",
+      "en": "the app: theme, first screen (`home`)"
+     }
+    ],
+    [
+     {
+      "fr": "`Scaffold`",
+      "dar": "`Scaffold`",
+      "en": "`Scaffold`"
+     },
+     {
+      "fr": "un écran : `appBar`, `body`, bouton flottant",
+      "dar": "écran : `appBar`, `body`",
+      "en": "one screen: `appBar`, `body`, floating button"
+     }
+    ],
+    [
+     {
+      "fr": "`Column` / `Row`",
+      "dar": "`Column` / `Row`",
+      "en": "`Column` / `Row`"
+     },
+     {
+      "fr": "empiler verticalement / horizontalement (`children`)",
+      "dar": "wa7ed fou9 wa7ed / 7da wa7ed (`children`)",
+      "en": "stack vertically / horizontally (`children`)"
+     }
+    ],
+    [
+     {
+      "fr": "`Text`, `Icon`, `ElevatedButton`",
+      "dar": "`Text`, `Icon`, `ElevatedButton`",
+      "en": "`Text`, `Icon`, `ElevatedButton`"
+     },
+     {
+      "fr": "contenu et actions (`onPressed`)",
+      "dar": "contenu w actions (`onPressed`)",
+      "en": "content and actions (`onPressed`)"
+     }
+    ],
+    [
+     {
+      "fr": "`Expanded`",
+      "dar": "`Expanded`",
+      "en": "`Expanded`"
+     },
+     {
+      "fr": "prend la place restante : **obligatoire** autour d'une ListView dans une Column",
+      "dar": "kayakhod lblassa li b9at : **darori** 3la ListView f Column",
+      "en": "takes the remaining space: **required** around a ListView in a Column"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Stateless ou Stateful",
+    "dar": "2. Stateless wla Stateful",
+    "en": "2. Stateless or Stateful"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "StatelessWidget",
+     "dar": "StatelessWidget",
+     "en": "StatelessWidget"
+    },
+    {
+     "fr": "StatefulWidget",
+     "dar": "StatefulWidget",
+     "en": "StatefulWidget"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Change tout seul ?",
+      "dar": "Kaytbeddel bo7do ?",
+      "en": "Changes by itself?"
+     },
+     {
+      "fr": "non : il affiche ce qu'on lui donne",
+      "dar": "la : kaywerri li 3titih",
+      "en": "no: it shows what it is given"
+     },
+     {
+      "fr": "oui, avec `setState()`",
+      "dar": "ah, b `setState()`",
+      "en": "yes, with `setState()`"
+     }
+    ],
+    [
+     {
+      "fr": "Exemple",
+      "dar": "Mital",
+      "en": "Example"
+     },
+     {
+      "fr": "fiche d'un film",
+      "dar": "fiche dyal film",
+      "en": "film page"
+     },
+     {
+      "fr": "catalogue avec recherche",
+      "dar": "catalogue b recherche",
+      "en": "catalogue with search"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Stateless = une **photo** : elle ne bouge pas. Stateful = un **tableau blanc** : `setState()` dit « j'ai changé une donnée, redessine ».",
+    "dar": "Stateless = **teswira** : ma kat7errekch. Stateful = **tableau** : `setState()` = « beddelt data, 3awed rsem ».",
+    "en": "Stateless = a **photo**: it does not move. Stateful = a **whiteboard**: `setState()` says \"data changed, redraw\"."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Le modèle et la liste (TP3)",
+    "dar": "3. Modèle w liste (TP3)",
+    "en": "3. Model and list (Lab 3)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "class Film {\n  final int id;\n  final String titre, genre, resume;\n  const Film({required this.id, required this.titre,\n              required this.genre, required this.resume});\n}\n\nListView.builder(\n  itemCount: films.length,             // combien de lignes\n  itemBuilder: (context, index) {      // fabrique la ligne n° index\n    final film = films[index];\n    return ListTile(\n      title: Text(film.titre),\n      subtitle: Text(film.genre),\n      onTap: () => ouvrir(film),\n    );\n  },\n)"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "`ListView.builder` ne construit que les lignes **visibles** : 1000 films ne ralentissent pas l'écran.",
+    "dar": "`ListView.builder` kaysaweb ghir sotora **li baynin** : 1000 film ma kaytet99elch.",
+    "en": "`ListView.builder` only builds the **visible** rows: 1000 films stay fast."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Aller sur un écran et revenir avec une réponse (TP4)",
+    "dar": "4. Mchi l écran w rje3 b jawab (TP4)",
+    "en": "4. Going to a screen and coming back with an answer (Lab 4)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "Future<void> ouvrir(Film film) async {\n  final ajouter = await Navigator.push<bool>(\n    context,\n    MaterialPageRoute<bool>(\n      builder: (_) => FicheScreen(\n        film: film,                               // paramètre : objet de la ligne\n        dansListe: maListe.containsKey(film.id),\n      ),\n    ),\n  );\n  if (!mounted || ajouter == null) return;        // flèche Retour : rien ne change\n  setState(() {\n    if (ajouter) {\n      maListe[film.id] = false;                   // false = « À voir »\n    } else {\n      maListe.remove(film.id);\n    }\n  });\n}\n\n// dans la fiche :\nElevatedButton(\n  onPressed: () => Navigator.pop(context, !dansListe),\n  child: Text(dansListe ? 'Retirer de ma liste' : 'Ajouter à ma liste'),\n)"
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Le trajet complet",
+    "dar": "Tri9 kamla",
+    "en": "The full trip"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "push",
+      "dar": "push",
+      "en": "push"
+     },
+     "body": {
+      "fr": "On ouvre la fiche en lui donnant le film **et** son statut.",
+      "dar": "Kan7ello fiche w kan3tiwha film **w** statut dyalo.",
+      "en": "Open the page, giving it the film **and** its status."
+     }
+    },
+    {
+     "title": {
+      "fr": "await",
+      "dar": "await",
+      "en": "await"
+     },
+     "body": {
+      "fr": "Le catalogue attend la réponse.",
+      "dar": "Catalogue kaytsenna l-jawab.",
+      "en": "The catalogue waits for the answer."
+     }
+    },
+    {
+     "title": {
+      "fr": "pop",
+      "dar": "pop",
+      "en": "pop"
+     },
+     "body": {
+      "fr": "La fiche se ferme en renvoyant `true` ou `false`.",
+      "dar": "Fiche katsedd w katrje3 `true` wla `false`.",
+      "en": "The page closes and returns `true` or `false`."
+     }
+    },
+    {
+     "title": {
+      "fr": "setState",
+      "dar": "setState",
+      "en": "setState"
+     },
+     "body": {
+      "fr": "Le catalogue change sa donnée et se redessine.",
+      "dar": "Catalogue kaybeddel data w kay3awed yrsem.",
+      "en": "The catalogue updates its data and redraws."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Ne crée pas `maListe` **dans** `build()` : elle serait remise à vide à chaque redessin. C'est un champ de la classe State.",
+    "dar": "Ma dirch `maListe` **west** `build()` : ghadi tkhwa f kol rsem. Khassha tkoun champ f classe State.",
+    "en": "Do not create `maListe` **inside** `build()`: it would be emptied at each redraw. It is a field of the State class."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Recherche et filtre combinés (CC1)",
+    "dar": "5. Recherche w filtre (CC1)",
+    "en": "5. Combined search and filter (CC1)"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "String recherche = '';\nString genre = 'Tous';\nfinal Map<int, bool> maListe = {};   // id du film → déjà vu ?\n\nList<Film> get visibles => catalogue.where((f) {\n      final okGenre = genre == 'Tous' || f.genre == genre;\n      final okTitre = f.titre.toLowerCase()\n          .contains(recherche.trim().toLowerCase());\n      return okGenre && okTitre;     // les DEUX conditions\n    }).toList();\n\nfinal vus = maListe.values.where((vu) => vu).length;\nText('${maListe.length - vus} à voir · $vus vu')"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Collection",
+     "dar": "Collection",
+     "en": "Collection"
+    },
+    {
+     "fr": "Contient",
+     "dar": "Chno fiha",
+     "en": "Holds"
+    },
+    {
+     "fr": "Change quand",
+     "dar": "Imta katbeddel",
+     "en": "Changes when"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`catalogue`",
+      "dar": "`catalogue`",
+      "en": "`catalogue`"
+     },
+     {
+      "fr": "tous les films",
+      "dar": "ga3 les films",
+      "en": "all films"
+     },
+     {
+      "fr": "jamais",
+      "dar": "3emmrha",
+      "en": "never"
+     }
+    ],
+    [
+     {
+      "fr": "`visibles`",
+      "dar": "`visibles`",
+      "en": "`visibles`"
+     },
+     {
+      "fr": "résultat du filtre",
+      "dar": "résultat dyal filtre",
+      "en": "filter result"
+     },
+     {
+      "fr": "à chaque recherche ou genre",
+      "dar": "f kol recherche wla genre",
+      "en": "on each search or genre"
+     }
+    ],
+    [
+     {
+      "fr": "`maListe`",
+      "dar": "`maListe`",
+      "en": "`maListe`"
+     },
+     {
+      "fr": "les choix de l'utilisateur",
+      "dar": "li khtar user",
+      "en": "the user's choices"
+     },
+     {
+      "fr": "ajout, retrait, « vu »",
+      "dar": "zid, 7eyyed, « vu »",
+      "en": "add, remove, \"seen\""
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "À l'oral du CC1 on te demande : quel code réagit au clic ? quelle donnée change ? comment le compteur est-il calculé ? Réponds toujours dans cet ordre : `onTap` → collection modifiée dans `setState` → `build()` recalcule.",
+    "dar": "F l'oral dyal CC1 kaysewlouk : chmen code kaykhdem f click ? chmen data katbeddel ? kifach kayt7seb compteur ? Jaweb b had tertib : `onTap` → collection f `setState` → `build()`.",
+    "en": "In the CC1 oral you are asked: which code handles the tap? which data changes? how is the counter computed? Always answer in this order: `onTap` → collection changed in `setState` → `build()` recomputes."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mob-90",
+    "mob-91",
+    "mob-92",
+    "mob-93",
+    "mob-94"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Donnée qui change = StatefulWidget + setState().",
+   "dar": "Data katbeddel = StatefulWidget + setState().",
+   "en": "Changing data = StatefulWidget + setState()."
+  },
+  {
+   "fr": "ListView.builder : itemCount et itemBuilder ; lire dans la liste filtrée.",
+   "dar": "ListView.builder : itemCount w itemBuilder ; 9ra mn liste filtrée.",
+   "en": "ListView.builder: itemCount and itemBuilder; read from the filtered list."
+  },
+  {
+   "fr": "await Navigator.push → Navigator.pop(context, valeur) ; null = aucun choix.",
+   "dar": "await push → pop(context, valeur) ; null = walou.",
+   "en": "await Navigator.push → Navigator.pop(context, value); null = no choice."
+  }
+ ]
+}

@@ -6,7 +6,7 @@
   "en": "Machine learning"
  },
  "subtitle": {
-  "fr": "Chap 1 : régression, coût, gradient, R², BIC · Chap 2 : classification (KNN, arbres, SVM), TD corrigé · TP1, TP2 et KNN en Python",
+  "fr": "Chap 1 : régression, coût, gradient, R², BIC · Chap 2 : classification (KNN, arbres, SVM), TD corrigé · TP1, TP2, KNN, IoT et Vin en Python",
   "dar": "Régression, gradient, R², BIC · classification (KNN, arbres, SVM) · TP Python",
   "en": "Regression, gradient, R², BIC · classification (KNN, trees, SVM) · Python labs"
  },
@@ -22,12 +22,13 @@
   "m-serie",
   "m-classification",
   "m-arbres",
-  "m-svm"
+  "m-svm",
+  "m-python"
  ],
  "upcoming": [
   {
    "id": "m-kmeans",
-   "order": 10,
+   "order": 11,
    "title": {
     "fr": "Chap 3 — Non supervisé : k-means",
     "dar": "Fasl 3 — k-means",
@@ -45,6 +46,7 @@
   "m-serie": 5,
   "m-classification": 5,
   "m-arbres": 5,
-  "m-svm": 5
+  "m-svm": 5,
+  "m-python": 5
  }
 }

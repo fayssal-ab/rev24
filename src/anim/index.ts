@@ -26,6 +26,7 @@ export const ANIMATIONS: Record<string, Anim> = {
   CorrelationShapes: lazy(() => import('./data/CorrelationShapes')),
   OracleArchitecture: lazy(() => import('./oracle/OracleArchitecture')),
   OracleStartup: lazy(() => import('./oracle/OracleStartup')),
+  RedoLogCycle: lazy(() => import('./oracle/RedoLogCycle')),
   InstanceDiagram: lazy(() => import('./oracle/InstanceDiagram')),
   CdbPdbExplorer: lazy(() => import('./oracle/CdbPdbExplorer')),
   GraphAlgo: lazy(() => import('./ro/GraphAlgo')),

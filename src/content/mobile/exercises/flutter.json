@@ -1,0 +1,76 @@
+[
+ {
+  "id": "mob-x-20",
+  "module": "mobile",
+  "chapter": "flutter",
+  "difficulty": 2,
+  "title": {
+   "fr": "CC1, épreuve 2 : une petite évolution en direct",
+   "dar": "CC1, épreuve 2 : tbdil sghir en direct",
+   "en": "CC1, part 2: a small live change"
+  },
+  "statement": {
+   "fr": "Dans l'application de films, affiche au-dessus de la liste le nombre de résultats de la recherche (« 2 résultats »). Explique quelle collection tu utilises.",
+   "dar": "F application dyal films, werri fou9 liste ch7al mn résultat (« 2 résultats »). Chre7 chmen collection sta3melti.",
+   "en": "In the film app, show the number of search results above the list (\"2 résultats\"). Explain which collection you use."
+  },
+  "hints": [
+   {
+    "fr": "Trois collections existent : catalogue, visibles, maListe.",
+    "dar": "3 collections : catalogue, visibles, maListe.",
+    "en": "Three collections exist: catalogue, visibles, maListe."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Choisir la collection",
+     "dar": "Khtar collection",
+     "en": "Choose the collection"
+    },
+    "body": {
+     "fr": "`visibles` : ce sont les films **après** filtre. `catalogue.length` afficherait toujours 6.",
+     "dar": "`visibles` : les films **mor** filtre. `catalogue.length` dima 6.",
+     "en": "`visibles`: the films **after** filtering. `catalogue.length` would always be 6."
+    }
+   },
+   {
+    "title": {
+     "fr": "Ajouter le widget",
+     "dar": "Zid widget",
+     "en": "Add the widget"
+    },
+    "body": {
+     "fr": "Dans la Column, juste avant `Expanded`.",
+     "dar": "F Column, 9bel `Expanded`.",
+     "en": "In the Column, just before `Expanded`."
+    },
+    "code": "final films = visibles;\n…\nText('${films.length} résultats'),\nExpanded(child: …)"
+   },
+   {
+    "title": {
+     "fr": "Montrer que ça marche",
+     "dar": "Werri bli khdama",
+     "en": "Show that it works"
+    },
+    "body": {
+     "fr": "Animation → 2 ; puis « rat » → 1 ; « xyz » → 0. Aucun `setState` à ajouter : celui de la recherche relance déjà `build()`.",
+     "dar": "Animation → 2 ; « rat » → 1 ; « xyz » → 0. Ma t7tajch `setState` jdid.",
+     "en": "Animation → 2; then \"rat\" → 1; \"xyz\" → 0. No extra `setState`: the search one already reruns `build()`."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "`Text('${films.length} résultats')` avec la liste filtrée.",
+   "dar": "`films.length`, liste filtrée.",
+   "en": "`Text('${films.length} résultats')` using the filtered list."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Créer une variable compteur mise à jour à la main : elle finit par être fausse.",
+    "dar": "Compteur b yeddik : ghadi yghlet.",
+    "en": "A hand-updated counter ends up wrong."
+   }
+  ]
+ }
+]

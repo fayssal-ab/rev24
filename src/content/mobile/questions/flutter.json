@@ -1,0 +1,305 @@
+[
+ {
+  "id": "mob-90",
+  "module": "mobile",
+  "chapter": "flutter",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "StatelessWidget ou StatefulWidget pour un écran avec un compteur qui change ?",
+   "dar": "StatelessWidget wla StatefulWidget l écran fih compteur kaytbeddel ?",
+   "en": "StatelessWidget or StatefulWidget for a screen with a changing counter?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "StatefulWidget",
+     "dar": "StatefulWidget",
+     "en": "StatefulWidget"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "StatelessWidget",
+     "dar": "StatelessWidget",
+     "en": "StatelessWidget"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "MaterialApp",
+     "dar": "MaterialApp",
+     "en": "MaterialApp"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une valeur qui change **pendant** que l'écran est affiché vit dans un objet `State`, modifié avec `setState()`.",
+   "dar": "Valeur li katbeddel w l'écran ma7loul katkoun f `State`, w katbeddelha b `setState()`.",
+   "en": "A value that changes **while** the screen is shown lives in a `State` object, updated with `setState()`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il ne peut pas se redessiner lui-même.",
+    "dar": "Ma y9derch y3awed yrsem raso.",
+    "en": "It cannot redraw itself."
+   },
+   "c": {
+    "fr": "C'est l'application, pas un écran.",
+    "dar": "Hadi application.",
+    "en": "That is the app, not a screen."
+   }
+  },
+  "tags": [
+   "etat"
+  ]
+ },
+ {
+  "id": "mob-91",
+  "module": "mobile",
+  "chapter": "flutter",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "On modifie une variable **sans** `setState()`. Que voit l'utilisateur ?",
+   "dar": "Beddelna variable **bla** `setState()`. Chno kaychouf user ?",
+   "en": "A variable is changed **without** `setState()`. What does the user see?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'ancienne valeur : build() n'est pas relancé",
+     "dar": "valeur l9dima : build() ma t3awdatch",
+     "en": "the old value: build() is not run again"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la nouvelle valeur",
+     "dar": "valeur jdida",
+     "en": "the new value"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une erreur de compilation",
+     "dar": "erreur compilation",
+     "en": "a compile error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "La variable change bien en mémoire, mais Flutter ne sait pas qu'il faut **redessiner**.",
+   "dar": "Variable tbeddlat f mémoire, walakin Flutter ma 3arfch bli khass **y3awed yrsem**.",
+   "en": "The variable does change in memory, but Flutter does not know it must **redraw**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il faut un nouveau build().",
+    "dar": "Khass build() jdid.",
+    "en": "A new build() is needed."
+   },
+   "c": {
+    "fr": "Le code compile.",
+    "dar": "L-code kaycompili.",
+    "en": "The code compiles."
+   }
+  },
+  "tags": [
+   "setState"
+  ]
+ },
+ {
+  "id": "mob-92",
+  "module": "mobile",
+  "chapter": "flutter",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Dans `itemBuilder`, après un filtre, quel film lire ?",
+   "dar": "F `itemBuilder`, mor filtre, chmen film n9raw ?",
+   "en": "In `itemBuilder`, after filtering, which film do you read?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "films[index] (la liste filtrée)",
+     "dar": "films[index] (liste filtrée)",
+     "en": "films[index] (the filtered list)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "catalogue[index]",
+     "dar": "catalogue[index]",
+     "en": "catalogue[index]"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "films[film.id]",
+     "dar": "films[film.id]",
+     "en": "films[film.id]"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`index` est la position **à l'écran**. Avec `catalogue[index]`, chercher « RAT » puis toucher Ratatouille ouvrirait Coco.",
+   "dar": "`index` = blassa **f l'écran**. B `catalogue[index]`, t9elleb 3la « RAT » w tclicki, t7ell lik Coco.",
+   "en": "`index` is the position **on screen**. With `catalogue[index]`, searching \"RAT\" and tapping Ratatouille would open Coco."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est le piège du scénario B.",
+    "dar": "Hada l-fekh dyal scénario B.",
+    "en": "This is the scenario B trap."
+   },
+   "c": {
+    "fr": "L'id n'est pas une position.",
+    "dar": "id machi position.",
+    "en": "The id is not a position."
+   }
+  },
+  "tags": [
+   "liste",
+   "filtre"
+  ]
+ },
+ {
+  "id": "mob-93",
+  "module": "mobile",
+  "chapter": "flutter",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`final choix = await Navigator.push<bool>(…)` : que vaut `choix` si on revient avec la flèche Retour ?",
+   "dar": "`final choix = await Navigator.push<bool>(…)` : ch7al `choix` ila rje3na b flèche Retour ?",
+   "en": "`final choix = await Navigator.push<bool>(…)`: what is `choix` when leaving with the Back arrow?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "null",
+     "dar": "null",
+     "en": "null"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "false",
+     "dar": "false",
+     "en": "false"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "true",
+     "dar": "true",
+     "en": "true"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`null` = « pas de décision ». Le remplacer par `false` **retirerait** un élément déjà validé juste parce qu'on a regardé la fiche.",
+   "dar": "`null` = « bla 9arar ». Ila derti `false`, ghadi t7eyyed élément valide ghir 7it tferrejti f fiche.",
+   "en": "`null` = \"no decision\". Turning it into `false` would **remove** an item just because its page was viewed."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "false est une décision : retirer.",
+    "dar": "false = 7eyyed.",
+    "en": "false is a decision: remove."
+   },
+   "c": {
+    "fr": "Rien n'a été validé.",
+    "dar": "Walou ma tvalida.",
+    "en": "Nothing was validated."
+   }
+  },
+  "tags": [
+   "navigation"
+  ]
+ },
+ {
+  "id": "mob-94",
+  "module": "mobile",
+  "chapter": "flutter",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Pourquoi un `Set` (ou une `Map` par id) plutôt qu'un simple compteur ?",
+   "dar": "3lach `Set` (wla `Map` b id) machi ghir compteur ?",
+   "en": "Why a `Set` (or a `Map` by id) instead of a plain counter?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "pas de doublon possible",
+     "dar": "ma ymkench doublon",
+     "en": "no duplicates possible"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "on sait **quel** élément est choisi",
+     "dar": "kan3erfo **chmen** élément",
+     "en": "we know **which** item is chosen"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le compteur se calcule avec length",
+     "dar": "compteur = length",
+     "en": "the count is just length"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "les données restent après fermeture de l'application",
+     "dar": "data katb9a mor ma tsedd app",
+     "en": "data survives closing the app"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Une seule source de vérité : tout le reste (lignes, compteur, texte du bouton) se **calcule** à partir d'elle.",
+   "dar": "Source wa7da : kolchi lakhor (sotora, compteur, bouton) kayt7seb mnha.",
+   "en": "One source of truth: rows, counter and button text are all **computed** from it."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Tout est en mémoire vive : rien n'est sauvegardé.",
+    "dar": "Kolchi f RAM.",
+    "en": "It is all in memory: nothing is saved."
+   }
+  },
+  "tags": [
+   "etat"
+  ]
+ }
+]

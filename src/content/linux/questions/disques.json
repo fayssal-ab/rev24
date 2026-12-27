@@ -1,0 +1,507 @@
+[
+ {
+  "id": "dk-01",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "D'un disque neuf à un dossier utilisable :",
+   "dar": "Mn disque jdid l dossier khdam :",
+   "en": "From a new disk to a usable folder:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Repérer le disque (lsblk)",
+     "dar": "L9a disque (lsblk)",
+     "en": "Find the disk (lsblk)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Partitionner (fdisk)",
+     "dar": "Partitionni (fdisk)",
+     "en": "Partition it (fdisk)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Formater (mkfs.ext4)",
+     "dar": "Formati (mkfs.ext4)",
+     "en": "Format it (mkfs.ext4)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Créer le point de montage (mkdir)",
+     "dar": "Saweb point de montage (mkdir)",
+     "en": "Create the mount point (mkdir)"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Monter (mount)",
+     "dar": "Monti (mount)",
+     "en": "Mount it (mount)"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Rendre permanent (/etc/fstab)",
+     "dar": "Khellih permanent (/etc/fstab)",
+     "en": "Make it permanent (/etc/fstab)"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "Repérer → partitionner → formater → mkdir → mount → fstab.",
+   "dar": "L9a → partitionni → formati → mkdir → mount → fstab.",
+   "en": "Find → partition → format → mkdir → mount → fstab."
+  },
+  "tags": [
+   "disque"
+  ]
+ },
+ {
+  "id": "dk-02",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "`lsblk` affiche `sda` (2G, sans partition) et `nvme0n1` (20G, avec /boot et /). Quel disque faut-il partitionner ?",
+   "dar": "`lsblk` kaywerri `sda` (2G, bla partition) w `nvme0n1` (20G, fih /boot w /). Chmen disque npartitionniw ?",
+   "en": "`lsblk` shows `sda` (2G, no partition) and `nvme0n1` (20G, with /boot and /). Which one do you partition?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "/dev/sda",
+     "dar": "/dev/sda",
+     "en": "/dev/sda"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "/dev/nvme0n1",
+     "dar": "/dev/nvme0n1",
+     "en": "/dev/nvme0n1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "/dev/sda1",
+     "dar": "/dev/sda1",
+     "en": "/dev/sda1"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le disque ajouté est vide et fait 2 Go. `nvme0n1` porte le **système** : y toucher rend la machine inutilisable.",
+   "dar": "Disque li zedna khawi w fih 2 Go. `nvme0n1` fih **système** : ila 9isstih machine kat7bess.",
+   "en": "The added disk is empty and 2 GB. `nvme0n1` holds the **system**: touching it breaks the machine."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est le disque système !",
+    "dar": "Hada disque système !",
+    "en": "That is the system disk!"
+   },
+   "c": {
+    "fr": "sda1 est une partition, elle n'existe pas encore.",
+    "dar": "sda1 partition, mazal ma kaynach.",
+    "en": "sda1 is a partition and does not exist yet."
+   }
+  },
+  "tags": [
+   "lsblk"
+  ]
+ },
+ {
+  "id": "dk-03",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Formate `/dev/sda1` en ext4.",
+   "dar": "Formati `/dev/sda1` b ext4.",
+   "en": "Format `/dev/sda1` as ext4."
+  },
+  "answer": [
+   "mkfs.ext4 /dev/sda1",
+   "sudo mkfs.ext4 /dev/sda1",
+   "mkfs -t ext4 /dev/sda1",
+   "sudo mkfs -t ext4 /dev/sda1"
+  ],
+  "explanation": {
+   "fr": "On formate la **partition** (sda1), pas le disque (sda). Tout son contenu est effacé.",
+   "dar": "Kanformatiw **partition** (sda1), machi disque (sda). Kolchi li fiha kaytmse7.",
+   "en": "Format the **partition** (sda1), not the disk (sda). Its content is erased."
+  },
+  "wrongExplanations": {
+   "mkfs.ext4 /dev/sda": {
+    "fr": "Ça écrase la table des partitions du disque entier.",
+    "dar": "Hadi katmse7 table dyal partitions.",
+    "en": "That overwrites the whole disk partition table."
+   }
+  },
+  "tags": [
+   "mkfs"
+  ]
+ },
+ {
+  "id": "dk-04",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Monte `/dev/sda1` sur `/media/dd2`.",
+   "dar": "Monti `/dev/sda1` f `/media/dd2`.",
+   "en": "Mount `/dev/sda1` on `/media/dd2`."
+  },
+  "answer": [
+   "mount /dev/sda1 /media/dd2",
+   "sudo mount /dev/sda1 /media/dd2"
+  ],
+  "explanation": {
+   "fr": "`mount PÉRIPHÉRIQUE DOSSIER`. Le dossier doit déjà exister.",
+   "dar": "`mount PÉRIPHÉRIQUE DOSSIER`. Dossier khasso ykoun kayn.",
+   "en": "`mount DEVICE FOLDER`. The folder must already exist."
+  },
+  "wrongExplanations": {
+   "mount /media/dd2 /dev/sda1": {
+    "fr": "Ordre inversé : le périphérique d'abord.",
+    "dar": "Tertib m9loub : périphérique lowel.",
+    "en": "Wrong order: device first."
+   }
+  },
+  "tags": [
+   "mount"
+  ]
+ },
+ {
+  "id": "dk-05",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`umount /dev/sda1` répond « la cible est active » (target is busy). Pourquoi ?",
+   "dar": "`umount /dev/sda1` kaygoul « la cible est active ». 3lach ?",
+   "en": "`umount /dev/sda1` says \"target is busy\". Why?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un terminal ou un programme se trouve encore dans le dossier monté",
+     "dar": "terminal wla programme mazal f dossier monté",
+     "en": "a terminal or program is still inside the mounted folder"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la partition n'est pas formatée",
+     "dar": "partition ma formatiach",
+     "en": "the partition is not formatted"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il faut redémarrer",
+     "dar": "khass reboot",
+     "en": "a reboot is needed"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Fais `cd /` puis recommence. Pour trouver le coupable : `lsof +f -- /media/dd2` ou `fuser -vm /media/dd2`.",
+   "dar": "Dir `cd /` w 3awed. Bach tl9a chkoun : `fuser -vm /media/dd2`.",
+   "en": "Run `cd /` and retry. To find the culprit: `fuser -vm /media/dd2`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Elle est montée, donc formatée.",
+    "dar": "Montée, donc formatée.",
+    "en": "It is mounted, so it is formatted."
+   },
+   "c": {
+    "fr": "Quitter le dossier suffit.",
+    "dar": "Khrej mn dossier w safi.",
+    "en": "Leaving the folder is enough."
+   }
+  },
+  "tags": [
+   "umount"
+  ]
+ },
+ {
+  "id": "dk-06",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "On crée `nopartages` dans /media/dd2 (sda1 montée), on démonte, puis on monte sda1 sur /media/dd_partages. Où est `nopartages` ?",
+   "dar": "Sawbna `nopartages` f /media/dd2 (sda1 montée), demontina, w montina sda1 f /media/dd_partages. Fin `nopartages` ?",
+   "en": "We create `nopartages` in /media/dd2 (sda1 mounted), unmount, then mount sda1 on /media/dd_partages. Where is `nopartages`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "dans /media/dd_partages",
+     "dar": "f /media/dd_partages",
+     "en": "in /media/dd_partages"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "dans /media/dd2",
+     "dar": "f /media/dd2",
+     "en": "in /media/dd2"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il est perdu",
+     "dar": "da3",
+     "en": "it is lost"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Les données appartiennent à la **partition**, pas au point de montage. /media/dd2 redevient un simple dossier vide.",
+   "dar": "Data dyal **partition**, machi dyal point de montage. /media/dd2 kayrje3 dossier khawi.",
+   "en": "Data belongs to the **partition**, not to the mount point. /media/dd2 is an empty folder again."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La partition n'y est plus.",
+    "dar": "Partition ma b9atch tmma.",
+    "en": "The partition is no longer there."
+   },
+   "c": {
+    "fr": "Démonter n'efface rien.",
+    "dar": "Démontage ma kaymse7 walou.",
+    "en": "Unmounting erases nothing."
+   }
+  },
+  "tags": [
+   "mount"
+  ]
+ },
+ {
+  "id": "dk-07",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quelles affirmations sont vraies pour **GPT** ?",
+   "dar": "Chno s7i7 3la **GPT** ?",
+   "en": "Which statements are true for **GPT**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "jusqu'à 128 partitions par défaut",
+     "dar": "7ta l 128 partitions",
+     "en": "up to 128 partitions by default"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "copie de secours de la table en fin de disque",
+     "dar": "copie de secours f lekher dyal disque",
+     "en": "backup table at the end of the disk"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "limité à 4 partitions primaires",
+     "dar": "ghir 4 primaires",
+     "en": "limited to 4 primary partitions"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "dépasse les 2 To",
+     "dar": "kayfout 2 To",
+     "en": "goes beyond 2 TB"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": {
+   "fr": "La limite de 4 primaires et de 2 To est celle de **MBR**.",
+   "dar": "4 primaires w 2 To homa limites dyal **MBR**.",
+   "en": "The limits of 4 primaries and 2 TB belong to **MBR**."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "C'est MBR.",
+    "dar": "Hada MBR.",
+    "en": "That is MBR."
+   }
+  },
+  "tags": [
+   "gpt"
+  ]
+ },
+ {
+  "id": "dk-08",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Avec MBR, 3 partitions primaires et 1 étendue contenant 5 logiques : combien de partitions peuvent recevoir des données ?",
+   "dar": "MBR : 3 primaires w 1 étendue fiha 5 logiques : ch7al mn partition t9der t7et fiha data ?",
+   "en": "With MBR, 3 primary partitions and 1 extended holding 5 logical ones: how many can store data?"
+  },
+  "answer": 8,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "3 + 5 = **8** : l'étendue est seulement une boîte qui contient les logiques.",
+   "dar": "3 + 5 = **8** : étendue ghir sendou9 dyal logiques.",
+   "en": "3 + 5 = **8**: the extended one is only a container."
+  },
+  "wrongExplanations": {
+   "9": {
+    "fr": "L'étendue ne stocke pas de fichiers.",
+    "dar": "Étendue ma fihach fichiers.",
+    "en": "The extended one stores no files."
+   }
+  },
+  "tags": [
+   "mbr"
+  ]
+ },
+ {
+  "id": "dk-09",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi utiliser l'**UUID** plutôt que /dev/sda3 dans fstab ?",
+   "dar": "3lach **UUID** 7sen mn /dev/sda3 f fstab ?",
+   "en": "Why use the **UUID** rather than /dev/sda3 in fstab?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le nom /dev/sdX peut changer au démarrage, pas l'UUID",
+     "dar": "smiya /dev/sdX t9der ttbeddel, UUID la",
+     "en": "the /dev/sdX name may change at boot, the UUID does not"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le montage est plus rapide",
+     "dar": "montage asra3",
+     "en": "mounting is faster"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ext4 l'exige",
+     "dar": "ext4 kaytelbo",
+     "en": "ext4 requires it"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Si on ajoute un disque, sda peut devenir sdb. L'UUID est écrit dans le système de fichiers. Attention : **reformater change l'UUID**.",
+   "dar": "Ila zedti disque, sda y9der ywelli sdb. UUID mktoub f système de fichiers. Redd balek : **format jdid = UUID jdid**.",
+   "en": "Add a disk and sda may become sdb. The UUID is stored in the file system. Note: **reformatting changes the UUID**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La vitesse est la même.",
+    "dar": "Nefs vitesse.",
+    "en": "Speed is the same."
+   },
+   "c": {
+    "fr": "Le nom fonctionne aussi.",
+    "dar": "Smiya khdama 7ta hiya.",
+    "en": "The name works too."
+   }
+  },
+  "tags": [
+   "uuid",
+   "fstab"
+  ]
+ },
+ {
+  "id": "dk-10",
+  "module": "linux",
+  "chapter": "disques",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Après avoir modifié /etc/fstab, teste tous les montages **sans redémarrer**.",
+   "dar": "Mor ma beddelti /etc/fstab, tester ga3 montages **bla reboot**.",
+   "en": "After editing /etc/fstab, test every mount **without rebooting**."
+  },
+  "answer": [
+   "mount -a",
+   "sudo mount -a"
+  ],
+  "explanation": {
+   "fr": "Une erreur ici se corrige tranquillement ; la même erreur au démarrage bloque la machine en **mode urgence**.",
+   "dar": "Erreur hna sahla ; nefs erreur f démarrage kat7bess machine f **emergency mode**.",
+   "en": "An error here is easy to fix; the same error at boot drops the machine into **emergency mode**."
+  },
+  "wrongExplanations": {
+   "reboot": {
+    "fr": "Risqué : si fstab est faux, la machine ne démarre pas.",
+    "dar": "Khatar : ila fstab ghalet, machine ma katnodch.",
+    "en": "Risky: a wrong fstab blocks the boot."
+   }
+  },
+  "tags": [
+   "fstab"
+  ]
+ }
+]

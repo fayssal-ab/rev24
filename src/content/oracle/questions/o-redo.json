@@ -1,0 +1,494 @@
+[
+ {
+  "id": "or-110",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que contiennent les fichiers de journalisation en ligne ?",
+   "dar": "Chno kayn f fichiers de journalisation en ligne ?",
+   "en": "What do the online redo log files contain?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "toutes les modifications apportées à la base",
+     "dar": "ga3 tbdilat li tdaro f base",
+     "en": "every change made to the database"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une copie complète des tables",
+     "dar": "copie kamla dyal tables",
+     "en": "a full copy of the tables"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "les requêtes SELECT",
+     "dar": "requêtes SELECT",
+     "en": "the SELECT queries"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "INSERT, UPDATE, DELETE, DDL… : tout ce qui **modifie**. Après un arrêt brutal, Oracle rejoue ces modifications.",
+   "dar": "INSERT, UPDATE, DELETE, DDL… : ay 7aja **katbeddel**. Mor arrêt brutal, Oracle kay3awed ydirhom.",
+   "en": "INSERT, UPDATE, DELETE, DDL…: anything that **changes** data. After a crash Oracle replays them."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est une sauvegarde, pas un journal.",
+    "dar": "Hadi sauvegarde, machi journal.",
+    "en": "That is a backup, not a log."
+   },
+   "c": {
+    "fr": "Un SELECT ne modifie rien.",
+    "dar": "SELECT ma kaybeddel walou.",
+    "en": "A SELECT changes nothing."
+   }
+  },
+  "tags": [
+   "redo"
+  ]
+ },
+ {
+  "id": "or-111",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel processus écrit le Redo Log Buffer dans les fichiers de journalisation ?",
+   "dar": "Chmen processus kaykteb Redo Log Buffer f fichiers ?",
+   "en": "Which process writes the Redo Log Buffer to the redo log files?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "LGWR",
+     "dar": "LGWR",
+     "en": "LGWR"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "DBW0",
+     "dar": "DBW0",
+     "en": "DBW0"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ARC0",
+     "dar": "ARC0",
+     "en": "ARC0"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**LGWR** (Log Writer) écrit **en même temps** dans tous les membres du groupe courant.",
+   "dar": "**LGWR** kaykteb **f nefs lwe9t** f ga3 membres dyal groupe courant.",
+   "en": "**LGWR** (Log Writer) writes **simultaneously** to all members of the current group."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "DBW0 écrit les blocs dans les fichiers de données.",
+    "dar": "DBW0 = fichiers de données.",
+    "en": "DBW0 writes blocks to the data files."
+   },
+   "c": {
+    "fr": "ARC0 copie les journaux pleins dans les archives.",
+    "dar": "ARC0 = archives.",
+    "en": "ARC0 copies full logs to the archives."
+   }
+  },
+  "tags": [
+   "lgwr"
+  ]
+ },
+ {
+  "id": "or-112",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Les membres d'un même groupe sont…",
+   "dar": "Les membres dyal nefs groupe homa…",
+   "en": "The members of one group are…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "des copies miroir : même contenu, même séquence, même taille",
+     "dar": "copies miroir : nefs contenu, séquence, taille",
+     "en": "mirror copies: same content, sequence and size"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "remplis l'un après l'autre",
+     "dar": "kay3emro wa7ed mor wa7ed",
+     "en": "filled one after another"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "les archives du groupe",
+     "dar": "archives dyal groupe",
+     "en": "the archives of the group"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "On les place sur des **disques différents** : si un disque casse, l'autre membre suffit.",
+   "dar": "Kan7ettohom f **disques mkhtalfin** : ila disque khser, membre lakhor kafi.",
+   "en": "Put them on **different disks**: if one fails, the other member is enough."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce sont les **groupes** qui se remplissent l'un après l'autre.",
+    "dar": "Hadouk **les groupes**.",
+    "en": "It is the **groups** that fill one after another."
+   },
+   "c": {
+    "fr": "L'archive est une copie à part (chapitre 6).",
+    "dar": "Archive 7aja khra (fasl 6).",
+    "en": "The archive is a separate copy (chapter 6)."
+   }
+  },
+  "tags": [
+   "groupe"
+  ]
+ },
+ {
+  "id": "or-113",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "3 groupes, la séquence 1 est écrite dans le groupe 1. Dans quel groupe est écrite la séquence **11** ?",
+   "dar": "3 groupes, séquence 1 f groupe 1. Séquence **11** f chmen groupe ?",
+   "en": "3 groups, sequence 1 goes to group 1. Which group receives sequence **11**?"
+  },
+  "answer": 2,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Groupe 1 : 1, 4, 7, 10. Groupe 2 : 2, 5, 8, **11**. Calcul : (11 − 1) mod 3 + 1 = **2**.",
+   "dar": "Groupe 1 : 1, 4, 7, 10. Groupe 2 : 2, 5, 8, **11**. (11 − 1) mod 3 + 1 = **2**.",
+   "en": "Group 1: 1, 4, 7, 10. Group 2: 2, 5, 8, **11**. (11 − 1) mod 3 + 1 = **2**."
+  },
+  "wrongExplanations": {
+   "3": {
+    "fr": "11 mod 3 = 2, pas 3.",
+    "dar": "11 mod 3 = 2.",
+    "en": "11 mod 3 = 2, not 3."
+   }
+  },
+  "tags": [
+   "sequence"
+  ]
+ },
+ {
+  "id": "or-114",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "3 groupes de 2 membres, taille 50 Mo. Quel espace disque total (en Mo) ?",
+   "dar": "3 groupes, 2 membres, 50 Mo. Ch7al f disque (Mo) ?",
+   "en": "3 groups of 2 members, 50 MB each. Total disk space (MB)?"
+  },
+  "answer": 300,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "3 × 2 × 50 = **300 Mo**, mais seulement 150 Mo de journal utile : le reste est du miroir.",
+   "dar": "3 × 2 × 50 = **300 Mo**, walakin 150 Mo ghir li mofida : lba9i miroir.",
+   "en": "3 × 2 × 50 = **300 MB**, but only 150 MB of distinct log: the rest is mirroring."
+  },
+  "wrongExplanations": {
+   "150": {
+    "fr": "Il manque les membres miroir.",
+    "dar": "Nsiti les membres miroir.",
+    "en": "You forgot the mirror members."
+   }
+  },
+  "tags": [
+   "groupe"
+  ]
+ },
+ {
+  "id": "or-115",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Force le passage au groupe suivant (log switch).",
+   "dar": "Dir log switch b yeddik.",
+   "en": "Force a switch to the next group (log switch)."
+  },
+  "answer": [
+   "ALTER SYSTEM SWITCH LOGFILE;",
+   "alter system switch logfile;"
+  ],
+  "explanation": {
+   "fr": "Le groupe CURRENT devient ACTIVE, et le suivant devient CURRENT avec une nouvelle séquence.",
+   "dar": "Groupe CURRENT kaywelli ACTIVE, w li morah CURRENT b séquence jdida.",
+   "en": "The CURRENT group becomes ACTIVE and the next one becomes CURRENT with a new sequence."
+  },
+  "wrongExplanations": {
+   "ALTER DATABASE SWITCH LOGFILE;": {
+    "fr": "C'est ALTER **SYSTEM** (on agit sur l'instance).",
+    "dar": "ALTER **SYSTEM**.",
+    "en": "It is ALTER **SYSTEM**."
+   }
+  },
+  "tags": [
+   "switch"
+  ]
+ },
+ {
+  "id": "or-116",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Supprime le groupe 3 (il est INACTIVE).",
+   "dar": "Mse7 groupe 3 (INACTIVE).",
+   "en": "Drop group 3 (it is INACTIVE)."
+  },
+  "answer": [
+   "ALTER DATABASE DROP LOGFILE GROUP 3;",
+   "alter database drop logfile group 3;"
+  ],
+  "explanation": {
+   "fr": "Le groupe disparaît du fichier de contrôle ; les fichiers restent sur le disque : on les supprime à la main.",
+   "dar": "Groupe kaymchi mn fichier de contrôle ; les fichiers kayb9aw f disque : mse7hom b yeddik.",
+   "en": "The group leaves the control file; the OS files stay on disk and must be deleted by hand."
+  },
+  "wrongExplanations": {
+   "ALTER SYSTEM DROP LOGFILE GROUP 3;": {
+    "fr": "La structure de la base se modifie avec ALTER **DATABASE**.",
+    "dar": "ALTER **DATABASE**.",
+    "en": "Structure changes use ALTER **DATABASE**."
+   }
+  },
+  "tags": [
+   "drop"
+  ]
+ },
+ {
+  "id": "or-117",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 3,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quand la suppression d'un **groupe** est-elle refusée ?",
+   "dar": "Imta Oracle kayrfed ymse7 **groupe** ?",
+   "en": "When is dropping a **group** refused?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le groupe est CURRENT",
+     "dar": "groupe CURRENT",
+     "en": "the group is CURRENT"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il ne resterait qu'un seul groupe",
+     "dar": "ghadi yb9a groupe wa7ed",
+     "en": "only one group would remain"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le groupe a deux membres",
+     "dar": "groupe fih jouj membres",
+     "en": "the group has two members"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "le groupe est ACTIVE",
+     "dar": "groupe ACTIVE",
+     "en": "the group is ACTIVE"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": {
+   "fr": "CURRENT → ORA-01623 ; moins de 2 groupes → ORA-01567 ; ACTIVE (encore utile à la récupération) → ORA-01624. Solution : `ALTER SYSTEM SWITCH LOGFILE;` puis `ALTER SYSTEM CHECKPOINT;` jusqu'à INACTIVE.",
+   "dar": "CURRENT → ORA-01623 ; 9ell mn 2 groupes → ORA-01567 ; ACTIVE → ORA-01624. L-7ell : `SWITCH LOGFILE` w `CHECKPOINT` 7ta ywelli INACTIVE.",
+   "en": "CURRENT → ORA-01623; fewer than 2 groups → ORA-01567; ACTIVE (still needed for recovery) → ORA-01624. Fix: `ALTER SYSTEM SWITCH LOGFILE;` then `ALTER SYSTEM CHECKPOINT;` until INACTIVE."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Le nombre de membres ne bloque pas la suppression du groupe.",
+    "dar": "3adad membres ma kaymne3ch.",
+    "en": "The number of members does not block it."
+   }
+  },
+  "tags": [
+   "drop",
+   "erreurs"
+  ]
+ },
+ {
+  "id": "or-118",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quelle vue donne le **chemin** de chaque membre ?",
+   "dar": "Chmen vue kat3ti **chemin** dyal kol membre ?",
+   "en": "Which view gives the **path** of each member?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "V$LOGFILE",
+     "dar": "V$LOGFILE",
+     "en": "V$LOGFILE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "V$LOG",
+     "dar": "V$LOG",
+     "en": "V$LOG"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "V$THREAD",
+     "dar": "V$THREAD",
+     "en": "V$THREAD"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`V$LOG` = une ligne par **groupe** (séquence, taille, statut) ; `V$LOGFILE` = une ligne par **membre** (chemin).",
+   "dar": "`V$LOG` = ster l kol **groupe** ; `V$LOGFILE` = ster l kol **membre** (chemin).",
+   "en": "`V$LOG` = one row per **group** (sequence, size, status); `V$LOGFILE` = one row per **member** (path)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "`V$LOG` n'a pas le chemin, seulement le nombre de membres.",
+    "dar": "`V$LOG` ma fihach chemin.",
+    "en": "`V$LOG` has no path, only the member count."
+   },
+   "c": {
+    "fr": "`V$THREAD` donne la séquence en cours.",
+    "dar": "`V$THREAD` = séquence li daba.",
+    "en": "`V$THREAD` gives the current sequence."
+   }
+  },
+  "tags": [
+   "vues"
+  ]
+ },
+ {
+  "id": "or-119",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 3,
+  "kind": "order",
+  "prompt": {
+   "fr": "Passer tous les groupes de 50 Mo à 100 Mo :",
+   "dar": "Rje3 les groupes mn 50 Mo l 100 Mo :",
+   "en": "Move all groups from 50 MB to 100 MB:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Ajouter de nouveaux groupes de 100 Mo",
+     "dar": "Zid groupes jdad 100 Mo",
+     "en": "Add new 100 MB groups"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "SWITCH LOGFILE jusqu'à écrire dans un nouveau groupe",
+     "dar": "SWITCH LOGFILE 7ta tkteb f groupe jdid",
+     "en": "SWITCH LOGFILE until a new group is current"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "CHECKPOINT : les anciens passent INACTIVE",
+     "dar": "CHECKPOINT : l9dam INACTIVE",
+     "en": "CHECKPOINT: old groups become INACTIVE"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "DROP LOGFILE GROUP des anciens",
+     "dar": "DROP l9dam",
+     "en": "DROP the old groups"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Supprimer les anciens fichiers du disque",
+     "dar": "Mse7 fichiers l9dam mn disque",
+     "en": "Delete the old files from disk"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "On ne redimensionne pas un groupe : on **ajoute** puis on **supprime**.",
+   "dar": "Groupe ma kaytbeddelch taille dyalo : **zid** w mn b3d **mse7**.",
+   "en": "A group cannot be resized: **add**, then **drop**."
+  },
+  "tags": [
+   "taille"
+  ]
+ }
+]

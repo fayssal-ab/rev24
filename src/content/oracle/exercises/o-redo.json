@@ -1,0 +1,189 @@
+[
+ {
+  "id": "or-x-11",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 2,
+  "title": {
+   "fr": "Sécuriser les redo logs d'une base",
+   "dar": "Sécuriser redo logs dyal base",
+   "en": "Securing the redo logs of a database"
+  },
+  "statement": {
+   "fr": "Une base a 3 groupes d'un seul membre (redo01, redo02, redo03 dans `/u01/oradata/ORCL`). Affiche l'état, ajoute un 2e membre à chaque groupe dans `/u02/oradata/ORCL`, ajoute un groupe 4 de 2 membres de 50 Mo, puis vérifie.",
+   "dar": "Base fiha 3 groupes b membre wa7ed (redo01, redo02, redo03 f `/u01/oradata/ORCL`). Werri l'état, zid membre tani l kol groupe f `/u02/oradata/ORCL`, zid groupe 4 b 2 membres 50 Mo, w vérifi.",
+   "en": "A database has 3 single-member groups (redo01, redo02, redo03 in `/u01/oradata/ORCL`). Show the state, add a second member to each group in `/u02/oradata/ORCL`, add a group 4 with 2 members of 50 MB, then check."
+  },
+  "hints": [
+   {
+    "fr": "ADD LOGFILE MEMBER … TO GROUP n, sans SIZE.",
+    "dar": "ADD LOGFILE MEMBER … TO GROUP n, bla SIZE.",
+    "en": "ADD LOGFILE MEMBER … TO GROUP n, no SIZE."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "État de départ",
+     "dar": "L'état f lowel",
+     "en": "Initial state"
+    },
+    "body": {
+     "fr": "`V$LOG` pour les groupes, `V$LOGFILE` pour les chemins.",
+     "dar": "`V$LOG` groupes, `V$LOGFILE` chemins.",
+     "en": "`V$LOG` for groups, `V$LOGFILE` for paths."
+    },
+    "code": "SELECT group#, sequence#, bytes/1024/1024 AS mo, members, status FROM v$log;\nSELECT group#, status, member FROM v$logfile ORDER BY group#;"
+   },
+   {
+    "title": {
+     "fr": "Multiplexer",
+     "dar": "Multiplexer",
+     "en": "Multiplex"
+    },
+    "body": {
+     "fr": "Un membre par groupe, sur le second disque.",
+     "dar": "Membre l kol groupe, f disque tani.",
+     "en": "One member per group on the second disk."
+    },
+    "code": "ALTER DATABASE ADD LOGFILE MEMBER\n  '/u02/oradata/ORCL/redo01b.log' TO GROUP 1,\n  '/u02/oradata/ORCL/redo02b.log' TO GROUP 2,\n  '/u02/oradata/ORCL/redo03b.log' TO GROUP 3;"
+   },
+   {
+    "title": {
+     "fr": "Ajouter le groupe 4",
+     "dar": "Zid groupe 4",
+     "en": "Add group 4"
+    },
+    "body": {
+     "fr": "Ici SIZE est obligatoire.",
+     "dar": "Hna SIZE darori.",
+     "en": "SIZE is needed here."
+    },
+    "code": "ALTER DATABASE ADD LOGFILE GROUP 4\n  ('/u01/oradata/ORCL/redo04a.log',\n   '/u02/oradata/ORCL/redo04b.log') SIZE 50M;"
+   },
+   {
+    "title": {
+     "fr": "Vérifier",
+     "dar": "Vérifi",
+     "en": "Check"
+    },
+    "body": {
+     "fr": "4 log switches : chaque groupe est écrit une fois et les membres ne sont plus INVALID.",
+     "dar": "4 switches : kol groupe tkteb merra, w membres ma b9awch INVALID.",
+     "en": "4 log switches: every group is written once and members are no longer INVALID."
+    },
+    "code": "ALTER SYSTEM SWITCH LOGFILE;   -- 4 fois\nSELECT group#, members, status FROM v$log;\nSELECT group#, status, member FROM v$logfile ORDER BY group#;"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "4 groupes de 2 membres, chaque membre sur un disque différent.",
+   "dar": "4 groupes, 2 membres, kol wa7ed f disque.",
+   "en": "4 groups of 2 members, each member on a different disk."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Mettre les deux membres sur le même disque : le miroir ne protège plus de rien.",
+    "dar": "Jouj membres f nefs disque : miroir bla fayda.",
+    "en": "Both members on the same disk: the mirror protects nothing."
+   },
+   {
+    "fr": "Écrire SIZE avec ADD LOGFILE MEMBER.",
+    "dar": "SIZE m3a ADD LOGFILE MEMBER.",
+    "en": "Using SIZE with ADD LOGFILE MEMBER."
+   }
+  ]
+ },
+ {
+  "id": "or-x-12",
+  "module": "oracle",
+  "chapter": "o-redo",
+  "difficulty": 3,
+  "title": {
+   "fr": "Agrandir les redo logs à 100 Mo",
+   "dar": "Kebber redo logs l 100 Mo",
+   "en": "Growing the redo logs to 100 MB"
+  },
+  "statement": {
+   "fr": "`V$LOG` affiche : groupe 1 INACTIVE, groupe 2 CURRENT, groupe 3 INACTIVE, tous à 50 Mo. Remplace-les par trois groupes de 100 Mo (4, 5, 6) sans arrêter la base.",
+   "dar": "`V$LOG` : groupe 1 INACTIVE, groupe 2 CURRENT, groupe 3 INACTIVE, 50 Mo. Beddelhom b 3 groupes 100 Mo (4, 5, 6) bla ma tsedd base.",
+   "en": "`V$LOG` shows group 1 INACTIVE, group 2 CURRENT, group 3 INACTIVE, all 50 MB. Replace them with three 100 MB groups (4, 5, 6) without stopping the database."
+  },
+  "hints": [
+   {
+    "fr": "Le groupe 2 ne peut pas partir en premier.",
+    "dar": "Groupe 2 ma y9derch ymchi lowel.",
+    "en": "Group 2 cannot go first."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Ajouter",
+     "dar": "Zid",
+     "en": "Add"
+    },
+    "body": {
+     "fr": "On crée avant de supprimer : il faut toujours au moins 2 groupes.",
+     "dar": "Kansaybo 9bel ma nmes7o : dima 2 groupes 3la l-a9ell.",
+     "en": "Create before dropping: at least 2 groups must always remain."
+    },
+    "code": "ALTER DATABASE ADD LOGFILE GROUP 4 ('/u01/oradata/ORCL/redo04.log') SIZE 100M;\nALTER DATABASE ADD LOGFILE GROUP 5 ('/u01/oradata/ORCL/redo05.log') SIZE 100M;\nALTER DATABASE ADD LOGFILE GROUP 6 ('/u01/oradata/ORCL/redo06.log') SIZE 100M;"
+   },
+   {
+    "title": {
+     "fr": "Supprimer 1 et 3",
+     "dar": "Mse7 1 w 3",
+     "en": "Drop 1 and 3"
+    },
+    "body": {
+     "fr": "Ils sont INACTIVE.",
+     "dar": "INACTIVE.",
+     "en": "They are INACTIVE."
+    },
+    "code": "ALTER DATABASE DROP LOGFILE GROUP 1;\nALTER DATABASE DROP LOGFILE GROUP 3;"
+   },
+   {
+    "title": {
+     "fr": "Libérer le groupe 2",
+     "dar": "7errer groupe 2",
+     "en": "Free group 2"
+    },
+    "body": {
+     "fr": "SWITCH : CURRENT → ACTIVE. CHECKPOINT : ACTIVE → INACTIVE.",
+     "dar": "SWITCH : CURRENT → ACTIVE. CHECKPOINT : ACTIVE → INACTIVE.",
+     "en": "SWITCH: CURRENT → ACTIVE. CHECKPOINT: ACTIVE → INACTIVE."
+    },
+    "code": "ALTER SYSTEM SWITCH LOGFILE;\nALTER SYSTEM CHECKPOINT;\nSELECT group#, status FROM v$log;\nALTER DATABASE DROP LOGFILE GROUP 2;"
+   },
+   {
+    "title": {
+     "fr": "Nettoyer",
+     "dar": "N99i",
+     "en": "Clean up"
+    },
+    "body": {
+     "fr": "Supprimer à la main redo01, redo02 et redo03, après avoir vérifié `V$LOGFILE`.",
+     "dar": "Mse7 b yeddik redo01, redo02, redo03, mor ma tchouf `V$LOGFILE`.",
+     "en": "Delete redo01, redo02 and redo03 by hand after checking `V$LOGFILE`."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Groupes 4, 5, 6 de 100 Mo ; base restée ouverte.",
+   "dar": "Groupes 4, 5, 6 b 100 Mo ; base b9at ma7loula.",
+   "en": "Groups 4, 5, 6 at 100 MB; database stayed open."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Supprimer le groupe CURRENT : ORA-01623.",
+    "dar": "Tmse7 CURRENT : ORA-01623.",
+    "en": "Dropping the CURRENT group: ORA-01623."
+   },
+   {
+    "fr": "Effacer les fichiers du disque **avant** le DROP.",
+    "dar": "Tmse7 fichiers mn disque **9bel** DROP.",
+    "en": "Deleting the files **before** the DROP."
+   }
+  ]
+ }
+]

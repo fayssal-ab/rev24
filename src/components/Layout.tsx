@@ -12,8 +12,7 @@ import { SUBJECTS } from '../lib/catalog';
 import type { Lang } from '../lib/schema';
 import { BadgeToast } from './BadgeToast';
 import type { UIKey } from '../i18n/ui';
-import { authEnabled, signOut, useAuth, useCanSeeProjects, useIsAdmin } from '../auth/auth';
-import { PROJETS } from '../content/projets';
+import { authEnabled, signOut, useAuth, useIsAdmin, useMyProjects } from '../auth/auth';
 import { DocumentPreview } from './ui';
 import { GlobalSearch, useSearch } from './GlobalSearch';
 import { Avatar } from './Avatar';
@@ -357,13 +356,15 @@ export function TopBar() {
   const { t } = useT();
   const tl = useL();
   const { pathname } = useLocation();
-  const canSeeProjects = useCanSeeProjects();
+  const projects = useMyProjects();
   const locked = useLocked();
   const [drawer, setDrawer] = useState(false);
+  // Projets + Admin: two more links, the drawer stays until xl
+  const isAdmin = useIsAdmin();
+  const fullMenu = isAdmin && projects.length > 0;
   useEffect(() => setDrawer(false), [pathname]);
   const inModule = pathname.startsWith('/m/') && !pathname.endsWith('/formulaire');
   const inTools = TOOLS.some((x) => x.to !== '/supports' && pathname.startsWith(x.to));
-  const isAdmin = useIsAdmin();
   return (
     <header className="streetbar sticky top-0 z-40">
       <div className="mx-auto flex h-[68px] max-w-[1760px] items-center gap-2 px-4 sm:px-6 xl:px-10 lg:h-[84px]">
@@ -373,7 +374,7 @@ export function TopBar() {
         </Link>
 
         {!locked && (
-          <nav className="hidden items-center gap-1 lg:flex" aria-label={t('a11y.menu')}>
+          <nav className={`hidden items-center gap-1 ${fullMenu ? 'xl:flex' : 'lg:flex'}`} aria-label={t('a11y.menu')}>
             <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>
               {t('nav.home')}
             </NavLink>
@@ -390,9 +391,9 @@ export function TopBar() {
                 <MenuItem key={x.to} to={x.to} icon={x.icon} title={t(x.key)} />
               ))}
             </Dropdown>
-            {canSeeProjects && (
+            {projects.length > 0 && (
               <Dropdown label={t('nav.projects')} active={pathname.startsWith('/projets/')} hover>
-                {PROJETS.map((p) => (
+                {projects.map((p) => (
                   <MenuItem key={p.id} to={`/projets/${p.id}`} icon={p.icon} title={p.title} />
                 ))}
               </Dropdown>
@@ -416,7 +417,7 @@ export function TopBar() {
           {!locked && <NotificationBell />}
           {!locked && <UserMenu />}
           {!locked && (
-            <button className="grid h-10 w-10 place-items-center rounded-full border border-line lg:hidden" onClick={() => setDrawer(true)} aria-label={t('a11y.menu')} aria-expanded={drawer} data-testid="menu-open">
+            <button className={`grid h-10 w-10 place-items-center rounded-full border border-line ${fullMenu ? 'xl:hidden' : 'lg:hidden'}`} onClick={() => setDrawer(true)} aria-label={t('a11y.menu')} aria-expanded={drawer} data-testid="menu-open">
               <Icon name="menu" size={20} />
             </button>
           )}
@@ -431,7 +432,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
   const { t } = useT();
   const tl = useL();
   const user = useAuth((s) => s.user);
-  const canSeeProjects = useCanSeeProjects();
+  const projects = useMyProjects();
   const isAdmin = useIsAdmin();
   const { pathname, search } = useLocation();
   const link = ({ isActive }: { isActive: boolean }) => `side-link ${isActive ? 'side-link-active' : ''}`;
@@ -451,10 +452,10 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
     <AnimatePresence>
       {open && (
         <>
-          <motion.div className="fixed inset-0 z-50 bg-navy/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="fixed inset-0 z-50 bg-navy/40 xl:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.aside
             data-lenis-prevent
-            className="scroll-thin fixed inset-y-0 right-0 z-50 flex w-[86vw] max-w-sm flex-col overflow-y-auto [&>*]:shrink-0 border-l border-line bg-surface p-4 lg:hidden"
+            className="scroll-thin fixed inset-y-0 right-0 z-50 flex w-[86vw] max-w-sm flex-col overflow-y-auto [&>*]:shrink-0 border-l border-line bg-surface p-4 xl:hidden"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -492,10 +493,10 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
             <NavLink to="/profil" end className={link}>
               <Icon name="user" size={19} /> {t('nav.profile')}
             </NavLink>
-            {canSeeProjects && (
+            {projects.length > 0 && (
               <>
                 <div className="eyebrow mb-1 mt-5 px-3">{t('nav.projects')}</div>
-                {PROJETS.map((p) => (
+                {projects.map((p) => (
                   <NavLink key={p.id} to={`/projets/${p.id}`} className={link}>
                     <Icon name={p.icon} size={19} /> {p.title}
                   </NavLink>
@@ -560,7 +561,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
 function Footer() {
   const { t } = useT();
   const tl = useL();
-  const canSeeProjects = useCanSeeProjects();
+  const projects = useMyProjects();
   return (
     <footer className="mt-20 border-t border-line bg-surface">
       <div className="mx-auto grid max-w-[1760px] gap-10 px-4 py-12 sm:px-6 xl:px-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -603,8 +604,8 @@ function Footer() {
                 {t('nav.progress')}
               </Link>
             </li>
-            {canSeeProjects &&
-              PROJETS.map((p) => (
+            {projects.length > 0 &&
+              projects.map((p) => (
                 <li key={p.id}>
                   <Link to={`/projets/${p.id}`} className="text-muted hover:text-fg">
                     {p.title}

@@ -1,5 +1,7 @@
 import { create } from 'zustand';
+import { useMemo } from 'react';
 import { useStore, EXPORT_KEYS, type State } from '../store/store';
+import { PROJETS, canOpenProject, projectsFor } from '../content/projets';
 
 /**
  * Accounts + progress sync against our own API (Netlify Function → MySQL, see netlify/functions/api.mts).
@@ -38,8 +40,12 @@ export const useIsAdmin = () => useAuth((s) => !!s.user && s.user.role === 'admi
 export const useApproved = () => useAuth((s) => !authEnabled || s.user?.status === 'approved');
 
 /** The oral-presentation coach is private: only accounts the server flags with the "oral" feature (local dev: always). */
-/** "My projects" pages: only the principal admin (decided by the server), or everyone in local dev. */
-export const useCanSeeProjects = () => useAuth((s) => (authEnabled ? !!s.user?.features.includes('projects') : import.meta.env.DEV));
+/** "Projects" menu: each admin sees their own part (features decided by the server); local dev shows them all. */
+export function useMyProjects() {
+  const features = useAuth((s) => s.user?.features);
+  return useMemo(() => (authEnabled ? projectsFor(features ?? []) : import.meta.env.DEV ? PROJETS : []), [features]);
+}
+export const useCanOpenProject = (id: string) => useAuth((s) => (authEnabled ? canOpenProject(s.user?.features ?? [], id) : import.meta.env.DEV));
 
 // ---------------------------------------------------------------- http
 export type AuthResult = { ok: true } | { ok: false; error: string };

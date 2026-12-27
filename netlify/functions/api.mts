@@ -40,6 +40,7 @@ import bcrypt from 'bcryptjs';
 import { SignJWT, jwtVerify } from 'jose';
 import { createHash, randomUUID, webcrypto } from 'node:crypto';
 import webpush from 'web-push';
+import { projectFeatures } from '../../src/content/projets/acces';
 
 // jose needs Web Crypto even on Node runtimes without a global crypto object.
 if (!globalThis.crypto) Object.defineProperty(globalThis, 'crypto', { value: webcrypto });
@@ -389,8 +390,8 @@ const publicUser = (u: UserRow) => {
     status: admin ? 'approved' : u.status,
     avatar: avatarUrl(u),
     privateProfile: !!u.profile_private,
-    // the presentation coach is private to the principal admin (not other admins, not ORAL_EMAILS)
-    features: isPrincipal(u) ? ['projects'] : []
+    // project pages: everything of the principal admin, or only their own part for the team mates who are admin
+    features: projectFeatures({ principal: isPrincipal(u), admin, name: u.display_name })
   };
 };
 /** Versioned URL of the profile picture (relative to /api), null = initials. */

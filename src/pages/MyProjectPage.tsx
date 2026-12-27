@@ -1,23 +1,26 @@
-/** Page « MY PROJECT » : présentation d'un projet personnel (visible seulement par l'admin principal). */
+/** Page « MY PROJECT » : la partie d'un projet propre à chaque admin (voir content/projets/acces.ts). */
+import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import restaurant from '../content/projets/restaurant.html?raw';
-import dentagest from '../content/projets/dentagest.html?raw';
-import ithelp from '../content/projets/ithelp.html?raw';
-import oracleTp from '../content/projets/oracle-tp.html?raw';
-import mlTp from '../content/projets/ml-tp.html?raw';
-import hyperv from '../content/projets/hyperv.html?raw';
 
-// contenu statique généré depuis le code du projet (aucune donnée utilisateur)
-const PAGES: Record<string, string> = { restaurant, dentagest, ithelp, 'oracle-tp': oracleTp, 'ml-tp': mlTp, hyperv };
+// contenu statique généré depuis le code des projets (aucune donnée utilisateur), chargé page par page
+const PAGES = import.meta.glob<string>('../content/projets/*.html', { query: '?raw', import: 'default' });
 
 export default function MyProjectPage() {
   const { projet = '' } = useParams();
-  const page = PAGES[projet];
-  if (!page) return <Navigate to="/" replace />;
+  const load = PAGES[`../content/projets/${projet}.html`];
+  const [page, setPage] = useState<{ id: string; html: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    load?.().then((html) => live && setPage({ id: projet, html }));
+    return () => {
+      live = false;
+    };
+  }, [load, projet]);
+  if (!load) return <Navigate to="/" replace />;
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto min-h-screen max-w-6xl">
       <p className="eyebrow mb-2">MY PROJECT</p>
-      <article className="pj" dangerouslySetInnerHTML={{ __html: page }} />
+      {page?.id === projet && <article className="pj" dangerouslySetInnerHTML={{ __html: page.html }} />}
     </div>
   );
 }

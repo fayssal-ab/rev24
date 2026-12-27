@@ -67,6 +67,8 @@ h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque Variable', system-
   .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted; }
   /* navbar links: condensed poster caps; the active one is a green sticker with a hard shadow */
   .nav-link { @apply relative inline-flex h-11 items-center gap-2 px-4 font-street text-[1.3rem] uppercase tracking-[0.06em] text-muted transition-[color,transform] duration-150 hover:text-fg; }
+  /* between tablets and wide screens: tighter links so the full admin menu (Projets + Admin) fits */
+  @media (min-width: 1024px) and (max-width: 1439px) { .nav-link { @apply gap-1 px-2.5 text-[1.12rem]; } }
   .nav-link::after { content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.3rem; height: 3px; background: rgb(var(--accent2)); transform: scaleX(0) skewX(-20deg); transform-origin: left; transition: transform .18s ease; }
   .nav-link:hover::after { transform: scaleX(1) skewX(-20deg); }
   .nav-link-active { @apply -rotate-2 bg-accent text-white hover:text-white; box-shadow: 4px 4px 0 rgb(var(--accent2)); }

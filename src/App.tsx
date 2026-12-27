@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { Layout, Loading, Narrow } from './components/Layout';
 import ModuleShell from './components/ModuleShell';
-import { authEnabled, useAuth, useCanSeeProjects, useIsAdmin } from './auth/auth';
+import { authEnabled, useAuth, useCanOpenProject, useIsAdmin } from './auth/auth';
 import type { ReactNode } from 'react';
 import { useStore } from './store/store';
 import { useAllModules } from './hooks/useModule';
@@ -55,9 +55,10 @@ function LoginRoute() {
   return !authEnabled || user ? <Navigate to="/profil" replace /> : <AuthPage />;
 }
 
-/** My projects are private (see useCanSeeProjects). */
+/** My projects are private (see content/projets/acces.ts). */
 function ProjectRoute() {
-  return useCanSeeProjects() ? <MyProjectPage /> : <Navigate to="/" replace />;
+  const { projet = '' } = useParams();
+  return useCanOpenProject(projet) ? <MyProjectPage /> : <Navigate to="/" replace />;
 }
 
 /** Unlock badges whenever progress changes. */

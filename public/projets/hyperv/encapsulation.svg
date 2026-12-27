@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<rect width="680" height="300" fill="#fff"/><style>.b{font-weight:bold}.m{fill:#444;font-size:14px}</style>
+<text x="20" y="30" class="b">Ce que la VM envoie : une trame Ethernet</text>
+<rect x="270" y="44" width="120" height="54" fill="#e8f0fa" stroke="#1d5fc4"/><text x="330" y="67" text-anchor="middle" class="b">Ethernet</text><text x="330" y="87" text-anchor="middle" class="m">MAC</text>
+<rect x="390" y="44" width="130" height="54" fill="#e9f6ee" stroke="#14713f"/><text x="455" y="67" text-anchor="middle" class="b">IP</text><text x="455" y="87" text-anchor="middle" class="m">.20 vers .10</text>
+<rect x="520" y="44" width="140" height="54" fill="#fdf6e3" stroke="#8f5600"/><text x="590" y="67" text-anchor="middle" class="b">Contenu</text><text x="590" y="87" text-anchor="middle" class="m">ICMP ou TCP</text>
+<path d="M270 98 V160 M660 98 V160" stroke="#888" stroke-dasharray="5 4"/>
+<text x="20" y="146" class="b">Ce que QEMU transporte</text>
+<rect x="20" y="160" width="125" height="54" fill="#fff4ec" stroke="#c2571a"/><text x="82" y="183" text-anchor="middle" class="b">IP du PC</text><text x="82" y="203" text-anchor="middle" class="m">127.0.0.1</text>
+<rect x="145" y="160" width="125" height="54" fill="#fff4ec" stroke="#c2571a"/><text x="207" y="183" text-anchor="middle" class="b">UDP</text><text x="207" y="203" text-anchor="middle" class="m">5556 vers 5555</text>
+<rect x="270" y="160" width="390" height="54" fill="#f4f6f8" stroke="#0d2b4a"/><text x="465" y="192" text-anchor="middle" class="b">La trame Ethernet entière, sans changement</text>
+<text x="20" y="252" class="m">À l'arrivée, QEMU enlève la partie orange et remet la trame dans la carte de VM-KVM.</text>
+<text x="20" y="274" class="m">Les deux VM ne voient jamais le paquet UDP.</text>
+</svg>

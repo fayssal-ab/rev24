@@ -6,9 +6,9 @@
   "en": "Virtualisation and cloud"
  },
  "subtitle": {
-  "fr": "Chap 1 et 2 (introduction, hyperviseurs, modes réseau) · TP VirtualBox, VMware Workstation, ESXi et Hyper-V",
-  "dar": "Fasl 1 w 2 · TP VirtualBox, Workstation, ESXi, Hyper-V",
-  "en": "Ch. 1–2 (introduction, hypervisors, network modes) · labs VirtualBox, Workstation, ESXi, Hyper-V"
+  "fr": "Chapitres 1 à 8 : hyperviseurs, ressources, migration, projet, cloud et Azure · TP VirtualBox, VMware Workstation, ESXi et Hyper-V",
+  "dar": "Fasl 1 → 8 : hyperviseurs, ressources, migration, cloud w Azure · TP VirtualBox, Workstation, ESXi, Hyper-V",
+  "en": "Chapters 1–8: hypervisors, resources, migration, projects, cloud and Azure · labs VirtualBox, Workstation, ESXi, Hyper-V"
  },
  "color": "#3d5a80",
  "icon": "layers",
@@ -19,64 +19,15 @@
   "v-tp1",
   "v-tp2",
   "v-tp3",
-  "v-tp4"
+  "v-tp4",
+  "v-ressources",
+  "v-migration",
+  "v-projet",
+  "v-cloud",
+  "v-azure-vm",
+  "v-azure-net"
  ],
- "upcoming": [
-  {
-   "id": "v-ressources",
-   "order": 7,
-   "title": {
-    "fr": "Chap 3 — Gestion des ressources et stockage",
-    "dar": "Fasl 3 — Ressources w stockage",
-    "en": "Ch. 3 — Resources and storage"
-   }
-  },
-  {
-   "id": "v-migration",
-   "order": 8,
-   "title": {
-    "fr": "Chap 4 — Réseaux et migration",
-    "dar": "Fasl 4 — Réseaux w migration",
-    "en": "Ch. 4 — Networks and migration"
-   }
-  },
-  {
-   "id": "v-projet",
-   "order": 9,
-   "title": {
-    "fr": "Chap 5 — Bonnes pratiques d'un projet de virtualisation",
-    "dar": "Fasl 5 — Bonnes pratiques",
-    "en": "Ch. 5 — Virtualisation project best practices"
-   }
-  },
-  {
-   "id": "v-cloud",
-   "order": 10,
-   "title": {
-    "fr": "Chap 6 — Fondamentaux du cloud computing",
-    "dar": "Fasl 6 — Cloud",
-    "en": "Ch. 6 — Cloud computing fundamentals"
-   }
-  },
-  {
-   "id": "v-azure-vm",
-   "order": 11,
-   "title": {
-    "fr": "Chap 7 — Machines virtuelles dans Azure",
-    "dar": "Fasl 7 — VMs f Azure",
-    "en": "Ch. 7 — Virtual machines in Azure"
-   }
-  },
-  {
-   "id": "v-azure-net",
-   "order": 12,
-   "title": {
-    "fr": "Chap 8 — Réseaux virtuels Azure",
-    "dar": "Fasl 8 — Réseaux Azure",
-    "en": "Ch. 8 — Azure virtual networks"
-   }
-  }
- ],
+ "upcoming": [],
  "annales": [],
  "weights": {
   "v-intro": 4,
@@ -84,6 +35,12 @@
   "v-tp1": 3,
   "v-tp2": 3,
   "v-tp3": 3,
-  "v-tp4": 4
+  "v-tp4": 4,
+  "v-ressources": 4,
+  "v-migration": 4,
+  "v-projet": 3,
+  "v-cloud": 4,
+  "v-azure-vm": 4,
+  "v-azure-net": 4
  }
 }

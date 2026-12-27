@@ -1,0 +1,179 @@
+[
+ {
+  "id": "jv-100",
+  "module": "progav",
+  "chapter": "j-projet",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Où écrire la règle « la note est entre 0 et 20 » ?",
+   "dar": "Fin nkteb règle « note bin 0 w 20 » ?",
+   "en": "Where does the rule \"grade between 0 and 20\" go?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "dans le service",
+     "dar": "f service",
+     "en": "in the service"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "dans le DAO",
+     "dar": "f DAO",
+     "en": "in the DAO"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "dans la fenêtre",
+     "dar": "f fenêtre",
+     "en": "in the window"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "DAO = SQL. Service = règles. Interface = affichage. La règle marche alors pour la fenêtre **et** pour une API.",
+   "dar": "DAO = SQL. Service = règles. Interface = affichage.",
+   "en": "DAO = SQL. Service = rules. UI = display."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le DAO ne fait que lire et écrire.",
+    "dar": "DAO ghir SQL.",
+    "en": "The DAO only reads and writes."
+   },
+   "c": {
+    "fr": "Elle serait perdue si on change d'écran.",
+    "dar": "Ghadi tdi3 ila beddelti écran.",
+    "en": "It would be lost with another screen."
+   }
+  },
+  "tags": [
+   "architecture"
+  ]
+ },
+ {
+  "id": "jv-101",
+  "module": "progav",
+  "chapter": "j-projet",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi `EtudiantService` reçoit l'**interface** `EtudiantDao` ?",
+   "dar": "3lach service kayakhod **interface** ?",
+   "en": "Why does the service take the `EtudiantDao` **interface**?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "pour changer de base ou tester avec un faux DAO",
+     "dar": "bach tbeddel base wla testi b faux DAO",
+     "en": "to swap databases or test with a fake DAO"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "pour aller plus vite",
+     "dar": "ser3a",
+     "en": "for speed"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "c'est obligatoire en Java",
+     "dar": "obligatoire",
+     "en": "Java requires it"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est l'**injection de dépendances**, la base de Spring.",
+   "dar": "**Injection de dépendances**, asas dyal Spring.",
+   "en": "That is **dependency injection**, the core of Spring."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "architecture"
+  ]
+ },
+ {
+  "id": "jv-102",
+  "module": "progav",
+  "chapter": "j-projet",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Où mettre le mot de passe de la base ?",
+   "dar": "Fin n7et mdp dyal base ?",
+   "en": "Where should the database password live?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "dans un fichier de configuration ignoré par Git",
+     "dar": "f fichier config li f .gitignore",
+     "en": "in a config file ignored by Git"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "dans le code",
+     "dar": "f code",
+     "en": "in the code"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "dans le README",
+     "dar": "f README",
+     "en": "in the README"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`db.properties` dans `.gitignore`, et un `db.properties.example` sans secret.",
+   "dar": "`db.properties` f `.gitignore`, w `.example` bla secret.",
+   "en": "`db.properties` in `.gitignore`, plus an example file without secrets."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Visible par tous sur GitHub.",
+    "dar": "Kolchi kaychoufo.",
+    "en": "Visible to everyone on GitHub."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "securite"
+  ]
+ }
+]

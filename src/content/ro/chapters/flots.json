@@ -1,0 +1,160 @@
+{
+ "id": "flots",
+ "module": "ro",
+ "order": 8,
+ "title": {
+  "fr": "Complément — Flot maximal : Ford-Fulkerson",
+  "dar": "Complément — Flot max : Ford-Fulkerson",
+  "en": "Extra — Maximum flow: Ford-Fulkerson"
+ },
+ "summary": {
+  "fr": "Faire passer le plus possible de la source au puits, et le prouver avec la coupe minimale.",
+  "dar": "Douwez akbar kemmiya mn source l puits, w bet b coupe min.",
+  "en": "Push as much as possible from source to sink, and prove it with the minimum cut."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "On cherche une **chaîne augmentante** de s à t, on ajoute le minimum de ses capacités restantes, on recommence. Plus de chaîne = flot **maximal**.",
+    "dar": "9elleb **chaîne augmentante** mn s l t, zid minimum, 3awed. Ma b9atch chaîne = flot **max**.",
+    "en": "Find an **augmenting path** from s to t, add the minimum residual capacity, repeat. No path left = **maximum** flow."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Complément rédigé pour le groupe : ce chapitre n'est pas dans les supports partagés. Vérifie avec le prof s'il est au programme.",
+    "dar": "Complément mktoub l groupe : ma kaynch f supports. Swwel prof wach f programme.",
+    "en": "Complement written for the group: not in the shared files. Check with the professor whether it is on the programme."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Des tuyaux d'eau entre un château d'eau (s) et une ville (t). Chaque tuyau a un débit maximal. Combien de litres au plus arrivent en ville ?",
+    "dar": "Tuyaux dyal lma bin s w mdina t. Kol tuyau b débit max. Ch7al lma ywsel ?",
+    "en": "Water pipes between a tower (s) and a town (t), each with a maximum flow. How much can reach the town?"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Arc",
+     "dar": "Arc",
+     "en": "Arc"
+    },
+    {
+     "fr": "s→a",
+     "dar": "s→a",
+     "en": "s→a"
+    },
+    {
+     "fr": "s→b",
+     "dar": "s→b",
+     "en": "s→b"
+    },
+    {
+     "fr": "a→b",
+     "dar": "a→b",
+     "en": "a→b"
+    },
+    {
+     "fr": "a→t",
+     "dar": "a→t",
+     "en": "a→t"
+    },
+    {
+     "fr": "b→t",
+     "dar": "b→t",
+     "en": "b→t"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Capacité",
+      "dar": "Capacité",
+      "en": "Capacity"
+     },
+     "10",
+     "5",
+     "4",
+     "5",
+     "10"
+    ],
+    [
+     {
+      "fr": "Flot final",
+      "dar": "Flot final",
+      "en": "Final flow"
+     },
+     "9",
+     "5",
+     "4",
+     "5",
+     "9"
+    ]
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Ford-Fulkerson, parcours en largeur",
+    "dar": "Ford-Fulkerson, parcours en largeur",
+    "en": "Ford-Fulkerson with breadth-first search"
+   },
+   "code": "from collections import deque\n\ncap = {(\"s\",\"a\"):10, (\"s\",\"b\"):5, (\"a\",\"b\"):4, (\"a\",\"t\"):5, (\"b\",\"t\"):10}\n\ndef flot_max(cap, s, t):\n    r = dict(cap)\n    for u, v in cap: r.setdefault((v, u), 0)       # arcs retour\n    total = 0\n    while True:\n        pred, file = {s: None}, deque([s])\n        while file and t not in pred:              # parcours en largeur\n            u = file.popleft()\n            for (a, b), c in r.items():\n                if a == u and c > 0 and b not in pred:\n                    pred[b] = a; file.append(b)\n        if t not in pred: return total, sorted(pred)\n        ch, v = [t], t\n        while pred[v]: v = pred[v]; ch.insert(0, v)\n        k = min(r[a, b] for a, b in zip(ch, ch[1:]))\n        for a, b in zip(ch, ch[1:]): r[a, b] -= k; r[b, a] += k\n        total += k\n        print(\" -> \".join(ch), \": +\", k)\n\nprint(flot_max(cap, \"s\", \"t\"))",
+   "output": "s -> a -> t : + 5\ns -> b -> t : + 5\ns -> a -> b -> t : + 4\n(14, ['a', 's'])"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Prouver que 14 est le maximum",
+    "dar": "Bet bli 14 howa max",
+    "en": "Prove that 14 is the maximum"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "À la fin, depuis s on n'atteint plus que {s, a}. Les arcs qui **sortent** de cet ensemble : s→b (5), a→b (4), a→t (5). Total **14** : aucune solution ne peut dépasser cette coupe.",
+    "dar": "F lekher, mn s kanwslo ghir l {s, a}. Arcs li kay**kherjo** : 5 + 4 + 5 = **14**. 7ta 7ell ma yfoutha.",
+    "en": "At the end s only reaches {s, a}. Arcs **leaving** that set: s→b (5), a→b (4), a→t (5). Total **14**: no solution can beat this cut."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "N'oublie pas les arcs **retour** : ils permettent d'annuler un mauvais choix. Sans eux, on peut rester bloqué sous le maximum.",
+    "dar": "Ma tnsach arcs **retour** : kaykhelliwk t-annuler ikhtiyar khayb.",
+    "en": "Do not forget **reverse** arcs: they undo a bad choice. Without them you may get stuck below the maximum."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "rp-10",
+    "rp-11",
+    "rp-12"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Augmenter du minimum de la chaîne.",
+   "dar": "Zid minimum dyal chaîne.",
+   "en": "Augment by the path minimum."
+  },
+  {
+   "fr": "Flot max = coupe min.",
+   "dar": "Flot max = coupe min.",
+   "en": "Max flow = min cut."
+  }
+ ]
+}

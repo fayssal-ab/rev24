@@ -1,0 +1,245 @@
+[
+ {
+  "id": "jv-40",
+  "module": "progav",
+  "chapter": "j-collections",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Tu veux stocker « nom → note » et retrouver une note par le nom. Que choisir ?",
+   "dar": "Bghiti « nom → note ». Chno tkhtar ?",
+   "en": "You need \"name → grade\" with lookup by name. Which one?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Map",
+     "dar": "Map",
+     "en": "Map"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "List",
+     "dar": "List",
+     "en": "List"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Set",
+     "dar": "Set",
+     "en": "Set"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une Map associe une **clé** unique à une valeur.",
+   "dar": "Map : **clé** → valeur.",
+   "en": "A Map links a unique **key** to a value."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il faudrait tout parcourir.",
+    "dar": "Khass tdour 3la kolchi.",
+    "en": "You would have to scan it all."
+   },
+   "c": {
+    "fr": "Pas de valeur associée.",
+    "dar": "Bla valeur.",
+    "en": "No associated value."
+   }
+  },
+  "tags": [
+   "collections"
+  ]
+ },
+ {
+  "id": "jv-41",
+  "module": "progav",
+  "chapter": "j-collections",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Supprimer dans un `for (x : liste)` provoque…",
+   "dar": "Tms7 f `for (x : liste)` kaydir…",
+   "en": "Removing inside `for (x : list)` causes…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ConcurrentModificationException",
+     "dar": "ConcurrentModificationException",
+     "en": "ConcurrentModificationException"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "rien de spécial",
+     "dar": "walou",
+     "en": "nothing special"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une erreur de compilation",
+     "dar": "erreur compilation",
+     "en": "a compile error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Utilise `liste.removeIf(condition)`.",
+   "dar": "Dir `liste.removeIf(condition)`.",
+   "en": "Use `list.removeIf(condition)`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Parfois ça passe par chance, souvent non.",
+    "dar": "Merra kaydouz b zher.",
+    "en": "Sometimes it passes by luck."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "collections"
+  ]
+ },
+ {
+  "id": "jv-42",
+  "module": "progav",
+  "chapter": "j-collections",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`List<? extends Number>` accepte…",
+   "dar": "`List<? extends Number>` kat9bel…",
+   "en": "`List<? extends Number>` accepts…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "List<Integer> et List<Double>",
+     "dar": "List<Integer> w List<Double>",
+     "en": "List<Integer> and List<Double>"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "List<String>",
+     "dar": "List<String>",
+     "en": "List<String>"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "seulement List<Number>",
+     "dar": "ghir List<Number>",
+     "en": "only List<Number>"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`? extends Number` = n'importe quel sous-type de Number, en **lecture**.",
+   "dar": "Ay sous-type dyal Number, **9raya**.",
+   "en": "Any subtype of Number, for **reading**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Sans le `? extends`, oui.",
+    "dar": "Bla `? extends`, ah.",
+    "en": "Without `? extends`, yes."
+   }
+  },
+  "tags": [
+   "generiques"
+  ]
+ },
+ {
+  "id": "jv-43",
+  "module": "progav",
+  "chapter": "j-collections",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quelles collections refusent les doublons ?",
+   "dar": "Chmen collections ma kay9blouch doublons ?",
+   "en": "Which collections reject duplicates?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "HashSet",
+     "dar": "HashSet",
+     "en": "HashSet"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "TreeSet",
+     "dar": "TreeSet",
+     "en": "TreeSet"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ArrayList",
+     "dar": "ArrayList",
+     "en": "ArrayList"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "les clés d'une HashMap",
+     "dar": "clés dyal HashMap",
+     "en": "the keys of a HashMap"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": {
+   "fr": "TreeSet trie en plus.",
+   "dar": "TreeSet kayrtteb.",
+   "en": "TreeSet also sorts."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Une liste garde tout, dans l'ordre d'ajout.",
+    "dar": "Liste katkhelli kolchi.",
+    "en": "A list keeps everything."
+   }
+  },
+  "tags": [
+   "collections"
+  ]
+ }
+]

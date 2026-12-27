@@ -1,0 +1,51 @@
+[
+ {
+  "id": "rp-x1",
+  "module": "ro",
+  "chapter": "pert",
+  "difficulty": 2,
+  "title": {
+   "fr": "Que se passe-t-il si C prend du retard ?",
+   "dar": "Ila C t2ekhrat ?",
+   "en": "What if C is late?"
+  },
+  "statement": {
+   "fr": "Dans l'exemple, C dure 6 au lieu de 4. Nouvelle durée du projet et marge de B ?",
+   "dar": "C = 6 f blast 4. Durée jdida w marge dyal B ?",
+   "en": "In the example C takes 6 instead of 4. New duration and slack of B?"
+  },
+  "hints": [
+   {
+    "fr": "Refais les deux passes.",
+    "dar": "3awed jouj passes.",
+    "en": "Redo both passes."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Passes",
+     "dar": "Passes",
+     "en": "Passes"
+    },
+    "body": {
+     "fr": "Tôt : D = max(5, 9) = 9, E = 9, durée 12. Tard : D = 10, B = 10 − 2 = 8, marge 8 − 3 = 5.",
+     "dar": "D = 9, E = 9, durée 12. D tard = 10, B = 8, marge 5.",
+     "en": "Earliest: D = max(5, 9) = 9, E = 9, duration 12. Latest: D = 10, B = 8, slack 5."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Durée 12 (+2, car C est critique) ; marge de B = 5.",
+   "dar": "Durée 12 ; marge B = 5.",
+   "en": "Duration 12 (+2, C is critical); slack of B = 5."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Croire que la marge de B reste 3.",
+    "dar": "Marge B = 3.",
+    "en": "Assuming B's slack stays 3."
+   }
+  ]
+ }
+]

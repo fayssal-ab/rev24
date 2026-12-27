@@ -6,7 +6,10 @@ Site de révision pour les modules de 4IIR (EMSI Rabat, 2026/2027) :
 - **Analyse de données** (Pr. A. Kadiri) : Chap 0 + rappel (statistique descriptive, régression), Chap 1 pandas + Feuille N°1, Chap 2 nettoyage, Chap 4 visualisation, Chap 5 tests d'hypothèses (lois et tables) — reconstruit depuis les supports du Drive, expliqué pas à pas ;
 - **Recherche Opérationnelle** (graphes) : définitions, matrices, Euler/Hamilton, coloration, Kruskal/Prim, Dijkstra. Les corrigés numériques sont calculés par `src/lib/graph/` (testé) ;
 - **Administration Oracle 1** (19c) : Chap 2 architecture (connexion, instance, CDB/PDB, exercices 1 et 2), Chap 3 instance (schéma interactif de l'instance, SGA, PGA, processus, UPDATE vs SELECT, STARTUP/SHUTDOWN), TP1 corrigé ; supports du cours ABD partie 1 et du TP2 dans la bibliothèque ;
-- **Virtualisation et Cloud** : Chap 1 introduction, Chap 2 fondamentaux (hyperviseurs type 1/2, modes réseau), TP1 VirtualBox, TP2 VMware Workstation, TP3 ESXi, TP4 Hyper-V ; chapitres 3 à 8 « bientôt disponibles ».
+- **Virtualisation et Cloud** : Chap 1 introduction, Chap 2 fondamentaux (hyperviseurs type 1/2, modes réseau), TP1 VirtualBox, TP2 VMware Workstation, TP3 ESXi, TP4 Hyper-V, puis ressources, migration, projet, cloud et Azure ;
+- **Programmation avancée (Java)** : de zéro à JDBC, projet en couches et JPA. Les programmes de `content-src/progav/code` sont compilés et exécutés par `scripts/java-run.sh`, qui enregistre leurs sorties.
+
+Certains chapitres sont rédigés pour le groupe, faute de support partagé (fichiers `suite.ts`, `plus.ts`, `kmeans.ts`, `explo.ts`, `donnees.ts`, `reseau.ts`) : à comparer avec le cours du prof dès qu'il est disponible.
 
 Les contrôles continus sont terminés : les énoncés, corrigés, annales et examens blancs ont été retirés, et tous les chapitres Linux sont rouverts. L'exposé de communication (entretien d'embauche) est dans la bibliothèque, section Communication professionnelle 3.
 

@@ -1,0 +1,302 @@
+{
+ "id": "j-bases",
+ "module": "progav",
+ "order": 1,
+ "title": {
+  "fr": "Les bases de Java",
+  "dar": "Les bases dyal Java",
+  "en": "Java basics"
+ },
+ "summary": {
+  "fr": "Installer, compiler, variables, conditions, boucles, tableaux et chaînes. Aucun prérequis.",
+  "dar": "Installi, compili, variables, conditions, boucles, tableaux w String. Mn 0.",
+  "en": "Install, compile, variables, conditions, loops, arrays and strings. No prior knowledge."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un programme Java est une **classe** avec une méthode `main`. `javac` traduit en bytecode, `java` l'exécute sur la **JVM**.",
+    "dar": "Programme Java = **classe** fiha `main`. `javac` kaytarjem l bytecode, `java` kaykheddmo f **JVM**.",
+    "en": "A Java program is a **class** with a `main` method. `javac` compiles to bytecode, `java` runs it on the **JVM**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Installer et lancer",
+    "dar": "1. Installi w lanci",
+    "en": "1. Install and run"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Installer le JDK 21",
+      "dar": "Installi JDK 21",
+      "en": "Install JDK 21"
+     },
+     "body": {
+      "fr": "Depuis [adoptium.net](https://adoptium.net), ou sous Ubuntu :",
+      "dar": "Mn [adoptium.net](https://adoptium.net), wla f Ubuntu :",
+      "en": "From [adoptium.net](https://adoptium.net), or on Ubuntu:"
+     },
+     "code": "sudo apt install openjdk-21-jdk\njava -version"
+    },
+    {
+     "title": {
+      "fr": "Écrire le fichier",
+      "dar": "Kteb l-fichier",
+      "en": "Write the file"
+     },
+     "body": {
+      "fr": "Le nom du fichier = le nom de la classe publique : `Bonjour.java`.",
+      "dar": "Smiya dyal fichier = smiya dyal classe publique : `Bonjour.java`.",
+      "en": "File name = public class name: `Bonjour.java`."
+     }
+    },
+    {
+     "title": {
+      "fr": "Compiler puis exécuter",
+      "dar": "Compili w khddem",
+      "en": "Compile then run"
+     },
+     "body": {
+      "fr": "Les deux façons marchent pour les exemples de ce module :",
+      "dar": "Bjouj kaykhedmo l les exemples dyal had l-module :",
+      "en": "Both ways work for the examples in this module:"
+     },
+     "code": "javac Bonjour.java && java Bonjour\n# ou directement\njava Bonjour.java"
+    }
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Premier programme",
+    "dar": "Awel programme",
+    "en": "First program"
+   },
+   "code": "public class Bonjour {\n    public static void main(String[] args) {\n        String nom = \"Sara\";\n        System.out.println(\"Bonjour \" + nom + \" !\");\n    }\n}",
+   "lang": "java",
+   "output": "Bonjour Sara !"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Variables et types",
+    "dar": "2. Variables w types",
+    "en": "2. Variables and types"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "Contient",
+     "dar": "Fih",
+     "en": "Holds"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mital",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`int` / `long`",
+      "dar": "`int` / `long`",
+      "en": "`int` / `long`"
+     },
+     {
+      "fr": "entiers",
+      "dar": "entiers",
+      "en": "integers"
+     },
+     {
+      "fr": "`21` / `9_000_000_000L`",
+      "dar": "`21` / `9_000_000_000L`",
+      "en": "`21` / `9_000_000_000L`"
+     }
+    ],
+    [
+     {
+      "fr": "`double`",
+      "dar": "`double`",
+      "en": "`double`"
+     },
+     {
+      "fr": "décimaux",
+      "dar": "décimaux",
+      "en": "decimals"
+     },
+     {
+      "fr": "`14.75`",
+      "dar": "`14.75`",
+      "en": "`14.75`"
+     }
+    ],
+    [
+     {
+      "fr": "`boolean`",
+      "dar": "`boolean`",
+      "en": "`boolean`"
+     },
+     {
+      "fr": "vrai / faux",
+      "dar": "vrai / faux",
+      "en": "true / false"
+     },
+     {
+      "fr": "`true`",
+      "dar": "`true`",
+      "en": "`true`"
+     }
+    ],
+    [
+     {
+      "fr": "`char`",
+      "dar": "`char`",
+      "en": "`char`"
+     },
+     {
+      "fr": "un caractère",
+      "dar": "7erf wa7ed",
+      "en": "one character"
+     },
+     {
+      "fr": "`'G'`",
+      "dar": "`'G'`",
+      "en": "`'G'`"
+     }
+    ],
+    [
+     {
+      "fr": "`String`",
+      "dar": "`String`",
+      "en": "`String`"
+     },
+     {
+      "fr": "du texte (objet)",
+      "dar": "texte (objet)",
+      "en": "text (object)"
+     },
+     {
+      "fr": "`\"Sara\"`",
+      "dar": "`\"Sara\"`",
+      "en": "`\"Sara\"`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Types et calculs",
+    "dar": "Types w 7sab",
+    "en": "Types and arithmetic"
+   },
+   "code": "public class Variables {\n    public static void main(String[] args) {\n        int age = 21;\n        double moyenne = 14.75;\n        boolean admis = moyenne >= 10;\n        char groupe = 'G';\n        String nom = \"Yassine\";\n        var ville = \"Rabat\";              // type deviné : String\n\n        System.out.println(nom + \", \" + age + \" ans, \" + ville + \", groupe \" + groupe + \"22\");\n        System.out.println(\"Admis : \" + admis);\n        System.out.println(\"7 / 2   = \" + 7 / 2);       // division entière\n        System.out.println(\"7 / 2.0 = \" + 7 / 2.0);\n        System.out.println(\"7 % 2   = \" + 7 % 2);       // reste\n        System.out.println(\"(int) 14.75 = \" + (int) moyenne);\n        System.out.printf(\"Moyenne : %.1f%n\", moyenne);\n    }\n}",
+   "lang": "java",
+   "output": "Yassine, 21 ans, Rabat, groupe G22\nAdmis : true\n7 / 2   = 3\n7 / 2.0 = 3.5\n7 % 2   = 1\n(int) 14.75 = 14\nMoyenne : 14.8",
+   "note": {
+    "fr": "Le séparateur décimal de `printf` dépend de la langue du PC : `14,8` sur un Windows en français.",
+    "dar": "`printf` f Windows b français kay3ti `14,8`.",
+    "en": "The `printf` decimal separator depends on the system language."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Conditions, boucles, méthodes",
+    "dar": "3. Conditions, boucles, méthodes",
+    "en": "3. Conditions, loops, methods"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "if, for, while, switch",
+    "dar": "if, for, while, switch",
+    "en": "if, for, while, switch"
+   },
+   "code": "public class Boucles {\n    static String mention(double note) {\n        if (note >= 16) return \"Très bien\";\n        else if (note >= 14) return \"Bien\";\n        else if (note >= 10) return \"Passable\";\n        else return \"Non validé\";\n    }\n\n    public static void main(String[] args) {\n        double[] notes = {17, 9.5, 14};\n        for (double n : notes) {\n            System.out.println(n + \" -> \" + mention(n));\n        }\n\n        int somme = 0;\n        for (int i = 1; i <= 5; i++) somme += i;\n        System.out.println(\"1 + ... + 5 = \" + somme);\n\n        int x = 100, tours = 0;\n        while (x > 1) { x /= 2; tours++; }\n        System.out.println(\"Divisions par 2 : \" + tours);\n\n        int jour = 6;\n        String type = switch (jour) {\n            case 6, 7 -> \"week-end\";\n            default -> \"semaine\";\n        };\n        System.out.println(\"Jour \" + jour + \" : \" + type);\n    }\n}",
+   "lang": "java",
+   "output": "17.0 -> Très bien\n9.5 -> Non validé\n14.0 -> Bien\n1 + ... + 5 = 15\nDivisions par 2 : 6\nJour 6 : week-end"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Tableaux et chaînes",
+    "dar": "4. Tableaux w String",
+    "en": "4. Arrays and strings"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Tableaux, String, StringBuilder",
+    "dar": "Tableaux, String, StringBuilder",
+    "en": "Arrays, String, StringBuilder"
+   },
+   "code": "import java.util.Arrays;\n\npublic class Textes {\n    public static void main(String[] args) {\n        int[] t = {5, 2, 9};\n        Arrays.sort(t);\n        System.out.println(Arrays.toString(t) + \", taille \" + t.length);\n\n        String s = \" Java Avancé \";\n        System.out.println(s.trim().toUpperCase());\n        System.out.println(\"a;b;c\".split(\";\").length + \" morceaux\");\n\n        String a = new String(\"oui\"), b = new String(\"oui\");\n        System.out.println(\"==      : \" + (a == b));       // même objet ?\n        System.out.println(\"equals  : \" + a.equals(b));    // même texte ?\n\n        StringBuilder sb = new StringBuilder();\n        for (int i = 1; i <= 3; i++) sb.append(i).append('-');\n        System.out.println(sb);\n\n        try {\n            System.out.println(t[3]);\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"Erreur : \" + e.getMessage());\n        }\n    }\n}",
+   "lang": "java",
+   "output": "[2, 5, 9], taille 3\nJAVA AVANCÉ\n3 morceaux\n==      : false\nequals  : true\n1-2-3-\nErreur : Index 3 out of bounds for length 3"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`==` sur deux String peut donner `true` par hasard (textes écrits dans le code, partagés par la JVM), puis `false` sur une saisie. Utilise toujours `equals`.",
+    "dar": "`==` 3la String t9der t3ti `true` b sodfa, w mn b3d `false` f saisie. Dima `equals`.",
+    "en": "`==` on Strings may be `true` by luck (shared literals), then `false` on user input. Always use `equals`."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Une String ne change jamais : `s.trim()` renvoie une **nouvelle** chaîne. Pour assembler dans une boucle, `StringBuilder`.",
+    "dar": "String ma katbeddelch : `s.trim()` kat3ti wa7da **jdida**. F boucle, `StringBuilder`.",
+    "en": "A String never changes: `s.trim()` returns a **new** one. Use `StringBuilder` in loops."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-01",
+    "jv-02",
+    "jv-03",
+    "jv-04"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Classe + main ; javac puis java.",
+   "dar": "Classe + main ; javac w java.",
+   "en": "Class + main; javac then java."
+  },
+  {
+   "fr": "int / int = division entière.",
+   "dar": "int / int = division entière.",
+   "en": "int / int = integer division."
+  },
+  {
+   "fr": "Contenu : equals. Adresse : ==.",
+   "dar": "Contenu : equals. Adresse : ==.",
+   "en": "Content: equals. Reference: ==."
+  }
+ ]
+}

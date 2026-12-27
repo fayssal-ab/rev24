@@ -4,6 +4,7 @@ import { setCtx, L, single, multi, cmd, order, ex, fc, ref } from '../lib';
 import { exercises as oraExams } from './exams';
 import { c5, paramQuestions, paramExercises, paramFlashcards, paramReference } from './params';
 import { redoChapters, redoQuestions, redoExercises, redoReference } from './redo';
+import { suiteChapters, suiteQuestions, suiteExercises, suiteReference } from './suite';
 import type { Module } from '../../src/lib/schema';
 
 // ================= Chap 2 — Architecture =================
@@ -151,25 +152,20 @@ exs.push(
 export const module: Module = {
   id: 'oracle',
   title: L(['Administration Oracle 1 (DBA1)', 'Administration Oracle 1', 'Oracle Administration 1 (DBA1)']),
-  subtitle: L(['Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, paramètres (PFILE/SPFILE) et TP3, redo logs', 'Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1, paramètres w TP3, redo logs', 'Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1, parameters (PFILE/SPFILE) and lab 3, redo logs']),
+  subtitle: L(['Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, paramètres (PFILE/SPFILE) et TP3, redo logs, archivage, fichiers de contrôle, tablespaces', 'Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1, paramètres w TP3, redo logs', 'Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1, parameters (PFILE/SPFILE) and lab 3, redo logs']),
   color: '#163460',
   icon: 'layers',
   theme: 'crimson',
-  chapters: ['architecture', 'instance', 'tp1', 'o-params', 'tp3', 'o-redo'],
-  upcoming: [
-    { id: 'o-install', order: 1, title: L(['Chap 1 — Introduction et installation', 'Fasl 1 — Installation', 'Ch. 1 — Introduction and installation']) },
-    { id: 'o-archive', order: 6, title: L(['Chap 6 — Archivelog', 'Fasl 6 — Archivelog', 'Ch. 6 — Archivelog']) },
-    { id: 'o-control', order: 7, title: L(['Chap 7 — Fichiers de contrôle', 'Fasl 7 — Control files', 'Ch. 7 — Control files']) },
-    { id: 'o-tbs', order: 8, title: L(['Chap 8 — Tablespaces', 'Fasl 8 — Tablespaces', 'Ch. 8 — Tablespaces']) }
-  ],
+  chapters: ['o-install', 'architecture', 'instance', 'tp1', 'o-params', 'tp3', 'o-redo', 'o-archive', 'o-control', 'o-tbs'],
+  upcoming: [],
   annales: [],
-  weights: { instance: 5, architecture: 4, tp1: 3, tp3: 4, 'o-params': 4, 'o-redo': 5 }
+  weights: { instance: 5, architecture: 4, tp1: 3, tp3: 4, 'o-params': 4, 'o-redo': 5, 'o-install': 3, 'o-archive': 4, 'o-control': 4, 'o-tbs': 5 }
 };
 
 void [c4, annaleQuestions, annaleExercises, annaleFlashcards, oraExams]; // contrôle terminé : annale et examens blancs retirés
-export const chapters = [c1, c2, c3, c5, ...redoChapters];
-export const questions = [...qa, ...qi, ...paramQuestions, ...redoQuestions];
-export const exercises = [...exs, ...paramExercises, ...redoExercises];
+export const chapters = [c1, c2, c3, c5, ...redoChapters, ...suiteChapters];
+export const questions = [...qa, ...qi, ...paramQuestions, ...redoQuestions, ...suiteQuestions];
+export const exercises = [...exs, ...paramExercises, ...redoExercises, ...suiteExercises];
 export const flashcards = [...archFc, ...instFc, ...paramFlashcards];
 export const reference = [
   ref('r-or-1', 'SHOW PDBS · SHOW CON_NAME · SHOW SGA · SHOW PARAMETER x', ['Commandes SQL*Plus', 'SQL*Plus', 'SQL*Plus commands']),
@@ -182,6 +178,7 @@ export const reference = [
   ref('r-or-8', "ALTER SYSTEM KILL SESSION 'sid,serial#';", ['Tuer une session (ORA-00028)', 'Tue session', 'Kill a session']),
   ...paramReference,
   ...redoReference,
+  ...suiteReference,
   ref('r-or-9', 'v$session · v$sgainfo · v$sgastat · v$instance · v$pdbs · dba_users', ['Vues utiles', 'Vues', 'Useful views'])
 ];
 export const missions = [];

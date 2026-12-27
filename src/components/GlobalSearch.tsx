@@ -10,7 +10,12 @@ import { MODULES } from '../lib/content';
 import { SUBJECTS, norm, subjectById, type Resource } from '../lib/catalog';
 import { useResources } from '../lib/resources';
 
-export const useSearch = create<{ open: boolean; setOpen: (o: boolean) => void }>((set) => ({ open: false, setOpen: (open) => set({ open }) }));
+export const useSearch = create<{ open: boolean; initial: string; setOpen: (o: boolean) => void; openWith: (q: string) => void }>((set) => ({
+  open: false,
+  initial: '',
+  setOpen: (open) => set({ open, initial: '' }),
+  openWith: (initial) => set({ open: true, initial })
+}));
 
 type Hit = { kind: 'subject'; id: string; title: string; sub: string; to: string } | { kind: 'chapter'; id: string; title: string; sub: string; to: string } | { kind: 'doc'; id: string; r: Resource; sub: string };
 
@@ -38,7 +43,7 @@ export function GlobalSearch() {
   }, [setOpen]);
   useEffect(() => {
     if (open) {
-      setQ('');
+      setQ(useSearch.getState().initial);
       setSel(0);
       setTimeout(() => input.current?.focus(), 30);
     }
@@ -51,10 +56,18 @@ export function GlobalSearch() {
     const words = n.split(/\s+/);
     const match = (s: string) => words.every((w) => norm(s).includes(w));
     const out: Hit[] = [];
+    const inside: Hit[] = []; // the words are in a chapter's section titles, not in its own title
     for (const s of SUBJECTS) if (match(`${s.title.fr} ${s.title.en} ${s.id}`)) out.push({ kind: 'subject', id: s.id, title: tl(s.title), sub: t('search.module'), to: s.interactive ? `/m/${s.id}` : `/supports?module=${s.id}` });
     for (const c of content ?? [])
-      for (const ch of c.chapters)
-        if (match(`${ch.title.fr} ${ch.title.en} ${ch.summary.fr}`)) out.push({ kind: 'chapter', id: `${c.module.id}/${ch.id}`, title: tl(ch.title), sub: tl(c.module.title), to: `/m/${c.module.id}/c/${ch.id}` });
+      for (const ch of c.chapters) {
+        const hit: Hit = { kind: 'chapter', id: `${c.module.id}/${ch.id}`, title: tl(ch.title), sub: tl(c.module.title), to: `/m/${c.module.id}/c/${ch.id}` };
+        if (match(`${ch.title.fr} ${ch.title.en} ${ch.summary.fr}`)) out.push(hit);
+        else {
+          const h = ch.sections.find((s) => (s.type === 'heading' && match(`${s.body.fr} ${s.body.en} ${ch.title.fr}`)) || (s.type === 'demo' && match(`${s.title.fr} ${s.title.en}`)));
+          if (h) inside.push({ ...hit, sub: `${hit.sub} · ${tl(h.type === 'heading' ? h.body : h.type === 'demo' ? h.title : ch.title)}` });
+        }
+      }
+    out.push(...inside);
     for (const r of RESOURCES) if (match(`${r.title} ${r.kind} ${subjectById(r.subject)?.title.fr ?? ''}`)) out.push({ kind: 'doc', id: r.id, r, sub: tl(subjectById(r.subject)?.title) });
     return out.slice(0, 40);
   }, [q, content, tl, t, RESOURCES]);

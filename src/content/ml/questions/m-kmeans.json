@@ -1,0 +1,268 @@
+[
+ {
+  "id": "km-01",
+  "module": "ml",
+  "chapter": "m-kmeans",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Qu'est-ce qui distingue le non supervisé ?",
+   "dar": "Chno kaymeyyez non supervisé ?",
+   "en": "What makes learning unsupervised?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il n'y a pas de réponse `y` dans les données",
+     "dar": "ma kaynch `y` f data",
+     "en": "there is no answer `y` in the data"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il y a moins de lignes",
+     "dar": "a9ell ster",
+     "en": "there are fewer rows"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il n'y a pas de variables",
+     "dar": "ma kaynch variables",
+     "en": "there are no variables"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "L'algorithme cherche des **groupes** tout seul, à toi de leur donner un nom.",
+   "dar": "Algorithme kay9elleb **groupes** bo7do, nta katsemmihom.",
+   "en": "The algorithm finds **groups**; you name them."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "kmeans"
+  ]
+ },
+ {
+  "id": "km-02",
+  "module": "ml",
+  "chapter": "m-kmeans",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "L'algorithme k-means :",
+   "dar": "Algorithme k-means :",
+   "en": "The k-means algorithm:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Choisir K centres de départ",
+     "dar": "Khtar K centres",
+     "en": "Choose K starting centres"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Affecter chaque point au centre le plus proche",
+     "dar": "Kol point l a9reb centre",
+     "en": "Assign each point to the nearest centre"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Recalculer chaque centre = moyenne de son groupe",
+     "dar": "Centre = moyenne dyal groupe",
+     "en": "Move each centre to its group mean"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Répéter jusqu'à ce que rien ne bouge",
+     "dar": "3awed 7ta ma yt7errek walou",
+     "en": "Repeat until nothing moves"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Affecter, recalculer, affecter, recalculer…",
+   "dar": "Affecter, 7seb, 3awed…",
+   "en": "Assign, update, assign, update…"
+  },
+  "tags": [
+   "kmeans"
+  ]
+ },
+ {
+  "id": "km-03",
+  "module": "ml",
+  "chapter": "m-kmeans",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Groupe {2, 4, 9} en une dimension. Quel est son nouveau centre ?",
+   "dar": "Groupe {2, 4, 9}. Centre jdid ?",
+   "en": "Group {2, 4, 9} in one dimension. What is its new centre?"
+  },
+  "answer": 5,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "(2 + 4 + 9) / 3 = **5**. Ce n'est pas forcément un point des données.",
+   "dar": "15 / 3 = **5**.",
+   "en": "15 / 3 = **5**; not necessarily a data point."
+  },
+  "wrongExplanations": {
+   "4": {
+    "fr": "C'est la médiane.",
+    "dar": "Médiane.",
+    "en": "That is the median."
+   }
+  },
+  "tags": [
+   "kmeans"
+  ]
+ },
+ {
+  "id": "km-04",
+  "module": "ml",
+  "chapter": "m-kmeans",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi ne pas choisir le K qui donne la plus petite inertie ?",
+   "dar": "3lach ma nkhtarouch K li 3ndo a9ell inertie ?",
+   "en": "Why not pick the K with the smallest inertia?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "elle baisse toujours quand K augmente",
+     "dar": "dima katn9es mlli K kaytla3",
+     "en": "it always decreases as K grows"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "elle est aléatoire",
+     "dar": "aléatoire",
+     "en": "it is random"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "elle augmente avec K",
+     "dar": "kattla3 m3a K",
+     "en": "it grows with K"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Avec K = nombre de points, elle vaut 0. On cherche le **coude**, et on regarde la silhouette.",
+   "dar": "K = nombre de points → 0. N9elbo 3la **coude**.",
+   "en": "With K = number of points it is 0. Look for the **elbow** and the silhouette."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "kmeans"
+  ]
+ },
+ {
+  "id": "km-05",
+  "module": "ml",
+  "chapter": "m-kmeans",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Revenu en DH (0 à 50 000) et âge (18 à 80), sans standardiser. Que fait k-means ?",
+   "dar": "Revenu (0-50 000) w âge (18-80), bla standardisation ?",
+   "en": "Income (0–50,000) and age (18–80), not standardised. What does k-means do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il ne regarde presque que le revenu",
+     "dar": "kaychouf ghir revenu",
+     "en": "it looks almost only at income"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il ne regarde que l'âge",
+     "dar": "ghir âge",
+     "en": "only at age"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il refuse",
+     "dar": "kayrfed",
+     "en": "it refuses"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "La distance est dominée par la plus grande échelle : **standardise d'abord**.",
+   "dar": "Distance kat7kem fiha échelle kbira : **standardisi**.",
+   "en": "The largest scale dominates the distance: **standardise first**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "standardisation"
+  ]
+ }
+]

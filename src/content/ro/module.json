@@ -19,7 +19,10 @@
   "euler",
   "particuliers",
   "arbres",
-  "dijkstra"
+  "dijkstra",
+  "bellman",
+  "flots",
+  "pert"
  ],
  "upcoming": [],
  "annales": [],
@@ -29,6 +32,9 @@
   "arbres": 3,
   "dijkstra": 3,
   "euler": 2,
-  "particuliers": 1
+  "particuliers": 1,
+  "bellman": 1,
+  "flots": 1,
+  "pert": 1
  }
 }

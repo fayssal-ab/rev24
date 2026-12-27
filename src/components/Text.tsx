@@ -5,9 +5,11 @@ import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-ini';
 import 'prismjs/components/prism-clike';
 import 'prismjs/components/prism-java';
+import 'prismjs/components/prism-sql';
 import type { L10n } from '../lib/schema';
 import { useStore } from '../store/store';
 import { useT } from '../hooks/useT';
+import { Icon } from './Icon';
 
 /**
  * Typeset plain-text maths the way the professor writes it: H0 → H₀ (italic variable + subscript),
@@ -211,14 +213,44 @@ export function guessLang(code: string, fallback: string): string {
   return fallback;
 }
 
+/** Code block: copy button, and a line-wrap switch on phones when a line is too long for the screen. */
 export function Code({ code, lang = 'bash', className = '' }: { code: string; lang?: string; className?: string }) {
+  const { t } = useT();
+  const [copied, setCopied] = useState(false);
+  const [wrap, setWrap] = useState(false);
   const html = useMemo(() => {
     const g = Prism.languages[lang === 'text' ? 'plain' : lang];
     return g ? Prism.highlight(code, g, lang) : code.replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'));
   }, [code, lang]);
+  const long = useMemo(() => code.split('\n').some((l) => l.length > 38), [code]);
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => setCopied(false), 1600);
+    return () => clearTimeout(id);
+  }, [copied]);
+  const copy = () => {
+    navigator.clipboard?.writeText(code).then(
+      () => setCopied(true),
+      () => undefined
+    );
+  };
+  const btn = 'inline-flex min-h-[32px] items-center gap-1 rounded-md px-2 text-[11.5px] font-semibold text-muted transition hover:bg-surface hover:text-fg';
   return (
-    <pre className={`overflow-x-auto rounded-xl border border-line bg-surface2 p-3 text-[13px] leading-relaxed lg:text-[14.5px] ${className}`}>
-      <code dangerouslySetInnerHTML={{ __html: html }} />
-    </pre>
+    <div className={`overflow-hidden rounded-xl border border-line bg-surface2 text-[13px] leading-relaxed lg:text-[14.5px] ${className}`}>
+      <div className="flex items-center justify-end gap-1 border-b border-line/70 px-1.5 font-sans print:hidden">
+        <span className="mr-auto pl-1.5 font-mono text-[10.5px] uppercase tracking-wider text-muted">{lang === 'text' ? '' : lang}</span>
+        {long && (
+          <button type="button" className={`${btn} sm:hidden`} onClick={() => setWrap(!wrap)} aria-pressed={wrap}>
+            <Icon name="list" size={13} /> {t(wrap ? 'code.scroll' : 'code.wrap')}
+          </button>
+        )}
+        <button type="button" className={`${btn} ${copied ? '!text-ok' : ''}`} onClick={copy} data-testid="copy-code">
+          <Icon name={copied ? 'check' : 'copy'} size={13} /> <span aria-live="polite">{t(copied ? 'code.copied' : 'code.copy')}</span>
+        </button>
+      </div>
+      <pre className={`p-3 ${wrap ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : 'scroll-thin overflow-x-auto'}`}>
+        <code dangerouslySetInnerHTML={{ __html: html }} />
+      </pre>
+    </div>
   );
 }

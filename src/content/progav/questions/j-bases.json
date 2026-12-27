@@ -1,0 +1,209 @@
+[
+ {
+  "id": "jv-01",
+  "module": "progav",
+  "chapter": "j-bases",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Que vaut `7 / 2` en Java (deux int) ?",
+   "dar": "Ch7al `7 / 2` f Java (jouj int) ?",
+   "en": "What is `7 / 2` in Java (two ints)?"
+  },
+  "answer": 3,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Deux entiers → division **entière** : la partie décimale est coupée.",
+   "dar": "Jouj int → division **entière**.",
+   "en": "Two ints → **integer** division."
+  },
+  "wrongExplanations": {
+   "3.5": {
+    "fr": "Il faudrait `7 / 2.0`.",
+    "dar": "Khass `7 / 2.0`.",
+    "en": "That needs `7 / 2.0`."
+   }
+  },
+  "tags": [
+   "types"
+  ]
+ },
+ {
+  "id": "jv-02",
+  "module": "progav",
+  "chapter": "j-bases",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Comment comparer le **contenu** de deux String ?",
+   "dar": "Kifach t9aren **contenu** dyal jouj String ?",
+   "en": "How do you compare the **content** of two Strings?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "a.equals(b)",
+     "dar": "a.equals(b)",
+     "en": "a.equals(b)"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "a == b",
+     "dar": "a == b",
+     "en": "a == b"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "a = b",
+     "dar": "a = b",
+     "en": "a = b"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`==` compare les **adresses** (même objet ?), `equals` compare le texte.",
+   "dar": "`==` kay9aren **adresses**, `equals` kay9aren texte.",
+   "en": "`==` compares **references**; `equals` compares the text."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Vrai seulement si c'est le même objet.",
+    "dar": "Ghir ila nefs objet.",
+    "en": "True only for the same object."
+   },
+   "c": {
+    "fr": "C'est une affectation.",
+    "dar": "Hadi affectation.",
+    "en": "That is an assignment."
+   }
+  },
+  "tags": [
+   "string"
+  ]
+ },
+ {
+  "id": "jv-03",
+  "module": "progav",
+  "chapter": "j-bases",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un tableau de taille 3 : quel est le dernier indice valide ?",
+   "dar": "Tableau taille 3 : chno akhir indice ?",
+   "en": "An array of size 3: what is the last valid index?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "2",
+     "dar": "2",
+     "en": "2"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "3",
+     "dar": "3",
+     "en": "3"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "1",
+     "dar": "1",
+     "en": "1"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Les indices vont de 0 à `length - 1`. `t[3]` lance `ArrayIndexOutOfBoundsException`.",
+   "dar": "Mn 0 l `length - 1`.",
+   "en": "Indices go from 0 to `length - 1`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Hors limites.",
+    "dar": "Barra.",
+    "en": "Out of bounds."
+   },
+   "c": {
+    "fr": "C'est le deuxième.",
+    "dar": "Hada tani.",
+    "en": "That is the second one."
+   }
+  },
+  "tags": [
+   "tableaux"
+  ]
+ },
+ {
+  "id": "jv-04",
+  "module": "progav",
+  "chapter": "j-bases",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "De ton code à l'exécution :",
+   "dar": "Mn code l exécution :",
+   "en": "From source to execution:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Écrire Bonjour.java",
+     "dar": "Kteb Bonjour.java",
+     "en": "Write Bonjour.java"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "javac produit Bonjour.class (bytecode)",
+     "dar": "javac → Bonjour.class",
+     "en": "javac produces Bonjour.class (bytecode)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "java lance la JVM",
+     "dar": "java kaylanci JVM",
+     "en": "java starts the JVM"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "La JVM exécute main",
+     "dar": "JVM katexécuti main",
+     "en": "The JVM runs main"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Le même .class tourne sur Windows, Linux ou Mac : seule la JVM change.",
+   "dar": "Nefs .class f Windows, Linux, Mac.",
+   "en": "The same .class runs on any OS: only the JVM changes."
+  },
+  "tags": [
+   "jvm"
+  ]
+ }
+]

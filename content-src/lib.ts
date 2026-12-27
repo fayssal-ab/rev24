@@ -10,7 +10,7 @@ export const L = (t: T): L10n => (typeof t === 'string' ? { fr: t, dar: t, en: t
 // ---------- sections ----------
 export const h = (t: T): Section => ({ type: 'heading', body: L(t) });
 export const p = (t: T): Section => ({ type: 'text', body: L(t) });
-export const code = (c: string, lang: 'bash' | 'python' | 'ini' | 'text' | 'java' | 'xml' = 'bash', cap?: T): Section => ({ type: 'code', lang, code: c, ...(cap ? { caption: L(cap) } : {}) });
+export const code = (c: string, lang: 'bash' | 'python' | 'ini' | 'text' | 'java' | 'xml' | 'sql' = 'bash', cap?: T): Section => ({ type: 'code', lang, code: c, ...(cap ? { caption: L(cap) } : {}) });
 export const tex = (t: string, cap?: T): Section => ({ type: 'formula', tex: t, ...(cap ? { caption: L(cap) } : {}) });
 export const tip = (t: T): Section => ({ type: 'callout', kind: 'tip', body: L(t) });
 export const trap = (t: T): Section => ({ type: 'callout', kind: 'trap', body: L(t) });
@@ -45,11 +45,12 @@ export const copy = (title: T, statement: T | null, lines: CopyLine[], result?: 
   ...(result ? { result: L(result) } : {})
 });
 /** W3Schools-style example. `output` must be the real output of `code` (run it before pasting). */
-export const demo = (title: T, codeStr: string, output?: string, opts: { file?: [string, string]; note?: T } = {}): Section => ({
+export const demo = (title: T, codeStr: string, output?: string, opts: { file?: [string, string]; note?: T; lang?: 'python' | 'bash' | 'text' | 'java' | 'sql' } = {}): Section => ({
   type: 'demo',
   title: L(title),
   ...(opts.file ? { file: { name: opts.file[0], content: opts.file[1] } } : {}),
   code: codeStr,
+  ...(opts.lang ? { lang: opts.lang } : {}),
   ...(output ? { output } : {}),
   ...(opts.note ? { note: L(opts.note) } : {})
 });

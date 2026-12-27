@@ -11,14 +11,14 @@ import { QuizRunner } from './QuizRunner';
 import type { UIKey } from '../i18n/ui';
 
 const CALLOUT: Record<string, { icon: string; cls: string; head: string; key: UIKey }> = {
-  tip: { icon: 'bulb', cls: 'border-accent2/40 bg-accent2/[0.06]', head: 'text-accent2', key: 'callout.tip' },
+  tip: { icon: 'bulb', cls: 'border-accent2/40 bg-accent2/[0.06]', head: 'text-code', key: 'callout.tip' },
   trap: { icon: 'alert', cls: 'border-bad/40 bg-bad/[0.06]', head: 'text-bad', key: 'callout.trap' },
   exam: { icon: 'star', cls: 'border-warn/50 bg-warn/[0.07]', head: 'text-warn', key: 'callout.exam' },
   def: { icon: 'book', cls: 'border-accent/40 bg-accent/[0.06]', head: 'text-accent', key: 'callout.def' },
   example: { icon: 'compass', cls: 'border-line bg-surface2/70', head: 'text-fg', key: 'callout.example' },
   darija: { icon: 'chat', cls: 'border-accent/30 bg-surface', head: 'text-accent', key: 'callout.darija' },
   key: { icon: 'target', cls: 'border-fg/80 bg-surface border-2', head: 'text-fg', key: 'callout.key' },
-  formula: { icon: 'sigma', cls: 'border-navy/30 bg-navy/[0.04] dark:border-accent2/30 dark:bg-accent2/[0.06]', head: 'text-accent2', key: 'callout.formula' }
+  formula: { icon: 'sigma', cls: 'border-navy/30 bg-navy/[0.04] dark:border-accent2/30 dark:bg-accent2/[0.06]', head: 'text-code', key: 'callout.formula' }
 };
 
 /** Table cells: `$…$` is typeset with KaTeX, plain numbers stay readable, other strings are code-like. */
@@ -27,12 +27,12 @@ const NUM_CELL = /^[\d\s,.∞%()+=−–-]+$/;
 const MARK_CELL = /^\s*([✓✗])/;
 /** Same look in every module (the data-analysis tables): first column = key (accent), code cells in mono colour, ✓ / ✗ in green / red. */
 function cellClass(c: unknown, col = 1): string {
-  if (typeof c !== 'string') return col === 0 ? 'font-semibold text-accent2' : '';
+  if (typeof c !== 'string') return col === 0 ? 'font-semibold text-code' : '';
   const m = MARK_CELL.exec(c);
   if (m) return `font-mono font-bold text-[13.5px] lg:text-[15px] ${m[1] === '✓' ? 'text-ok' : 'text-bad'}`;
   if (TEX_CELL.test(c)) return 'whitespace-nowrap text-[15px] text-fg lg:text-[17px]';
   if (NUM_CELL.test(c)) return 'font-mono tabular-nums text-[13.5px] text-fg lg:text-[15px]';
-  return 'font-mono text-[13px] text-accent2 lg:text-[14.5px]';
+  return 'font-mono text-[13px] text-code lg:text-[14.5px]';
 }
 
 /** A worked solution shown one step at a time (the number of steps revealed is saved on the device). */

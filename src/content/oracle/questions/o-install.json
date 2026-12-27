@@ -1,0 +1,255 @@
+[
+ {
+  "id": "or-200",
+  "module": "oracle",
+  "chapter": "o-install",
+  "difficulty": 1,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Que garantit un SGBD ?",
+   "dar": "Chno kaydmen SGBD ?",
+   "en": "What does a DBMS guarantee?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'intégrité des données",
+     "dar": "intégrité",
+     "en": "data integrity"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "les accès concurrents",
+     "dar": "accès concurrents",
+     "en": "concurrent access"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la sécurité",
+     "dar": "sécurité",
+     "en": "security"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "la vitesse du réseau",
+     "dar": "ser3a dyal réseau",
+     "en": "network speed"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Avec aussi l'indépendance physique, l'optimisation des requêtes et la reprise après panne.",
+   "dar": "W 7ta indépendance physique, optimisation, reprise après panne.",
+   "en": "Plus physical independence, query optimisation and crash recovery."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Il n'agit pas sur le réseau.",
+    "dar": "Ma 3ndo 3ala9a m3a réseau.",
+    "en": "It does not control the network."
+   }
+  },
+  "tags": [
+   "sgbd"
+  ]
+ },
+ {
+  "id": "or-201",
+  "module": "oracle",
+  "chapter": "o-install",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "ORACLE_SID désigne…",
+   "dar": "ORACLE_SID howa…",
+   "en": "ORACLE_SID is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le nom de l'instance",
+     "dar": "smiya dyal instance",
+     "en": "the instance name"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le dossier du logiciel",
+     "dar": "dossier dyal logiciel",
+     "en": "the software folder"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le port d'écoute",
+     "dar": "port",
+     "en": "the listener port"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ORACLE_BASE = racine Oracle ; ORACLE_HOME = logiciel d'une version ; ORACLE_SID = instance.",
+   "dar": "BASE = racine ; HOME = logiciel ; SID = instance.",
+   "en": "BASE = Oracle root; HOME = software; SID = instance."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est ORACLE_HOME.",
+    "dar": "ORACLE_HOME.",
+    "en": "That is ORACLE_HOME."
+   },
+   "c": {
+    "fr": "C'est 1521, dans listener.ora.",
+    "dar": "1521, f listener.ora.",
+    "en": "That is 1521, in listener.ora."
+   }
+  },
+  "tags": [
+   "installation"
+  ]
+ },
+ {
+  "id": "or-202",
+  "module": "oracle",
+  "chapter": "o-install",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`INSERT …;` puis `CREATE TABLE …;` puis `ROLLBACK;` Et la ligne insérée ?",
+   "dar": "`INSERT` mn b3d `CREATE TABLE` mn b3d `ROLLBACK`. W ster ?",
+   "en": "`INSERT …;` then `CREATE TABLE …;` then `ROLLBACK;` What about the row?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "elle reste : le CREATE a validé",
+     "dar": "kayb9a : CREATE dar COMMIT",
+     "en": "it stays: CREATE committed"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "elle est annulée",
+     "dar": "kaytms7",
+     "en": "it is undone"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "erreur",
+     "dar": "erreur",
+     "en": "error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un ordre **DDL** fait un COMMIT implicite.",
+   "dar": "**DDL** kaydir COMMIT implicite.",
+   "en": "A **DDL** statement commits implicitly."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "transaction"
+  ]
+ },
+ {
+  "id": "or-203",
+  "module": "oracle",
+  "chapter": "o-install",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Installer Oracle 19c sous Windows :",
+   "dar": "Installi Oracle 19c f Windows :",
+   "en": "Installing Oracle 19c on Windows:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Décompresser le zip dans ORACLE_HOME",
+     "dar": "Décompressi zip f ORACLE_HOME",
+     "en": "Unzip into ORACLE_HOME"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Lancer setup.exe en administrateur",
+     "dar": "setup.exe administrateur",
+     "en": "Run setup.exe as administrator"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Créer une base (classe Bureau)",
+     "dar": "Créer base (Bureau)",
+     "en": "Create a database (Desktop class)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Choisir SID, mot de passe, conteneur et PDB",
+     "dar": "SID, mdp, CDB w PDB",
+     "en": "Choose SID, password, container and PDB"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Vérifier avec sqlplus / as sysdba",
+     "dar": "Vérifi b sqlplus / as sysdba",
+     "en": "Check with sqlplus / as sysdba"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "En 19c, le zip se décompresse **directement** dans le futur ORACLE_HOME.",
+   "dar": "F 19c, zip kaytfte7 **direct** f ORACLE_HOME.",
+   "en": "In 19c you unzip **directly** into the future ORACLE_HOME."
+  },
+  "tags": [
+   "installation"
+  ]
+ }
+]

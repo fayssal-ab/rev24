@@ -13,10 +13,11 @@ import * as users from './users';
 import * as disques from './disques';
 import * as lvm from './lvm';
 import * as raid from './raid';
+import * as reseau from './reseau';
 import { missions as allMissions } from './missions';
 
 void [ccblanc, ccexams]; // CC terminé : tous les chapitres sont rouverts, examens blancs retirés
-const parts = [intro, tp1, installfhs, demarrage, grub, systemd, paquets, users, disques, lvm, raid];
+const parts = [intro, tp1, installfhs, demarrage, grub, systemd, paquets, users, disques, lvm, raid, reseau];
 export const missions = allMissions;
 
 export const module: Module = {
@@ -29,7 +30,7 @@ export const module: Module = {
   chapters: parts.map((p) => p.chapter.id),
   upcoming: [],
   annales: [],
-  weights: { demarrage: 6, 'install-fhs': 5, grub: 5, systemd: 5, intro: 3, tp1: 3, paquets: 3, users: 4, disques: 5, lvm: 5, raid: 5 }
+  weights: { demarrage: 6, 'install-fhs': 5, grub: 5, systemd: 5, intro: 3, tp1: 3, paquets: 3, users: 4, disques: 5, lvm: 5, raid: 5, reseau: 2 }
 };
 
 export const chapters = parts.map((p) => p.chapter);

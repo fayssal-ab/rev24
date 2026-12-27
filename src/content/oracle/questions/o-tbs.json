@@ -1,0 +1,228 @@
+[
+ {
+  "id": "or-230",
+  "module": "oracle",
+  "chapter": "o-tbs",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Du plus grand au plus petit (structure logique) :",
+   "dar": "Mn l-kbir l sghir (logique) :",
+   "en": "From largest to smallest (logical structure):"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Tablespace",
+     "dar": "Tablespace",
+     "en": "Tablespace"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Segment",
+     "dar": "Segment",
+     "en": "Segment"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Extent",
+     "dar": "Extent",
+     "en": "Extent"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Bloc Oracle",
+     "dar": "Bloc Oracle",
+     "en": "Oracle block"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": {
+   "fr": "Une table = un **segment**, fait d'**extents**, faits de **blocs** (8 Ko par défaut).",
+   "dar": "Table = **segment** → **extents** → **blocs** (8 Ko).",
+   "en": "A table = one **segment** → **extents** → **blocks** (8 KB default)."
+  },
+  "tags": [
+   "tablespace"
+  ]
+ },
+ {
+  "id": "or-231",
+  "module": "oracle",
+  "chapter": "o-tbs",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`ORA-01653: unable to extend table …` Que faire ?",
+   "dar": "`ORA-01653` : chno dir ?",
+   "en": "`ORA-01653: unable to extend table …` What to do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "agrandir ou ajouter un datafile",
+     "dar": "kebber wla zid datafile",
+     "en": "resize or add a data file"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "redémarrer",
+     "dar": "redemarri",
+     "en": "restart"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "donner un quota",
+     "dar": "quota",
+     "en": "grant a quota"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le tablespace est plein : `RESIZE`, `AUTOEXTEND ON` ou `ADD DATAFILE`.",
+   "dar": "Tablespace 3amer : `RESIZE`, `AUTOEXTEND`, `ADD DATAFILE`.",
+   "en": "The tablespace is full: `RESIZE`, `AUTOEXTEND ON` or `ADD DATAFILE`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le quota manquant donne ORA-01950 ou ORA-01536.",
+    "dar": "Quota = ORA-01950 / 01536.",
+    "en": "A quota issue gives ORA-01950 or ORA-01536."
+   }
+  },
+  "tags": [
+   "tablespace"
+  ]
+ },
+ {
+  "id": "or-232",
+  "module": "oracle",
+  "chapter": "o-tbs",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Blocs de 8 Ko, datafile smallfile : 2²² blocs au maximum. Taille maximale en Go (environ) ?",
+   "dar": "Blocs 8 Ko, 2²² blocs max. Taille max b Go ?",
+   "en": "8 KB blocks, smallfile data file: about 2²² blocks. Maximum size in GB (approx.)?"
+  },
+  "answer": 32,
+  "tolerance": 0.5,
+  "explanation": {
+   "fr": "4 194 304 × 8 Ko ≈ **32 Go**. Au-delà : plusieurs fichiers ou `BIGFILE`.",
+   "dar": "≈ **32 Go**. Ktar : bzaf fichiers wla `BIGFILE`.",
+   "en": "≈ **32 GB**. Beyond that: several files or `BIGFILE`."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "tablespace"
+  ]
+ },
+ {
+  "id": "or-233",
+  "module": "oracle",
+  "chapter": "o-tbs",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Où vont les gros tris qui ne tiennent pas en mémoire ?",
+   "dar": "Fin kaymchiw les tris l-kbar ?",
+   "en": "Where do large sorts go when memory is not enough?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "TEMP",
+     "dar": "TEMP",
+     "en": "TEMP"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "UNDOTBS1",
+     "dar": "UNDOTBS1",
+     "en": "UNDOTBS1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "SYSAUX",
+     "dar": "SYSAUX",
+     "en": "SYSAUX"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "TEMP = tris. UNDO = anciennes valeurs (rollback, lecture cohérente).",
+   "dar": "TEMP = tris. UNDO = valeurs l9dam.",
+   "en": "TEMP = sorts. UNDO = old values."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il garde les anciennes valeurs.",
+    "dar": "Valeurs l9dam.",
+    "en": "It keeps old values."
+   },
+   "c": {
+    "fr": "Il aide SYSTEM.",
+    "dar": "Kay3awen SYSTEM.",
+    "en": "It assists SYSTEM."
+   }
+  },
+  "tags": [
+   "tablespace"
+  ]
+ },
+ {
+  "id": "or-234",
+  "module": "oracle",
+  "chapter": "o-tbs",
+  "difficulty": 2,
+  "kind": "command",
+  "prompt": {
+   "fr": "Supprime le tablespace TS_TEST avec ses objets et ses fichiers.",
+   "dar": "Mse7 TS_TEST b objets w fichiers.",
+   "en": "Drop tablespace TS_TEST with its objects and files."
+  },
+  "answer": [
+   "DROP TABLESPACE TS_TEST INCLUDING CONTENTS AND DATAFILES;",
+   "drop tablespace ts_test including contents and datafiles;"
+  ],
+  "explanation": {
+   "fr": "Sans `AND DATAFILES`, le fichier reste sur le disque.",
+   "dar": "Bla `AND DATAFILES`, fichier kayb9a.",
+   "en": "Without `AND DATAFILES` the file stays on disk."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "tablespace"
+  ]
+ }
+]

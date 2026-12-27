@@ -1,0 +1,186 @@
+{
+ "id": "j-poo",
+ "module": "progav",
+ "order": 2,
+ "title": {
+  "fr": "Classes et objets",
+  "dar": "Classes w objets",
+  "en": "Classes and objects"
+ },
+ "summary": {
+  "fr": "Attributs, constructeur, encapsulation, static, références, equals/hashCode et records.",
+  "dar": "Attributs, constructeur, encapsulation, static, références, equals/hashCode w records.",
+  "en": "Fields, constructor, encapsulation, static, references, equals/hashCode and records."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Une **classe** est un plan ; un **objet** est ce qu'on construit avec `new`. Les données sont `private`, les actions sont des méthodes.",
+    "dar": "**Classe** = plan ; **objet** = li kanbniw b `new`. Données `private`, actions = méthodes.",
+    "en": "A **class** is a blueprint; an **object** is built with `new`. Data is `private`, actions are methods."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "La classe est le **moule**, les objets sont les **gâteaux**. Un seul moule, mille gâteaux, chacun avec son propre contenu.",
+    "dar": "Classe = **moule**, objets = **gâteaux**. Moule wa7ed, bzaf dyal gâteaux, kol wa7ed b contenu dyalo.",
+    "en": "The class is the **mould**, the objects are the **cakes**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Une classe complète",
+    "dar": "1. Classe kamla",
+    "en": "1. A complete class"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Compte bancaire",
+    "dar": "Compte bancaire",
+    "en": "Bank account"
+   },
+   "code": "public class Banque {\n    public static void main(String[] args) {\n        Compte c1 = new Compte(\"Sara\", 1000);\n        Compte c2 = new Compte(\"Omar\", 200);\n        c1.deposer(500);\n        System.out.println(\"Retrait de 900 chez Omar : \" + c2.retirer(900));\n        System.out.println(c1);\n        System.out.println(c2);\n        System.out.println(\"Nombre de comptes : \" + Compte.getNbComptes());\n\n        Compte c3 = c1;            // pas une copie : la même boîte\n        c3.deposer(1);\n        System.out.println(\"Solde de c1 : \" + c1.getSolde());\n    }\n}\n\nclass Compte {\n    private static int nbComptes = 0;      // partagé par tous les comptes\n    private final int numero;              // ne change plus après le constructeur\n    private final String titulaire;\n    private double solde;\n\n    Compte(String titulaire, double solde) {\n        this.titulaire = titulaire;\n        this.solde = solde;\n        this.numero = ++nbComptes;\n    }\n\n    void deposer(double montant) {\n        if (montant <= 0) throw new IllegalArgumentException(\"Montant invalide\");\n        solde += montant;\n    }\n\n    boolean retirer(double montant) {\n        if (montant <= 0 || montant > solde) return false;\n        solde -= montant;\n        return true;\n    }\n\n    double getSolde() { return solde; }\n    static int getNbComptes() { return nbComptes; }\n\n    @Override public String toString() {\n        return \"Compte n°\" + numero + \" (\" + titulaire + \") : \" + solde + \" DH\";\n    }\n}",
+   "lang": "java",
+   "output": "Retrait de 900 chez Omar : false\nCompte n°1 (Sara) : 1500.0 DH\nCompte n°2 (Omar) : 200.0 DH\nNombre de comptes : 2\nSolde de c1 : 1501.0"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Mot",
+     "dar": "Kelma",
+     "en": "Word"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`this`",
+      "dar": "`this`",
+      "en": "`this`"
+     },
+     {
+      "fr": "l'objet en cours",
+      "dar": "l-objet li khddam daba",
+      "en": "the current object"
+     }
+    ],
+    [
+     {
+      "fr": "`static`",
+      "dar": "`static`",
+      "en": "`static`"
+     },
+     {
+      "fr": "appartient à la classe, partagé par tous",
+      "dar": "dyal classe, partagé",
+      "en": "belongs to the class, shared"
+     }
+    ],
+    [
+     {
+      "fr": "`final`",
+      "dar": "`final`",
+      "en": "`final`"
+     },
+     {
+      "fr": "ne change plus après la première valeur",
+      "dar": "ma kaytbeddelch",
+      "en": "assigned once"
+     }
+    ],
+    [
+     {
+      "fr": "`private` / `public`",
+      "dar": "`private` / `public`",
+      "en": "`private` / `public`"
+     },
+     {
+      "fr": "visible dans la classe / partout",
+      "dar": "f classe / f kol blassa",
+      "en": "class only / everywhere"
+     }
+    ],
+    [
+     {
+      "fr": "`@Override`",
+      "dar": "`@Override`",
+      "en": "`@Override`"
+     },
+     {
+      "fr": "je redéfinis une méthode existante : le compilateur vérifie",
+      "dar": "kan3awed méthode kayna",
+      "en": "I redefine an existing method: the compiler checks"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Égalité et records",
+    "dar": "2. Égalité w records",
+    "en": "2. Equality and records"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "equals, hashCode, record",
+    "dar": "equals, hashCode, record",
+    "en": "equals, hashCode, record"
+   },
+   "code": "import java.util.HashSet;\nimport java.util.Objects;\nimport java.util.Set;\n\npublic class Egalite {\n    public static void main(String[] args) {\n        Set<Point> points = new HashSet<>();\n        points.add(new Point(1, 2));\n        points.add(new Point(1, 2));\n        System.out.println(\"Points différents : \" + points.size());\n\n        Etudiant e = new Etudiant(1, \"Sara\");\n        System.out.println(e + \" / \" + e.nom());\n        System.out.println(e.equals(new Etudiant(1, \"Sara\")));\n    }\n}\n\nclass Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n\n    @Override public boolean equals(Object o) {\n        return o instanceof Point p && p.x == x && p.y == y;\n    }\n    @Override public int hashCode() { return Objects.hash(x, y); }\n}\n\nrecord Etudiant(int id, String nom) { }     // constructeur, accesseurs, equals, toString offerts",
+   "lang": "java",
+   "output": "Points différents : 1\nEtudiant[id=1, nom=Sara] / Sara\ntrue"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`equals` et `hashCode` vont **ensemble**. Avec un `record`, c'est déjà fait.",
+    "dar": "`equals` w `hashCode` **bjouj**. B `record`, wajdin.",
+    "en": "`equals` and `hashCode` go **together**. A `record` does both."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-10",
+    "jv-11",
+    "jv-12",
+    "jv-13"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "private + méthodes = encapsulation.",
+   "dar": "private + méthodes = encapsulation.",
+   "en": "private + methods = encapsulation."
+  },
+  {
+   "fr": "= copie la référence, pas l'objet.",
+   "dar": "= kaycopier référence.",
+   "en": "= copies the reference, not the object."
+  },
+  {
+   "fr": "record : classe de données immuable en une ligne.",
+   "dar": "record : classe données f ster.",
+   "en": "record: immutable data class in one line."
+  }
+ ]
+}

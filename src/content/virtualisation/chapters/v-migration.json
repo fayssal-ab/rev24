@@ -1,0 +1,434 @@
+{
+ "id": "v-migration",
+ "module": "virtualisation",
+ "order": 8,
+ "title": {
+  "fr": "Chap 4 — Réseaux virtuels et migration",
+  "dar": "Fasl 4 — Réseaux virtuels w migration",
+  "en": "Ch. 4 — Virtual networks and migration"
+ },
+ "summary": {
+  "fr": "Commutateurs virtuels, VLAN, redondance, migration à froid et à chaud, HA, P2V.",
+  "dar": "Switch virtuels, VLAN, redondance, migration à froid w à chaud, HA, P2V.",
+  "en": "Virtual switches, VLANs, redundancy, cold and live migration, HA, P2V."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un **commutateur virtuel** relie les VMs entre elles et au monde réel. La **migration à chaud** déplace une VM allumée d'un hôte à l'autre sans que l'utilisateur le voie.",
+    "dar": "**Switch virtuel** kayrbet VMs m3a b3diathom w m3a barra. **Migration à chaud** kat7errek VM cha3la bla ma y7ess user.",
+    "en": "A **virtual switch** links VMs together and to the real world. **Live migration** moves a running VM without users noticing."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan, until the slides are shared."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Le réseau virtuel",
+    "dar": "1. Réseau virtuel",
+    "en": "1. The virtual network"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Élément",
+     "dar": "7aja",
+     "en": "Item"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     "vNIC",
+     {
+      "fr": "carte réseau de la VM, avec sa propre adresse MAC",
+      "dar": "carte réseau dyal VM",
+      "en": "the VM's network card with its own MAC"
+     }
+    ],
+    [
+     "vSwitch",
+     {
+      "fr": "commutateur logiciel dans l'hôte",
+      "dar": "switch logiciel f hôte",
+      "en": "software switch in the host"
+     }
+    ],
+    [
+     "Port group",
+     {
+      "fr": "groupe de ports avec les mêmes règles (VLAN…)",
+      "dar": "ports b nefs règles",
+      "en": "ports sharing the same rules (VLAN…)"
+     }
+    ],
+    [
+     "Uplink",
+     {
+      "fr": "carte physique reliée au vSwitch",
+      "dar": "carte physique",
+      "en": "physical card attached to the vSwitch"
+     }
+    ],
+    [
+     "Teaming",
+     {
+      "fr": "2 cartes physiques : si une lâche, l'autre continue",
+      "dar": "2 cartes : wa7da matet, khra katkemmel",
+      "en": "2 physical cards: one fails, the other carries on"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Commutateur Hyper-V",
+     "dar": "Switch Hyper-V",
+     "en": "Hyper-V switch"
+    },
+    {
+     "fr": "VM ↔ VM",
+     "dar": "VM ↔ VM",
+     "en": "VM ↔ VM"
+    },
+    {
+     "fr": "VM ↔ hôte",
+     "dar": "VM ↔ hôte",
+     "en": "VM ↔ host"
+    },
+    {
+     "fr": "VM ↔ Internet",
+     "dar": "VM ↔ Internet",
+     "en": "VM ↔ Internet"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Externe",
+      "dar": "Externe",
+      "en": "External"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "Interne",
+      "dar": "Interne",
+      "en": "Internal"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "Privé",
+      "dar": "Privé",
+      "en": "Private"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Garde des réseaux séparés : **gestion**, **VMs**, **stockage**, **migration**. Le réseau de migration transporte la mémoire des VMs : il doit rester isolé.",
+    "dar": "Khelli réseaux mfer9in : **gestion**, **VMs**, **stockage**, **migration**.",
+    "en": "Keep separate networks: **management**, **VMs**, **storage**, **migration**; isolate the migration one."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Les migrations",
+    "dar": "2. Migrations",
+    "en": "2. Migrations"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "VM",
+     "dar": "VM",
+     "en": "VM"
+    },
+    {
+     "fr": "Ce qui bouge",
+     "dar": "Chno kayt7errek",
+     "en": "What moves"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "À froid",
+      "dar": "À froid",
+      "en": "Cold"
+     },
+     {
+      "fr": "éteinte",
+      "dar": "tafya",
+      "en": "off"
+     },
+     {
+      "fr": "configuration et disque",
+      "dar": "configuration w disque",
+      "en": "configuration and disk"
+     }
+    ],
+    [
+     {
+      "fr": "À chaud (vMotion, Live Migration)",
+      "dar": "À chaud (vMotion, Live Migration)",
+      "en": "Live (vMotion, Live Migration)"
+     },
+     {
+      "fr": "allumée",
+      "dar": "cha3la",
+      "en": "running"
+     },
+     {
+      "fr": "mémoire et CPU",
+      "dar": "RAM w CPU",
+      "en": "memory and CPU"
+     }
+    ],
+    [
+     {
+      "fr": "De stockage (Storage vMotion)",
+      "dar": "Stockage (Storage vMotion)",
+      "en": "Storage (Storage vMotion)"
+     },
+     {
+      "fr": "allumée",
+      "dar": "cha3la",
+      "en": "running"
+     },
+     {
+      "fr": "le disque",
+      "dar": "disque",
+      "en": "the disk"
+     }
+    ],
+    [
+     "P2V",
+     {
+      "fr": "serveur **physique** → VM",
+      "dar": "serveur **physique** → VM",
+      "en": "**physical** server → VM"
+     },
+     {
+      "fr": "tout",
+      "dar": "kolchi",
+      "en": "everything"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Tu déménages pendant que tu travailles : on copie tes dossiers en double, puis ceux que tu viens de modifier, et à la fin tu changes de bureau en une seconde.",
+    "dar": "Kat7errek bureau w nta khddam : kancopiw dossiers, mn b3d li beddelti, w f lekher kat9elleb blastek f tanya.",
+    "en": "You move office while working: files are copied, then the ones you just changed, and you switch desks in a second."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Haute disponibilité",
+    "dar": "3. Haute disponibilité",
+    "en": "3. High availability"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    },
+    {
+     "fr": "Quand",
+     "dar": "Imta",
+     "en": "When"
+    },
+    {
+     "fr": "Coupure",
+     "dar": "Coupure",
+     "en": "Outage"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Migration à chaud",
+      "dar": "Migration à chaud",
+      "en": "Live migration"
+     },
+     {
+      "fr": "maintenance **prévue**",
+      "dar": "maintenance **m3roufa**",
+      "en": "**planned** maintenance"
+     },
+     {
+      "fr": "imperceptible",
+      "dar": "ma katbanch",
+      "en": "unnoticeable"
+     }
+    ],
+    [
+     "HA",
+     {
+      "fr": "panne d'un hôte",
+      "dar": "hôte mat",
+      "en": "host failure"
+     },
+     {
+      "fr": "un redémarrage",
+      "dar": "redémarrage",
+      "en": "one reboot"
+     }
+    ],
+    [
+     {
+      "fr": "Tolérance aux pannes (FT)",
+      "dar": "Tolérance aux pannes (FT)",
+      "en": "Fault tolerance (FT)"
+     },
+     {
+      "fr": "VM vitale, copiée en permanence",
+      "dar": "VM mohima, copie dima",
+      "en": "critical VM, mirrored continuously"
+     },
+     {
+      "fr": "aucune",
+      "dar": "walou",
+      "en": "none"
+     }
+    ],
+    [
+     {
+      "fr": "Équilibrage (DRS)",
+      "dar": "Équilibrage (DRS)",
+      "en": "Balancing (DRS)"
+     },
+     {
+      "fr": "hôte surchargé",
+      "dar": "hôte 3amer",
+      "en": "overloaded host"
+     },
+     {
+      "fr": "aucune",
+      "dar": "walou",
+      "en": "none"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Vérifie la marge : si 3 hôtes sont pleins à 90 %, perdre un hôte est impossible à absorber. Règle **N+1**.",
+    "dar": "3 hôtes 3amrin 90 % : ila mat wa7ed, ma kaynch blassa. Règle **N+1**.",
+    "en": "If 3 hosts run at 90%, losing one cannot be absorbed. Use the **N+1** rule."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-110",
+    "vt-111",
+    "vt-112",
+    "vt-113"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Externe / interne / privé : qui peut parler à qui.",
+   "dar": "Externe / interne / privé : chkoun kayhder m3a chkoun.",
+   "en": "External / internal / private: who can talk to whom."
+  },
+  {
+   "fr": "À chaud = mémoire + stockage partagé + CPU compatibles.",
+   "dar": "À chaud = RAM + stockage partagé + CPU compatibles.",
+   "en": "Live = memory + shared storage + compatible CPUs."
+  },
+  {
+   "fr": "HA = redémarrage ; migration = sans coupure.",
+   "dar": "HA = redémarrage ; migration = bla coupure.",
+   "en": "HA = reboot; migration = no outage."
+  }
+ ]
+}

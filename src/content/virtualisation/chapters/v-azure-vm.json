@@ -1,0 +1,339 @@
+{
+ "id": "v-azure-vm",
+ "module": "virtualisation",
+ "order": 11,
+ "title": {
+  "fr": "Chap 7 — Machines virtuelles dans Azure",
+  "dar": "Fasl 7 — VMs f Azure",
+  "en": "Ch. 7 — Virtual machines in Azure"
+ },
+ "summary": {
+  "fr": "Groupe de ressources, tailles, disques, création par portail et CLI, disponibilité, coûts, nettoyage.",
+  "dar": "Groupe de ressources, tailles, disques, création b portail w CLI, disponibilité, coûts, ntf.",
+  "en": "Resource groups, sizes, disks, creation via portal and CLI, availability, costs, clean-up."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Une VM Azure = une **image** + une **taille** + un **disque** + un **réseau**, rangés dans un **groupe de ressources**. Fin du TP : supprime le groupe.",
+    "dar": "VM Azure = **image** + **taille** + **disque** + **réseau**, f **groupe de ressources**. Salat TP : mse7 groupe.",
+    "en": "An Azure VM = **image** + **size** + **disk** + **network** in a **resource group**. When done, delete the group."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan, until the slides are shared."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Élément",
+     "dar": "7aja",
+     "en": "Item"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Abonnement",
+      "dar": "Abonnement",
+      "en": "Subscription"
+     },
+     {
+      "fr": "qui paie",
+      "dar": "chkoun kaykhelles",
+      "en": "who pays"
+     }
+    ],
+    [
+     {
+      "fr": "Groupe de ressources",
+      "dar": "Groupe de ressources",
+      "en": "Resource group"
+     },
+     {
+      "fr": "dossier : on supprime tout d'un coup",
+      "dar": "dossier : tmse7 kolchi merra wa7da",
+      "en": "folder: delete all at once"
+     }
+    ],
+    [
+     "Image",
+     {
+      "fr": "OS de départ (Ubuntu, Windows Server)",
+      "dar": "OS (Ubuntu, Windows Server)",
+      "en": "starting OS (Ubuntu, Windows Server)"
+     }
+    ],
+    [
+     {
+      "fr": "Taille",
+      "dar": "Taille",
+      "en": "Size"
+     },
+     {
+      "fr": "vCPU et mémoire",
+      "dar": "vCPU w RAM",
+      "en": "vCPUs and memory"
+     }
+    ],
+    [
+     {
+      "fr": "Disque OS / données",
+      "dar": "Disque OS / data",
+      "en": "OS / data disk"
+     },
+     {
+      "fr": "persistants, facturés même VM arrêtée",
+      "dar": "kayb9aw, katkhelleshom dima",
+      "en": "persistent, billed even when stopped"
+     }
+    ],
+    [
+     {
+      "fr": "Disque temporaire",
+      "dar": "Disque temporaire",
+      "en": "Temporary disk"
+     },
+     {
+      "fr": "rapide, **effacé** à la désallocation",
+      "dar": "ser3, **kaytmse7**",
+      "en": "fast, **wiped** on deallocation"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Famille",
+     "dar": "Famille",
+     "en": "Family"
+    },
+    {
+     "fr": "Pour",
+     "dar": "L",
+     "en": "For"
+    }
+   ],
+   "rows": [
+    [
+     "B",
+     {
+      "fr": "petites charges par à-coups, TP",
+      "dar": "charges sghar, TP",
+      "en": "small bursty loads, labs"
+     }
+    ],
+    [
+     "D",
+     {
+      "fr": "usage général",
+      "dar": "usage général",
+      "en": "general purpose"
+     }
+    ],
+    [
+     "E",
+     {
+      "fr": "beaucoup de mémoire : bases de données",
+      "dar": "RAM bzaf : bases",
+      "en": "memory-heavy: databases"
+     }
+    ],
+    [
+     "F",
+     {
+      "fr": "calcul",
+      "dar": "calcul",
+      "en": "compute"
+     }
+    ],
+    [
+     "N",
+     {
+      "fr": "GPU",
+      "dar": "GPU",
+      "en": "GPU"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Créer une VM Ubuntu",
+    "dar": "Sayeb VM Ubuntu",
+    "en": "Create an Ubuntu VM"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Se connecter",
+      "dar": "Dkhol",
+      "en": "Sign in"
+     },
+     "body": {
+      "fr": "Azure for Students donne un crédit sans carte bancaire. Azure CLI, ou Cloud Shell dans le portail.",
+      "dar": "Azure for Students : crédit bla carte. CLI wla Cloud Shell.",
+      "en": "Azure for Students gives credit without a card. Use Azure CLI or Cloud Shell."
+     },
+     "code": "az login"
+    },
+    {
+     "title": {
+      "fr": "Groupe de ressources",
+      "dar": "Groupe de ressources",
+      "en": "Resource group"
+     },
+     "body": {
+      "fr": "Une région proche, autorisée par ton abonnement.",
+      "dar": "Région 9riba.",
+      "en": "A nearby region allowed by your subscription."
+     },
+     "code": "az group create --name rg-tp --location francecentral"
+    },
+    {
+     "title": {
+      "fr": "La VM",
+      "dar": "VM",
+      "en": "The VM"
+     },
+     "body": {
+      "fr": "Clés SSH créées automatiquement : pas de mot de passe à deviner.",
+      "dar": "Clés SSH automatiques.",
+      "en": "SSH keys are generated for you."
+     },
+     "code": "az vm create \\\n  --resource-group rg-tp --name vm-web \\\n  --image Ubuntu2204 --size Standard_B1s \\\n  --admin-username etudiant --generate-ssh-keys"
+    },
+    {
+     "title": {
+      "fr": "Entrer et installer un site",
+      "dar": "Dkhol w installi site",
+      "en": "Log in and install a site"
+     },
+     "body": {
+      "fr": "Remplace `IP` par `publicIpAddress` affichée.",
+      "dar": "Beddel `IP`.",
+      "en": "Replace `IP` with the displayed `publicIpAddress`."
+     },
+     "code": "ssh etudiant@IP\nsudo apt update && sudo apt install -y nginx"
+    },
+    {
+     "title": {
+      "fr": "Ouvrir le port 80",
+      "dar": "Fte7 port 80",
+      "en": "Open port 80"
+     },
+     "body": {
+      "fr": "Puis ouvre `http://IP` dans le navigateur.",
+      "dar": "Mn b3d `http://IP`.",
+      "en": "Then browse to `http://IP`."
+     },
+     "code": "az vm open-port --resource-group rg-tp --name vm-web --port 80"
+    },
+    {
+     "title": {
+      "fr": "Nettoyer",
+      "dar": "Nettoyer",
+      "en": "Clean up"
+     },
+     "body": {
+      "fr": "Supprime **tout** le groupe, définitivement. Vérifie le nom.",
+      "dar": "Kaymse7 **kolchi**. Chouf smiya.",
+      "en": "Deletes **everything** in the group for good. Check the name."
+     },
+     "code": "az group delete --name rg-tp"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "N'ouvre jamais SSH (22) ou RDP (3389) à tout Internet sur une vraie machine : des robots essaient en permanence. Limite à ton IP, ou utilise **Azure Bastion**.",
+    "dar": "Ma tfte7ch 22 wla 3389 l ga3 Internet. Ghir IP dyalek, wla **Azure Bastion**.",
+    "en": "Never open SSH (22) or RDP (3389) to the whole Internet. Restrict to your IP or use **Azure Bastion**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Grandir",
+    "dar": "Kber",
+    "en": "Scale"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Vertical",
+     "dar": "Vertical",
+     "en": "Vertical"
+    },
+    {
+     "fr": "Horizontal",
+     "dar": "Horizontal",
+     "en": "Horizontal"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "une VM **plus grosse** (`az vm resize`), avec redémarrage",
+      "dar": "VM **kbar**, b redémarrage",
+      "en": "a **bigger** VM (`az vm resize`), with a restart"
+     },
+     {
+      "fr": "**plus de** VMs : Virtual Machine Scale Sets",
+      "dar": "**ktar** VMs : Scale Sets",
+      "en": "**more** VMs: Virtual Machine Scale Sets"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-140",
+    "vt-141",
+    "vt-142"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Désalloué = plus de calcul facturé ; disques toujours.",
+   "dar": "Désalloué = bla calcul ; disques dima.",
+   "en": "Deallocated = no compute bill; disks still billed."
+  },
+  {
+   "fr": "Zones 99,99 %, groupe à haute disponibilité 99,95 %.",
+   "dar": "Zones 99,99 %, set 99,95 %.",
+   "en": "Zones 99.99%, availability set 99.95%."
+  },
+  {
+   "fr": "az group delete à la fin du TP.",
+   "dar": "az group delete f lekher.",
+   "en": "az group delete at the end."
+  }
+ ]
+}

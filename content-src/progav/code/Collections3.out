@@ -1,0 +1,10 @@
+[Sara, Omar, Aya, Omar, Badr] / Sara / 5
+[Aya, Badr, Omar, Sara]
+Aya = 1
+Badr = 1
+Omar = 2
+Sara = 1
+0
+[Sara, Omar, Omar, Badr]
+Retour depuis page 2 vers page 1
+List.of est non modifiable

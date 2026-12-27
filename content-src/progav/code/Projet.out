@@ -1,0 +1,6 @@
+Etudiant[id=1, nom=Sara, note=17.0]
+Etudiant[id=2, nom=Omar, note=11.0]
+Moyenne : 14.0
+Omar
+inconnu
+Refusé : Note entre 0 et 20

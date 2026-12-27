@@ -1,0 +1,75 @@
+[
+ {
+  "id": "km-x1",
+  "module": "ml",
+  "chapter": "m-kmeans",
+  "difficulty": 2,
+  "title": {
+   "fr": "Un tour de k-means à la main",
+   "dar": "Tour dyal k-means b yeddik",
+   "en": "k-means by hand"
+  },
+  "statement": {
+   "fr": "Points sur une droite : 1, 2, 6, 7, 11. K = 2, centres de départ 1 et 2. Déroule jusqu'à l'arrêt.",
+   "dar": "Points : 1, 2, 6, 7, 11. K = 2, centres 1 w 2. Kemmel 7ta l'arrêt.",
+   "en": "Points on a line: 1, 2, 6, 7, 11. K = 2, starting centres 1 and 2. Run to the end."
+  },
+  "hints": [
+   {
+    "fr": "Un point va au centre le plus proche.",
+    "dar": "Point l a9reb centre.",
+    "en": "A point joins the nearest centre."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Tour 1",
+     "dar": "Tour 1",
+     "en": "Round 1"
+    },
+    "body": {
+     "fr": "{1} et {2, 6, 7, 11} → centres 1 et 6,5.",
+     "dar": "{1} w {2, 6, 7, 11} → 1 w 6,5.",
+     "en": "{1} and {2, 6, 7, 11} → centres 1 and 6.5."
+    }
+   },
+   {
+    "title": {
+     "fr": "Tour 2",
+     "dar": "Tour 2",
+     "en": "Round 2"
+    },
+    "body": {
+     "fr": "Frontière 3,75 : {1, 2} et {6, 7, 11} → centres 1,5 et 8.",
+     "dar": "{1, 2} w {6, 7, 11} → 1,5 w 8.",
+     "en": "Boundary 3.75: {1, 2} and {6, 7, 11} → centres 1.5 and 8."
+    }
+   },
+   {
+    "title": {
+     "fr": "Tour 3",
+     "dar": "Tour 3",
+     "en": "Round 3"
+    },
+    "body": {
+     "fr": "Frontière 4,75 : mêmes groupes. Arrêt.",
+     "dar": "Nefs groupes. Arrêt.",
+     "en": "Boundary 4.75: same groups. Stop."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "{1, 2} centre 1,5 et {6, 7, 11} centre 8. Inertie = 0,5 + 14 = 14,5.",
+   "dar": "{1, 2} → 1,5 ; {6, 7, 11} → 8. Inertie 14,5.",
+   "en": "{1, 2} centre 1.5 and {6, 7, 11} centre 8. Inertia = 0.5 + 14 = 14.5."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier le tour de vérification.",
+    "dar": "Tnsa tour dyal vérification.",
+    "en": "Skipping the final check round."
+   }
+  ]
+ }
+]

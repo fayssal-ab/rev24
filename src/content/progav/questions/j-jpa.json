@@ -1,0 +1,179 @@
+[
+ {
+  "id": "jv-110",
+  "module": "progav",
+  "chapter": "j-jpa",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que fait un ORM comme Hibernate ?",
+   "dar": "Chno kaydir ORM b7al Hibernate ?",
+   "en": "What does an ORM such as Hibernate do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "relie des classes à des tables et écrit le SQL",
+     "dar": "kayrbet classes m3a tables w kaykteb SQL",
+     "en": "maps classes to tables and writes the SQL"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "remplace la base de données",
+     "dar": "f blast base",
+     "en": "replaces the database"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "dessine les fenêtres",
+     "dar": "kayrsem fenêtres",
+     "en": "draws windows"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "JPA est la **norme**, Hibernate une **implémentation**. En dessous, c'est toujours JDBC.",
+   "dar": "JPA = **norme**, Hibernate = **implémentation**. Lte7t dima JDBC.",
+   "en": "JPA is the **standard**, Hibernate an **implementation**, still on top of JDBC."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "jpa"
+  ]
+ },
+ {
+  "id": "jv-111",
+  "module": "progav",
+  "chapter": "j-jpa",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Afficher 100 étudiants et leur groupe déclenche 101 requêtes. Remède ?",
+   "dar": "100 étudiants w groupe = 101 requêtes. 7ell ?",
+   "en": "Showing 100 students with their group fires 101 queries. Fix?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "JOIN FETCH",
+     "dar": "JOIN FETCH",
+     "en": "JOIN FETCH"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une boucle plus rapide",
+     "dar": "boucle ser3a",
+     "en": "a faster loop"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "supprimer la relation",
+     "dar": "mse7 relation",
+     "en": "drop the relation"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est le problème **N+1** : 1 requête pour la liste, puis jusqu'à 1 par groupe à charger.",
+   "dar": "Mochkil **N+1**.",
+   "en": "That is the **N+1** problem."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "jpa"
+  ]
+ },
+ {
+  "id": "jv-112",
+  "module": "progav",
+  "chapter": "j-jpa",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`omar.note = 12;` dans une transaction, sans rien d'autre. Et en base ?",
+   "dar": "`omar.note = 12;` f transaction. W f base ?",
+   "en": "`omar.note = 12;` inside a transaction, nothing else. And the database?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "mise à jour au commit",
+     "dar": "UPDATE f commit",
+     "en": "updated at commit"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "rien ne change",
+     "dar": "walou",
+     "en": "nothing changes"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "erreur",
+     "dar": "erreur",
+     "en": "error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "L'objet lu est **géré** : Hibernate compare et envoie l'UPDATE (dirty checking).",
+   "dar": "Objet **géré** : Hibernate kay9aren w kaysift UPDATE.",
+   "en": "The loaded object is **managed**: Hibernate detects the change (dirty checking)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "jpa"
+  ]
+ }
+]

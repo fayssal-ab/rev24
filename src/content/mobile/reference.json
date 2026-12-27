@@ -30,6 +30,16 @@
   }
  },
  {
+  "id": "r-mob-30",
+  "chapter": "donnees",
+  "syntax": "getSharedPreferences(\"x\", MODE_PRIVATE).edit().putString(k, v).apply()",
+  "desc": {
+   "fr": "Garder un réglage",
+   "dar": "Khebbi réglage",
+   "en": "Save a setting"
+  }
+ },
+ {
   "id": "r-mob-1",
   "chapter": "listes",
   "syntax": "setContentView(R.layout.activity_main);",

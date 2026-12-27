@@ -285,7 +285,7 @@ export function Feedback({ q, ok, response }: { q: Question; ok: boolean; respon
       {!ok && (q.kind === 'command' || q.kind === 'numeric' || q.kind === 'order') && (
         <div className="text-sm">
           <span className="text-muted">{t('qcm.expected')} : </span>
-          {q.kind === 'command' && <code className="rounded bg-surface2 px-1.5 py-0.5 font-mono text-accent2">{(q.answer as string[])[0]}</code>}
+          {q.kind === 'command' && <code className="rounded bg-surface2 px-1.5 py-0.5 font-mono text-code">{(q.answer as string[])[0]}</code>}
           {q.kind === 'numeric' && <strong>{String(Math.round((q.answer as number) * 10000) / 10000).replace('.', ',')}</strong>}
           {q.kind === 'order' && (
             <ol className="mt-1 list-decimal pl-5">

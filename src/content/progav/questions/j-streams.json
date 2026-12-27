@@ -1,0 +1,179 @@
+[
+ {
+  "id": "jv-50",
+  "module": "progav",
+  "chapter": "j-streams",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que fait `.filter(e -> e.note() >= 10)` ?",
+   "dar": "Chno kaydir `.filter(e -> e.note() >= 10)` ?",
+   "en": "What does `.filter(e -> e.note() >= 10)` do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "garde les éléments qui répondent vrai",
+     "dar": "kaykhelli li true",
+     "en": "keeps the elements answering true"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "les supprime de la liste d'origine",
+     "dar": "kaymse7 mn liste",
+     "en": "removes them from the original list"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "transforme les notes",
+     "dar": "kaybeddel notes",
+     "en": "transforms the grades"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "La liste d'origine ne change **jamais**.",
+   "dar": "Liste l-asliya **3emmrha** ma katbeddel.",
+   "en": "The original list **never** changes."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Un stream ne modifie pas sa source.",
+    "dar": "Stream ma kaybeddelch source.",
+    "en": "A stream does not modify its source."
+   },
+   "c": {
+    "fr": "Ça, c'est `map`.",
+    "dar": "Hada `map`.",
+    "en": "That is `map`."
+   }
+  },
+  "tags": [
+   "streams"
+  ]
+ },
+ {
+  "id": "jv-51",
+  "module": "progav",
+  "chapter": "j-streams",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`liste.stream().filter(…).map(…);` sans opération finale. Résultat ?",
+   "dar": "`liste.stream().filter(…).map(…);` bla opération finale ?",
+   "en": "`list.stream().filter(…).map(…);` with no final operation?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "rien ne s'exécute",
+     "dar": "walou ma kaytexécuta",
+     "en": "nothing runs"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la liste est filtrée",
+     "dar": "liste mfiltriya",
+     "en": "the list is filtered"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une exception",
+     "dar": "exception",
+     "en": "an exception"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un stream est **paresseux** : il attend `toList()`, `count()`, `forEach()`…",
+   "dar": "Stream **m3gaz** : kaytsenna `toList()`, `count()`…",
+   "en": "Streams are **lazy**: they wait for `toList()`, `count()`…"
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "streams"
+  ]
+ },
+ {
+  "id": "jv-52",
+  "module": "progav",
+  "chapter": "j-streams",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quelle interface pour `String → Integer` ?",
+   "dar": "Chmen interface l `String → Integer` ?",
+   "en": "Which interface for `String → Integer`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Function<String, Integer>",
+     "dar": "Function<String, Integer>",
+     "en": "Function<String, Integer>"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Predicate<String>",
+     "dar": "Predicate<String>",
+     "en": "Predicate<String>"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Supplier<Integer>",
+     "dar": "Supplier<Integer>",
+     "en": "Supplier<Integer>"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Function transforme, Predicate teste, Consumer consomme, Supplier fournit.",
+   "dar": "Function = transform, Predicate = test, Consumer = consomme, Supplier = kay3ti.",
+   "en": "Function transforms, Predicate tests, Consumer consumes, Supplier provides."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Renvoie un boolean.",
+    "dar": "Kay3ti boolean.",
+    "en": "Returns a boolean."
+   },
+   "c": {
+    "fr": "Ne prend rien en entrée.",
+    "dar": "Bla entrée.",
+    "en": "Takes no input."
+   }
+  },
+  "tags": [
+   "lambda"
+  ]
+ }
+]

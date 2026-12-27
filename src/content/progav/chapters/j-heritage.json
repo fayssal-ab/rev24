@@ -1,0 +1,194 @@
+{
+ "id": "j-heritage",
+ "module": "progav",
+ "order": 3,
+ "title": {
+  "fr": "Héritage, interfaces, polymorphisme",
+  "dar": "Héritage, interfaces, polymorphisme",
+  "en": "Inheritance, interfaces, polymorphism"
+ },
+ "summary": {
+  "fr": "Classe abstraite, redéfinition, interface, enum et types scellés.",
+  "dar": "Classe abstraite, redéfinition, interface, enum w sealed.",
+  "en": "Abstract classes, overriding, interfaces, enums and sealed types."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "`extends` = « est un ». `implements` = « sait faire ». Le code qui utilise le type parent marche avec **tous** les enfants.",
+    "dar": "`extends` = « howa ». `implements` = « kay3ref ydir ». Code dyal parent kaykhdem m3a **ga3** les enfants.",
+    "en": "`extends` = \"is a\". `implements` = \"can do\". Code written for the parent works with **every** child."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Classe abstraite",
+    "dar": "1. Classe abstraite",
+    "en": "1. Abstract class"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Une boucle, plusieurs formes",
+    "dar": "Boucle wa7da, bzaf formes",
+    "en": "One loop, many shapes"
+   },
+   "code": "public class Formes {\n    public static void main(String[] args) {\n        Forme[] formes = {new Cercle(1), new Rectangle(2, 3), new Carre(4)};\n        double total = 0;\n        for (Forme f : formes) {\n            System.out.println(f);\n            total += f.aire();                    // la bonne méthode est choisie à l'exécution\n        }\n        System.out.printf(\"Total : %.2f%n\", total);\n        System.out.println(formes[2] instanceof Rectangle);\n    }\n}\n\nabstract class Forme {\n    private final String nom;\n    Forme(String nom) { this.nom = nom; }\n    abstract double aire();                       // chaque forme doit l'écrire\n    @Override public String toString() { return String.format(\"%s : %.2f\", nom, aire()); }\n}\n\nclass Cercle extends Forme {\n    private final double r;\n    Cercle(double r) { super(\"Cercle\"); this.r = r; }\n    @Override double aire() { return Math.PI * r * r; }\n}\n\nclass Rectangle extends Forme {\n    private final double l, h;\n    Rectangle(double l, double h) { this(\"Rectangle\", l, h); }\n    protected Rectangle(String nom, double l, double h) { super(nom); this.l = l; this.h = h; }\n    @Override double aire() { return l * h; }\n}\n\nclass Carre extends Rectangle {\n    Carre(double c) { super(\"Carré\", c, c); }\n}",
+   "lang": "java",
+   "output": "Cercle : 3.14\nRectangle : 6.00\nCarré : 16.00\nTotal : 25.14\ntrue"
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Une prise électrique (type parent) accepte une lampe ou un chargeur. Tu appuies sur « marche » : chacun réagit à **sa** façon.",
+    "dar": "Prise (parent) kat9bel lampe wla chargeur. Kol wa7ed kaykhdem b **tari9to**.",
+    "en": "A socket (parent type) takes a lamp or a charger; each reacts in **its own** way."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Interface, enum, sealed",
+    "dar": "2. Interface, enum, sealed",
+    "en": "2. Interface, enum, sealed"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Contrats et cas fermés",
+    "dar": "Contrats w cas fermés",
+    "en": "Contracts and closed cases"
+   },
+   "code": "public class Paiements {\n    static String afficher(Resultat r) {\n        return switch (r) {                               // aucun default : tous les cas sont connus\n            case Ok o -> \"Reçu \" + o.recu();\n            case Echec e -> \"Refusé : \" + e.raison();\n        };\n    }\n\n    public static void main(String[] args) {\n        Payable[] liste = {new Facture(100), new Don(50)};\n        for (Payable p : liste) System.out.println(p + \" -> \" + p.ttc());\n        System.out.println(Statut.valueOf(\"PAYE\").ordinal() + \" / \" + Statut.values().length);\n        System.out.println(afficher(new Ok(\"A-12\")));\n        System.out.println(afficher(new Echec(\"solde insuffisant\")));\n    }\n}\n\ninterface Payable {\n    double montant();\n    default double ttc() { return montant() * 1.20; }     // code commun, facultatif à redéfinir\n}\nrecord Facture(double montant) implements Payable { }\nrecord Don(double montant) implements Payable {\n    @Override public double ttc() { return montant; }\n}\n\nenum Statut { EN_ATTENTE, PAYE, ANNULE }\n\nsealed interface Resultat permits Ok, Echec { }\nrecord Ok(String recu) implements Resultat { }\nrecord Echec(String raison) implements Resultat { }",
+   "lang": "java",
+   "output": "Facture[montant=100.0] -> 120.0\nDon[montant=50.0] -> 50.0\n1 / 3\nReçu A-12\nRefusé : solde insuffisant"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Classe abstraite",
+     "dar": "Classe abstraite",
+     "en": "Abstract class"
+    },
+    {
+     "fr": "Interface",
+     "dar": "Interface",
+     "en": "Interface"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Attributs",
+      "dar": "Attributs",
+      "en": "Fields"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "constantes seulement",
+      "dar": "ghir constantes",
+      "en": "constants only"
+     }
+    ],
+    [
+     {
+      "fr": "Constructeur",
+      "dar": "Constructeur",
+      "en": "Constructor"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     }
+    ],
+    [
+     {
+      "fr": "Combien par classe",
+      "dar": "Ch7al f classe",
+      "en": "How many per class"
+     },
+     "1",
+     {
+      "fr": "plusieurs",
+      "dar": "bzaf",
+      "en": "many"
+     }
+    ],
+    [
+     {
+      "fr": "À choisir quand",
+      "dar": "Imta",
+      "en": "Use when"
+     },
+     {
+      "fr": "du code et des données communs",
+      "dar": "code w données mchtarkin",
+      "en": "shared code and data"
+     },
+     {
+      "fr": "une capacité commune",
+      "dar": "qodra mchtarka",
+      "en": "a shared capability"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Dépends des interfaces : `List<String> l = new ArrayList<>()`. Tu pourras changer l'implémentation sans toucher au reste. Le chapitre 11 s'appuie dessus.",
+    "dar": "Khdem b interfaces : `List<String> l = new ArrayList<>()`. Fasl 11 mebni 3la hadchi.",
+    "en": "Depend on interfaces: you can swap the implementation later. Chapter 11 relies on it."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-20",
+    "jv-21",
+    "jv-22"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Le type réel choisit la méthode.",
+   "dar": "Type 7a9i9i kaykhtar méthode.",
+   "en": "The real type picks the method."
+  },
+  {
+   "fr": "1 classe parente, plusieurs interfaces.",
+   "dar": "1 classe, bzaf interfaces.",
+   "en": "One parent class, many interfaces."
+  },
+  {
+   "fr": "sealed + switch = aucun cas oublié.",
+   "dar": "sealed + switch = ma kaytnsa 7ta cas.",
+   "en": "sealed + switch = no forgotten case."
+  }
+ ]
+}

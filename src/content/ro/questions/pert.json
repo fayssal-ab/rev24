@@ -1,0 +1,90 @@
+[
+ {
+  "id": "rp-20",
+  "module": "ro",
+  "chapter": "pert",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Une tâche critique a une marge de…",
+   "dar": "Tâche critique marge dyalha…",
+   "en": "A critical task has a slack of…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "0",
+     "dar": "0",
+     "en": "0"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "1",
+     "dar": "1",
+     "en": "1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "sa durée",
+     "dar": "durée dyalha",
+     "en": "its duration"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Un jour de retard sur elle = un jour de retard sur le **projet**.",
+   "dar": "Nhar retard fiha = nhar f **projet**.",
+   "en": "One day late on it = one day late on the **project**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "pert"
+  ]
+ },
+ {
+  "id": "rp-21",
+  "module": "ro",
+  "chapter": "pert",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "D commence après B (finit à 5) et C (finit à 7). Date au plus tôt de D ?",
+   "dar": "D mor B (5) w C (7). Date au plus tôt ?",
+   "en": "D follows B (ends 5) and C (ends 7). Earliest start of D?"
+  },
+  "answer": 7,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Le **maximum** : il faut que les deux soient finies.",
+   "dar": "**Max** : khass bjouj ysaliw.",
+   "en": "The **maximum**: both must be finished."
+  },
+  "wrongExplanations": {
+   "5": {
+    "fr": "C n'est pas finie.",
+    "dar": "C mazal.",
+    "en": "C is not finished."
+   }
+  },
+  "tags": [
+   "pert"
+  ]
+ }
+]

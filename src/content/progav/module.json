@@ -1,0 +1,46 @@
+{
+ "id": "progav",
+ "title": {
+  "fr": "Programmation avancée (Java)",
+  "dar": "Programmation avancée (Java)",
+  "en": "Advanced programming (Java)"
+ },
+ "subtitle": {
+  "fr": "Java de zéro au niveau avancé : objets, collections, streams, threads, réseau, bases de données (JDBC), projet complet et JPA",
+  "dar": "Java mn 0 l avancé : objets, collections, streams, threads, réseau, bases de données (JDBC), projet kaml w JPA",
+  "en": "Java from zero to advanced: objects, collections, streams, threads, networking, databases (JDBC), full project and JPA"
+ },
+ "color": "#8a5a1c",
+ "icon": "bolt",
+ "theme": "amber",
+ "chapters": [
+  "j-bases",
+  "j-poo",
+  "j-heritage",
+  "j-exceptions",
+  "j-collections",
+  "j-streams",
+  "j-fichiers",
+  "j-threads",
+  "j-reseau",
+  "j-jdbc",
+  "j-projet",
+  "j-jpa"
+ ],
+ "upcoming": [],
+ "annales": [],
+ "weights": {
+  "j-bases": 1,
+  "j-poo": 1,
+  "j-heritage": 1,
+  "j-exceptions": 1,
+  "j-collections": 1,
+  "j-streams": 1,
+  "j-fichiers": 1,
+  "j-threads": 1,
+  "j-reseau": 1,
+  "j-jdbc": 1,
+  "j-projet": 1,
+  "j-jpa": 1
+ }
+}

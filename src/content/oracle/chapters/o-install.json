@@ -1,0 +1,492 @@
+{
+ "id": "o-install",
+ "module": "oracle",
+ "order": 1,
+ "title": {
+  "fr": "Chap 1 — Introduction, rôle du DBA et installation",
+  "dar": "Fasl 1 — Introduction, DBA w installation",
+  "en": "Ch. 1 — Introduction, DBA role and installation"
+ },
+ "summary": {
+  "fr": "Rappels SGBD et transactions, missions du DBA, installer Oracle 19c, services et variables, première connexion.",
+  "dar": "Rappels SGBD w transactions, khdemt DBA, installi Oracle 19c, services w variables, awel connexion.",
+  "en": "DBMS and transaction recap, DBA tasks, installing Oracle 19c, services and variables, first login."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Le **DBA** garde la base disponible, rapide, sûre et **restaurable**. Tout le module suit cet objectif.",
+    "dar": "**DBA** kaykhelli base khddama, ser3a, m7miya w **ymken trejje3ha**.",
+    "en": "The **DBA** keeps the database available, fast, secure and **recoverable**."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof et la documentation Oracle 19c, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof w documentation Oracle 19c, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan and the Oracle 19c documentation, until the slides are shared."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Rappel : ce que fait un SGBD",
+    "dar": "1. Rappel : SGBD",
+    "en": "1. Recap: what a DBMS does"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mital",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Indépendance physique",
+      "dar": "Indépendance physique",
+      "en": "Physical independence"
+     },
+     {
+      "fr": "déplacer un fichier sans changer l'application",
+      "dar": "tbeddel blast fichier bla ma tbeddel application",
+      "en": "move a file without changing the app"
+     }
+    ],
+    [
+     {
+      "fr": "Optimisation",
+      "dar": "Optimisation",
+      "en": "Optimisation"
+     },
+     {
+      "fr": "choisir l'index à utiliser",
+      "dar": "ykhtar index",
+      "en": "pick the index"
+     }
+    ],
+    [
+     {
+      "fr": "Sécurité",
+      "dar": "Sécurité",
+      "en": "Security"
+     },
+     {
+      "fr": "privilèges et rôles",
+      "dar": "privilèges w rôles",
+      "en": "privileges and roles"
+     }
+    ],
+    [
+     {
+      "fr": "Intégrité",
+      "dar": "Intégrité",
+      "en": "Integrity"
+     },
+     {
+      "fr": "clé primaire, clé étrangère",
+      "dar": "clé primaire, étrangère",
+      "en": "primary and foreign keys"
+     }
+    ],
+    [
+     {
+      "fr": "Concurrence",
+      "dar": "Concurrence",
+      "en": "Concurrency"
+     },
+     {
+      "fr": "verrous, isolation",
+      "dar": "verrous, isolation",
+      "en": "locks, isolation"
+     }
+    ],
+    [
+     {
+      "fr": "Persistance",
+      "dar": "Persistance",
+      "en": "Durability"
+     },
+     {
+      "fr": "COMMIT, reprise après panne",
+      "dar": "COMMIT, reprise",
+      "en": "COMMIT, crash recovery"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Transaction = virement bancaire : retirer d'un compte **et** ajouter à l'autre. Soit les deux, soit rien (**ACID**).",
+    "dar": "Transaction = virement : n9es mn hna **w** zid lhih. Ya bjouj ya walou (**ACID**).",
+    "en": "Transaction = bank transfer: both steps or none (**ACID**)."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Un ordre DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`) valide tout ce qui précède : le `ROLLBACK` n'y peut plus rien.",
+    "dar": "DDL kaydir COMMIT l kolchi li 9bel : `ROLLBACK` ma b9a kaydir walou.",
+    "en": "DDL commits everything before it: `ROLLBACK` can no longer help."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Les missions du DBA",
+    "dar": "2. Khdemt DBA",
+    "en": "2. The DBA's tasks"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Mission",
+     "dar": "Khdma",
+     "en": "Task"
+    },
+    {
+     "fr": "Chapitre",
+     "dar": "Fasl",
+     "en": "Chapter"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Installer, démarrer, arrêter",
+      "dar": "Installi, demarri, we99ef",
+      "en": "Install, start, stop"
+     },
+     "1, 3"
+    ],
+    [
+     {
+      "fr": "Régler la configuration",
+      "dar": "Regel configuration",
+      "en": "Configure"
+     },
+     "4"
+    ],
+    [
+     {
+      "fr": "Protéger les modifications",
+      "dar": "7mi modifications",
+      "en": "Protect changes"
+     },
+     "5, 6"
+    ],
+    [
+     {
+      "fr": "Sauvegarder et restaurer",
+      "dar": "Sauvegarde w restauration",
+      "en": "Back up and restore"
+     },
+     "6, 7"
+    ],
+    [
+     {
+      "fr": "Gérer l'espace et les utilisateurs",
+      "dar": "Espace w utilisateurs",
+      "en": "Manage space and users"
+     },
+     "8"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Installer Oracle 19c (Windows)",
+    "dar": "3. Installi Oracle 19c (Windows)",
+    "en": "3. Install Oracle 19c (Windows)"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Préparer",
+      "dar": "Wejjed",
+      "en": "Prepare"
+     },
+     "body": {
+      "fr": "Dossier **sans espace ni accent**, par exemple `C:\\oracle\\product\\19c\\dbhome_1`. Décompresse le zip dedans.",
+      "dar": "Dossier **bla espace w bla accent**. 7ell zip fih.",
+      "en": "Folder **without spaces or accents**. Unzip there."
+     }
+    },
+    {
+     "title": {
+      "fr": "Lancer setup.exe",
+      "dar": "setup.exe",
+      "en": "Run setup.exe"
+     },
+     "body": {
+      "fr": "Clic droit, « Exécuter en tant qu'administrateur », puis « Créer et configurer une base de données à instance unique ».",
+      "dar": "Clic droit, administrateur, mn b3d « instance unique ».",
+      "en": "Right click, run as administrator, then single-instance database."
+     }
+    },
+    {
+     "title": {
+      "fr": "Répondre à l'assistant",
+      "dar": "Jaweb assistant",
+      "en": "Answer the wizard"
+     },
+     "body": {
+      "fr": "Classe Bureau, base `orcl`, « Créer comme base conteneur », PDB `orclpdb`. Note le mot de passe de SYS.",
+      "dar": "Bureau, `orcl`, conteneur, PDB `orclpdb`. Kteb mdp dyal SYS.",
+      "en": "Desktop class, database `orcl`, container database, PDB `orclpdb`. Write down the SYS password."
+     }
+    },
+    {
+     "title": {
+      "fr": "Vérifier",
+      "dar": "Vérifi",
+      "en": "Check"
+     },
+     "body": {
+      "fr": "`status` doit être OPEN.",
+      "dar": "`status` khassha OPEN.",
+      "en": "`status` must be OPEN."
+     },
+     "code": "sqlplus / as sysdba\nSELECT instance_name, status, version FROM v$instance;\nSHOW PDBS"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Élément",
+     "dar": "7aja",
+     "en": "Item"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`ORACLE_BASE`",
+      "dar": "`ORACLE_BASE`",
+      "en": "`ORACLE_BASE`"
+     },
+     {
+      "fr": "racine de tout Oracle",
+      "dar": "racine dyal Oracle",
+      "en": "root of everything Oracle"
+     }
+    ],
+    [
+     {
+      "fr": "`ORACLE_HOME`",
+      "dar": "`ORACLE_HOME`",
+      "en": "`ORACLE_HOME`"
+     },
+     {
+      "fr": "le logiciel d'une version",
+      "dar": "logiciel dyal version",
+      "en": "the software of one version"
+     }
+    ],
+    [
+     {
+      "fr": "`ORACLE_SID`",
+      "dar": "`ORACLE_SID`",
+      "en": "`ORACLE_SID`"
+     },
+     {
+      "fr": "le nom de l'instance",
+      "dar": "smiya dyal instance",
+      "en": "the instance name"
+     }
+    ],
+    [
+     {
+      "fr": "`OracleServiceORCL`",
+      "dar": "`OracleServiceORCL`",
+      "en": "`OracleServiceORCL`"
+     },
+     {
+      "fr": "service Windows de l'instance",
+      "dar": "service dyal instance",
+      "en": "the instance's Windows service"
+     }
+    ],
+    [
+     {
+      "fr": "`…TNSListener`",
+      "dar": "`…TNSListener`",
+      "en": "`…TNSListener`"
+     },
+     {
+      "fr": "listener : accueille les connexions (port 1521)",
+      "dar": "listener : kaysta9bel connexions (1521)",
+      "en": "listener: accepts connections (port 1521)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Première connexion",
+    "dar": "4. Awel connexion",
+    "en": "4. First login"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "sql",
+   "code": "sqlplus / as sysdba                      -- compte Windows du groupe ORA_DBA, sans mot de passe\nsqlplus system/motdepasse@localhost:1521/orclpdb\nSHOW USER\nlsnrctl status                           -- dans l'invite Windows, pas dans SQL*Plus"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`sqlplus HR/HR as sysdba` affiche `USER est \"SYS\"` : avec `as sysdba`, c'est ton compte **Windows** qui est vérifié, pas HR.",
+    "dar": "`sqlplus HR/HR as sysdba` kay3ti `SYS` : `as sysdba` kaychouf compte **Windows**.",
+    "en": "`sqlplus HR/HR as sysdba` shows `SYS`: with `as sysdba` your **Windows** account is checked, not HR."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Erreur",
+     "dar": "Erreur",
+     "en": "Error"
+    },
+    {
+     "fr": "Cause",
+     "dar": "Sabab",
+     "en": "Cause"
+    },
+    {
+     "fr": "Remède",
+     "dar": "7ell",
+     "en": "Fix"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`ORA-12541`",
+      "dar": "`ORA-12541`",
+      "en": "`ORA-12541`"
+     },
+     {
+      "fr": "listener arrêté",
+      "dar": "listener wa9ef",
+      "en": "listener down"
+     },
+     {
+      "fr": "`lsnrctl start`",
+      "dar": "`lsnrctl start`",
+      "en": "`lsnrctl start`"
+     }
+    ],
+    [
+     {
+      "fr": "`ORA-12514`",
+      "dar": "`ORA-12514`",
+      "en": "`ORA-12514`"
+     },
+     {
+      "fr": "service inconnu",
+      "dar": "service ma m3roufch",
+      "en": "unknown service"
+     },
+     {
+      "fr": "ouvrir la PDB, vérifier le nom",
+      "dar": "fte7 PDB, chouf smiya",
+      "en": "open the PDB, check the name"
+     }
+    ],
+    [
+     {
+      "fr": "`ORA-01034`",
+      "dar": "`ORA-01034`",
+      "en": "`ORA-01034`"
+     },
+     {
+      "fr": "instance arrêtée",
+      "dar": "instance wa9fa",
+      "en": "instance down"
+     },
+     {
+      "fr": "`STARTUP`",
+      "dar": "`STARTUP`",
+      "en": "`STARTUP`"
+     }
+    ],
+    [
+     {
+      "fr": "`ORA-01017`",
+      "dar": "`ORA-01017`",
+      "en": "`ORA-01017`"
+     },
+     {
+      "fr": "identifiants faux",
+      "dar": "user/mdp ghalet",
+      "en": "wrong credentials"
+     },
+     {
+      "fr": "vérifier, ou `ALTER USER`",
+      "dar": "vérifi, wla `ALTER USER`",
+      "en": "check, or `ALTER USER`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-200",
+    "or-201",
+    "or-202",
+    "or-203"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "DDL = COMMIT implicite.",
+   "dar": "DDL = COMMIT implicite.",
+   "en": "DDL = implicit COMMIT."
+  },
+  {
+   "fr": "BASE, HOME, SID : racine, logiciel, instance.",
+   "dar": "BASE, HOME, SID : racine, logiciel, instance.",
+   "en": "BASE, HOME, SID: root, software, instance."
+  },
+  {
+   "fr": "Deux services : l'instance et le listener.",
+   "dar": "Jouj services : instance w listener.",
+   "en": "Two services: instance and listener."
+  }
+ ]
+}

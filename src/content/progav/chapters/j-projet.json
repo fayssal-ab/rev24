@@ -1,0 +1,148 @@
+{
+ "id": "j-projet",
+ "module": "progav",
+ "order": 11,
+ "title": {
+  "fr": "Projet complet : DAO, service, interface",
+  "dar": "Projet kaml : DAO, service, interface",
+  "en": "Full project: DAO, service, UI"
+ },
+ "summary": {
+  "fr": "Organiser une vraie application en couches, avec base de données, fenêtre Swing et tests.",
+  "dar": "Application 7a9i9iya b couches, base, fenêtre Swing w tests.",
+  "en": "Structure a real layered application with a database, a Swing window and tests."
+ },
+ "estimatedMinutes": 60,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Trois couches : **interface** (affiche) → **service** (décide) → **DAO** (parle SQL). Chaque couche ne connaît que la suivante.",
+    "dar": "3 couches : **interface** → **service** → **DAO**. Kol wa7da kat3ref ghir li morah.",
+    "en": "Three layers: **UI** (shows) → **service** (decides) → **DAO** (speaks SQL)."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Un restaurant : le **serveur** prend la commande, le **chef** décide, le **magasinier** va au stock. Le serveur n'entre jamais dans le stock.",
+    "dar": "Restaurant : **serveur** kayakhod commande, **chef** kay9erer, **magasinier** kaymchi l stock.",
+    "en": "A restaurant: the **waiter** takes orders, the **chef** decides, the **storekeeper** fetches stock."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "text",
+   "code": "src/main/java/ma/emsi/ecole/\n  modele/   Etudiant.java\n  dao/      EtudiantDao.java   EtudiantDaoJdbc.java\n  service/  EtudiantService.java\n  ui/       Fenetre.java\n  App.java\nsrc/main/resources/db.properties      (dans .gitignore)\nsrc/test/java/…/EtudiantServiceTest.java\npom.xml"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Le cœur de l'application",
+    "dar": "1. L9elb dyal application",
+    "en": "1. The core"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Modèle, DAO, service (en un fichier)",
+    "dar": "Modèle, DAO, service (f fichier wa7ed)",
+    "en": "Model, DAO, service (in one file)"
+   },
+   "code": "import java.sql.*;\nimport java.util.*;\n\n// ---------- programme ----------\npublic class Projet {\n    public static void main(String[] args) throws SQLException {\n        String url = \"jdbc:h2:mem:ecole;DB_CLOSE_DELAY=-1\";\n        try (Connection cn = DriverManager.getConnection(url, \"sa\", \"\")) {\n            cn.createStatement().executeUpdate(\"CREATE TABLE etudiant(\"\n                + \"id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(50), note DOUBLE PRECISION)\");\n        }\n        EtudiantDao dao = new EtudiantDaoJdbc(url);\n        EtudiantService service = new EtudiantService(dao);\n        System.out.println(service.inscrire(\"Sara\", 17));\n        System.out.println(service.inscrire(\" Omar \", 11));\n        System.out.println(\"Moyenne : \" + service.moyenne());\n        System.out.println(dao.chercher(2).map(Etudiant::nom).orElse(\"inconnu\"));\n        System.out.println(dao.chercher(9).map(Etudiant::nom).orElse(\"inconnu\"));\n        try { service.inscrire(\"Aya\", 25); }\n        catch (IllegalArgumentException e) { System.out.println(\"Refusé : \" + e.getMessage()); }\n    }\n}\n\n// ---------- modèle ----------\nrecord Etudiant(Integer id, String nom, double note) { }\n\n// ---------- accès aux données ----------\ninterface EtudiantDao {\n    Etudiant ajouter(Etudiant e);\n    Optional<Etudiant> chercher(int id);\n    List<Etudiant> tous();\n}\n\nclass EtudiantDaoJdbc implements EtudiantDao {\n    private final String url;\n    EtudiantDaoJdbc(String url) { this.url = url; }\n    private Connection ouvrir() throws SQLException { return DriverManager.getConnection(url, \"sa\", \"\"); }\n    private static Etudiant lire(ResultSet rs) throws SQLException {\n        return new Etudiant(rs.getInt(\"id\"), rs.getString(\"nom\"), rs.getDouble(\"note\"));\n    }\n\n    @Override public Etudiant ajouter(Etudiant e) {\n        String sql = \"INSERT INTO etudiant(nom, note) VALUES (?, ?)\";\n        try (Connection cn = ouvrir();\n             PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {\n            ps.setString(1, e.nom());\n            ps.setDouble(2, e.note());\n            ps.executeUpdate();\n            try (ResultSet k = ps.getGeneratedKeys()) {\n                k.next();\n                return new Etudiant(k.getInt(1), e.nom(), e.note());\n            }\n        } catch (SQLException ex) { throw new RuntimeException(\"Ajout impossible\", ex); }\n    }\n\n    @Override public Optional<Etudiant> chercher(int id) {\n        try (Connection cn = ouvrir();\n             PreparedStatement ps = cn.prepareStatement(\"SELECT * FROM etudiant WHERE id = ?\")) {\n            ps.setInt(1, id);\n            try (ResultSet rs = ps.executeQuery()) { return rs.next() ? Optional.of(lire(rs)) : Optional.empty(); }\n        } catch (SQLException ex) { throw new RuntimeException(\"Lecture impossible\", ex); }\n    }\n\n    @Override public List<Etudiant> tous() {\n        List<Etudiant> l = new ArrayList<>();\n        try (Connection cn = ouvrir(); Statement st = cn.createStatement();\n             ResultSet rs = st.executeQuery(\"SELECT * FROM etudiant ORDER BY id\")) {\n            while (rs.next()) l.add(lire(rs));\n            return l;\n        } catch (SQLException ex) { throw new RuntimeException(\"Lecture impossible\", ex); }\n    }\n}\n\n// ---------- règles métier ----------\nclass EtudiantService {\n    private final EtudiantDao dao;\n    EtudiantService(EtudiantDao dao) { this.dao = dao; }        // dépend de l'interface\n\n    Etudiant inscrire(String nom, double note) {\n        if (nom == null || nom.isBlank()) throw new IllegalArgumentException(\"Nom obligatoire\");\n        if (note < 0 || note > 20) throw new IllegalArgumentException(\"Note entre 0 et 20\");\n        return dao.ajouter(new Etudiant(null, nom.trim(), note));\n    }\n    double moyenne() { return dao.tous().stream().mapToDouble(Etudiant::note).average().orElse(0); }\n}",
+   "lang": "java",
+   "output": "Etudiant[id=1, nom=Sara, note=17.0]\nEtudiant[id=2, nom=Omar, note=11.0]\nMoyenne : 14.0\nOmar\ninconnu\nRefusé : Note entre 0 et 20",
+   "note": {
+    "fr": "Tout est dans un fichier pour que tu puisses le lancer. Dans un projet, chaque classe a le sien.",
+    "dar": "Kolchi f fichier bach tkheddmo. F projet, kol classe b fichier.",
+    "en": "One file so you can run it; in a project each class has its own."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. La configuration",
+    "dar": "2. Configuration",
+    "en": "2. Configuration"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "Properties conf = new Properties();\ntry (InputStream in = App.class.getResourceAsStream(\"/db.properties\")) {\n    if (in == null) throw new IllegalStateException(\"db.properties introuvable\");\n    conf.load(in);\n}\nString url = conf.getProperty(\"url\");"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Une fenêtre Swing",
+    "dar": "3. Fenêtre Swing",
+    "en": "3. A Swing window"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "import java.awt.BorderLayout;\nimport javax.swing.*;\nimport javax.swing.table.DefaultTableModel;\n\npublic class Fenetre extends JFrame {\n    private final DefaultTableModel modele = new DefaultTableModel(new String[] {\"Nom\", \"Note\"}, 0);\n    private final JTextField nom = new JTextField(12);\n    private final JTextField note = new JTextField(5);\n\n    Fenetre() {\n        super(\"Étudiants\");\n        JButton ajouter = new JButton(\"Ajouter\");\n        ajouter.addActionListener(e -> ajouter());         // réagit au clic\n\n        JPanel formulaire = new JPanel();\n        formulaire.add(new JLabel(\"Nom\")); formulaire.add(nom);\n        formulaire.add(new JLabel(\"Note\")); formulaire.add(note);\n        formulaire.add(ajouter);\n        add(formulaire, BorderLayout.NORTH);\n        add(new JScrollPane(new JTable(modele)), BorderLayout.CENTER);\n\n        setDefaultCloseOperation(EXIT_ON_CLOSE);\n        pack();\n        setLocationRelativeTo(null);\n    }\n\n    private void ajouter() {\n        try {\n            double n = Double.parseDouble(note.getText().replace(',', '.'));\n            modele.addRow(new Object[] {nom.getText().trim(), n});     // ici : service.inscrire(...)\n            nom.setText(\"\"); note.setText(\"\"); nom.requestFocus();\n        } catch (NumberFormatException ex) {\n            JOptionPane.showMessageDialog(this, \"La note doit être un nombre\");\n        }\n    }\n\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> new Fenetre().setVisible(true));   // toujours sur l'EDT\n    }\n}",
+   "caption": {
+    "fr": "Fenetre.java : un formulaire et un tableau. Branche `service.inscrire(...)` dans `ajouter()`.",
+    "dar": "Fenetre.java : formulaire w tableau. Zid `service.inscrire(...)` f `ajouter()`.",
+    "en": "Fenetre.java: a form and a table. Call `service.inscrire(...)` in `ajouter()`."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Une requête lente dans un clic **fige** la fenêtre. Lance-la dans un `SwingWorker`, puis mets à jour l'écran dans `done()`.",
+    "dar": "Requête b9ila f clic **katjemmed** fenêtre. Dir `SwingWorker`.",
+    "en": "A slow query in a click handler **freezes** the window. Use a `SwingWorker`."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Tester avec JUnit",
+    "dar": "4. Testi b JUnit",
+    "en": "4. Test with JUnit"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "class EtudiantServiceTest {\n    // faux DAO : aucune base nécessaire\n    EtudiantDao faux = new EtudiantDao() {\n        final List<Etudiant> l = new ArrayList<>();\n        public Etudiant ajouter(Etudiant e) { l.add(e); return e; }\n        public Optional<Etudiant> chercher(int id) { return Optional.empty(); }\n        public List<Etudiant> tous() { return l; }\n    };\n\n    @Test void moyenneDeDeuxNotes() {\n        var s = new EtudiantService(faux);\n        s.inscrire(\"Sara\", 10);\n        s.inscrire(\"Omar\", 20);\n        assertEquals(15, s.moyenne());\n    }\n    @Test void noteTropGrande() {\n        assertThrows(IllegalArgumentException.class, () -> new EtudiantService(faux).inscrire(\"Aya\", 25));\n    }\n}",
+   "caption": {
+    "fr": "Dépendance : org.junit.jupiter:junit-jupiter (scope test). Lancer : mvn test",
+    "dar": "Dépendance : junit-jupiter. Lanci : mvn test",
+    "en": "Dependency: org.junit.jupiter:junit-jupiter (test scope). Run: mvn test"
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-100",
+    "jv-101",
+    "jv-102"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Interface → service → DAO.",
+   "dar": "Interface → service → DAO.",
+   "en": "UI → service → DAO."
+  },
+  {
+   "fr": "Le service dépend d'une interface, pas de JDBC.",
+   "dar": "Service kay3tamed 3la interface.",
+   "en": "The service depends on an interface, not JDBC."
+  },
+  {
+   "fr": "Aucun mot de passe dans Git.",
+   "dar": "7ta mdp f Git.",
+   "en": "No password in Git."
+  }
+ ]
+}

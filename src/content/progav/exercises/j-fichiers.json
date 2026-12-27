@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x7",
+  "module": "progav",
+  "chapter": "j-fichiers",
+  "difficulty": 2,
+  "title": {
+   "fr": "Copier les admis",
+   "dar": "Copier les admis",
+   "en": "Export the passing students"
+  },
+  "statement": {
+   "fr": "Lis `notes.csv` (nom;note) et écris dans `admis.csv` les lignes dont la note est ≥ 10.",
+   "dar": "9ra `notes.csv` w kteb f `admis.csv` li 3andhom ≥ 10.",
+   "en": "Read `notes.csv` (name;grade) and write the lines with a grade ≥ 10 to `admis.csv`."
+  },
+  "hints": [
+   {
+    "fr": "Files.lines donne un stream (à fermer).",
+    "dar": "Files.lines = stream (seddo).",
+    "en": "Files.lines returns a stream (close it)."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Solution",
+     "dar": "Solution",
+     "en": "Solution"
+    },
+    "body": {
+     "fr": "`skip(1)` saute l'en-tête.",
+     "dar": "`skip(1)` = en-tête.",
+     "en": "`skip(1)` skips the header."
+    },
+    "code": "try (Stream<String> l = Files.lines(Path.of(\"notes.csv\"))) {\n    List<String> admis = l.skip(1)\n        .filter(x -> Double.parseDouble(x.split(\";\")[1]) >= 10)\n        .toList();\n    Files.write(Path.of(\"admis.csv\"), admis);\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "admis.csv contient seulement les admis.",
+   "dar": "admis.csv fih ghir les admis.",
+   "en": "admis.csv holds only the passing students."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier l'en-tête : `parseDouble(\"note\")` échoue.",
+    "dar": "Tnsa l'en-tête.",
+    "en": "Forgetting the header."
+   }
+  ]
+ }
+]

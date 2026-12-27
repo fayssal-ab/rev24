@@ -1,0 +1,261 @@
+{
+ "id": "v-projet",
+ "module": "virtualisation",
+ "order": 9,
+ "title": {
+  "fr": "Chap 5 — Bonnes pratiques d'un projet de virtualisation",
+  "dar": "Fasl 5 — Bonnes pratiques dyal projet virtualisation",
+  "en": "Ch. 5 — Virtualisation project best practices"
+ },
+ "summary": {
+  "fr": "De l'inventaire à l'exploitation : dimensionner, piloter, migrer, sécuriser, sauvegarder.",
+  "dar": "Mn inventaire l exploitation : dimensionner, pilote, migration, sécurité, sauvegarde.",
+  "en": "From inventory to operations: size, pilot, migrate, secure, back up."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Mesurer** avant d'acheter, **tester** avant de migrer, **sauvegarder** avant de toucher.",
+    "dar": "**9iss** 9bel ma tchri, **testi** 9bel ma tmigri, **sauvegarde** 9bel ma tmess.",
+    "en": "**Measure** before buying, **test** before migrating, **back up** before touching."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan, until the slides are shared."
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Le projet en 5 phases",
+    "dar": "Projet f 5 phases",
+    "en": "The project in 5 phases"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "1. Inventaire",
+      "dar": "1. Inventaire",
+      "en": "1. Inventory"
+     },
+     "body": {
+      "fr": "Lister serveurs, applications, licences. Mesurer CPU, mémoire, disque pendant 2 à 4 semaines, pics compris.",
+      "dar": "Lister serveurs, applications, licences. 9iss 2-4 simanat, b les pics.",
+      "en": "List servers, applications, licences. Measure for 2–4 weeks, peaks included."
+     }
+    },
+    {
+     "title": {
+      "fr": "2. Conception",
+      "dar": "2. Conception",
+      "en": "2. Design"
+     },
+     "body": {
+      "fr": "Nombre d'hôtes (N+1), stockage, réseaux, choix de l'hyperviseur, budget.",
+      "dar": "Hôtes (N+1), stockage, réseaux, hyperviseur, budget.",
+      "en": "Hosts (N+1), storage, networks, hypervisor, budget."
+     }
+    },
+    {
+     "title": {
+      "fr": "3. Pilote",
+      "dar": "3. Pilote",
+      "en": "3. Pilot"
+     },
+     "body": {
+      "fr": "2 ou 3 VMs peu critiques. On valide les performances **et** le retour en arrière.",
+      "dar": "2-3 VMs. Valider performances **w** retour en arrière.",
+      "en": "2–3 non-critical VMs. Validate performance **and** rollback."
+     }
+    },
+    {
+     "title": {
+      "fr": "4. Migration",
+      "dar": "4. Migration",
+      "en": "4. Migration"
+     },
+     "body": {
+      "fr": "Par lots, hors heures de travail, avec un plan écrit et l'ancien serveur gardé quelques jours.",
+      "dar": "B lots, barra dyal lwe9t, plan mktoub, w khelli serveur l9dim chi yam.",
+      "en": "In batches, off-hours, with a written plan, keeping the old server a few days."
+     }
+    },
+    {
+     "title": {
+      "fr": "5. Exploitation",
+      "dar": "5. Exploitation",
+      "en": "5. Operation"
+     },
+     "body": {
+      "fr": "Surveillance, mises à jour, sauvegardes, documentation.",
+      "dar": "Surveillance, updates, sauvegardes, documentation.",
+      "en": "Monitoring, updates, backups, documentation."
+     }
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Sécurité",
+    "dar": "Sécurité",
+    "en": "Security"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Règle",
+     "dar": "Règle",
+     "en": "Rule"
+    },
+    {
+     "fr": "Pourquoi",
+     "dar": "3lach",
+     "en": "Why"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "interface de l'hyperviseur sur un réseau séparé",
+      "dar": "interface hyperviseur f réseau bo7do",
+      "en": "hypervisor UI on a separate network"
+     },
+     {
+      "fr": "qui contrôle l'hôte contrôle toutes les VMs",
+      "dar": "li 3ndo hôte 3ndo ga3 VMs",
+      "en": "controlling the host means controlling every VM"
+     }
+    ],
+    [
+     {
+      "fr": "comptes nominatifs et MFA",
+      "dar": "comptes b smiya w MFA",
+      "en": "named accounts and MFA"
+     },
+     {
+      "fr": "savoir qui a fait quoi",
+      "dar": "t3ref chkoun dar chno",
+      "en": "know who did what"
+     }
+    ],
+    [
+     {
+      "fr": "hôtes et invités à jour",
+      "dar": "hôtes w invités à jour",
+      "en": "patched hosts and guests"
+     },
+     {
+      "fr": "une faille d'hyperviseur permet de s'échapper d'une VM",
+      "dar": "faille = khrouj mn VM",
+      "en": "a hypervisor flaw allows VM escape"
+     }
+    ],
+    [
+     {
+      "fr": "modèles (templates) de VM",
+      "dar": "templates",
+      "en": "VM templates"
+     },
+     {
+      "fr": "des machines identiques et déjà durcies",
+      "dar": "machines b7al b7al",
+      "en": "identical, hardened machines"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Sauvegarde et reprise",
+    "dar": "Sauvegarde w reprise",
+    "en": "Backup and recovery"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Terme",
+     "dar": "Kelma",
+     "en": "Term"
+    },
+    {
+     "fr": "Question",
+     "dar": "So2al",
+     "en": "Question"
+    }
+   ],
+   "rows": [
+    [
+     "RPO",
+     {
+      "fr": "combien de données puis-je perdre ?",
+      "dar": "ch7al data n9der ndi3 ?",
+      "en": "how much data can I lose?"
+     }
+    ],
+    [
+     "RTO",
+     {
+      "fr": "combien de temps puis-je rester arrêté ?",
+      "dar": "ch7al n9der nb9a wa9ef ?",
+      "en": "how long can I be down?"
+     }
+    ],
+    [
+     "3-2-1",
+     {
+      "fr": "3 copies, 2 supports, 1 hors site",
+      "dar": "3 copies, 2 supports, 1 barra",
+      "en": "3 copies, 2 media, 1 off-site"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Le piège le plus courant : la **prolifération** de VMs. Chaque VM a un propriétaire et une date de fin.",
+    "dar": "Piège : **bzaf** dyal VMs mnsiyin. Kol VM b moul w date fin.",
+    "en": "The most common trap is VM **sprawl**. Give each VM an owner and an end date."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-120",
+    "vt-121",
+    "vt-122"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Inventaire → conception → pilote → migration → exploitation.",
+   "dar": "Inventaire → conception → pilote → migration → exploitation.",
+   "en": "Inventory → design → pilot → migration → operation."
+  },
+  {
+   "fr": "RPO = données perdues, RTO = temps d'arrêt.",
+   "dar": "RPO = data, RTO = arrêt.",
+   "en": "RPO = data lost, RTO = downtime."
+  },
+  {
+   "fr": "Une sauvegarde se teste.",
+   "dar": "Sauvegarde khassha test.",
+   "en": "A backup must be tested."
+  }
+ ]
+}

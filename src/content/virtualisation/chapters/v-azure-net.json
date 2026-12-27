@@ -1,0 +1,365 @@
+{
+ "id": "v-azure-net",
+ "module": "virtualisation",
+ "order": 12,
+ "title": {
+  "fr": "Chap 8 — Réseaux virtuels Azure",
+  "dar": "Fasl 8 — Réseaux virtuels Azure",
+  "en": "Ch. 8 — Azure virtual networks"
+ },
+ "summary": {
+  "fr": "VNet, sous-réseaux, IP, NSG, accès sortant, appairage, VPN, répartiteur de charge : une architecture web + base.",
+  "dar": "VNet, sous-réseaux, IP, NSG, accès sortant, peering, VPN, load balancer : web + base.",
+  "en": "VNets, subnets, IPs, NSGs, outbound access, peering, VPN, load balancer: a web + database design."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un **VNet** est ton réseau privé dans Azure. On le découpe en **sous-réseaux**, et un **NSG** décide qui entre et qui sort.",
+    "dar": "**VNet** = réseau privé dyalek f Azure. Kan9esmoh l **sous-réseaux**, w **NSG** kay9erer chkoun ydkhol.",
+    "en": "A **VNet** is your private network in Azure, split into **subnets**; an **NSG** decides who gets in and out."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan, until the slides are shared."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "VNet = un immeuble. Sous-réseaux = les étages. NSG = le gardien de chaque étage avec sa liste. IP publique = la porte sur la rue.",
+    "dar": "VNet = immeuble. Sous-réseaux = étages. NSG = gardien. IP publique = bab l znqa.",
+    "en": "VNet = a building, subnets = floors, NSG = the guard with a list, public IP = the street door."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Adresses",
+    "dar": "1. Adresses",
+    "en": "1. Addresses"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Bloc",
+     "dar": "Bloc",
+     "en": "Block"
+    },
+    {
+     "fr": "Usage",
+     "dar": "Usage",
+     "en": "Use"
+    },
+    {
+     "fr": "Adresses utiles",
+     "dar": "Adresses",
+     "en": "Usable"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`10.0.0.0/16`",
+      "dar": "`10.0.0.0/16`",
+      "en": "`10.0.0.0/16`"
+     },
+     {
+      "fr": "le VNet",
+      "dar": "VNet",
+      "en": "the VNet"
+     },
+     "—"
+    ],
+    [
+     {
+      "fr": "`10.0.1.0/24`",
+      "dar": "`10.0.1.0/24`",
+      "en": "`10.0.1.0/24`"
+     },
+     {
+      "fr": "sous-réseau web",
+      "dar": "web",
+      "en": "web subnet"
+     },
+     "251"
+    ],
+    [
+     {
+      "fr": "`10.0.2.0/24`",
+      "dar": "`10.0.2.0/24`",
+      "en": "`10.0.2.0/24`"
+     },
+     {
+      "fr": "sous-réseau base",
+      "dar": "base",
+      "en": "database subnet"
+     },
+     "251"
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Choisis des plages qui **ne se chevauchent pas** avec tes autres réseaux : sinon ni appairage ni VPN possible, et tout est à refaire.",
+    "dar": "Plages **ma ytla9awch** m3a réseaux khrin : sinon la peering la VPN.",
+    "en": "Pick ranges that do **not overlap** with your other networks, or peering and VPN become impossible."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Les NSG",
+    "dar": "2. NSG",
+    "en": "2. NSGs"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Priorité",
+     "dar": "Priorité",
+     "en": "Priority"
+    },
+    {
+     "fr": "Source",
+     "dar": "Source",
+     "en": "Source"
+    },
+    {
+     "fr": "Port",
+     "dar": "Port",
+     "en": "Port"
+    },
+    {
+     "fr": "Action",
+     "dar": "Action",
+     "en": "Action"
+    }
+   ],
+   "rows": [
+    [
+     "100",
+     "Internet",
+     "443",
+     {
+      "fr": "autoriser",
+      "dar": "autoriser",
+      "en": "allow"
+     }
+    ],
+    [
+     "110",
+     {
+      "fr": "ton IP",
+      "dar": "IP dyalek",
+      "en": "your IP"
+     },
+     "22",
+     {
+      "fr": "autoriser",
+      "dar": "autoriser",
+      "en": "allow"
+     }
+    ],
+    [
+     "65000",
+     "VirtualNetwork",
+     {
+      "fr": "tous",
+      "dar": "kolchi",
+      "en": "all"
+     },
+     {
+      "fr": "autoriser (par défaut)",
+      "dar": "autoriser (par défaut)",
+      "en": "allow (default)"
+     }
+    ],
+    [
+     "65500",
+     {
+      "fr": "toutes",
+      "dar": "kolchi",
+      "en": "any"
+     },
+     {
+      "fr": "tous",
+      "dar": "kolchi",
+      "en": "all"
+     },
+     {
+      "fr": "refuser (par défaut)",
+      "dar": "refuser (par défaut)",
+      "en": "deny (default)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Le NSG est **à état** : si la demande entre, la réponse sort sans règle supplémentaire. Tes règles vont de 100 à 4096.",
+    "dar": "NSG **à état** : ila dkhlat demande, jawab kaykhrej. Règles 100 → 4096.",
+    "en": "NSGs are **stateful**: replies need no extra rule. Your rules use 100 to 4096."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Construire web + base",
+    "dar": "3. Bni web + base",
+    "en": "3. Build web + database"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "az group create -n rg-net -l francecentral\naz network vnet create -g rg-net -n vnet-app --address-prefix 10.0.0.0/16 \\\n  --subnet-name web --subnet-prefix 10.0.1.0/24\naz network vnet subnet create -g rg-net --vnet-name vnet-app -n base --address-prefix 10.0.2.0/24\n\naz network nsg create -g rg-net -n nsg-base\naz network nsg rule create -g rg-net --nsg-name nsg-base -n mysql-depuis-web --priority 100 \\\n  --source-address-prefixes 10.0.1.0/24 --destination-port-ranges 3306 --protocol Tcp --access Allow\naz network nsg rule create -g rg-net --nsg-name nsg-base -n refuser-reste --priority 200 \\\n  --source-address-prefixes VirtualNetwork --destination-port-ranges \"*\" --protocol \"*\" --access Deny\naz network vnet subnet update -g rg-net --vnet-name vnet-app -n base --network-security-group nsg-base",
+   "caption": {
+    "fr": "Sans la règle 200, la règle par défaut 65000 laisserait tout le VNet entrer.",
+    "dar": "Bla règle 200, 65000 katkhelli ga3 VNet ydkhol.",
+    "en": "Without rule 200, default rule 65000 would let the whole VNet in."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Sortir vers Internet",
+    "dar": "4. Khrouj l Internet",
+    "en": "4. Reaching the Internet"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Depuis les versions d'API publiées après le **31 mars 2026**, les sous-réseaux des nouveaux VNets sont **privés** : une VM sans chemin de sortie explicite n'atteint pas Internet, même pour `apt update`. Ajoute une **NAT Gateway**, ou une IP publique. ([documentation Microsoft](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access))",
+    "dar": "Mn versions API mor **31 mars 2026**, sous-réseaux dyal VNets jdad **privés** : VM bla chemin de sortie ma katkhrejch l Internet. Zid **NAT Gateway** wla IP publique. ([documentation Microsoft](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access))",
+    "en": "With API versions released after **31 March 2026**, subnets in new VNets are **private**: a VM without an explicit outbound path cannot reach the Internet. Add a **NAT Gateway** or a public IP. ([Microsoft documentation](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access))"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Relier et répartir",
+    "dar": "5. Rbet w 9sem",
+    "en": "5. Connect and balance"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Service",
+     "dar": "Service",
+     "en": "Service"
+    },
+    {
+     "fr": "Relie ou répartit",
+     "dar": "Kayrbet / kay9sem",
+     "en": "Connects or balances"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Appairage (peering)",
+      "dar": "Peering",
+      "en": "Peering"
+     },
+     {
+      "fr": "deux VNets, par le réseau de Microsoft",
+      "dar": "jouj VNets",
+      "en": "two VNets over Microsoft's network"
+     }
+    ],
+    [
+     "VPN Gateway",
+     {
+      "fr": "ton entreprise et Azure, tunnel chiffré par Internet",
+      "dar": "charika w Azure, tunnel chiffré",
+      "en": "your company and Azure, encrypted over the Internet"
+     }
+    ],
+    [
+     "ExpressRoute",
+     {
+      "fr": "liaison privée, sans Internet",
+      "dar": "liaison privée",
+      "en": "private link, no Internet"
+     }
+    ],
+    [
+     "Load Balancer",
+     {
+      "fr": "trafic TCP/UDP entre plusieurs VMs (couche 4)",
+      "dar": "TCP/UDP bin VMs (couche 4)",
+      "en": "TCP/UDP across VMs (layer 4)"
+     }
+    ],
+    [
+     "Application Gateway",
+     {
+      "fr": "trafic web selon l'URL, avec pare-feu (couche 7)",
+      "dar": "web b URL (couche 7)",
+      "en": "web traffic by URL, with firewall (layer 7)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Schéma à savoir refaire : Internet → répartiteur → 2 VMs web (2 zones) → base sans IP publique, NSG entre chaque étage.",
+    "dar": "Schéma : Internet → load balancer → 2 VMs web (2 zones) → base bla IP publique, NSG binathom.",
+    "en": "Be able to redraw: Internet → balancer → 2 web VMs (2 zones) → database with no public IP, NSG between tiers."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-150",
+    "vt-151",
+    "vt-152",
+    "vt-153"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "/24 dans Azure = 251 adresses.",
+   "dar": "/24 f Azure = 251.",
+   "en": "A /24 in Azure = 251 addresses."
+  },
+  {
+   "fr": "NSG : le plus petit numéro gagne.",
+   "dar": "NSG : ra9m sghir kayrbe7.",
+   "en": "NSG: lowest number wins."
+  },
+  {
+   "fr": "Appairage non transitif.",
+   "dar": "Peering ma transitif.",
+   "en": "Peering is not transitive."
+  },
+  {
+   "fr": "Base de données : jamais d'IP publique.",
+   "dar": "Base : 3emmrha IP publique.",
+   "en": "Database: never a public IP."
+  }
+ ]
+}

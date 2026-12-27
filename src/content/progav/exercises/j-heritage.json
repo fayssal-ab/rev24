@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x3",
+  "module": "progav",
+  "chapter": "j-heritage",
+  "difficulty": 2,
+  "title": {
+   "fr": "Employés et salaires",
+   "dar": "Employés w salaires",
+   "en": "Employees and pay"
+  },
+  "statement": {
+   "fr": "`Employe` abstraite avec `salaire()`. `Fixe` (mensuel) et `Horaire` (heures × taux). Affiche la masse salariale.",
+   "dar": "`Employe` abstraite b `salaire()`. `Fixe` w `Horaire`. Affichi total.",
+   "en": "Abstract `Employe` with `salaire()`. `Fixe` and `Horaire`. Print the total payroll."
+  },
+  "hints": [
+   {
+    "fr": "Une liste d'`Employe`, une seule boucle.",
+    "dar": "Liste dyal `Employe`, boucle wa7da.",
+    "en": "One list of `Employe`, one loop."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Classes",
+     "dar": "Classes",
+     "en": "Classes"
+    },
+    "body": {
+     "fr": "La boucle ne connaît que `Employe`.",
+     "dar": "Boucle kat3ref ghir `Employe`.",
+     "en": "The loop only knows `Employe`."
+    },
+    "code": "abstract class Employe { abstract double salaire(); }\nclass Fixe extends Employe {\n    final double mois; Fixe(double m) { mois = m; }\n    @Override double salaire() { return mois; }\n}\nclass Horaire extends Employe {\n    final double h, taux; Horaire(double h, double t) { this.h = h; taux = t; }\n    @Override double salaire() { return h * taux; }\n}\n// main\ndouble total = 0;\nfor (Employe e : List.of(new Fixe(8000), new Horaire(100, 50))) total += e.salaire();"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Total = 13000.0",
+   "dar": "Total = 13000.0",
+   "en": "Total = 13000.0"
+  },
+  "commonMistakes": [
+   {
+    "fr": "Tester le type avec `if (e instanceof Fixe)` au lieu de redéfinir.",
+    "dar": "`instanceof` f blast redéfinition.",
+    "en": "Checking types with `instanceof` instead of overriding."
+   }
+  ]
+ }
+]

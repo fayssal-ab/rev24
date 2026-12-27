@@ -1,0 +1,187 @@
+{
+ "id": "j-exceptions",
+ "module": "progav",
+ "order": 4,
+ "title": {
+  "fr": "Exceptions",
+  "dar": "Exceptions",
+  "en": "Exceptions"
+ },
+ "summary": {
+  "fr": "Attraper, lancer, créer ses exceptions, fermer les ressources automatiquement.",
+  "dar": "Attrapi, lanci, sayeb exceptions dyalk, sedd ressources automatiquement.",
+  "en": "Catch, throw, write your own, close resources automatically."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "`try` = j'essaie. `catch` = si ça casse, je fais ça. `throw` = je signale un problème. `try (ressource)` = fermeture garantie.",
+    "dar": "`try` = njerreb. `catch` = ila tkhser. `throw` = kansenyali. `try (ressource)` = fermeture mdmouna.",
+    "en": "`try` = attempt. `catch` = if it breaks. `throw` = signal a problem. `try (resource)` = guaranteed close."
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Tous les cas en un programme",
+    "dar": "Ga3 les cas f programme",
+    "en": "Every case in one program"
+   },
+   "code": "public class Erreurs {\n    static double retirer(double solde, double montant) throws SoldeInsuffisantException {\n        if (montant > solde) throw new SoldeInsuffisantException(montant - solde);\n        return solde - montant;\n    }\n\n    public static void main(String[] args) {\n        try {\n            System.out.println(retirer(100, 30));\n            System.out.println(retirer(100, 250));\n            System.out.println(\"jamais affiché\");\n        } catch (SoldeInsuffisantException e) {\n            System.out.println(\"Erreur : \" + e.getMessage());\n        } finally {\n            System.out.println(\"finally : toujours exécuté\");\n        }\n\n        try (Connexion c = new Connexion()) {              // close() appelé automatiquement\n            c.envoyer(\"salut\");\n            c.envoyer(\" \");\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Erreur : \" + e.getMessage());\n        }\n\n        try {\n            Integer.parseInt(\"12a\");\n        } catch (NumberFormatException | NullPointerException e) {\n            System.out.println(e.getClass().getSimpleName());\n        }\n    }\n}\n\nclass SoldeInsuffisantException extends Exception {        // vérifiée : à traiter obligatoirement\n    SoldeInsuffisantException(double manque) { super(\"Il manque \" + manque + \" DH\"); }\n}\n\nclass Connexion implements AutoCloseable {\n    Connexion() { System.out.println(\"ouverture\"); }\n    void envoyer(String m) {\n        if (m.isBlank()) throw new IllegalArgumentException(\"message vide\");\n        System.out.println(\"envoi : \" + m);\n    }\n    @Override public void close() { System.out.println(\"fermeture\"); }\n}",
+   "lang": "java",
+   "output": "70.0\nErreur : Il manque 150.0 DH\nfinally : toujours exécuté\nouverture\nenvoi : salut\nfermeture\nErreur : message vide\nNumberFormatException",
+   "note": {
+    "fr": "Regarde l'ordre : `fermeture` s'affiche **avant** `Erreur : message vide`.",
+    "dar": "Chouf l-ordre : `fermeture` **9bel** `Erreur : message vide`.",
+    "en": "Note the order: `fermeture` prints **before** `Erreur : message vide`."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Famille",
+     "dar": "Famille",
+     "en": "Family"
+    },
+    {
+     "fr": "Exemples",
+     "dar": "Amtila",
+     "en": "Examples"
+    },
+    {
+     "fr": "Obligation",
+     "dar": "Wajib",
+     "en": "Obligation"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Vérifiée",
+      "dar": "Vérifiée",
+      "en": "Checked"
+     },
+     {
+      "fr": "`IOException`, `SQLException`",
+      "dar": "`IOException`, `SQLException`",
+      "en": "`IOException`, `SQLException`"
+     },
+     {
+      "fr": "`catch` ou `throws`",
+      "dar": "`catch` wla `throws`",
+      "en": "`catch` or `throws`"
+     }
+    ],
+    [
+     {
+      "fr": "Non vérifiée",
+      "dar": "Non vérifiée",
+      "en": "Unchecked"
+     },
+     {
+      "fr": "`NullPointerException`, `IllegalArgumentException`",
+      "dar": "`NullPointerException`, `IllegalArgumentException`",
+      "en": "`NullPointerException`, `IllegalArgumentException`"
+     },
+     {
+      "fr": "aucune : corrige le code",
+      "dar": "walou : sell7 code",
+      "en": "none: fix the code"
+     }
+    ],
+    [
+     {
+      "fr": "`Error`",
+      "dar": "`Error`",
+      "en": "`Error`"
+     },
+     {
+      "fr": "`OutOfMemoryError`",
+      "dar": "`OutOfMemoryError`",
+      "en": "`OutOfMemoryError`"
+     },
+     {
+      "fr": "ne pas attraper",
+      "dar": "ma tattrapihach",
+      "en": "do not catch"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Lire une trace d'erreur",
+    "dar": "9ra trace d'erreur",
+    "en": "Read a stack trace"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "1re ligne",
+      "dar": "Ster lowel",
+      "en": "First line"
+     },
+     "body": {
+      "fr": "Le type et le message : **quoi**.",
+      "dar": "Type w message : **chno**.",
+      "en": "Type and message: **what**."
+     }
+    },
+    {
+     "title": {
+      "fr": "1re ligne `at` avec TON fichier",
+      "dar": "Lowel `at` fih fichier DYALK",
+      "en": "First `at` line with YOUR file"
+     },
+     "body": {
+      "fr": "Le fichier et le numéro de ligne : **où**.",
+      "dar": "Fichier w ra9m ster : **fin**.",
+      "en": "File and line number: **where**."
+     }
+    },
+    {
+     "title": {
+      "fr": "`Caused by`",
+      "dar": "`Caused by`",
+      "en": "`Caused by`"
+     },
+     "body": {
+      "fr": "S'il y en a, la dernière est la vraie cause.",
+      "dar": "Ila kayna, lekhra hiya sebab.",
+      "en": "If present, the last one is the real cause."
+     }
+    }
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-30",
+    "jv-31",
+    "jv-32"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "finally et try(…) : la ressource est toujours fermée.",
+   "dar": "finally w try(…) : dima katssedd.",
+   "en": "finally and try(…): always closed."
+  },
+  {
+   "fr": "Vérifiée = catch ou throws.",
+   "dar": "Vérifiée = catch wla throws.",
+   "en": "Checked = catch or throws."
+  },
+  {
+   "fr": "Jamais de catch vide.",
+   "dar": "3emmr catch khawi.",
+   "en": "Never an empty catch."
+  }
+ ]
+}

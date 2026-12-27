@@ -51,7 +51,7 @@ export default function SheetPage() {
           <div className="grid gap-x-6 gap-y-1 text-sm md:grid-cols-2">
             {data.reference.slice(0, 60).map((r) => (
               <div key={r.id} className="flex flex-wrap gap-x-2 border-b border-line/60 py-1">
-                <code className="break-all font-mono text-[12px] text-accent2">{r.syntax}</code>
+                <code className="break-all font-mono text-[12px] text-code">{r.syntax}</code>
                 <span className="text-muted">
                   <L v={r.desc} />
                 </span>

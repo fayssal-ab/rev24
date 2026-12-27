@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x6",
+  "module": "progav",
+  "chapter": "j-streams",
+  "difficulty": 3,
+  "title": {
+   "fr": "Statistiques de ventes",
+   "dar": "Statistiques dyal ventes",
+   "en": "Sales statistics"
+  },
+  "statement": {
+   "fr": "`record Vente(String ville, double montant)`. À partir d'une liste, calcule le total par ville, et la plus grosse vente.",
+   "dar": "`record Vente(String ville, double montant)`. 7seb total b ville, w akbar vente.",
+   "en": "`record Vente(String city, double amount)`. Compute the total per city and the largest sale."
+  },
+  "hints": [
+   {
+    "fr": "groupingBy + summingDouble ; max(comparingDouble).",
+    "dar": "groupingBy + summingDouble ; max.",
+    "en": "groupingBy + summingDouble; max(comparingDouble)."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Solution",
+     "dar": "Solution",
+     "en": "Solution"
+    },
+    "body": {
+     "fr": "Avec Rabat 100, Fès 40, Rabat 60.",
+     "dar": "B Rabat 100, Fès 40, Rabat 60.",
+     "en": "With Rabat 100, Fès 40, Rabat 60."
+    },
+    "code": "Map<String, Double> totaux = ventes.stream().collect(\n    Collectors.groupingBy(Vente::ville, TreeMap::new, Collectors.summingDouble(Vente::montant)));\nVente max = ventes.stream().max(Comparator.comparingDouble(Vente::montant)).orElseThrow();"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "{Fès=40.0, Rabat=160.0} et Vente[ville=Rabat, montant=100.0]",
+   "dar": "{Fès=40.0, Rabat=160.0}",
+   "en": "{Fès=40.0, Rabat=160.0} and Vente[ville=Rabat, montant=100.0]"
+  },
+  "commonMistakes": [
+   {
+    "fr": "`orElse(null)` puis NullPointerException.",
+    "dar": "`orElse(null)`.",
+    "en": "`orElse(null)` then a NullPointerException."
+   }
+  ]
+ }
+]

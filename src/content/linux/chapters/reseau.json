@@ -1,0 +1,293 @@
+{
+ "id": "reseau",
+ "module": "linux",
+ "order": 11,
+ "title": {
+  "fr": "Complément — Réseau, SSH, pare-feu, SELinux et tâches planifiées",
+  "dar": "Complément — Réseau, SSH, pare-feu, SELinux w cron",
+  "en": "Extra — Network, SSH, firewall, SELinux and scheduled jobs"
+ },
+ "summary": {
+  "fr": "Mettre un serveur RHEL 9 en ligne et le garder sûr : nmcli, clés SSH, firewalld, contextes SELinux, cron et tar.",
+  "dar": "7ett serveur RHEL 9 en ligne : nmcli, clés SSH, firewalld, SELinux, cron w tar.",
+  "en": "Put an RHEL 9 server online and keep it safe: nmcli, SSH keys, firewalld, SELinux contexts, cron and tar."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un service ne répond pas ? Vérifie dans l'ordre : **service** lancé, **port** écouté, **pare-feu** ouvert, **SELinux** d'accord.",
+    "dar": "Service ma kayjawebch ? Chouf b tertib : **service**, **port**, **pare-feu**, **SELinux**.",
+    "en": "A service does not answer? Check in order: **service** running, **port** listening, **firewall** open, **SELinux** happy."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Complément rédigé pour le groupe : il n'est pas dans les supports partagés par le prof.",
+    "dar": "Complément l groupe : ma kaynch f supports dyal prof.",
+    "en": "Complement written for the group: not in the professor's shared files."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Le réseau avec nmcli",
+    "dar": "1. Réseau b nmcli",
+    "en": "1. Networking with nmcli"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "ip a                       # adresses\nip route                   # passerelle\nnmcli con show             # connexions et leur nom\nss -tlnp                   # ports écoutés, et par qui\nping -c 3 8.8.8.8          # Internet ?\ndig redhat.com +short      # DNS ? (paquet bind-utils)"
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Donner une adresse fixe",
+    "dar": "3ti adresse fixe",
+    "en": "Set a static address"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Modifier",
+      "dar": "Beddel",
+      "en": "Modify"
+     },
+     "body": {
+      "fr": "Remplace `ens160` par le nom donné par `nmcli con show`.",
+      "dar": "Beddel `ens160` b smiya dyalek.",
+      "en": "Replace `ens160` with your connection name."
+     },
+     "code": "nmcli con mod ens160 ipv4.method manual \\\n  ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1 ipv4.dns 1.1.1.1"
+    },
+    {
+     "title": {
+      "fr": "Appliquer",
+      "dar": "Appliqui",
+      "en": "Apply"
+     },
+     "body": {
+      "fr": "À faire depuis la console : en SSH, la session se coupe si l'adresse change.",
+      "dar": "Mn console : f SSH, session katt9te3.",
+      "en": "Do it from the console: over SSH the session drops when the address changes."
+     },
+     "code": "nmcli con up ens160"
+    },
+    {
+     "title": {
+      "fr": "Nommer la machine",
+      "dar": "Semmi machine",
+      "en": "Name the machine"
+     },
+     "body": {
+      "fr": "Définitif, sans redémarrer.",
+      "dar": "Définitif, bla reboot.",
+      "en": "Permanent, no reboot."
+     },
+     "code": "hostnamectl set-hostname srv1.emsi.lan"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. SSH avec une clé",
+    "dar": "2. SSH b clé",
+    "en": "2. SSH with a key"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "ssh-keygen -t ed25519                 # sur TON poste ; mets une phrase secrète\nssh-copy-id etudiant@192.168.1.50     # envoie la clé publique\nssh etudiant@192.168.1.50\nscp rapport.pdf etudiant@192.168.1.50:/tmp/"
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "La clé **publique** est un cadenas : tu peux le donner à tous les serveurs. La clé **privée** l'ouvre : elle ne quitte jamais ton poste.",
+    "dar": "Clé **publique** = 9fel : 3tih l ga3 serveurs. Clé **privée** = saroute : ma katkhrejch mn PC dyalek.",
+    "en": "The **public** key is a padlock you hand to servers. The **private** key opens it and never leaves your machine."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Avant de mettre `PasswordAuthentication no` dans sshd_config, teste ta clé dans une **deuxième** fenêtre, sinon tu peux t'enfermer dehors.",
+    "dar": "9bel `PasswordAuthentication no`, testi clé f fenêtre **tanya**.",
+    "en": "Before setting `PasswordAuthentication no`, test your key in a **second** window or you may lock yourself out."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Le pare-feu",
+    "dar": "3. Pare-feu",
+    "en": "3. The firewall"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "firewall-cmd --list-all\nfirewall-cmd --permanent --add-service=http\nfirewall-cmd --permanent --add-port=8080/tcp\nfirewall-cmd --reload\nfirewall-cmd --permanent --remove-port=8080/tcp     # puis --reload"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. SELinux",
+    "dar": "4. SELinux",
+    "en": "4. SELinux"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Même root doit obéir à SELinux : un service ne lit que les fichiers portant la bonne **étiquette**.",
+    "dar": "7ta root khasso yser3 SELinux : service kay9ra ghir fichiers b **étiquette** s7i7a.",
+    "en": "Even root obeys SELinux: a service only reads files with the right **label**."
+   }
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "getenforce                                   # Enforcing, Permissive ou Disabled\nls -Z /var/www/html                          # voir les étiquettes\nsemanage fcontext -a -t httpd_sys_content_t '/site(/.*)?'\nrestorecon -Rv /site                         # appliquer\nausearch -m avc -ts recent                   # voir les refus"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "`setenforce 0` sert à **diagnostiquer** une minute : si ça marche, c'est SELinux. Remets `setenforce 1`, puis corrige l'étiquette.",
+    "dar": "`setenforce 0` ghir l **diagnostic**. Rejje3 `setenforce 1`, w sell7 étiquette.",
+    "en": "`setenforce 0` is a one-minute **diagnosis**. Put `setenforce 1` back and fix the label."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Planifier et sauvegarder",
+    "dar": "5. Planifi w sauvegarde",
+    "en": "5. Schedule and back up"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "minute",
+     "dar": "minute",
+     "en": "minute"
+    },
+    {
+     "fr": "heure",
+     "dar": "heure",
+     "en": "hour"
+    },
+    {
+     "fr": "jour du mois",
+     "dar": "jour du mois",
+     "en": "day of month"
+    },
+    {
+     "fr": "mois",
+     "dar": "mois",
+     "en": "month"
+    },
+    {
+     "fr": "jour semaine",
+     "dar": "jour semaine",
+     "en": "day of week"
+    },
+    {
+     "fr": "Quand",
+     "dar": "Imta",
+     "en": "When"
+    }
+   ],
+   "rows": [
+    [
+     "0",
+     "3",
+     "*",
+     "*",
+     "*",
+     {
+      "fr": "chaque jour à 3 h",
+      "dar": "kol nhar f 3h",
+      "en": "daily at 3:00"
+     }
+    ],
+    [
+     "*/10",
+     "*",
+     "*",
+     "*",
+     "*",
+     {
+      "fr": "toutes les 10 minutes",
+      "dar": "kol 10 d9aye9",
+      "en": "every 10 minutes"
+     }
+    ],
+    [
+     "30",
+     "2",
+     "*",
+     "*",
+     "1",
+     {
+      "fr": "lundi à 2 h 30",
+      "dar": "tnin f 2h30",
+      "en": "Monday at 2:30"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "bash",
+   "code": "crontab -e       # modifier ses tâches\ncrontab -l       # les lister\n0 3 * * * tar -czf /backup/etc-$(date +\\%F).tar.gz /etc >> /var/log/save.log 2>&1\n\ntar -tzf /backup/etc-2026-12-27.tar.gz | head        # vérifier le contenu\ntar -xzf /backup/etc-2026-12-27.tar.gz -C /tmp/test  # restaurer ailleurs pour tester"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Dans crontab, `%` doit s'écrire `\\%`. Et utilise des chemins complets : cron a un PATH très court.",
+    "dar": "F crontab, `%` = `\\%`. W dir chemins kamlin.",
+    "en": "In crontab write `%` as `\\%`, and use full paths: cron has a short PATH."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "lr-01",
+    "lr-02",
+    "lr-03",
+    "lr-04",
+    "lr-05"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Service, port, pare-feu, SELinux : dans cet ordre.",
+   "dar": "Service, port, pare-feu, SELinux.",
+   "en": "Service, port, firewall, SELinux: in that order."
+  },
+  {
+   "fr": "--permanent puis --reload.",
+   "dar": "--permanent w --reload.",
+   "en": "--permanent then --reload."
+  },
+  {
+   "fr": "nmcli con mod puis con up.",
+   "dar": "nmcli con mod w con up.",
+   "en": "nmcli con mod then con up."
+  }
+ ]
+}

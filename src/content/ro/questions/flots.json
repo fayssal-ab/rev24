@@ -1,0 +1,143 @@
+[
+ {
+  "id": "rp-10",
+  "module": "ro",
+  "chapter": "flots",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Qu'est-ce qui est conservé en chaque sommet intermédiaire ?",
+   "dar": "Chno kayb9a f kol sommet dyal lwest ?",
+   "en": "What is conserved at each intermediate vertex?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "flot entrant = flot sortant",
+     "dar": "li dkhel = li khrej",
+     "en": "inflow = outflow"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la capacité",
+     "dar": "capacité",
+     "en": "capacity"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le nombre d'arcs",
+     "dar": "nombre d'arcs",
+     "en": "the number of arcs"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Rien ne se perd entre la source et le puits.",
+   "dar": "Walou ma kaydi3.",
+   "en": "Nothing is lost between source and sink."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "flots"
+  ]
+ },
+ {
+  "id": "rp-11",
+  "module": "ro",
+  "chapter": "flots",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Flot maximal = …",
+   "dar": "Flot max = …",
+   "en": "Maximum flow = …"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "capacité de la coupe minimale",
+     "dar": "capacité dyal coupe min",
+     "en": "capacity of the minimum cut"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "somme de toutes les capacités",
+     "dar": "majmou3 capacités",
+     "en": "sum of all capacities"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "plus grande capacité",
+     "dar": "akbar capacité",
+     "en": "largest capacity"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Théorème de **Ford-Fulkerson** : la coupe prouve que ton flot est optimal.",
+   "dar": "**Ford-Fulkerson** : coupe katbet bli optimal.",
+   "en": "**Ford-Fulkerson** theorem: the cut proves optimality."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "flots"
+  ]
+ },
+ {
+  "id": "rp-12",
+  "module": "ro",
+  "chapter": "flots",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Chaîne s → a → b → t avec capacités résiduelles 7, 4, 6. De combien augmente-t-on ?",
+   "dar": "s → a → b → t : 7, 4, 6. Ch7al nzido ?",
+   "en": "Path s → a → b → t with residual capacities 7, 4, 6. How much can we add?"
+  },
+  "answer": 4,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "Le **minimum** : le tuyau le plus étroit décide.",
+   "dar": "**Minimum** : tuyau d9i9 kay7kem.",
+   "en": "The **minimum**: the narrowest pipe decides."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "flots"
+  ]
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "id": "vt-150",
+  "module": "virtualisation",
+  "chapter": "v-azure-net",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Combien d'adresses utilisables dans un sous-réseau Azure `/24` ?",
+   "dar": "Ch7al adresses f sous-réseau Azure `/24` ?",
+   "en": "How many usable addresses in an Azure `/24` subnet?"
+  },
+  "answer": 251,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "256 − **5** : Azure réserve les 4 premières et la dernière.",
+   "dar": "256 − **5** : Azure kaya5od 4 lowlin w lekhra.",
+   "en": "256 − **5**: Azure reserves the first four and the last."
+  },
+  "wrongExplanations": {
+   "254": {
+    "fr": "Vrai hors Azure. Ici, 5 adresses réservées.",
+    "dar": "Barra Azure ah. Hna 5.",
+    "en": "True outside Azure. Here 5 are reserved."
+   }
+  },
+  "tags": [
+   "azure",
+   "reseau"
+  ]
+ },
+ {
+  "id": "vt-151",
+  "module": "virtualisation",
+  "chapter": "v-azure-net",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "NSG : règle 100 « refuser port 80 », règle 200 « autoriser port 80 ». Résultat ?",
+   "dar": "NSG : 100 « refuser 80 », 200 « autoriser 80 » ?",
+   "en": "NSG: rule 100 \"deny port 80\", rule 200 \"allow port 80\". Result?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "refusé",
+     "dar": "mrfoud",
+     "en": "denied"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "autorisé",
+     "dar": "msmou7",
+     "en": "allowed"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "erreur",
+     "dar": "erreur",
+     "en": "error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le **plus petit numéro** gagne, et la lecture s'arrête à la première règle qui correspond.",
+   "dar": "**Ra9m sghir** kayrbe7.",
+   "en": "The **lowest number** wins; evaluation stops at the first match."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "nsg"
+  ]
+ },
+ {
+  "id": "vt-152",
+  "module": "virtualisation",
+  "chapter": "v-azure-net",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "A est appairé avec B, et B avec C. A peut-il parler à C ?",
+   "dar": "A–B peering, B–C peering. Wach A kayhder m3a C ?",
+   "en": "A is peered with B, and B with C. Can A talk to C?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "non, l'appairage n'est pas transitif",
+     "dar": "la, peering ma transitif",
+     "en": "no, peering is not transitive"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "oui, automatiquement",
+     "dar": "ah",
+     "en": "yes, automatically"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "seulement le soir",
+     "dar": "ghir b lil",
+     "en": "only at night"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Il faut un appairage A–C, ou un pare-feu/routeur dans B (**hub-and-spoke**).",
+   "dar": "Khass peering A–C, wla routeur f B (**hub-and-spoke**).",
+   "en": "Add an A–C peering, or a firewall/router in B (**hub-and-spoke**)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "peering"
+  ]
+ },
+ {
+  "id": "vt-153",
+  "module": "virtualisation",
+  "chapter": "v-azure-net",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Où placer la base de données ?",
+   "dar": "Fin t7et base de données ?",
+   "en": "Where should the database go?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "dans un sous-réseau sans IP publique",
+     "dar": "sous-réseau bla IP publique",
+     "en": "in a subnet without a public IP"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "avec une IP publique",
+     "dar": "b IP publique",
+     "en": "with a public IP"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "dans un autre abonnement obligatoirement",
+     "dar": "abonnement akhor",
+     "en": "always in another subscription"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Seul le sous-réseau web peut l'appeler, sur son port. Règle NSG à l'appui.",
+   "dar": "Ghir sous-réseau web y9der y3eyyet liha.",
+   "en": "Only the web subnet may call it, on its port, enforced by an NSG rule."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Exposée à tout Internet.",
+    "dar": "Mfto7a l Internet.",
+    "en": "Exposed to the Internet."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "nsg"
+  ]
+ }
+]

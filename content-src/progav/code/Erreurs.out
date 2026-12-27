@@ -1,0 +1,8 @@
+70.0
+Erreur : Il manque 150.0 DH
+finally : toujours exécuté
+ouverture
+envoi : salut
+fermeture
+Erreur : message vide
+NumberFormatException

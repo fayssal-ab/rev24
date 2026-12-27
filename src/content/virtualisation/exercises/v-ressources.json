@@ -1,0 +1,63 @@
+[
+ {
+  "id": "vt-x-20",
+  "module": "virtualisation",
+  "chapter": "v-ressources",
+  "difficulty": 2,
+  "title": {
+   "fr": "Dimensionner un hôte",
+   "dar": "Dimensionner hôte",
+   "en": "Size a host"
+  },
+  "statement": {
+   "fr": "12 VMs de 2 vCPU et 4 Go. Ratio maximal 3 vCPU par cœur, pas de sur-allocation mémoire, 8 Go pour l'hyperviseur, et 25 % de mémoire libre. Combien de cœurs et de RAM ?",
+   "dar": "12 VMs b 2 vCPU w 4 Go. Ratio 3, bla sur-allocation RAM, 8 Go l hyperviseur, 25 % khawya. Ch7al cœurs w RAM ?",
+   "en": "12 VMs with 2 vCPUs and 4 GB. Max ratio 3 vCPUs per core, no memory overcommit, 8 GB for the hypervisor, 25% memory free. How many cores and how much RAM?"
+  },
+  "hints": [
+   {
+    "fr": "25 % libres : les 75 % doivent suffire.",
+    "dar": "75 % khasshom ykfiw.",
+    "en": "25% free means 75% must be enough."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "CPU",
+     "dar": "CPU",
+     "en": "CPU"
+    },
+    "body": {
+     "fr": "12 × 2 = 24 vCPU ; 24 / 3 = 8 cœurs.",
+     "dar": "24 / 3 = 8 cœurs.",
+     "en": "24 / 3 = 8 cores."
+    }
+   },
+   {
+    "title": {
+     "fr": "RAM",
+     "dar": "RAM",
+     "en": "RAM"
+    },
+    "body": {
+     "fr": "12 × 4 + 8 = 56 Go ; 56 / 0,75 = 74,7 Go, donc 96 Go en pratique.",
+     "dar": "56 / 0,75 = 74,7 Go → 96 Go.",
+     "en": "56 / 0.75 = 74.7 GB, so 96 GB in practice."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "8 cœurs et au moins 75 Go (96 Go).",
+   "dar": "8 cœurs, 75 Go 3la l-a9ell (96).",
+   "en": "8 cores and at least 75 GB (96 GB)."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Oublier la mémoire de l'hyperviseur.",
+    "dar": "Tnsa RAM dyal hyperviseur.",
+    "en": "Forgetting the hypervisor memory."
+   }
+  ]
+ }
+]

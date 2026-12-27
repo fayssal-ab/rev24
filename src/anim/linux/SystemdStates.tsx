@@ -99,7 +99,7 @@ export default function SystemdStates() {
         </div>
         <div className="rounded-xl border border-line p-2">
           <div className="text-xs text-muted">{tl(SYSTEMD.def)}</div>
-          <motion.div key={def} initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="font-mono text-accent2">
+          <motion.div key={def} initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="font-mono text-code">
             {def}
           </motion.div>
         </div>

@@ -1,0 +1,256 @@
+[
+ {
+  "id": "or-220",
+  "module": "oracle",
+  "chapter": "o-control",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "À quelle étape le fichier de contrôle est-il lu ?",
+   "dar": "F ina étape kayt9ra fichier de contrôle ?",
+   "en": "At which stage is the control file read?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "MOUNT",
+     "dar": "MOUNT",
+     "en": "MOUNT"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "NOMOUNT",
+     "dar": "NOMOUNT",
+     "en": "NOMOUNT"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "OPEN",
+     "dar": "OPEN",
+     "en": "OPEN"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "NOMOUNT lit le SPFILE, qui dit **où** est le fichier de contrôle. MOUNT le lit, et apprend **où** sont les données.",
+   "dar": "NOMOUNT kay9ra SPFILE ; MOUNT kay9ra fichier de contrôle ; OPEN datafiles.",
+   "en": "NOMOUNT reads the SPFILE, MOUNT the control file, OPEN the data files."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "À ce stade, seule l'instance existe.",
+    "dar": "Ghir instance.",
+    "en": "Only the instance exists."
+   },
+   "c": {
+    "fr": "Là, on ouvre les données et les redo logs.",
+    "dar": "Datafiles w redo.",
+    "en": "Data files and redo logs."
+   }
+  },
+  "tags": [
+   "controle",
+   "startup"
+  ]
+ },
+ {
+  "id": "or-221",
+  "module": "oracle",
+  "chapter": "o-control",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Que contient le fichier de contrôle ?",
+   "dar": "Chno fih fichier de contrôle ?",
+   "en": "What does the control file contain?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le nom de la base (DB_NAME)",
+     "dar": "smiya dyal base",
+     "en": "the database name"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "l'emplacement des datafiles et redo logs",
+     "dar": "fin datafiles w redo logs",
+     "en": "data file and redo log locations"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le numéro de séquence courant et le SCN du checkpoint",
+     "dar": "séquence w SCN",
+     "en": "current log sequence and checkpoint SCN"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "les lignes des tables",
+     "dar": "ster dyal tables",
+     "en": "the table rows"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "C'est la **carte** de la base, petite mais vitale.",
+   "dar": "**Carte** dyal base.",
+   "en": "It is the small but vital **map** of the database."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Elles sont dans les datafiles.",
+    "dar": "F datafiles.",
+    "en": "Those are in the data files."
+   }
+  },
+  "tags": [
+   "controle"
+  ]
+ },
+ {
+  "id": "or-222",
+  "module": "oracle",
+  "chapter": "o-control",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un des 2 fichiers de contrôle est perdu, la base est ouverte. Que se passe-t-il ?",
+   "dar": "Wa7ed mn 2 fichiers de contrôle da3. Chno kaywqe3 ?",
+   "en": "One of 2 control files is lost while open. What happens?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'instance s'arrête ; on recopie l'autre fichier",
+     "dar": "instance katwe9ef ; copier lakhor",
+     "en": "the instance stops; copy the other file"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "rien, l'autre suffit",
+     "dar": "walou",
+     "en": "nothing, the other is enough"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "toutes les données sont perdues",
+     "dar": "data kolha dat",
+     "en": "all data is lost"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Oracle écrit dans **toutes** les copies : une seule manque et il s'arrête. Mais la réparation prend une minute.",
+   "dar": "Oracle kaykteb f **ga3** copies : ila na9sa wa7da kaywe9ef.",
+   "en": "Oracle writes to **every** copy; one missing stops it, but the repair takes a minute."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le multiplexage évite la perte, pas l'arrêt.",
+    "dar": "Kay7mi mn di3a, machi mn arrêt.",
+    "en": "Multiplexing prevents loss, not the outage."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "controle"
+  ]
+ },
+ {
+  "id": "or-223",
+  "module": "oracle",
+  "chapter": "o-control",
+  "difficulty": 3,
+  "kind": "order",
+  "prompt": {
+   "fr": "Ajouter une copie du fichier de contrôle :",
+   "dar": "Zid copie dyal fichier de contrôle :",
+   "en": "Add a control file copy:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ALTER SYSTEM SET control_files=… SCOPE=SPFILE",
+     "dar": "ALTER SYSTEM SET control_files=… SCOPE=SPFILE",
+     "en": "ALTER SYSTEM SET control_files=… SCOPE=SPFILE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "SHUTDOWN IMMEDIATE",
+     "dar": "SHUTDOWN IMMEDIATE",
+     "en": "SHUTDOWN IMMEDIATE"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Copier le fichier avec le système",
+     "dar": "Copier fichier b système",
+     "en": "Copy the file with the OS"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "STARTUP",
+     "dar": "STARTUP",
+     "en": "STARTUP"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Vérifier v$controlfile",
+     "dar": "Vérifi v$controlfile",
+     "en": "Check `v$controlfile`"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Copier base **arrêtée** : sinon les deux fichiers sont différents.",
+   "dar": "Copier w base **wa9fa**.",
+   "en": "Copy while the database is **down**, or the files differ."
+  },
+  "tags": [
+   "controle"
+  ]
+ }
+]

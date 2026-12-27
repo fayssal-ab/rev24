@@ -1,6 +1,7 @@
 import { c1, c2, c3, c4, c5, c6, c7, c8, c9, c10 } from './course';
 import { setCtx, L, single, multi, cmd, order, ex, fc, ref } from '../lib';
 import { filmsChapters, filmsQuestions, filmsExercises, filmsReference } from './films';
+import { donneesChapter, donneesQuestions, donneesExercises, donneesReference } from './donnees';
 import type { Module } from '../../src/lib/schema';
 
 const NO = ['Non.', 'La.', 'No.'] as [string, string, string];
@@ -549,22 +550,21 @@ export const module: Module = {
   color: '#0f6f8f',
   icon: 'phone',
   theme: 'violet',
-  chapters: ['ecran', 'cycle', 'dimensions', 'navigation', 'constraint', 'listes', 'traces', 'flutter', 'films'],
-  upcoming: [
-    { id: 'mob-prep-suite', order: 10, title: L(["Suite de la préparation (diapos restantes)", "Tkmila dyal préparation (diapos li ba9in)", 'Rest of the preparation (remaining slides)']) }
-  ],
+  chapters: ['ecran', 'cycle', 'dimensions', 'navigation', 'constraint', 'listes', 'traces', 'flutter', 'films', 'donnees'],
+  upcoming: [],
   annales: [],
-  weights: { cycle: 5, navigation: 5, listes: 5, traces: 4, constraint: 4, ecran: 4, dimensions: 4, flutter: 5, films: 5 }
+  weights: { cycle: 5, navigation: 5, listes: 5, traces: 4, constraint: 4, ecran: 4, dimensions: 4, flutter: 5, films: 5, donnees: 3 }
 };
 
 void [c8, c9, c10]; // contrôle terminé : annale, rattrapage et QCM du prof retirés
-export const chapters = [c1, c2, c3, c4, c5, c6, c7, ...filmsChapters];
-export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8, ...filmsQuestions].filter((q) => !['annale', 'rattrapage', 'qcm-prof'].includes(q.chapter));
+export const chapters = [c1, c2, c3, c4, c5, c6, c7, ...filmsChapters, donneesChapter];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8, ...filmsQuestions, ...donneesQuestions].filter((q) => !['annale', 'rattrapage', 'qcm-prof'].includes(q.chapter));
 void [qRatt, qProf];
-export const exercises = [...exs, ...filmsExercises];
+export const exercises = [...exs, ...filmsExercises, ...donneesExercises];
 export const flashcards = fcs;
 export const reference = [
   ...filmsReference,
+  ...donneesReference,
   ref('r-mob-1', 'setContentView(R.layout.activity_main);', ["Charger l'interface dans onCreate()", "Chargi l'interface", 'Load the interface in onCreate()']),
   ref('r-mob-2', 'findViewById(R.id.x) · getString(R.string.x)', ["Lire une vue / un texte depuis Java", "Vue / texte mn Java", 'Read a view / string from Java']),
   ref('r-mob-3', '@string/x · @+id/x · @layout/x', ["Références de ressources dans le XML", "Références f XML", 'Resource references in XML']),

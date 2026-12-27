@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x10",
+  "module": "progav",
+  "chapter": "j-jdbc",
+  "difficulty": 3,
+  "title": {
+   "fr": "Rechercher par début de nom",
+   "dar": "9elleb b lbda dyal smiya",
+   "en": "Search by name prefix"
+  },
+  "statement": {
+   "fr": "Écris `chercher(Connection cn, String debut)` qui renvoie la liste des noms commençant par `debut`, triée.",
+   "dar": "Kteb `chercher(cn, debut)` : smiyat li kaybdaw b `debut`, mrttbin.",
+   "en": "Write `chercher(cn, prefix)` returning the sorted names starting with `prefix`."
+  },
+  "hints": [
+   {
+    "fr": "Le `%` va dans la **valeur**, pas dans le SQL.",
+    "dar": "`%` f **valeur**, machi f SQL.",
+    "en": "The `%` goes in the **value**, not the SQL."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Solution",
+     "dar": "Solution",
+     "en": "Solution"
+    },
+    "body": {
+     "fr": "Un seul `?`, sans guillemets autour.",
+     "dar": "`?` bla guillemets.",
+     "en": "One `?`, no quotes around it."
+    },
+    "code": "static List<String> chercher(Connection cn, String debut) throws SQLException {\n    List<String> noms = new ArrayList<>();\n    String sql = \"SELECT nom FROM etudiant WHERE nom LIKE ? ORDER BY nom\";\n    try (PreparedStatement ps = cn.prepareStatement(sql)) {\n        ps.setString(1, debut + \"%\");\n        try (ResultSet rs = ps.executeQuery()) {\n            while (rs.next()) noms.add(rs.getString(1));\n        }\n    }\n    return noms;\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Avec Sara, Salma, Omar : `chercher(cn, \"Sa\")` → [Salma, Sara]",
+   "dar": "[Salma, Sara]",
+   "en": "With Sara, Salma, Omar: `chercher(cn, \"Sa\")` → [Salma, Sara]"
+  },
+  "commonMistakes": [
+   {
+    "fr": "Écrire `LIKE '?%'` : le `?` devient un simple caractère.",
+    "dar": "`LIKE '?%'`.",
+    "en": "Writing `LIKE '?%'`: the `?` becomes a plain character."
+   }
+  ]
+ }
+]

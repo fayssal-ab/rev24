@@ -96,3 +96,20 @@ test('4. la progression d\'un chapitre est sauvegardée sur l\'appareil', async 
   await page.goto('/');
   await expect(page.getByTestId('resume')).toBeVisible();
 });
+
+test('easy navigation: search a topic from the home page, copy code, finish a chapter, filter chapters', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await page.getByTestId('home-search').fill('injection sql');
+  await page.getByTestId('home-start').click();
+  await expect(page.getByTestId('global-search-input')).toHaveValue('injection sql');
+  await page.getByRole('option').filter({ hasText: 'JDBC' }).first().click();
+  await expect(page).toHaveURL(/\/m\/progav\/c\/j-jdbc/);
+  await page.getByTestId('copy-code').first().click();
+  await expect(page.getByTestId('copy-code').first()).toContainText('Copié');
+  await page.getByTestId('finish-next').click();
+  await expect(page).toHaveURL(/\/m\/progav\/c\/j-projet/);
+  await page.goto('/m/progav');
+  await page.getByTestId('chapter-filter').fill('hibernate');
+  await expect(page.locator('[data-testid^="chapter-j-"]')).toHaveCount(1);
+});

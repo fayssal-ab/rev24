@@ -1,4 +1,5 @@
 import { setCtx, L, h, p, def, plain, tip, trap, exam, key, table, code, steps, quiz, single, multi, cmd, num, order, ex, ref } from '../lib';
+import { suiteChapters, suiteQuestions, suiteExercises, suiteReference } from './suite';
 import type { Module, Chapter, Question, Exercise, RefEntry } from '../../src/lib/schema';
 
 /**
@@ -501,30 +502,23 @@ const c6 = chap('v-tp4', 6, ['TP4 — Hyperviseur de type 1 : Hyper-V', 'TP4 —
   ]);
 
 // =====================================================================================
-const T = (fr: string, dar: string, en: string): T3 => [fr, dar, en];
+
 export const module: Module = {
   id: 'virtualisation',
   title: L(['Virtualisation et Cloud', 'Virtualisation w Cloud', 'Virtualisation and cloud']),
-  subtitle: L(['Chap 1 et 2 (introduction, hyperviseurs, modes réseau) · TP VirtualBox, VMware Workstation, ESXi et Hyper-V', 'Fasl 1 w 2 · TP VirtualBox, Workstation, ESXi, Hyper-V', 'Ch. 1–2 (introduction, hypervisors, network modes) · labs VirtualBox, Workstation, ESXi, Hyper-V']),
+  subtitle: L(['Chapitres 1 à 8 : hyperviseurs, ressources, migration, projet, cloud et Azure · TP VirtualBox, VMware Workstation, ESXi et Hyper-V', 'Fasl 1 → 8 : hyperviseurs, ressources, migration, cloud w Azure · TP VirtualBox, Workstation, ESXi, Hyper-V', 'Chapters 1–8: hypervisors, resources, migration, projects, cloud and Azure · labs VirtualBox, Workstation, ESXi, Hyper-V']),
   color: '#3d5a80',
   icon: 'layers',
   theme: 'amber',
-  chapters: ['v-intro', 'v-fondamentaux', 'v-tp1', 'v-tp2', 'v-tp3', 'v-tp4'],
-  upcoming: [
-    { id: 'v-ressources', order: 7, title: L(T('Chap 3 — Gestion des ressources et stockage', 'Fasl 3 — Ressources w stockage', 'Ch. 3 — Resources and storage')) },
-    { id: 'v-migration', order: 8, title: L(T('Chap 4 — Réseaux et migration', 'Fasl 4 — Réseaux w migration', 'Ch. 4 — Networks and migration')) },
-    { id: 'v-projet', order: 9, title: L(T('Chap 5 — Bonnes pratiques d\'un projet de virtualisation', 'Fasl 5 — Bonnes pratiques', 'Ch. 5 — Virtualisation project best practices')) },
-    { id: 'v-cloud', order: 10, title: L(T('Chap 6 — Fondamentaux du cloud computing', 'Fasl 6 — Cloud', 'Ch. 6 — Cloud computing fundamentals')) },
-    { id: 'v-azure-vm', order: 11, title: L(T('Chap 7 — Machines virtuelles dans Azure', 'Fasl 7 — VMs f Azure', 'Ch. 7 — Virtual machines in Azure')) },
-    { id: 'v-azure-net', order: 12, title: L(T('Chap 8 — Réseaux virtuels Azure', 'Fasl 8 — Réseaux Azure', 'Ch. 8 — Azure virtual networks')) }
-  ],
+  chapters: ['v-intro', 'v-fondamentaux', 'v-tp1', 'v-tp2', 'v-tp3', 'v-tp4', 'v-ressources', 'v-migration', 'v-projet', 'v-cloud', 'v-azure-vm', 'v-azure-net'],
+  upcoming: [],
   annales: [],
-  weights: { 'v-intro': 4, 'v-fondamentaux': 5, 'v-tp1': 3, 'v-tp2': 3, 'v-tp3': 3, 'v-tp4': 4 }
+  weights: { 'v-intro': 4, 'v-fondamentaux': 5, 'v-tp1': 3, 'v-tp2': 3, 'v-tp3': 3, 'v-tp4': 4, 'v-ressources': 4, 'v-migration': 4, 'v-projet': 3, 'v-cloud': 4, 'v-azure-vm': 4, 'v-azure-net': 4 }
 };
 
-export const chapters = [c1, c2, c3, c4, c5, c6];
-export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6];
-export const exercises = [...e1, ...e2, ...e3, ...e6];
+export const chapters = [c1, c2, c3, c4, c5, c6, ...suiteChapters];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...suiteQuestions];
+export const exercises = [...e1, ...e2, ...e3, ...e6, ...suiteExercises];
 export const flashcards = [];
 setCtx('virtualisation', 'v-tp1');
 const r1 = [
@@ -535,5 +529,5 @@ const r1 = [
 ];
 setCtx('virtualisation', 'v-tp4');
 const r2 = [ref('r-vt-5', 'Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart', ['Installer le rôle Hyper-V (Windows Server)', 'Rôle Hyper-V', 'Install the Hyper-V role'])];
-export const reference: RefEntry[] = [...r1, ...r2];
+export const reference: RefEntry[] = [...r1, ...r2, ...suiteReference];
 export const missions = [];

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { plain, speak, stopSpeak } from '../lib/tts';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useModuleContent } from '../hooks/useModule';
 import { Loading, useModuleParam } from '../components/Layout';
 import { useStore } from '../store/store';
@@ -20,6 +20,7 @@ export default function ChapterPage() {
   const { t } = useT();
   const tl = useL();
   const st = useStore();
+  const navigate = useNavigate();
   const setPos = useStore((s) => s.setChapterPos);
   const qmap = useMemo(() => Object.fromEntries((data?.questions ?? []).map((q) => [q.id, q])), [data]);
   const [progress, setProgress] = useState(0);
@@ -111,7 +112,7 @@ export default function ChapterPage() {
               <span />
             )}
             {next && (
-              <Link to={`/m/${id}/c/${next.id}`} className="btn-primary btn-sm" data-testid="chapter-next-top">
+              <Link to={`/m/${id}/c/${next.id}`} className="btn-ghost btn-sm" data-testid="chapter-next-top">
                 {t('chapter.nextChapter')} <Icon name="right" size={14} />
               </Link>
             )}
@@ -197,9 +198,21 @@ export default function ChapterPage() {
             </section>
           )}
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 grid gap-2 sm:flex sm:flex-wrap">
+            {next && (
+              <button
+                className="btn-primary"
+                onClick={() => {
+                  if (!done) st.markRead(key);
+                  navigate(`/m/${id}/c/${next.id}`);
+                }}
+                data-testid="finish-next"
+              >
+                {t(done ? 'chapter.nextChapter' : 'chapter.finish')} <Icon name="arrowRight" size={16} />
+              </button>
+            )}
             <button
-              className={done ? 'btn-ghost' : 'btn-primary'}
+              className={done || next ? 'btn-ghost' : 'btn-primary'}
               onClick={() => {
                 if (!done) confetti();
                 st.markRead(key);

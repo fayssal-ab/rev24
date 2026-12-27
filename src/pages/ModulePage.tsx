@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useModuleContent } from '../hooks/useModule';
 import { Loading, useModuleParam } from '../components/Layout';
 import { useStore } from '../store/store';
-import { useT } from '../hooks/useT';
+import { useT, useL } from '../hooks/useT';
+import { norm } from '../lib/catalog';
 import { moduleMastery, weakSpots } from '../lib/mastery';
 import { Ring } from '../components/Ring';
 import { Icon } from '../components/Icon';
@@ -14,6 +16,8 @@ export default function ModulePage() {
   const id = useModuleParam();
   const { data, error } = useModuleContent(id);
   const { t } = useT();
+  const tl = useL();
+  const [q, setQ] = useState('');
   const st = useStore();
   const reduce = useReducedMotion();
   if (error) return <NotFound />;
@@ -32,6 +36,8 @@ export default function ModulePage() {
   const weights = (m as { weights?: Record<string, number> }).weights ?? {};
   const top = Object.entries(weights).sort((a, b) => b[1] - a[1])[0]?.[0];
   const priority = top && weights[top] > 1 ? data.chapters.find((c) => c.id === top) : undefined;
+  const words = norm(q.trim()).split(/\s+/);
+  const shown = data.chapters.filter((c) => words.every((w) => norm(`${tl(c.title)} ${tl(c.summary)} ${c.sections.map((s) => (s.type === 'heading' ? tl(s.body) : '')).join(' ')}`).includes(w)));
   const mastery = moduleMastery(data, st);
   return (
     <div className="space-y-10">
@@ -56,7 +62,15 @@ export default function ModulePage() {
                 <Icon name="quiz" size={15} /> {data.questions.length} {t('module.questions')}
               </span>
             </div>
-            <div className="mt-6 flex flex-wrap gap-2">
+            {next && (
+              <p className="mt-5 text-sm">
+                <span className="text-muted">{t('module.next')} : </span>
+                <b>
+                  <L v={next.title} />
+                </b>
+              </p>
+            )}
+            <div className="mt-3 grid gap-2 sm:flex sm:flex-wrap">
               {next && (
                 <Link to={`/m/${id}/c/${next.id}`} className="btn-primary" data-testid="module-start">
                   <Icon name={started ? 'history' : 'play'} size={16} /> {started ? t('module.continue') : t('module.start')}
@@ -91,14 +105,24 @@ export default function ModulePage() {
       )}
 
       <section>
-        <h2 className="mb-4 text-xl font-bold tracking-tight">{t('module.path')}</h2>
-        <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
-          {data.chapters.map((c, i) => {
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-bold tracking-tight">{t('module.path')}</h2>
+          {data.chapters.length > 6 && (
+            <label className="relative w-full sm:w-72">
+              <Icon name="search" size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('module.filter')} aria-label={t('module.filter')} className="input !pl-9" data-testid="chapter-filter" />
+            </label>
+          )}
+        </div>
+        {!shown.length && <p className="rounded-xl border border-line bg-surface p-6 text-center text-sm text-muted">{t('search.none')}</p>}
+        <ol className={`divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface ${shown.length ? '' : 'hidden'}`}>
+          {shown.map((c) => {
+            const i = data.chapters.indexOf(c);
             const key = `${id}/${c.id}`;
             const done = st.read[key];
             const pct = done ? 100 : st.chapterPos[key]?.pct ?? 0;
             return (
-              <motion.li key={c.id} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+              <motion.li key={c.id} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03 }}>
                 <Link to={`/m/${id}/c/${c.id}`} className="group flex items-center gap-4 px-4 py-4 transition hover:bg-surface2/60 sm:px-5" data-testid={`chapter-${c.id}`}>
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-mono text-sm font-bold transition ${done ? 'bg-ok text-white' : pct > 0 ? 'bg-accent/10 text-accent ring-2 ring-accent' : 'bg-surface2 text-muted group-hover:bg-accent/10 group-hover:text-accent'}`}>
                     {done ? <Icon name="check" size={16} /> : i + 1}
@@ -108,8 +132,11 @@ export default function ModulePage() {
                       <L v={c.title} />
                       {c.id === priority?.id && <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">{t('focus.priority')}</span>}
                     </span>
-                    <span className="mt-0.5 line-clamp-1 text-sm text-muted">
+                    <span className="mt-0.5 line-clamp-2 text-sm text-muted sm:line-clamp-1">
                       <L v={c.summary} />
+                    </span>
+                    <span className="mt-1 flex items-center gap-1 text-xs text-muted sm:hidden">
+                      <Icon name="clock" size={12} /> {c.estimatedMinutes} min{pct > 0 && !done ? ` · ${pct}%` : ''}
                     </span>
                   </span>
                   <span className="hidden shrink-0 items-center gap-3 text-xs text-muted sm:flex">
@@ -146,7 +173,7 @@ export default function ModulePage() {
 
       <section>
         <h2 className="mb-4 text-xl font-bold tracking-tight">{t('module.practice')}</h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {practice.map((x) => (
             <Link key={x.to} to={`/m/${id}/${x.to}`} className="card card-hover flex items-center gap-3 p-4">
               <span className="icon-tile h-10 w-10 shrink-0 bg-accent/10 text-accent">

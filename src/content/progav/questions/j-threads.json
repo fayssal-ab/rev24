@@ -1,0 +1,238 @@
+[
+ {
+  "id": "jv-70",
+  "module": "progav",
+  "chapter": "j-threads",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Différence entre `t.start()` et `t.run()` ?",
+   "dar": "Far9 bin `t.start()` w `t.run()` ?",
+   "en": "Difference between `t.start()` and `t.run()`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "start crée un nouveau thread, run est un simple appel",
+     "dar": "start = thread jdid, run = appel 3adi",
+     "en": "start creates a new thread, run is a plain call"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "aucune",
+     "dar": "walou",
+     "en": "none"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "run est plus rapide",
+     "dar": "run ser3",
+     "en": "run is faster"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Avec `run()`, tout reste dans le thread courant : aucun parallélisme.",
+   "dar": "B `run()`, kolchi f nefs thread.",
+   "en": "With `run()` everything stays in the current thread."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "threads"
+  ]
+ },
+ {
+  "id": "jv-71",
+  "module": "progav",
+  "chapter": "j-threads",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Deux threads font `x++` 100 000 fois chacun, sans protection. Résultat ?",
+   "dar": "Jouj threads `x++` 100 000 merra, bla protection ?",
+   "en": "Two threads do `x++` 100,000 times each, unprotected. Result?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "souvent moins de 200 000, et différent à chaque fois",
+     "dar": "ghaliban a9ell mn 200 000",
+     "en": "often less than 200,000, different each run"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "toujours 200 000",
+     "dar": "dima 200 000",
+     "en": "always 200,000"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "toujours 100 000",
+     "dar": "dima 100 000",
+     "en": "always 100,000"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`x++` = lire, ajouter, écrire. Deux threads lisent la même valeur : une addition est perdue (**race condition**).",
+   "dar": "`x++` = 9ra, zid, kteb. Wa7da katdi3 (**race condition**).",
+   "en": "`x++` is read, add, write: updates get lost (**race condition**)."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Seulement avec synchronized ou AtomicInteger.",
+    "dar": "Ghir b synchronized.",
+    "en": "Only with synchronized or AtomicInteger."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "race"
+  ]
+ },
+ {
+  "id": "jv-72",
+  "module": "progav",
+  "chapter": "j-threads",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Thread 1 tient A et attend B ; thread 2 tient B et attend A. C'est…",
+   "dar": "Thread 1 3ndo A w kaytsenna B ; thread 2 l3eks…",
+   "en": "Thread 1 holds A and waits for B; thread 2 the reverse. This is…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un interblocage (deadlock)",
+     "dar": "deadlock",
+     "en": "a deadlock"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "une race condition",
+     "dar": "race condition",
+     "en": "a race condition"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une exception",
+     "dar": "exception",
+     "en": "an exception"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Solution simple : toujours prendre les verrous **dans le même ordre**.",
+   "dar": "7ell : dima nefs **ordre** dyal verrous.",
+   "en": "Simple fix: always take locks **in the same order**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Le programme reste figé, sans erreur.",
+    "dar": "Kayb9a wa9ef bla erreur.",
+    "en": "The program just freezes."
+   }
+  },
+  "tags": [
+   "deadlock"
+  ]
+ },
+ {
+  "id": "jv-73",
+  "module": "progav",
+  "chapter": "j-threads",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pour 200 appels web lents, que choisir en Java 21 ?",
+   "dar": "200 appels web b9al, chno tkhtar ?",
+   "en": "For 200 slow web calls in Java 21, which one?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "des threads virtuels",
+     "dar": "threads virtuels",
+     "en": "virtual threads"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "200 `new Thread` à la main",
+     "dar": "200 `new Thread`",
+     "en": "200 hand-made `new Thread`"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une boucle simple",
+     "dar": "boucle 3adiya",
+     "en": "a plain loop"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Ils ne coûtent presque rien pendant l'**attente**. Pour du calcul pur, un pool de la taille du processeur.",
+   "dar": "Rkhas f **attente**. L calcul, pool.",
+   "en": "They cost almost nothing while **waiting**. For CPU work use a fixed pool."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Lourd et difficile à gérer.",
+    "dar": "T9il.",
+    "en": "Heavy and hard to manage."
+   },
+   "c": {
+    "fr": "Un par un : très lent.",
+    "dar": "Wa7ed b wa7ed.",
+    "en": "One by one: very slow."
+   }
+  },
+  "tags": [
+   "threads"
+  ]
+ }
+]

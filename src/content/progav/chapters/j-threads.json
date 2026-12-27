@@ -1,0 +1,182 @@
+{
+ "id": "j-threads",
+ "module": "progav",
+ "order": 8,
+ "title": {
+  "fr": "Threads et concurrence",
+  "dar": "Threads w concurrence",
+  "en": "Threads and concurrency"
+ },
+ "summary": {
+  "fr": "Lancer des threads, éviter les pertes de données, pools, CompletableFuture, threads virtuels.",
+  "dar": "Threads, race condition, pools, CompletableFuture, threads virtuels.",
+  "en": "Start threads, avoid lost updates, pools, CompletableFuture, virtual threads."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Plusieurs threads = plusieurs tâches en même temps. Danger : **une donnée partagée modifiée par deux threads**. En pratique, on utilise un pool, pas `new Thread`.",
+    "dar": "Bzaf threads = bzaf tâches f nefs lwe9t. Khatar : **donnée partagée**. F l-khedma : pool.",
+    "en": "Threads run tasks at the same time. Danger: **shared data changed by two threads**. In practice use a pool."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Donnée partagée",
+    "dar": "1. Donnée partagée",
+    "en": "1. Shared data"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Trois compteurs, deux threads",
+    "dar": "3 compteurs, 2 threads",
+    "en": "Three counters, two threads"
+   },
+   "code": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class Threads {\n    static int simple = 0;\n    static int protege = 0;\n    static final AtomicInteger atomique = new AtomicInteger();\n    static synchronized void ajouter() { protege++; }\n\n    public static void main(String[] args) throws InterruptedException {\n        Runnable travail = () -> {\n            for (int i = 0; i < 100_000; i++) {\n                simple++;                       // lire, ajouter, écrire : 3 étapes, pas 1\n                ajouter();                      // un seul thread à la fois\n                atomique.incrementAndGet();\n            }\n        };\n        Thread a = new Thread(travail), b = new Thread(travail);\n        a.start(); b.start();                   // start(), pas run()\n        a.join();  b.join();                    // attendre la fin des deux\n\n        System.out.println(\"synchronized : \" + protege);\n        System.out.println(\"AtomicInteger : \" + atomique.get());\n        System.out.println(\"sans protection, au plus 200000 : \" + (simple <= 200_000));\n    }\n}",
+   "lang": "java",
+   "output": "synchronized : 200000\nAtomicInteger : 200000\nsans protection, au plus 200000 : true",
+   "note": {
+    "fr": "Affiche aussi `simple` chez toi : il change à chaque exécution.",
+    "dar": "Affichi `simple` 3ndek : kaytbeddel kol merra.",
+    "en": "Print `simple` too: it changes at every run."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Deux caissiers lisent « 100 DH » en même temps, ajoutent chacun 10 et écrivent 110. Il manque 10 DH. `synchronized` = un seul caissier à la fois.",
+    "dar": "Jouj caissiers 9raw « 100 DH », kol wa7ed zad 10 w kteb 110. Na9sin 10 DH. `synchronized` = wa7ed b wa7ed.",
+    "en": "Two cashiers read \"100\", each add 10 and write 110: 10 is lost. `synchronized` = one cashier at a time."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Pools et tâches",
+    "dar": "2. Pools w tâches",
+    "en": "2. Pools and tasks"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "ExecutorService, CompletableFuture, threads virtuels",
+    "dar": "ExecutorService, CompletableFuture, threads virtuels",
+    "en": "ExecutorService, CompletableFuture, virtual threads"
+   },
+   "code": "import java.util.*;\nimport java.util.concurrent.*;\n\npublic class Pool {\n    static int telecharger(int n) throws InterruptedException {\n        Thread.sleep(200);                      // simule une attente réseau\n        return n * 10;\n    }\n\n    public static void main(String[] args) throws Exception {\n        long debut = System.nanoTime();\n        try (ExecutorService pool = Executors.newFixedThreadPool(4)) {\n            List<Future<Integer>> resultats = new ArrayList<>();\n            for (int i = 1; i <= 4; i++) {\n                int n = i;\n                resultats.add(pool.submit(() -> telecharger(n)));\n            }\n            int total = 0;\n            for (Future<Integer> f : resultats) total += f.get();     // attend le résultat\n            System.out.println(\"Total : \" + total);\n        }\n        long ms = (System.nanoTime() - debut) / 1_000_000;\n        System.out.println(\"4 x 200 ms en moins de 600 ms : \" + (ms < 600));\n\n        int prix = CompletableFuture.supplyAsync(() -> 100)\n            .thenCombine(CompletableFuture.supplyAsync(() -> 20), Integer::sum)\n            .thenApply(x -> x * 2)\n            .get();\n        System.out.println(\"Prix : \" + prix);\n\n        try (var virtuels = Executors.newVirtualThreadPerTaskExecutor()) {     // Java 21\n            for (int i = 0; i < 10_000; i++) virtuels.submit(() -> { Thread.sleep(100); return 0; });\n        }\n        System.out.println(\"10000 threads virtuels terminés\");\n    }\n}",
+   "lang": "java",
+   "output": "Total : 100\n4 x 200 ms en moins de 600 ms : true\nPrix : 240\n10000 threads virtuels terminés"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    },
+    {
+     "fr": "Quand",
+     "dar": "Imta",
+     "en": "When"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`synchronized`",
+      "dar": "`synchronized`",
+      "en": "`synchronized`"
+     },
+     {
+      "fr": "protéger un bloc de code",
+      "dar": "7mi bloc",
+      "en": "protect a block"
+     }
+    ],
+    [
+     {
+      "fr": "`AtomicInteger`",
+      "dar": "`AtomicInteger`",
+      "en": "`AtomicInteger`"
+     },
+     {
+      "fr": "un simple compteur",
+      "dar": "compteur",
+      "en": "a simple counter"
+     }
+    ],
+    [
+     {
+      "fr": "`ConcurrentHashMap`",
+      "dar": "`ConcurrentHashMap`",
+      "en": "`ConcurrentHashMap`"
+     },
+     {
+      "fr": "une Map partagée",
+      "dar": "Map partagée",
+      "en": "a shared Map"
+     }
+    ],
+    [
+     {
+      "fr": "`ExecutorService`",
+      "dar": "`ExecutorService`",
+      "en": "`ExecutorService`"
+     },
+     {
+      "fr": "beaucoup de tâches",
+      "dar": "bzaf tâches",
+      "en": "many tasks"
+     }
+    ],
+    [
+     {
+      "fr": "`CompletableFuture`",
+      "dar": "`CompletableFuture`",
+      "en": "`CompletableFuture`"
+     },
+     {
+      "fr": "enchaîner des résultats",
+      "dar": "résultats mtab3in",
+      "en": "chain results"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-70",
+    "jv-71",
+    "jv-72",
+    "jv-73"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "start() lance, join() attend.",
+   "dar": "start() kaylanci, join() kaytsenna.",
+   "en": "start() launches, join() waits."
+  },
+  {
+   "fr": "Donnée partagée → synchronized ou Atomic.",
+   "dar": "Donnée partagée → synchronized wla Atomic.",
+   "en": "Shared data → synchronized or Atomic."
+  },
+  {
+   "fr": "Pool dans try(…) : il attend et se ferme.",
+   "dar": "Pool f try(…).",
+   "en": "Pool in try(…): waits and closes."
+  }
+ ]
+}

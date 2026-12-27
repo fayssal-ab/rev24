@@ -1,0 +1,274 @@
+[
+ {
+  "id": "or-210",
+  "module": "oracle",
+  "chapter": "o-archive",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "En mode NOARCHIVELOG, un disque de données meurt à midi. La dernière sauvegarde date de minuit. Que perds-tu ?",
+   "dar": "NOARCHIVELOG, disque mat f 12h. Sauvegarde dyal minuit. Chno di3ti ?",
+   "en": "NOARCHIVELOG, a data disk dies at noon; last backup at midnight. What is lost?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "tout depuis minuit",
+     "dar": "kolchi mn minuit",
+     "en": "everything since midnight"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "rien",
+     "dar": "walou",
+     "en": "nothing"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "seulement la dernière minute",
+     "dar": "ghir akhir d9i9a",
+     "en": "only the last minute"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Les redo logs tournent et s'écrasent. Sans copie, impossible de rejouer la matinée.",
+   "dar": "Redo logs kaytmes7o. Bla copie, ma ymkench t3awed.",
+   "en": "Redo logs are overwritten; without copies the morning cannot be replayed."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Vrai en ARCHIVELOG, si toutes les archives sont là.",
+    "dar": "Ghir f ARCHIVELOG.",
+    "en": "True in ARCHIVELOG with all archives."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "archivelog"
+  ]
+ },
+ {
+  "id": "or-211",
+  "module": "oracle",
+  "chapter": "o-archive",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Activer le mode ARCHIVELOG :",
+   "dar": "Activi ARCHIVELOG :",
+   "en": "Enable ARCHIVELOG mode:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "SHUTDOWN IMMEDIATE",
+     "dar": "SHUTDOWN IMMEDIATE",
+     "en": "SHUTDOWN IMMEDIATE"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "STARTUP MOUNT",
+     "dar": "STARTUP MOUNT",
+     "en": "STARTUP MOUNT"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ALTER DATABASE ARCHIVELOG;",
+     "dar": "ALTER DATABASE ARCHIVELOG;",
+     "en": "ALTER DATABASE ARCHIVELOG;"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "ALTER DATABASE OPEN;",
+     "dar": "ALTER DATABASE OPEN;",
+     "en": "ALTER DATABASE OPEN;"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "ARCHIVE LOG LIST",
+     "dar": "ARCHIVE LOG LIST",
+     "en": "ARCHIVE LOG LIST"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Le mode est écrit dans le **fichier de contrôle**, d'où l'état MOUNT.",
+   "dar": "Mode mktoub f **fichier de contrôle**, donc MOUNT.",
+   "en": "The mode is stored in the **control file**, hence MOUNT."
+  },
+  "tags": [
+   "archivelog"
+  ]
+ },
+ {
+  "id": "or-212",
+  "module": "oracle",
+  "chapter": "o-archive",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quel processus copie les redo logs pleins ?",
+   "dar": "Chmen processus kaycopier redo logs ?",
+   "en": "Which process copies full redo logs?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "ARCn",
+     "dar": "ARCn",
+     "en": "ARCn"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "LGWR",
+     "dar": "LGWR",
+     "en": "LGWR"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "CKPT",
+     "dar": "CKPT",
+     "en": "CKPT"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "LGWR écrit les redo logs, ARCn les **archive** après le log switch.",
+   "dar": "LGWR kaykteb, ARCn kay**archivi**.",
+   "en": "LGWR writes redo logs, ARCn **archives** them after the switch."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il écrit les redo logs en ligne.",
+    "dar": "Kaykteb en ligne.",
+    "en": "It writes the online logs."
+   },
+   "c": {
+    "fr": "Il met à jour les en-têtes.",
+    "dar": "En-têtes.",
+    "en": "It updates headers."
+   }
+  },
+  "tags": [
+   "archivelog",
+   "processus"
+  ]
+ },
+ {
+  "id": "or-213",
+  "module": "oracle",
+  "chapter": "o-archive",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "`ORA-00257` : la base refuse les connexions. Cause ?",
+   "dar": "`ORA-00257` : sabab ?",
+   "en": "`ORA-00257`: connections refused. Cause?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la destination d'archivage est pleine",
+     "dar": "destination 3amra",
+     "en": "the archive destination is full"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le listener est arrêté",
+     "dar": "listener wa9ef",
+     "en": "listener is down"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "mot de passe expiré",
+     "dar": "mdp sala",
+     "en": "password expired"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "ARCn ne peut plus copier, donc LGWR n'a plus de groupe libre. Libère de l'espace avec **RMAN** ou agrandis la zone.",
+   "dar": "ARCn ma b9ach kaycopier. Khwi b **RMAN** wla kebber zone.",
+   "en": "ARCn cannot copy, so LGWR has no free group. Free space with **RMAN** or enlarge the area."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait ORA-12541.",
+    "dar": "ORA-12541.",
+    "en": "That is ORA-12541."
+   },
+   "c": {
+    "fr": "Ce serait ORA-28001.",
+    "dar": "ORA-28001.",
+    "en": "That is ORA-28001."
+   }
+  },
+  "tags": [
+   "archivelog"
+  ]
+ },
+ {
+  "id": "or-214",
+  "module": "oracle",
+  "chapter": "o-archive",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Affiche le mode d'archivage (commande SQL*Plus).",
+   "dar": "Affichi mode d'archivage (SQL*Plus).",
+   "en": "Show the archiving mode (SQL*Plus command)."
+  },
+  "answer": [
+   "ARCHIVE LOG LIST",
+   "archive log list"
+  ],
+  "explanation": {
+   "fr": "Ou `SELECT log_mode FROM v$database;`",
+   "dar": "Wla `SELECT log_mode FROM v$database;`",
+   "en": "Or `SELECT log_mode FROM v$database;`"
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "archivelog"
+  ]
+ }
+]

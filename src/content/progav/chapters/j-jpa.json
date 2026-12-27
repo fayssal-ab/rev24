@@ -1,0 +1,180 @@
+{
+ "id": "j-jpa",
+ "module": "progav",
+ "order": 12,
+ "title": {
+  "fr": "JPA et Hibernate, puis Spring",
+  "dar": "JPA w Hibernate, mn b3d Spring",
+  "en": "JPA and Hibernate, then Spring"
+ },
+ "summary": {
+  "fr": "Des classes reliées aux tables, relations, piège N+1, et la suite du parcours.",
+  "dar": "Classes m3a tables, relations, piège N+1, w chno mn b3d.",
+  "en": "Classes mapped to tables, relations, the N+1 trap, and where to go next."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "`@Entity` = une table. `persist` = INSERT. Modifier un objet **géré** = UPDATE au commit. Le SQL est écrit pour toi, mais tu dois savoir le lire.",
+    "dar": "`@Entity` = table. `persist` = INSERT. Tbeddel objet **géré** = UPDATE f commit.",
+    "en": "`@Entity` = a table. `persist` = INSERT. Changing a **managed** object = UPDATE at commit."
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Groupe et étudiants",
+    "dar": "Groupe w étudiants",
+    "en": "Group and students"
+   },
+   "code": "import jakarta.persistence.*;\nimport java.util.*;\n\npublic class Jpa {\n    public static void main(String[] args) {\n        EntityManagerFactory emf = new org.hibernate.jpa.HibernatePersistenceConfiguration(\"ecole\")\n            .managedClasses(Groupe.class, Etudiant.class)\n            .jdbcUrl(\"jdbc:h2:mem:ecole\").jdbcUsername(\"sa\").jdbcPassword(\"\")\n            .property(\"hibernate.hbm2ddl.auto\", \"create\")  // crée les tables (développement seulement)\n            .createEntityManagerFactory();\n\n        emf.runInTransaction(em -> {\n            Groupe g = new Groupe(\"G22\");\n            g.ajouter(new Etudiant(\"Sara\", 17));\n            g.ajouter(new Etudiant(\"Omar\", 9));\n            em.persist(g);                                 // INSERT du groupe et des étudiants\n        });\n\n        emf.runInTransaction(em -> {\n            Etudiant omar = em.createQuery(\"SELECT e FROM Etudiant e WHERE e.nom = :n\", Etudiant.class)\n                .setParameter(\"n\", \"Omar\").getSingleResult();\n            omar.note = 12;                                // aucun save() : UPDATE au commit\n        });\n\n        emf.runInTransaction(em -> {\n            for (Etudiant e : em.createQuery(\"SELECT e FROM Etudiant e JOIN FETCH e.groupe ORDER BY e.nom\", Etudiant.class).getResultList())\n                System.out.println(e.nom + \" \" + e.note + \" \" + e.groupe.nom);\n        });\n        emf.close();\n    }\n}\n\n@Entity\nclass Groupe {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Long id;\n    @Column(nullable = false, unique = true) String nom;\n    @OneToMany(mappedBy = \"groupe\", cascade = CascadeType.ALL) List<Etudiant> etudiants = new ArrayList<>();\n    protected Groupe() { }                                 // exigé par JPA\n    Groupe(String nom) { this.nom = nom; }\n    void ajouter(Etudiant e) { e.groupe = this; etudiants.add(e); }\n}\n\n@Entity\nclass Etudiant {\n    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Long id;\n    String nom;\n    double note;\n    @ManyToOne(fetch = FetchType.LAZY) Groupe groupe;\n    protected Etudiant() { }\n    Etudiant(String nom, double note) { this.nom = nom; this.note = note; }\n}",
+   "lang": "java",
+   "output": "Omar 12.0 G22\nSara 17.0 G22",
+   "note": {
+    "fr": "Dépendances : `org.hibernate.orm:hibernate-core:7.0.0.Final` et `H2`. Compile avec Maven : `java Jpa.java` seul ne suffit pas ici. Hibernate écrit aussi ses propres messages, non copiés ici.",
+    "dar": "Dépendances : `hibernate-core:7.0.0.Final` w H2. Compili b Maven : `java Jpa.java` bo7do ma kafich. Hibernate kaykteb 7ta messages dyalo.",
+    "en": "Dependencies: `hibernate-core:7.0.0.Final` and H2. Compile with Maven; `java Jpa.java` alone is not enough. Hibernate also logs messages, not shown."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Annotation",
+     "dar": "Annotation",
+     "en": "Annotation"
+    },
+    {
+     "fr": "Rôle",
+     "dar": "Dor",
+     "en": "Role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`@Entity`",
+      "dar": "`@Entity`",
+      "en": "`@Entity`"
+     },
+     {
+      "fr": "la classe est une table",
+      "dar": "classe = table",
+      "en": "class is a table"
+     }
+    ],
+    [
+     {
+      "fr": "`@Id @GeneratedValue`",
+      "dar": "`@Id @GeneratedValue`",
+      "en": "`@Id @GeneratedValue`"
+     },
+     {
+      "fr": "clé primaire automatique",
+      "dar": "clé primaire automatique",
+      "en": "auto primary key"
+     }
+    ],
+    [
+     {
+      "fr": "`@ManyToOne`",
+      "dar": "`@ManyToOne`",
+      "en": "`@ManyToOne`"
+     },
+     {
+      "fr": "clé étrangère (côté étudiant)",
+      "dar": "clé étrangère",
+      "en": "foreign key side"
+     }
+    ],
+    [
+     {
+      "fr": "`@OneToMany(mappedBy=…)`",
+      "dar": "`@OneToMany(mappedBy=…)`",
+      "en": "`@OneToMany(mappedBy=…)`"
+     },
+     {
+      "fr": "la liste, lue à l'envers",
+      "dar": "liste, mn jiha khra",
+      "en": "the list, seen from the other side"
+     }
+    ],
+    [
+     {
+      "fr": "`@Column(nullable=false)`",
+      "dar": "`@Column(nullable=false)`",
+      "en": "`@Column(nullable=false)`"
+     },
+     {
+      "fr": "contrainte",
+      "dar": "contrainte",
+      "en": "constraint"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`hbm2ddl.auto = create` **efface et recrée** les tables à chaque démarrage. Uniquement pour apprendre.",
+    "dar": "`create` **kaymse7 w y3awed** tables kol démarrage. Ghir l t3ellom.",
+    "en": "`hbm2ddl.auto = create` **drops and recreates** the tables at every start. Learning only."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Et après : Spring Boot",
+    "dar": "W mn b3d : Spring Boot",
+    "en": "Next: Spring Boot"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "interface EtudiantRepository extends JpaRepository<Etudiant, Long> {\n    List<Etudiant> findByNoteGreaterThanEqual(double min);   // SQL déduit du nom\n}\n\n@RestController\nclass EtudiantController {\n    private final EtudiantRepository repo;\n    EtudiantController(EtudiantRepository repo) { this.repo = repo; }\n\n    @GetMapping(\"/admis\")\n    List<Etudiant> admis() { return repo.findByNoteGreaterThanEqual(10); }\n}",
+   "caption": {
+    "fr": "Extrait à lire : il faut un projet Spring Boot (start.spring.io) pour l'exécuter",
+    "dar": "Extrait l 9raya : khass projet Spring Boot (start.spring.io)",
+    "en": "Reading extract: needs a Spring Boot project (start.spring.io) to run"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Tu reconnais tout : interface, injection par le constructeur, couches, DAO. Spring automatise ce que tu as écrit à la main au chapitre 11.",
+    "dar": "Kolchi m3rouf : interface, injection, couches, DAO. Spring kaydir automatiquement li ktebti f fasl 11.",
+    "en": "You know it all already: interface, constructor injection, layers, DAO. Spring automates what you wrote by hand in chapter 11."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-110",
+    "jv-111",
+    "jv-112"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "JPA = norme, Hibernate = implémentation, JDBC en dessous.",
+   "dar": "JPA = norme, Hibernate = implémentation.",
+   "en": "JPA = standard, Hibernate = implementation, JDBC below."
+  },
+  {
+   "fr": "Objet géré : UPDATE automatique au commit.",
+   "dar": "Objet géré : UPDATE f commit.",
+   "en": "Managed object: automatic UPDATE at commit."
+  },
+  {
+   "fr": "N+1 → JOIN FETCH.",
+   "dar": "N+1 → JOIN FETCH.",
+   "en": "N+1 → JOIN FETCH."
+  }
+ ]
+}

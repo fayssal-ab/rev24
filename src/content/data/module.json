@@ -18,22 +18,13 @@
   "rappel",
   "pandas",
   "nettoyage",
+  "d-explo",
   "visu",
   "tests",
   "demos",
   "acp"
  ],
- "upcoming": [
-  {
-   "id": "chap3",
-   "order": 4.5,
-   "title": {
-    "fr": "Chap 3 — (pas encore sur le Drive)",
-    "dar": "Fasl 3 — (mazal ma kaynch f Drive)",
-    "en": "Ch. 3 — (not on the Drive yet)"
-   }
-  }
- ],
+ "upcoming": [],
  "annales": [],
  "weights": {
   "tests": 5,
@@ -41,6 +32,7 @@
   "demos": 3,
   "acp": 3,
   "nettoyage": 3,
+  "d-explo": 3,
   "rappel": 3,
   "visu": 2,
   "d-intro": 1

@@ -1,0 +1,209 @@
+{
+ "id": "bellman",
+ "module": "ro",
+ "order": 7,
+ "title": {
+  "fr": "Complément — Plus court chemin : Bellman-Ford",
+  "dar": "Complément — Plus court chemin : Bellman-Ford",
+  "en": "Extra — Shortest path: Bellman-Ford"
+ },
+ "summary": {
+  "fr": "Quand des poids sont négatifs : relâcher tous les arcs, tour après tour, et détecter un circuit absorbant.",
+  "dar": "Poids négatifs : relâchi ga3 les arcs, tour b tour, w detecti circuit absorbant.",
+  "en": "With negative weights: relax every arc round after round, and detect a negative cycle."
+ },
+ "estimatedMinutes": 25,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "On répète **n − 1 fois** : pour chaque arc (u, v), si `d(u) + poids < d(v)`, on améliore `d(v)`. Un tour sans changement = terminé.",
+    "dar": "3awed **n − 1 merra** : kol arc (u, v), ila `d(u) + poids < d(v)`, 7ssen `d(v)`. Tour bla tbdil = salina.",
+    "en": "Repeat **n − 1 times**: for each arc (u, v), if `d(u) + weight < d(v)`, improve `d(v)`. A round without change = done."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Complément rédigé pour le groupe : ce chapitre n'est pas dans les supports partagés. Vérifie avec le prof s'il est au programme.",
+    "dar": "Complément mktoub l groupe : ma kaynch f supports. Swwel prof wach f programme.",
+    "en": "Complement written for the group: not in the shared files. Check with the professor whether it is on the programme."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Exemple",
+    "dar": "Mital",
+    "en": "Example"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Un arc de poids −1",
+    "dar": "Arc b poids −1",
+    "en": "An arc of weight −1"
+   },
+   "code": "arcs = [(\"A\",\"B\",4), (\"A\",\"C\",2), (\"C\",\"B\",-1), (\"B\",\"D\",3), (\"C\",\"D\",5)]\nsommets = \"ABCD\"\nd = {s: float(\"inf\") for s in sommets}; pred = {}\nd[\"A\"] = 0\nfor tour in range(1, len(sommets)):\n    change = False\n    for u, v, p in arcs:\n        if d[u] + p < d[v]:\n            d[v], pred[v], change = d[u] + p, u, True\n    print(\"tour\", tour, d)\n    if not change: break\nprint(\"circuit absorbant :\", any(d[u] + p < d[v] for u, v, p in arcs))",
+   "output": "tour 1 {'A': 0, 'B': 1, 'C': 2, 'D': 4}\ntour 2 {'A': 0, 'B': 1, 'C': 2, 'D': 4}\ncircuit absorbant : False"
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Le tour 1 en détail",
+    "dar": "Tour 1 b tafsil",
+    "en": "Round 1 in detail"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "A → B, A → C",
+      "dar": "A → B, A → C",
+      "en": "A → B, A → C"
+     },
+     "body": {
+      "fr": "B = 4, C = 2.",
+      "dar": "B = 4, C = 2.",
+      "en": "B = 4, C = 2."
+     }
+    },
+    {
+     "title": {
+      "fr": "C → B (−1)",
+      "dar": "C → B (−1)",
+      "en": "C → B (−1)"
+     },
+     "body": {
+      "fr": "2 − 1 = 1 < 4 : B passe à **1**, prédécesseur C.",
+      "dar": "2 − 1 = 1 < 4 : B = **1**, prédécesseur C.",
+      "en": "2 − 1 = 1 < 4: B becomes **1**, predecessor C."
+     }
+    },
+    {
+     "title": {
+      "fr": "B → D (3)",
+      "dar": "B → D (3)",
+      "en": "B → D (3)"
+     },
+     "body": {
+      "fr": "1 + 3 = 4 : D = 4. C → D donnerait 7, on garde 4.",
+      "dar": "D = 4. C → D = 7, la.",
+      "en": "1 + 3 = 4: D = 4. C → D would give 7, keep 4."
+     }
+    },
+    {
+     "title": {
+      "fr": "Chemin",
+      "dar": "Chemin",
+      "en": "Path"
+     },
+     "body": {
+      "fr": "On remonte les prédécesseurs : D ← B ← C ← A, coût 4.",
+      "dar": "Trje3 b prédécesseurs : A → C → B → D, coût 4.",
+      "en": "Follow predecessors: A → C → B → D, cost 4."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "Dijkstra",
+     "dar": "Dijkstra",
+     "en": "Dijkstra"
+    },
+    {
+     "fr": "Bellman-Ford",
+     "dar": "Bellman-Ford",
+     "en": "Bellman-Ford"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Poids négatifs",
+      "dar": "Poids négatifs",
+      "en": "Negative weights"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "Coût",
+      "dar": "Coût",
+      "en": "Cost"
+     },
+     {
+      "fr": "plus rapide",
+      "dar": "ser3 ktar",
+      "en": "faster"
+     },
+     "O(n × m)"
+    ],
+    [
+     {
+      "fr": "Circuit négatif",
+      "dar": "Circuit négatif",
+      "en": "Negative cycle"
+     },
+     {
+      "fr": "résultat faux",
+      "dar": "ghalet",
+      "en": "wrong result"
+     },
+     {
+      "fr": "**détecté**",
+      "dar": "**kayl9ah**",
+      "en": "**detected**"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Le nombre de tours dépend de l'**ordre des arcs**, pas le résultat. Garde le même ordre à chaque tour sur ta copie.",
+    "dar": "Nombre de tours m3elleq b **ordre dyal arcs**, résultat la. Khelli nefs ordre.",
+    "en": "The number of rounds depends on the **arc order**, the result does not. Keep the same order."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "rp-01",
+    "rp-02",
+    "rp-03"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "n − 1 tours au maximum.",
+   "dar": "n − 1 tours max.",
+   "en": "At most n − 1 rounds."
+  },
+  {
+   "fr": "Amélioration au tour n = circuit absorbant.",
+   "dar": "Amélioration f tour n = circuit absorbant.",
+   "en": "Improvement at round n = negative cycle."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "id": "r-jv-1",
+  "chapter": "j-bases",
+  "syntax": "javac X.java && java X",
+  "desc": {
+   "fr": "Compiler puis exécuter",
+   "dar": "Compili w khddem",
+   "en": "Compile then run"
+  }
+ },
+ {
+  "id": "r-jv-2",
+  "chapter": "j-bases",
+  "syntax": "for (String s : liste) { … }",
+  "desc": {
+   "fr": "Parcourir",
+   "dar": "Dour 3la liste",
+   "en": "Loop over a collection"
+  }
+ },
+ {
+  "id": "r-jv-3",
+  "chapter": "j-poo",
+  "syntax": "record Point(int x, int y) { }",
+  "desc": {
+   "fr": "Classe de données immuable",
+   "dar": "Classe données",
+   "en": "Immutable data class"
+  }
+ },
+ {
+  "id": "r-jv-4",
+  "chapter": "j-collections",
+  "syntax": "map.merge(cle, 1, Integer::sum)",
+  "desc": {
+   "fr": "Compter",
+   "dar": "7seb",
+   "en": "Count"
+  }
+ },
+ {
+  "id": "r-jv-5",
+  "chapter": "j-collections",
+  "syntax": "liste.removeIf(x -> …)",
+  "desc": {
+   "fr": "Supprimer sous condition",
+   "dar": "Mse7 b condition",
+   "en": "Conditional removal"
+  }
+ },
+ {
+  "id": "r-jv-6",
+  "chapter": "j-streams",
+  "syntax": "l.stream().filter(…).map(…).toList()",
+  "desc": {
+   "fr": "Filtrer puis transformer",
+   "dar": "Filter w map",
+   "en": "Filter then map"
+  }
+ },
+ {
+  "id": "r-jv-7",
+  "chapter": "j-streams",
+  "syntax": "Collectors.groupingBy(X::cle, Collectors.averagingDouble(X::val))",
+  "desc": {
+   "fr": "GROUP BY",
+   "dar": "GROUP BY",
+   "en": "GROUP BY"
+  }
+ },
+ {
+  "id": "r-jv-8",
+  "chapter": "j-jdbc",
+  "syntax": "DriverManager.getConnection(url, user, mdp)",
+  "desc": {
+   "fr": "Ouvrir une connexion",
+   "dar": "7ell connexion",
+   "en": "Open a connection"
+  }
+ },
+ {
+  "id": "r-jv-9",
+  "chapter": "j-jdbc",
+  "syntax": "ps.setString(1, nom); ps.executeUpdate();",
+  "desc": {
+   "fr": "Requête préparée",
+   "dar": "Requête préparée",
+   "en": "Prepared query"
+  }
+ },
+ {
+  "id": "r-jv-10",
+  "chapter": "j-jdbc",
+  "syntax": "cn.setAutoCommit(false); … cn.commit();",
+  "desc": {
+   "fr": "Transaction",
+   "dar": "Transaction",
+   "en": "Transaction"
+  }
+ }
+]

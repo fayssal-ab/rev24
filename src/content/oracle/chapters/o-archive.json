@@ -1,0 +1,316 @@
+{
+ "id": "o-archive",
+ "module": "oracle",
+ "order": 6,
+ "title": {
+  "fr": "Chap 6 — Archivage des redo logs (ARCHIVELOG)",
+  "dar": "Fasl 6 — Archivage dyal redo logs (ARCHIVELOG)",
+  "en": "Ch. 6 — Archiving redo logs (ARCHIVELOG)"
+ },
+ "summary": {
+  "fr": "Pourquoi archiver, activer le mode pas à pas, choisir la destination, surveiller l'espace, lien avec RMAN.",
+  "dar": "3lach narchiviw, activi mode, destination, raqeb espace, RMAN.",
+  "en": "Why archive, enable the mode step by step, choose the destination, watch the space, link with RMAN."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "ARCHIVELOG = chaque redo log plein est **copié avant d'être écrasé**. Sauvegarde + archives = retour à **n'importe quel instant**.",
+    "dar": "ARCHIVELOG = kol redo log 3amer **kaytcopia 9bel ma ytmse7**. Sauvegarde + archives = trje3 l **ay lwe9t**.",
+    "en": "ARCHIVELOG = every full redo log is **copied before being overwritten**. Backup + archives = back to **any moment**."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof et la documentation Oracle 19c, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof w documentation Oracle 19c, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan and the Oracle 19c documentation, until the slides are shared."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Le cahier du caissier a 3 pages qui tournent. NOARCHIVELOG : on gomme la page 1 pour réécrire. ARCHIVELOG : on **photocopie** la page avant de gommer.",
+    "dar": "Kennach fih 3 pages. NOARCHIVELOG : kanms7o page 1. ARCHIVELOG : kan**photocopiw** 9bel ma nms7o.",
+    "en": "The cashier's notebook has 3 rotating pages. NOARCHIVELOG erases page 1; ARCHIVELOG **photocopies** it first."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Les deux modes",
+    "dar": "1. Jouj modes",
+    "en": "1. The two modes"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Critère",
+     "dar": "Critère",
+     "en": "Criterion"
+    },
+    {
+     "fr": "NOARCHIVELOG",
+     "dar": "NOARCHIVELOG",
+     "en": "NOARCHIVELOG"
+    },
+    {
+     "fr": "ARCHIVELOG",
+     "dar": "ARCHIVELOG",
+     "en": "ARCHIVELOG"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Arrêt brutal (courant)",
+      "dar": "Arrêt brutal (dow)",
+      "en": "Crash (power cut)"
+     },
+     {
+      "fr": "réparé",
+      "dar": "kaytsell7",
+      "en": "recovered"
+     },
+     {
+      "fr": "réparé",
+      "dar": "kaytsell7",
+      "en": "recovered"
+     }
+    ],
+    [
+     {
+      "fr": "Perte d'un disque",
+      "dar": "Disque mat",
+      "en": "Disk loss"
+     },
+     {
+      "fr": "retour à la dernière sauvegarde",
+      "dar": "trje3 l sauvegarde",
+      "en": "back to last backup"
+     },
+     {
+      "fr": "aucune perte si les archives sont là",
+      "dar": "walou ila archives kaynin",
+      "en": "no loss with all archives"
+     }
+    ],
+    [
+     {
+      "fr": "Sauvegarde base ouverte",
+      "dar": "Sauvegarde w base m7loula",
+      "en": "Backup while open"
+     },
+     {
+      "fr": "non",
+      "dar": "la",
+      "en": "no"
+     },
+     {
+      "fr": "oui",
+      "dar": "ah",
+      "en": "yes"
+     }
+    ],
+    [
+     {
+      "fr": "Espace disque",
+      "dar": "Espace",
+      "en": "Disk space"
+     },
+     {
+      "fr": "faible",
+      "dar": "9lil",
+      "en": "low"
+     },
+     {
+      "fr": "à surveiller",
+      "dar": "khass traqeb",
+      "en": "must be watched"
+     }
+    ],
+    [
+     {
+      "fr": "Usage",
+      "dar": "Usage",
+      "en": "Use"
+     },
+     {
+      "fr": "test, TP",
+      "dar": "test, TP",
+      "en": "testing, labs"
+     },
+     {
+      "fr": "production",
+      "dar": "production",
+      "en": "production"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Activer le mode",
+    "dar": "2. Activi mode",
+    "en": "2. Enable it"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Regarder l'état actuel",
+      "dar": "Chouf l-7ala",
+      "en": "Check the current state"
+     },
+     "body": {
+      "fr": "Connecté dans `CDB$ROOT` : le mode vaut pour **toute** la CDB.",
+      "dar": "F `CDB$ROOT` : mode l **ga3** CDB.",
+      "en": "Connected to `CDB$ROOT`: the mode applies to the **whole** CDB."
+     },
+     "code": "ARCHIVE LOG LIST\nSELECT log_mode FROM v$database;"
+    },
+    {
+     "title": {
+      "fr": "Choisir la destination",
+      "dar": "Khtar destination",
+      "en": "Choose the destination"
+     },
+     "body": {
+      "fr": "La **taille** d'abord, le dossier ensuite. Le dossier doit exister.",
+      "dar": "**Taille** lowla, mn b3d dossier. Dossier khasso ykoun.",
+      "en": "The **size** first, then the folder, which must exist."
+     },
+     "code": "ALTER SYSTEM SET db_recovery_file_dest_size = 10G;\nALTER SYSTEM SET db_recovery_file_dest = 'D:\\oracle\\fra';"
+    },
+    {
+     "title": {
+      "fr": "Passer en MOUNT",
+      "dar": "Dir MOUNT",
+      "en": "Go to MOUNT"
+     },
+     "body": {
+      "fr": "L'arrêt doit être **propre** : pas de `SHUTDOWN ABORT`.",
+      "dar": "Arrêt khasso **propre** : bla `ABORT`.",
+      "en": "The shutdown must be **clean**: no `ABORT`."
+     },
+     "code": "SHUTDOWN IMMEDIATE\nSTARTUP MOUNT"
+    },
+    {
+     "title": {
+      "fr": "Activer et ouvrir",
+      "dar": "Activi w fte7",
+      "en": "Enable and open"
+     },
+     "body": {
+      "fr": "Le mode est enregistré dans le fichier de contrôle.",
+      "dar": "Mode kaytsejjel f fichier de contrôle.",
+      "en": "The mode is recorded in the control file."
+     },
+     "code": "ALTER DATABASE ARCHIVELOG;\nALTER DATABASE OPEN;\nARCHIVE LOG LIST"
+    },
+    {
+     "title": {
+      "fr": "Tester",
+      "dar": "Testi",
+      "en": "Test"
+     },
+     "body": {
+      "fr": "Force un log switch et vérifie qu'une archive apparaît.",
+      "dar": "Dir log switch w chouf archive.",
+      "en": "Force a switch and check that an archive appears."
+     },
+     "code": "ALTER SYSTEM ARCHIVE LOG CURRENT;\nSELECT sequence#, name, completion_time FROM v$archived_log ORDER BY sequence#;"
+    },
+    {
+     "title": {
+      "fr": "Sauvegarder tout de suite",
+      "dar": "Sauvegarde daba",
+      "en": "Back up now"
+     },
+     "body": {
+      "fr": "Les anciennes sauvegardes ne permettent pas de rejouer les nouvelles archives.",
+      "dar": "Sauvegardes l9dam ma kaynf3och m3a archives jdad.",
+      "en": "Older backups cannot be rolled forward with the new archives."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Autre destination, sans zone de récupération : `ALTER SYSTEM SET log_archive_dest_1 = 'LOCATION=D:\\arch';`",
+    "dar": "Destination khra : `log_archive_dest_1 = 'LOCATION=D:\\arch'`.",
+    "en": "Another destination, without the recovery area: `ALTER SYSTEM SET log_archive_dest_1 = 'LOCATION=D:\\arch';`"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Surveiller l'espace",
+    "dar": "3. Raqeb espace",
+    "en": "3. Watch the space"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "sql",
+   "code": "SELECT name, space_limit/1024/1024 AS max_mo, space_used/1024/1024 AS utilise_mo\nFROM   v$recovery_file_dest;\n\n-- dans RMAN : rman target /\nBACKUP DATABASE PLUS ARCHIVELOG;\nDELETE ARCHIVELOG ALL BACKED UP 1 TIMES TO DISK;"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Ne supprime **jamais** les archives à la main dans l'explorateur : Oracle croit qu'elles existent encore. Passe par RMAN.",
+    "dar": "**3emmrek** ma tmse7 archives b yeddik : Oracle kayderr bli mazal kaynin. Dir RMAN.",
+    "en": "**Never** delete archives by hand: Oracle still believes they exist. Use RMAN."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Question classique : « différence ARCHIVELOG / NOARCHIVELOG » + la suite des 4 commandes. Cite aussi **ARCn**.",
+    "dar": "Classique : far9 bin jouj modes + 4 commandes + **ARCn**.",
+    "en": "Classic: the difference between the modes, the 4 commands, and **ARCn**."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-210",
+    "or-211",
+    "or-212",
+    "or-213",
+    "or-214"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "ARCHIVELOG = retour à n'importe quel instant.",
+   "dar": "ARCHIVELOG = trje3 l ay lwe9t.",
+   "en": "ARCHIVELOG = recover to any moment."
+  },
+  {
+   "fr": "SHUTDOWN IMMEDIATE → MOUNT → ARCHIVELOG → OPEN.",
+   "dar": "SHUTDOWN IMMEDIATE → MOUNT → ARCHIVELOG → OPEN.",
+   "en": "SHUTDOWN IMMEDIATE → MOUNT → ARCHIVELOG → OPEN."
+  },
+  {
+   "fr": "Destination pleine = ORA-00257, la base se bloque.",
+   "dar": "Destination 3amra = ORA-00257.",
+   "en": "Full destination = ORA-00257, the database hangs."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "dx-x1",
+  "module": "data",
+  "chapter": "d-explo",
+  "difficulty": 2,
+  "title": {
+   "fr": "Explorer un tableau inconnu",
+   "dar": "Exploration dyal tableau",
+   "en": "Explore an unknown table"
+  },
+  "statement": {
+   "fr": "Avec le tableau du cours, trouve : la note médiane par groupe, l'étudiant le plus absent, et la corrélation entre absences et note. Écris une phrase d'interprétation.",
+   "dar": "B tableau dyal l-cours : médiane par groupe, chkoun l-ktar absences, corrélation absences/note. Jomla wa7da.",
+   "en": "With the course table find: median grade per group, the most absent student, and the absences/grade correlation. Write one sentence."
+  },
+  "hints": [
+   {
+    "fr": "groupby(...).median(), idxmax(), corr().",
+    "dar": "median(), idxmax(), corr().",
+    "en": "groupby(...).median(), idxmax(), corr()."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Code",
+     "dar": "Code",
+     "en": "Code"
+    },
+    "body": {
+     "fr": "`loc[idxmax()]` donne la ligne entière.",
+     "dar": "`loc[idxmax()]` = ster kaml.",
+     "en": "`loc[idxmax()]` returns the full row."
+    },
+    "code": "print(df.groupby(\"groupe\")[\"note\"].median())\nprint(df.loc[df[\"absences\"].idxmax()])\nprint(df[\"absences\"].corr(df[\"note\"]).round(2))"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Médianes : G21 = 11,5 et G22 = 11,5. Le plus absent : 8 absences, note 5. Corrélation −0,98 : plus d'absences, note plus basse, sans prouver la cause.",
+   "dar": "G21 = 11,5, G22 = 11,5. 8 absences → note 5. Corrélation −0,98.",
+   "en": "Medians: G21 = 11.5, G22 = 11.5. Most absent: 8 absences, grade 5. Correlation −0.98: more absences go with lower grades, without proving cause."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Conclure « les absences causent la mauvaise note ».",
+    "dar": "Tgoul « sabab ».",
+    "en": "Concluding \"absences cause bad grades\"."
+   }
+  ]
+ }
+]

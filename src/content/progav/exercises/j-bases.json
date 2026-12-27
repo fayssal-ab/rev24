@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x1",
+  "module": "progav",
+  "chapter": "j-bases",
+  "difficulty": 2,
+  "title": {
+   "fr": "Nombres premiers",
+   "dar": "Nombres premiers",
+   "en": "Prime numbers"
+  },
+  "statement": {
+   "fr": "Écris `estPremier(int n)` puis affiche les nombres premiers jusqu'à 20.",
+   "dar": "Kteb `estPremier(int n)` w affichi les premiers 7ta l 20.",
+   "en": "Write `estPremier(int n)` then print the primes up to 20."
+  },
+  "hints": [
+   {
+    "fr": "Teste les diviseurs de 2 jusqu'à `i * i <= n`.",
+    "dar": "Jerreb les diviseurs mn 2 7ta `i * i <= n`.",
+    "en": "Test divisors from 2 while `i * i <= n`."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Méthode",
+     "dar": "Méthode",
+     "en": "Method"
+    },
+    "body": {
+     "fr": "Dès qu'un diviseur est trouvé, on sort.",
+     "dar": "Mlli tl9a diviseur, khrej.",
+     "en": "Return as soon as a divisor is found."
+    },
+    "code": "static boolean estPremier(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++)\n        if (n % i == 0) return false;\n    return true;\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "2 3 5 7 11 13 17 19",
+   "dar": "2 3 5 7 11 13 17 19",
+   "en": "2 3 5 7 11 13 17 19"
+  },
+  "commonMistakes": [
+   {
+    "fr": "Compter 1 comme premier.",
+    "dar": "T7seb 1 premier.",
+    "en": "Counting 1 as prime."
+   }
+  ]
+ }
+]

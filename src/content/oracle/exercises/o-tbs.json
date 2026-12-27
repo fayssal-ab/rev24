@@ -1,0 +1,57 @@
+[
+ {
+  "id": "or-x-22",
+  "module": "oracle",
+  "chapter": "o-tbs",
+  "difficulty": 2,
+  "title": {
+   "fr": "Un espace pour l'application RH",
+   "dar": "Espace l application RH",
+   "en": "Space for the HR application"
+  },
+  "statement": {
+   "fr": "Dans `orclpdb`, crée `ts_rh` (50 Mo, croissance de 5 Mo, 1 Go max), l'utilisateur `rh` avec 200 Mo de quota, puis ajoute un 2e fichier de 50 Mo.",
+   "dar": "F `orclpdb`, sayeb `ts_rh` (50 Mo, +5 Mo, max 1 Go), user `rh` quota 200 Mo, w zid fichier tani 50 Mo.",
+   "en": "In `orclpdb`, create `ts_rh` (50 MB, +5 MB, 1 GB max), user `rh` with a 200 MB quota, then add a second 50 MB file."
+  },
+  "hints": [
+   {
+    "fr": "Le conteneur d'abord.",
+    "dar": "Conteneur lowel.",
+    "en": "Container first."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Commandes",
+     "dar": "Commandes",
+     "en": "Commands"
+    },
+    "body": {
+     "fr": "Adapte le chemin avec `SELECT file_name FROM dba_data_files;`",
+     "dar": "Chemin mn `dba_data_files`.",
+     "en": "Adapt the path using `SELECT file_name FROM dba_data_files;`"
+    },
+    "code": "ALTER SESSION SET CONTAINER = orclpdb;\nCREATE TABLESPACE ts_rh DATAFILE 'C:\\oracle\\oradata\\ORCL\\orclpdb\\rh01.dbf' SIZE 50M\n  AUTOEXTEND ON NEXT 5M MAXSIZE 1G;\nCREATE USER rh IDENTIFIED BY \"Rh_2026\" DEFAULT TABLESPACE ts_rh QUOTA 200M ON ts_rh;\nGRANT CREATE SESSION, CREATE TABLE TO rh;\nALTER TABLESPACE ts_rh ADD DATAFILE 'C:\\oracle\\oradata\\ORCL\\orclpdb\\rh02.dbf' SIZE 50M;"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "`SELECT file_name, bytes/1024/1024 FROM dba_data_files WHERE tablespace_name = 'TS_RH';` montre deux fichiers.",
+   "dar": "Requête katban fiha jouj fichiers.",
+   "en": "The query on dba_data_files shows two files."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Créer dans CDB$ROOT : l'utilisateur `rh` est refusé (ORA-65096).",
+    "dar": "F CDB$ROOT : ORA-65096.",
+    "en": "Creating in CDB$ROOT: user `rh` is refused (ORA-65096)."
+   },
+   {
+    "fr": "Écrire 'ts_rh' en minuscules dans le WHERE.",
+    "dar": "'ts_rh' b minuscules.",
+    "en": "Lowercase 'ts_rh' in the WHERE."
+   }
+  ]
+ }
+]

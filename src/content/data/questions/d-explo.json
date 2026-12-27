@@ -1,0 +1,202 @@
+[
+ {
+  "id": "dx-01",
+  "module": "data",
+  "chapter": "d-explo",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Moyenne 11,75 et médiane 11,5 : que dire ?",
+   "dar": "Moyenne 11,75 w médiane 11,5 : chno ?",
+   "en": "Mean 11.75 and median 11.5: what does it say?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "la distribution est à peu près symétrique",
+     "dar": "ta9riban symétrique",
+     "en": "roughly symmetric distribution"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il y a de grandes valeurs extrêmes",
+     "dar": "valeurs extrêmes kbar",
+     "en": "large outliers"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "les données sont fausses",
+     "dar": "data ghalta",
+     "en": "the data is wrong"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Moyenne ≫ médiane annoncerait une queue à droite.",
+   "dar": "Moyenne ≫ médiane = queue 3la limen.",
+   "en": "Mean ≫ median would mean a right tail."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "La moyenne serait tirée loin de la médiane.",
+    "dar": "Moyenne kante tb3ed.",
+    "en": "The mean would be pulled away."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "resume"
+  ]
+ },
+ {
+  "id": "dx-02",
+  "module": "data",
+  "chapter": "d-explo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Corrélation de 0,99 entre heures et note. Peut-on dire que réviser **cause** la bonne note ?",
+   "dar": "Corrélation 0,99. Wach révision **sabab** dyal note ?",
+   "en": "Correlation 0.99 between hours and grade. Does studying **cause** the grade?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "non, la corrélation seule ne le prouve pas",
+     "dar": "la, corrélation bo7dha ma katbetch",
+     "en": "no, correlation alone does not prove it"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "oui, elle est presque 1",
+     "dar": "ah",
+     "en": "yes, it is nearly 1"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "oui si n > 5",
+     "dar": "ah ila n > 5",
+     "en": "yes if n > 5"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est plausible, mais une autre variable peut agir sur les deux.",
+   "dar": "Ymken, walakin variable khra t9der t2etter f bjouj.",
+   "en": "Plausible, but a third variable may drive both."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "correlation"
+  ]
+ },
+ {
+  "id": "dx-03",
+  "module": "data",
+  "chapter": "d-explo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quand préférer Spearman à Pearson ?",
+   "dar": "Imta Spearman 3la Pearson ?",
+   "en": "When is Spearman preferred to Pearson?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "relation croissante mais pas droite, ou valeurs extrêmes",
+     "dar": "relation kattla3 walakin machi droite",
+     "en": "increasing but not straight, or outliers"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "données toujours normales",
+     "dar": "data normale",
+     "en": "always-normal data"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "variables qualitatives sans ordre",
+     "dar": "qualitatives bla ordre",
+     "en": "unordered categories"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Spearman travaille sur les **rangs**.",
+   "dar": "Spearman 3la **rangs**.",
+   "en": "Spearman uses **ranks**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Pearson convient alors.",
+    "dar": "Pearson mezyan.",
+    "en": "Pearson is fine there."
+   },
+   "c": {
+    "fr": "Il faut un tableau croisé.",
+    "dar": "Tableau croisé.",
+    "en": "Use a crosstab."
+   }
+  },
+  "tags": [
+   "correlation"
+  ]
+ },
+ {
+  "id": "dx-04",
+  "module": "data",
+  "chapter": "d-explo",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Q1 = 8,75 et Q3 = 14,75. Borne haute de Tukey ?",
+   "dar": "Q1 = 8,75, Q3 = 14,75. Borne haute ?",
+   "en": "Q1 = 8.75, Q3 = 14.75. Tukey upper fence?"
+  },
+  "answer": 23.75,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "14,75 + 1,5 × 6 = **23,75** : aucune note n'est aberrante.",
+   "dar": "14,75 + 1,5 × 6 = **23,75**.",
+   "en": "14.75 + 1.5 × 6 = **23.75**."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "resume"
+  ]
+ }
+]

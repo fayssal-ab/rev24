@@ -48,5 +48,35 @@
    "dar": "Rôle Hyper-V",
    "en": "Install the Hyper-V role"
   }
+ },
+ {
+  "id": "r-vt-20",
+  "chapter": "v-azure-vm",
+  "syntax": "az vm create -g rg -n vm --image Ubuntu2204 --generate-ssh-keys",
+  "desc": {
+   "fr": "Créer une VM",
+   "dar": "Sayeb VM",
+   "en": "Create a VM"
+  }
+ },
+ {
+  "id": "r-vt-21",
+  "chapter": "v-azure-vm",
+  "syntax": "az vm deallocate -g rg -n vm",
+  "desc": {
+   "fr": "Arrêter la facturation du calcul",
+   "dar": "We99ef facturation",
+   "en": "Stop compute billing"
+  }
+ },
+ {
+  "id": "r-vt-22",
+  "chapter": "v-azure-net",
+  "syntax": "az network vnet create · az network nsg rule create",
+  "desc": {
+   "fr": "VNet et règles",
+   "dar": "VNet w règles",
+   "en": "VNet and rules"
+  }
  }
 ]

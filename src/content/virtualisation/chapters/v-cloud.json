@@ -1,0 +1,389 @@
+{
+ "id": "v-cloud",
+ "module": "virtualisation",
+ "order": 10,
+ "title": {
+  "fr": "Chap 6 — Fondamentaux du cloud computing",
+  "dar": "Fasl 6 — Asas dyal cloud computing",
+  "en": "Ch. 6 — Cloud computing fundamentals"
+ },
+ "summary": {
+  "fr": "Définition, IaaS / PaaS / SaaS, public / privé / hybride, responsabilité partagée, coûts, régions et zones.",
+  "dar": "Ta3rif, IaaS / PaaS / SaaS, public / privé / hybride, responsabilité, coûts, régions w zones.",
+  "en": "Definition, IaaS / PaaS / SaaS, public / private / hybrid, shared responsibility, costs, regions and zones."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Cloud = **louer** des ressources informatiques par Internet, à la demande, en payant **ce qu'on consomme**. La virtualisation est le moteur, le cloud est le service.",
+    "dar": "Cloud = **kri** ressources b Internet, w khelles **li sta3melti**. Virtualisation = moteur, cloud = service.",
+    "en": "Cloud = **renting** computing over the Internet, on demand, paying **for what you use**. Virtualisation is the engine, cloud the service."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan, until the slides are shared."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Les trois modèles",
+    "dar": "1. 3 modèles",
+    "en": "1. The three models"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Couche",
+     "dar": "Couche",
+     "en": "Layer"
+    },
+    {
+     "fr": "Sur site",
+     "dar": "Sur site",
+     "en": "On-premises"
+    },
+    {
+     "fr": "IaaS",
+     "dar": "IaaS",
+     "en": "IaaS"
+    },
+    {
+     "fr": "PaaS",
+     "dar": "PaaS",
+     "en": "PaaS"
+    },
+    {
+     "fr": "SaaS",
+     "dar": "SaaS",
+     "en": "SaaS"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Données, comptes",
+      "dar": "Data, comptes",
+      "en": "Data, accounts"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     }
+    ],
+    [
+     "Application",
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "fournisseur",
+      "dar": "fournisseur",
+      "en": "provider"
+     }
+    ],
+    [
+     {
+      "fr": "OS, moteur d'exécution",
+      "dar": "OS, runtime",
+      "en": "OS, runtime"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "fournisseur",
+      "dar": "fournisseur",
+      "en": "provider"
+     },
+     {
+      "fr": "fournisseur",
+      "dar": "fournisseur",
+      "en": "provider"
+     }
+    ],
+    [
+     {
+      "fr": "Hyperviseur, matériel",
+      "dar": "Hyperviseur, matériel",
+      "en": "Hypervisor, hardware"
+     },
+     {
+      "fr": "toi",
+      "dar": "nta",
+      "en": "you"
+     },
+     {
+      "fr": "fournisseur",
+      "dar": "fournisseur",
+      "en": "provider"
+     },
+     {
+      "fr": "fournisseur",
+      "dar": "fournisseur",
+      "en": "provider"
+     },
+     {
+      "fr": "fournisseur",
+      "dar": "fournisseur",
+      "en": "provider"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Pizza. **Sur site** : tu fais tout chez toi. **IaaS** : on te loue la cuisine. **PaaS** : on te livre la pâte et le four, tu mets la garniture. **SaaS** : tu manges au restaurant.",
+    "dar": "Pizza. **Sur site** : kolchi f dar. **IaaS** : karyin lik l-couzina. **PaaS** : 3tawk la pâte w four. **SaaS** : katakol f restaurant.",
+    "en": "Pizza. **On-premises**: all at home. **IaaS**: rent the kitchen. **PaaS**: dough and oven provided. **SaaS**: eat out."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Où tourne le cloud ?",
+    "dar": "2. Fin khddam cloud ?",
+    "en": "2. Where does it run?"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "Pour qui",
+     "dar": "Lmen",
+     "en": "For whom"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mital",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     "Public",
+     {
+      "fr": "tout le monde, mutualisé",
+      "dar": "kolchi",
+      "en": "everyone, shared"
+     },
+     "Azure, AWS, Google Cloud"
+    ],
+    [
+     {
+      "fr": "Privé",
+      "dar": "Privé",
+      "en": "Private"
+     },
+     {
+      "fr": "une seule organisation",
+      "dar": "organisation wa7da",
+      "en": "one organisation"
+     },
+     "OpenStack, VMware"
+    ],
+    [
+     {
+      "fr": "Hybride",
+      "dar": "Hybride",
+      "en": "Hybrid"
+     },
+     {
+      "fr": "les deux reliés",
+      "dar": "bjouj mrbotin",
+      "en": "both, connected"
+     },
+     {
+      "fr": "données sensibles sur site, site web en public",
+      "dar": "data sensible sur site, site web public",
+      "en": "sensitive data on site, website in public"
+     }
+    ],
+    [
+     {
+      "fr": "Multicloud",
+      "dar": "Multicloud",
+      "en": "Multicloud"
+     },
+     {
+      "fr": "plusieurs fournisseurs",
+      "dar": "bzaf fournisseurs",
+      "en": "several providers"
+     },
+     "Azure + AWS"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Payer et résister aux pannes",
+    "dar": "3. Khlas w pannes",
+    "en": "3. Paying and surviving failures"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Terme",
+     "dar": "Kelma",
+     "en": "Term"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     "CapEx",
+     {
+      "fr": "acheter des serveurs (investissement)",
+      "dar": "tchri serveurs",
+      "en": "buying servers (investment)"
+     }
+    ],
+    [
+     "OpEx",
+     {
+      "fr": "payer chaque mois ce qu'on utilise",
+      "dar": "khelles kol chher li sta3melti",
+      "en": "paying monthly for usage"
+     }
+    ],
+    [
+     {
+      "fr": "Région",
+      "dar": "Région",
+      "en": "Region"
+     },
+     {
+      "fr": "groupe de centres de données dans une zone géographique",
+      "dar": "centres de données f blassa",
+      "en": "group of data centres in one area"
+     }
+    ],
+    [
+     {
+      "fr": "Zone de disponibilité",
+      "dar": "Zone de disponibilité",
+      "en": "Availability zone"
+     },
+     {
+      "fr": "centres séparés dans la région : électricité et réseau distincts",
+      "dar": "centres mfer9in f région",
+      "en": "separate centres in the region, own power and network"
+     }
+    ],
+    [
+     "SLA",
+     {
+      "fr": "disponibilité promise par contrat",
+      "dar": "disponibilité mw3ouda",
+      "en": "availability promised by contract"
+     }
+    ],
+    [
+     {
+      "fr": "Élasticité",
+      "dar": "Élasticité",
+      "en": "Elasticity"
+     },
+     {
+      "fr": "grandir et **rétrécir** selon la charge",
+      "dar": "kber w **sgher** 3la 7sab charge",
+      "en": "grow and **shrink** with load"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Le cloud n'est pas toujours moins cher : une VM oubliée allumée tout le mois coûte. Mets une **alerte de budget** dès le premier jour.",
+    "dar": "Cloud machi dima rkhis : VM mnsiya katkhelles. Dir **alerte budget** mn nhar lowel.",
+    "en": "Cloud is not always cheaper: a forgotten VM costs. Set a **budget alert** on day one."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-130",
+    "vt-131",
+    "vt-132"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "IaaS : je gère l'OS. PaaS : je gère l'application. SaaS : j'utilise.",
+   "dar": "IaaS : OS dyali. PaaS : application. SaaS : kansta3mel.",
+   "en": "IaaS: I run the OS. PaaS: I run the app. SaaS: I use it."
+  },
+  {
+   "fr": "Données et comptes : toujours ta responsabilité.",
+   "dar": "Data w comptes : dima nta.",
+   "en": "Data and accounts are always yours."
+  },
+  {
+   "fr": "Région > zones > centres de données.",
+   "dar": "Région > zones > centres.",
+   "en": "Region > zones > data centres."
+  }
+ ]
+}

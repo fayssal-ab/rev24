@@ -160,6 +160,56 @@
   }
  },
  {
+  "id": "r-or-20",
+  "chapter": "o-archive",
+  "syntax": "ARCHIVE LOG LIST",
+  "desc": {
+   "fr": "Mode et destination d'archivage",
+   "dar": "Mode w destination",
+   "en": "Archiving mode and destination"
+  }
+ },
+ {
+  "id": "r-or-21",
+  "chapter": "o-archive",
+  "syntax": "ALTER DATABASE ARCHIVELOG;",
+  "desc": {
+   "fr": "Activer (en MOUNT)",
+   "dar": "Activi (f MOUNT)",
+   "en": "Enable (in MOUNT)"
+  }
+ },
+ {
+  "id": "r-or-22",
+  "chapter": "o-control",
+  "syntax": "ALTER DATABASE BACKUP CONTROLFILE TO TRACE;",
+  "desc": {
+   "fr": "Script de recréation",
+   "dar": "Script",
+   "en": "Recreation script"
+  }
+ },
+ {
+  "id": "r-or-23",
+  "chapter": "o-tbs",
+  "syntax": "CREATE TABLESPACE t DATAFILE 'f.dbf' SIZE 100M AUTOEXTEND ON;",
+  "desc": {
+   "fr": "Créer un tablespace",
+   "dar": "Sayeb tablespace",
+   "en": "Create a tablespace"
+  }
+ },
+ {
+  "id": "r-or-24",
+  "chapter": "o-tbs",
+  "syntax": "dba_tablespaces · dba_data_files · dba_free_space",
+  "desc": {
+   "fr": "Vues de l'espace",
+   "dar": "Vues dyal espace",
+   "en": "Space views"
+  }
+ },
+ {
   "id": "r-or-9",
   "chapter": "architecture",
   "syntax": "v$session · v$sgainfo · v$sgastat · v$instance · v$pdbs · dba_users",

@@ -6,7 +6,7 @@
   "en": "Oracle Administration 1 (DBA1)"
  },
  "subtitle": {
-  "fr": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, paramètres (PFILE/SPFILE) et TP3, redo logs",
+  "fr": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processus), démarrage/arrêt, TP1, paramètres (PFILE/SPFILE) et TP3, redo logs, archivage, fichiers de contrôle, tablespaces",
   "dar": "Oracle 19c — architecture, CDB/PDB, instance, démarrage/arrêt, TP1, paramètres w TP3, redo logs",
   "en": "Oracle 19c — architecture, CDB/PDB, instance (SGA, PGA, processes), startup/shutdown, lab 1, parameters (PFILE/SPFILE) and lab 3, redo logs"
  },
@@ -14,51 +14,18 @@
  "icon": "layers",
  "theme": "crimson",
  "chapters": [
+  "o-install",
   "architecture",
   "instance",
   "tp1",
   "o-params",
   "tp3",
-  "o-redo"
+  "o-redo",
+  "o-archive",
+  "o-control",
+  "o-tbs"
  ],
- "upcoming": [
-  {
-   "id": "o-install",
-   "order": 1,
-   "title": {
-    "fr": "Chap 1 — Introduction et installation",
-    "dar": "Fasl 1 — Installation",
-    "en": "Ch. 1 — Introduction and installation"
-   }
-  },
-  {
-   "id": "o-archive",
-   "order": 6,
-   "title": {
-    "fr": "Chap 6 — Archivelog",
-    "dar": "Fasl 6 — Archivelog",
-    "en": "Ch. 6 — Archivelog"
-   }
-  },
-  {
-   "id": "o-control",
-   "order": 7,
-   "title": {
-    "fr": "Chap 7 — Fichiers de contrôle",
-    "dar": "Fasl 7 — Control files",
-    "en": "Ch. 7 — Control files"
-   }
-  },
-  {
-   "id": "o-tbs",
-   "order": 8,
-   "title": {
-    "fr": "Chap 8 — Tablespaces",
-    "dar": "Fasl 8 — Tablespaces",
-    "en": "Ch. 8 — Tablespaces"
-   }
-  }
- ],
+ "upcoming": [],
  "annales": [],
  "weights": {
   "instance": 5,
@@ -66,6 +33,10 @@
   "tp1": 3,
   "tp3": 4,
   "o-params": 4,
-  "o-redo": 5
+  "o-redo": 5,
+  "o-install": 3,
+  "o-archive": 4,
+  "o-control": 4,
+  "o-tbs": 5
  }
 }

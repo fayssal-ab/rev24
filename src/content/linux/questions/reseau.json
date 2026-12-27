@@ -1,0 +1,265 @@
+[
+ {
+  "id": "lr-01",
+  "module": "linux",
+  "chapter": "reseau",
+  "difficulty": 1,
+  "kind": "command",
+  "prompt": {
+   "fr": "Affiche les adresses IP de la machine.",
+   "dar": "Affichi adresses IP.",
+   "en": "Show the machine's IP addresses."
+  },
+  "answer": [
+   "ip a",
+   "ip addr",
+   "ip address",
+   "ip addr show"
+  ],
+  "explanation": {
+   "fr": "`ip` remplace l'ancien `ifconfig`.",
+   "dar": "`ip` f blast `ifconfig`.",
+   "en": "`ip` replaces the old `ifconfig`."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "lr-02",
+  "module": "linux",
+  "chapter": "reseau",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Après `nmcli con mod ens160 ipv4.addresses …`, l'adresse ne change pas. Pourquoi ?",
+   "dar": "Mor `nmcli con mod`, adresse ma tbeddlatch. 3lach ?",
+   "en": "After `nmcli con mod ens160 ipv4.addresses …` the address does not change. Why?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il faut réactiver : nmcli con up",
+     "dar": "khass nmcli con up",
+     "en": "reactivate it: nmcli con up"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il faut redémarrer",
+     "dar": "khass reboot",
+     "en": "a reboot is needed"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la commande est fausse",
+     "dar": "commande ghalta",
+     "en": "the command is wrong"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`mod` écrit la configuration, `up` l'applique.",
+   "dar": "`mod` kaykteb, `up` kay-appliquer.",
+   "en": "`mod` writes the configuration, `up` applies it."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Inutile.",
+    "dar": "Ma khassch.",
+    "en": "Not needed."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "lr-03",
+  "module": "linux",
+  "chapter": "reseau",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`firewall-cmd --add-service=http --permanent` : le site reste bloqué. Il manque…",
+   "dar": "`--permanent` : site mazal mbloqui. Na9es…",
+   "en": "`firewall-cmd --add-service=http --permanent`: still blocked. What is missing?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "firewall-cmd --reload",
+     "dar": "firewall-cmd --reload",
+     "en": "firewall-cmd --reload"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "reboot obligatoire",
+     "dar": "reboot",
+     "en": "a mandatory reboot"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "--force",
+     "dar": "--force",
+     "en": "--force"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`--permanent` écrit pour plus tard ; `--reload` charge maintenant.",
+   "dar": "`--permanent` l mn b3d ; `--reload` daba.",
+   "en": "`--permanent` saves for later; `--reload` loads now."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Un reload suffit.",
+    "dar": "Reload kafi.",
+    "en": "A reload is enough."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "firewall"
+  ]
+ },
+ {
+  "id": "lr-04",
+  "module": "linux",
+  "chapter": "reseau",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`30 2 * * 1 /root/save.sh` s'exécute…",
+   "dar": "`30 2 * * 1` kaykhdem…",
+   "en": "`30 2 * * 1 /root/save.sh` runs…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "chaque lundi à 2 h 30",
+     "dar": "kol tnin f 2h30",
+     "en": "every Monday at 2:30"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le 1er du mois à 2 h 30",
+     "dar": "nhar 1 dyal chher",
+     "en": "on the 1st at 2:30"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "toutes les 30 minutes",
+     "dar": "kol 30 d9i9a",
+     "en": "every 30 minutes"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "minute, heure, jour du mois, mois, **jour de la semaine**.",
+   "dar": "minute, heure, jour, mois, **jour semaine**.",
+   "en": "minute, hour, day of month, month, **day of week**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait `30 2 1 * *`.",
+    "dar": "`30 2 1 * *`.",
+    "en": "That is `30 2 1 * *`."
+   },
+   "c": {
+    "fr": "Ce serait `*/30 * * * *`.",
+    "dar": "`*/30 * * * *`.",
+    "en": "That is `*/30 * * * *`."
+   }
+  },
+  "tags": [
+   "cron"
+  ]
+ },
+ {
+  "id": "lr-05",
+  "module": "linux",
+  "chapter": "reseau",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un site placé dans `/site` renvoie 403, mais les droits Unix sont bons. Premier suspect sous RHEL ?",
+   "dar": "Site f `/site` = 403, droits mezyanin. Chkoun ?",
+   "en": "A site in `/site` returns 403 although Unix permissions are fine. First suspect on RHEL?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le contexte SELinux",
+     "dar": "contexte SELinux",
+     "en": "the SELinux context"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la carte réseau",
+     "dar": "carte réseau",
+     "en": "the network card"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le DNS",
+     "dar": "DNS",
+     "en": "DNS"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`semanage fcontext` puis `restorecon`. Ne désactive pas SELinux.",
+   "dar": "`semanage fcontext` w `restorecon`.",
+   "en": "Use `semanage fcontext` then `restorecon`. Do not disable SELinux."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "selinux"
+  ]
+ }
+]

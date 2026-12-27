@@ -1,0 +1,213 @@
+[
+ {
+  "id": "vt-100",
+  "module": "virtualisation",
+  "chapter": "v-ressources",
+  "difficulty": 2,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Hôte : 16 cœurs physiques. VMs : 10 machines de 4 vCPU. Quel est le ratio vCPU / cœur ?",
+   "dar": "Hôte 16 cœurs. 10 VMs b 4 vCPU. Ratio vCPU / cœur ?",
+   "en": "Host: 16 physical cores. 10 VMs of 4 vCPUs. vCPU-to-core ratio?"
+  },
+  "answer": 2.5,
+  "tolerance": 0.01,
+  "explanation": {
+   "fr": "40 / 16 = **2,5**. Raisonnable pour des serveurs peu chargés.",
+   "dar": "40 / 16 = **2,5**.",
+   "en": "40 / 16 = **2.5**. Reasonable for lightly loaded servers."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "cpu"
+  ]
+ },
+ {
+  "id": "vt-101",
+  "module": "virtualisation",
+  "chapter": "v-ressources",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Disque **thin** de 100 Go, l'OS invité a écrit 12 Go. Place prise sur le datastore ?",
+   "dar": "Disque **thin** 100 Go, invité kteb 12 Go. Ch7al kayakhod ?",
+   "en": "A 100 GB **thin** disk, guest wrote 12 GB. Space used on the datastore?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "≈ 12 Go",
+     "dar": "≈ 12 Go",
+     "en": "≈ 12 GB"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "100 Go",
+     "dar": "100 Go",
+     "en": "100 GB"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "0",
+     "dar": "0",
+     "en": "0"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Thin grandit avec les écritures. Thick réserve tout dès la création.",
+   "dar": "Thin kaykber m3a l-ktaba. Thick kayreserver kolchi.",
+   "en": "Thin grows with writes. Thick reserves everything up front."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est le mode thick.",
+    "dar": "Thick.",
+    "en": "That is thick."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "stockage"
+  ]
+ },
+ {
+  "id": "vt-102",
+  "module": "virtualisation",
+  "chapter": "v-ressources",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un snapshot est-il une sauvegarde ?",
+   "dar": "Wach snapshot howa sauvegarde ?",
+   "en": "Is a snapshot a backup?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "non : il dépend du disque d'origine",
+     "dar": "la : m3elleq b disque l-asli",
+     "en": "no: it depends on the original disk"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "oui, complète",
+     "dar": "ah, kamla",
+     "en": "yes, full"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "oui, si la VM est éteinte",
+     "dar": "ah, ila VM tafya",
+     "en": "yes, if the VM is off"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Disque de base perdu = snapshot inutile. On le garde quelques heures ou jours, puis on le **consolide**.",
+   "dar": "Disque l-asli da3 = snapshot walou. Khellih chi nhar w mse7o.",
+   "en": "Lose the base disk and the snapshot is useless. Keep it briefly, then **consolidate**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "snapshot"
+  ]
+ },
+ {
+  "id": "vt-103",
+  "module": "virtualisation",
+  "chapter": "v-ressources",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quels protocoles donnent un stockage **bloc** par le réseau ?",
+   "dar": "Chmen protocoles stockage **bloc** b réseau ?",
+   "en": "Which protocols provide **block** storage over a network?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "iSCSI",
+     "dar": "iSCSI",
+     "en": "iSCSI"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Fibre Channel",
+     "dar": "Fibre Channel",
+     "en": "Fibre Channel"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "NFS",
+     "dar": "NFS",
+     "en": "NFS"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "SMB",
+     "dar": "SMB",
+     "en": "SMB"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b"
+  ],
+  "explanation": {
+   "fr": "SAN = blocs (iSCSI, FC). NAS = fichiers (NFS, SMB).",
+   "dar": "SAN = blocs. NAS = fichiers.",
+   "en": "SAN = blocks (iSCSI, FC). NAS = files (NFS, SMB)."
+  },
+  "wrongExplanations": {
+   "c": {
+    "fr": "Partage de **fichiers**.",
+    "dar": "**Fichiers**.",
+    "en": "**File** sharing."
+   },
+   "d": {
+    "fr": "Partage de **fichiers**.",
+    "dar": "**Fichiers**.",
+    "en": "**File** sharing."
+   }
+  },
+  "tags": [
+   "stockage"
+  ]
+ }
+]

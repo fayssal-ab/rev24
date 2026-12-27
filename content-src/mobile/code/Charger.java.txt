@@ -1,0 +1,31 @@
+private final ExecutorService pool = Executors.newSingleThreadExecutor();
+
+void charger(String adresse) {
+    pool.execute(() -> {                                   // hors du thread principal
+        String resultat;
+        HttpURLConnection cn = null;
+        try {
+            cn = (HttpURLConnection) new URL(adresse).openConnection();
+            cn.setConnectTimeout(8000);
+            cn.setReadTimeout(8000);
+            try (BufferedReader r = new BufferedReader(
+                    new InputStreamReader(cn.getInputStream(), StandardCharsets.UTF_8))) {
+                StringBuilder sb = new StringBuilder();
+                String ligne;
+                while ((ligne = r.readLine()) != null) sb.append(ligne).append('\n');
+                resultat = sb.toString();
+            }
+        } catch (IOException e) {
+            resultat = "Pas de connexion";
+        } finally {
+            if (cn != null) cn.disconnect();
+        }
+        String texte = resultat;
+        runOnUiThread(() -> afficher(texte));              // retour à l'écran
+    });
+}
+
+@Override protected void onDestroy() {
+    super.onDestroy();
+    pool.shutdownNow();
+}

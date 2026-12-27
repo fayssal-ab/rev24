@@ -1,0 +1,179 @@
+[
+ {
+  "id": "mob-100",
+  "module": "mobile",
+  "chapter": "donnees",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Où garder « mode sombre activé » ?",
+   "dar": "Fin n7et « mode sombre » ?",
+   "en": "Where do you store \"dark mode on\"?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "SharedPreferences",
+     "dar": "SharedPreferences",
+     "en": "SharedPreferences"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "SQLite",
+     "dar": "SQLite",
+     "en": "SQLite"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une variable static",
+     "dar": "variable static",
+     "en": "a static variable"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Petites valeurs clé → valeur. SQLite pour des **listes** à chercher et trier.",
+   "dar": "Valeurs sghar clé → valeur. SQLite l **listes**.",
+   "en": "Small key → value data. SQLite is for **lists** to search and sort."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Trop lourd pour un réglage.",
+    "dar": "T9il l réglage.",
+    "en": "Too heavy for one setting."
+   },
+   "c": {
+    "fr": "Perdue quand le processus est tué.",
+    "dar": "Katdi3 mlli processus kaymout.",
+    "en": "Lost when the process is killed."
+   }
+  },
+  "tags": [
+   "stockage"
+  ]
+ },
+ {
+  "id": "mob-101",
+  "module": "mobile",
+  "chapter": "donnees",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`NetworkOnMainThreadException` : cause ?",
+   "dar": "`NetworkOnMainThreadException` : sabab ?",
+   "en": "`NetworkOnMainThreadException`: cause?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "appel réseau sur le thread principal",
+     "dar": "réseau f thread principal",
+     "en": "a network call on the main thread"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "permission absente",
+     "dar": "permission na9sa",
+     "en": "missing permission"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "pas de Wi-Fi",
+     "dar": "bla Wi-Fi",
+     "en": "no Wi-Fi"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le thread principal dessine l'écran : s'il attend, l'application se fige.",
+   "dar": "Thread principal kayrsem écran.",
+   "en": "The main thread draws the screen; if it waits, the app freezes."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait une SecurityException.",
+    "dar": "SecurityException.",
+    "en": "That would be a SecurityException."
+   },
+   "c": {
+    "fr": "Ce serait une IOException.",
+    "dar": "IOException.",
+    "en": "That would be an IOException."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ },
+ {
+  "id": "mob-102",
+  "module": "mobile",
+  "chapter": "donnees",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Tu ajoutes une colonne à une table déjà installée chez les utilisateurs. Que faire ?",
+   "dar": "Zedti colonne f table li deja 3nd users. Chno dir ?",
+   "en": "You add a column to a table already installed on users' phones. What do you do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "augmenter la version et écrire onUpgrade",
+     "dar": "zid version w kteb onUpgrade",
+     "en": "raise the version and write onUpgrade"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "modifier onCreate suffit",
+     "dar": "ghir onCreate",
+     "en": "editing onCreate is enough"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "rien",
+     "dar": "walou",
+     "en": "nothing"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`onCreate` ne tourne qu'à la **première** installation.",
+   "dar": "`onCreate` ghir f **lowel**.",
+   "en": "`onCreate` runs only at the **first** install."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Les anciens utilisateurs auront « no such column ».",
+    "dar": "Users l9dam : « no such column ».",
+    "en": "Existing users get \"no such column\"."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "sqlite"
+  ]
+ }
+]

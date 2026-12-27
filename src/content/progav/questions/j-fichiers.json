@@ -1,0 +1,120 @@
+[
+ {
+  "id": "jv-60",
+  "module": "progav",
+  "chapter": "j-fichiers",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi ouvrir un fichier dans `try ( … )` ?",
+   "dar": "3lach tfte7 fichier f `try ( … )` ?",
+   "en": "Why open a file inside `try ( … )`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il est fermé même en cas d'erreur",
+     "dar": "kayssed 7ta ila kayna erreur",
+     "en": "it is closed even on error"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il est lu plus vite",
+     "dar": "kayt9ra dghya",
+     "en": "it reads faster"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il est créé s'il manque",
+     "dar": "kaytsayeb",
+     "en": "it is created if missing"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`close()` est appelé tout seul.",
+   "dar": "`close()` bo7do.",
+   "en": "`close()` is called for you."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "fichiers"
+  ]
+ },
+ {
+  "id": "jv-61",
+  "module": "progav",
+  "chapter": "j-fichiers",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "31 janvier + 1 mois avec `plusMonths(1)` en 2026 ?",
+   "dar": "31 janvier + `plusMonths(1)` f 2026 ?",
+   "en": "Jan 31 `plusMonths(1)` in 2026?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "2026-02-28",
+     "dar": "2026-02-28",
+     "en": "2026-02-28"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "2026-03-03",
+     "dar": "2026-03-03",
+     "en": "2026-03-03"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une exception",
+     "dar": "exception",
+     "en": "an exception"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "LocalDate s'ajuste au dernier jour valide, et `d` ne change pas : il renvoie une nouvelle date.",
+   "dar": "LocalDate kayt9ad l akhir nhar.",
+   "en": "LocalDate clamps to the last valid day and returns a new date."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "dates"
+  ]
+ }
+]

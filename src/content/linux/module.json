@@ -24,7 +24,8 @@
   "users",
   "disques",
   "lvm",
-  "raid"
+  "raid",
+  "reseau"
  ],
  "upcoming": [],
  "annales": [],
@@ -39,6 +40,7 @@
   "users": 4,
   "disques": 5,
   "lvm": 5,
-  "raid": 5
+  "raid": 5,
+  "reseau": 2
  }
 }

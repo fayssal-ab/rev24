@@ -23,19 +23,10 @@
   "m-classification",
   "m-arbres",
   "m-svm",
-  "m-python"
+  "m-python",
+  "m-kmeans"
  ],
- "upcoming": [
-  {
-   "id": "m-kmeans",
-   "order": 11,
-   "title": {
-    "fr": "Chap 3 — Non supervisé : k-means",
-    "dar": "Fasl 3 — k-means",
-    "en": "Ch. 3 — k-means"
-   }
-  }
- ],
+ "upcoming": [],
  "annales": [],
  "weights": {
   "m-intro": 3,
@@ -47,6 +38,7 @@
   "m-classification": 5,
   "m-arbres": 5,
   "m-svm": 5,
-  "m-python": 5
+  "m-python": 5,
+  "m-kmeans": 4
  }
 }

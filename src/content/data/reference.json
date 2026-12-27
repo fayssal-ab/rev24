@@ -241,6 +241,26 @@
   }
  },
  {
+  "id": "r-dx-1",
+  "chapter": "d-explo",
+  "syntax": "df.groupby(\"g\").agg(m=(\"note\", \"mean\"))",
+  "desc": {
+   "fr": "Résumé par groupe",
+   "dar": "Résumé b groupe",
+   "en": "Summary per group"
+  }
+ },
+ {
+  "id": "r-dx-2",
+  "chapter": "d-explo",
+  "syntax": "pd.crosstab(df.a, df.b) · pd.cut(s, bornes)",
+  "desc": {
+   "fr": "Tableau croisé, classes",
+   "dar": "Tableau croisé",
+   "en": "Crosstab, bins"
+  }
+ },
+ {
   "id": "r-dv-1",
   "chapter": "visu",
   "syntax": "fig, ax = plt.subplots() · ax.set_title/xlabel/ylabel/xlim",

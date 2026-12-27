@@ -1,0 +1,179 @@
+[
+ {
+  "id": "jv-30",
+  "module": "progav",
+  "chapter": "j-exceptions",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quand le bloc `finally` s'exécute-t-il ?",
+   "dar": "Imta kaytexécuta `finally` ?",
+   "en": "When does `finally` run?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "toujours, erreur ou pas",
+     "dar": "dima",
+     "en": "always, error or not"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "seulement s'il y a une erreur",
+     "dar": "ghir ila kayna erreur",
+     "en": "only on error"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "seulement sans erreur",
+     "dar": "ghir bla erreur",
+     "en": "only without error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Il sert à libérer une ressource. `try (…)` le fait plus simplement.",
+   "dar": "Bach tsedd ressource. `try (…)` sahel ktar.",
+   "en": "It releases resources. `try (…)` does it more simply."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, c'est `catch`.",
+    "dar": "Hada `catch`.",
+    "en": "That is `catch`."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "exceptions"
+  ]
+ },
+ {
+  "id": "jv-31",
+  "module": "progav",
+  "chapter": "j-exceptions",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Une exception **vérifiée** (`extends Exception`)…",
+   "dar": "Exception **vérifiée** (`extends Exception`)…",
+   "en": "A **checked** exception (`extends Exception`)…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "doit être attrapée ou déclarée avec `throws`",
+     "dar": "khass `catch` wla `throws`",
+     "en": "must be caught or declared with `throws`"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "est ignorée par le compilateur",
+     "dar": "compilateur kaynsaha",
+     "en": "is ignored by the compiler"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "arrête toujours la JVM",
+     "dar": "dima katwe99ef JVM",
+     "en": "always stops the JVM"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`RuntimeException` et ses enfants ne sont pas vérifiées.",
+   "dar": "`RuntimeException` ma vérifiéech.",
+   "en": "`RuntimeException` and its children are unchecked."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ça, ce sont les RuntimeException.",
+    "dar": "Hado RuntimeException.",
+    "en": "Those are RuntimeExceptions."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "exceptions"
+  ]
+ },
+ {
+  "id": "jv-32",
+  "module": "progav",
+  "chapter": "j-exceptions",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi un `catch (Exception e) { }` vide est-il dangereux ?",
+   "dar": "3lach `catch (Exception e) { }` khawi khatar ?",
+   "en": "Why is an empty `catch (Exception e) { }` dangerous?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "l'erreur disparaît sans trace",
+     "dar": "l-erreur katghber",
+     "en": "the error vanishes silently"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il ne compile pas",
+     "dar": "ma kaycompilich",
+     "en": "it does not compile"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "il est lent",
+     "dar": "b9el",
+     "en": "it is slow"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Au minimum, affiche ou journalise. Sinon tu chercheras le bug des heures.",
+   "dar": "3la l-a9ell, affichi erreur.",
+   "en": "At least log it."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il compile.",
+    "dar": "Kaycompili.",
+    "en": "It compiles."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "exceptions"
+  ]
+ }
+]

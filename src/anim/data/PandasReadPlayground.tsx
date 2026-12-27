@@ -163,7 +163,7 @@ export default function PandasReadPlayground() {
                   <tr key={i}>
                     <td className="pr-3 text-muted">{i}</td>
                     {r.map((v, j) => (
-                      <td key={j} className={`pr-3 ${typeof v === 'number' ? 'text-accent2' : ''}`}>
+                      <td key={j} className={`pr-3 ${typeof v === 'number' ? 'text-code' : ''}`}>
                         {String(v)}
                       </td>
                     ))}

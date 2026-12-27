@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x11",
+  "module": "progav",
+  "chapter": "j-projet",
+  "difficulty": 3,
+  "title": {
+   "fr": "Mini-projet : gestion de bibliothèque",
+   "dar": "Mini-projet : bibliothèque",
+   "en": "Mini-project: library"
+  },
+  "statement": {
+   "fr": "Tables `livre(id, titre, disponible)` et `emprunt(id, livre_id, lecteur, date_emprunt)`. Écris `emprunter(livreId, lecteur)` : refuse si le livre est déjà pris, sinon crée l'emprunt **et** marque le livre, dans une transaction.",
+   "dar": "Tables `livre` w `emprunt`. Kteb `emprunter(livreId, lecteur)` : rfed ila mkhoud, sinon INSERT **w** UPDATE f transaction.",
+   "en": "Tables `livre` and `emprunt`. Write `emprunter(bookId, reader)`: refuse if taken, otherwise insert the loan **and** flag the book, in one transaction."
+  },
+  "hints": [
+   {
+    "fr": "`UPDATE … SET disponible = FALSE WHERE id = ? AND disponible = TRUE` renvoie 0 si le livre est pris.",
+    "dar": "UPDATE kat3ti 0 ila mkhoud.",
+    "en": "The conditional UPDATE returns 0 when the book is taken."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "La méthode du DAO",
+     "dar": "Méthode dyal DAO",
+     "en": "The DAO method"
+    },
+    "body": {
+     "fr": "Le test et la mise à jour se font en **une** requête : deux lecteurs simultanés ne peuvent pas prendre le même livre.",
+     "dar": "Test w UPDATE f requête **wa7da** : jouj lecteurs ma yakhdouch nefs livre.",
+     "en": "Check and update happen in **one** query: two readers cannot take the same book."
+    },
+    "code": "cn.setAutoCommit(false);\ntry {\n    try (var ps = cn.prepareStatement(\n            \"UPDATE livre SET disponible = FALSE WHERE id = ? AND disponible = TRUE\")) {\n        ps.setInt(1, livreId);\n        if (ps.executeUpdate() == 0) throw new IllegalStateException(\"Livre indisponible\");\n    }\n    try (var ps = cn.prepareStatement(\n            \"INSERT INTO emprunt(livre_id, lecteur, date_emprunt) VALUES (?, ?, ?)\")) {\n        ps.setInt(1, livreId);\n        ps.setString(2, lecteur);\n        ps.setObject(3, LocalDate.now());\n        ps.executeUpdate();\n    }\n    cn.commit();\n} catch (SQLException | RuntimeException e) {\n    cn.rollback();\n    throw e;\n} finally {\n    cn.setAutoCommit(true);\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Deux emprunts du même livre : le second est refusé, la base reste cohérente.",
+   "dar": "Tani kaytrfed, base mezyana.",
+   "en": "Two loans of the same book: the second is refused and the data stays consistent."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Faire un SELECT puis un UPDATE séparés : deux lecteurs peuvent passer.",
+    "dar": "SELECT mn b3d UPDATE bo7dhom.",
+    "en": "A separate SELECT then UPDATE: two readers may both pass."
+   }
+  ]
+ }
+]

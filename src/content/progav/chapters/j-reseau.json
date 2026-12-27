@@ -1,0 +1,94 @@
+{
+ "id": "j-reseau",
+ "module": "progav",
+ "order": 9,
+ "title": {
+  "fr": "Réseau : sockets et HTTP",
+  "dar": "Réseau : sockets w HTTP",
+  "en": "Networking: sockets and HTTP"
+ },
+ "summary": {
+  "fr": "Client et serveur TCP, plusieurs clients, appeler une API web avec HttpClient.",
+  "dar": "Client w serveur TCP, bzaf clients, API web b HttpClient.",
+  "en": "TCP client and server, several clients, calling a web API with HttpClient."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un **socket** est un tuyau entre deux programmes : ce que l'un écrit, l'autre le lit. HTTP est construit au-dessus.",
+    "dar": "**Socket** = tuyau bin jouj programmes. HTTP mebni fo9o.",
+    "en": "A **socket** is a pipe between two programs. HTTP is built on top."
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Serveur écho et client",
+    "dar": "Serveur écho w client",
+    "en": "Echo server and client"
+   },
+   "code": "import java.io.*;\nimport java.net.*;\n\npublic class Reseau {\n    static void servir(ServerSocket serveur) {\n        try (Socket client = serveur.accept();              // attend un client\n             var in = new BufferedReader(new InputStreamReader(client.getInputStream()));\n             var out = new PrintWriter(client.getOutputStream(), true)) {\n            String ligne;\n            while ((ligne = in.readLine()) != null) out.println(\"ECHO \" + ligne.toUpperCase());\n        } catch (IOException e) {\n            System.out.println(\"Serveur : \" + e.getMessage());\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        try (ServerSocket serveur = new ServerSocket(0)) {   // 0 : un port libre\n            Thread t = new Thread(() -> servir(serveur));\n            t.start();\n            try (Socket s = new Socket(\"localhost\", serveur.getLocalPort());\n                 var out = new PrintWriter(s.getOutputStream(), true);\n                 var in = new BufferedReader(new InputStreamReader(s.getInputStream()))) {\n                out.println(\"salam\");\n                System.out.println(in.readLine());\n                out.println(\"java\");\n                System.out.println(in.readLine());\n            }\n            t.join();\n        }\n        System.out.println(\"Connexion fermée\");\n    }\n}",
+   "lang": "java",
+   "output": "ECHO SALAM\nECHO JAVA\nConnexion fermée",
+   "note": {
+    "fr": "Le `true` de PrintWriter envoie chaque ligne tout de suite. Sans lui, le client attend sans fin.",
+    "dar": "`true` f PrintWriter kaysift kol ster direct. Bla bih, client kayb9a kaytsenna.",
+    "en": "The `true` in PrintWriter flushes each line; without it the client waits forever."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Appeler une API web",
+    "dar": "3eyyet l API web",
+    "en": "Call a web API"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "HttpClient client = HttpClient.newHttpClient();\nHttpRequest req = HttpRequest.newBuilder(URI.create(\"https://example.com\"))\n    .timeout(Duration.ofSeconds(10))\n    .GET().build();\nHttpResponse<String> rep = client.send(req, HttpResponse.BodyHandlers.ofString());\nif (rep.statusCode() == 200) System.out.println(rep.body());\nelse System.out.println(\"Erreur HTTP \" + rep.statusCode());",
+   "caption": {
+    "fr": "Imports : java.net.URI, java.net.http.*, java.time.Duration",
+    "dar": "Imports : java.net.URI, java.net.http.*, java.time.Duration",
+    "en": "Imports: java.net.URI, java.net.http.*, java.time.Duration"
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Mets toujours un `timeout` : un serveur muet ne doit pas bloquer ton application.",
+    "dar": "Dima `timeout`.",
+    "en": "Always set a `timeout`."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-80",
+    "jv-81"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "ServerSocket + accept() ; Socket côté client.",
+   "dar": "ServerSocket + accept() ; Socket f client.",
+   "en": "ServerSocket + accept(); Socket on the client."
+  },
+  {
+   "fr": "Un thread par client.",
+   "dar": "Thread l kol client.",
+   "en": "One thread per client."
+  },
+  {
+   "fr": "HttpClient avec timeout et vérification du code.",
+   "dar": "HttpClient b timeout.",
+   "en": "HttpClient with a timeout and status check."
+  }
+ ]
+}

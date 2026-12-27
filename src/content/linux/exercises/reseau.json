@@ -1,0 +1,91 @@
+[
+ {
+  "id": "lr-x1",
+  "module": "linux",
+  "chapter": "reseau",
+  "difficulty": 3,
+  "title": {
+   "fr": "Un site web accessible de l'extérieur",
+   "dar": "Site web m7loul l barra",
+   "en": "A website reachable from outside"
+  },
+  "statement": {
+   "fr": "Installe Apache sur RHEL 9, sers le dossier `/site`, démarre-le au boot et rends-le accessible sur le port 80.",
+   "dar": "Installi Apache f RHEL 9, servi `/site`, demarrih f boot, w fte7 port 80.",
+   "en": "Install Apache on RHEL 9, serve `/site`, enable it at boot and make it reachable on port 80."
+  },
+  "hints": [
+   {
+    "fr": "Quatre étapes : paquet, configuration, SELinux, pare-feu.",
+    "dar": "4 étapes : paquet, configuration, SELinux, pare-feu.",
+    "en": "Four steps: package, configuration, SELinux, firewall."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Paquet et contenu",
+     "dar": "Paquet w contenu",
+     "en": "Package and content"
+    },
+    "body": {
+     "fr": "`policycoreutils-python-utils` fournit `semanage`.",
+     "dar": "`semanage` jay mn `policycoreutils-python-utils`.",
+     "en": "`policycoreutils-python-utils` provides `semanage`."
+    },
+    "code": "dnf install -y httpd policycoreutils-python-utils\nmkdir /site && echo \"Bonjour G22\" > /site/index.html"
+   },
+   {
+    "title": {
+     "fr": "Configuration",
+     "dar": "Configuration",
+     "en": "Configuration"
+    },
+    "body": {
+     "fr": "Un fichier à part dans `conf.d`, puis vérifier la syntaxe.",
+     "dar": "Fichier f `conf.d`, mn b3d vérifi syntaxe.",
+     "en": "A separate file in `conf.d`, then check the syntax."
+    },
+    "code": "cat > /etc/httpd/conf.d/site.conf <<EOF\nDocumentRoot \"/site\"\n<Directory \"/site\">\n    Require all granted\n</Directory>\nEOF\napachectl configtest"
+   },
+   {
+    "title": {
+     "fr": "SELinux",
+     "dar": "SELinux",
+     "en": "SELinux"
+    },
+    "body": {
+     "fr": "Sans cela : 403.",
+     "dar": "Bla hadchi : 403.",
+     "en": "Otherwise: 403."
+    },
+    "code": "semanage fcontext -a -t httpd_sys_content_t '/site(/.*)?'\nrestorecon -Rv /site"
+   },
+   {
+    "title": {
+     "fr": "Service et pare-feu",
+     "dar": "Service w pare-feu",
+     "en": "Service and firewall"
+    },
+    "body": {
+     "fr": "`enable --now` : au boot et maintenant.",
+     "dar": "`enable --now` : boot w daba.",
+     "en": "`enable --now`: at boot and right now."
+    },
+    "code": "systemctl enable --now httpd\nfirewall-cmd --permanent --add-service=http && firewall-cmd --reload\ncurl http://localhost"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "`curl` affiche « Bonjour G22 », ainsi qu'un navigateur depuis une autre machine.",
+   "dar": "`curl` kay3ti « Bonjour G22 ».",
+   "en": "`curl` prints \"Bonjour G22\", and so does a browser on another machine."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Désactiver SELinux ou le pare-feu pour que « ça marche ».",
+    "dar": "Tfi SELinux wla pare-feu.",
+    "en": "Disabling SELinux or the firewall to \"make it work\"."
+   }
+  ]
+ }
+]

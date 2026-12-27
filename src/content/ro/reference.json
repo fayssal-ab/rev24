@@ -18,5 +18,15 @@
    "dar": "Complet",
    "en": "Complete graph"
   }
+ },
+ {
+  "id": "r-rp-1",
+  "chapter": "pert",
+  "syntax": "d(v) = min(d(v), d(u) + w(u, v))",
+  "desc": {
+   "fr": "Relâchement (Bellman-Ford)",
+   "dar": "Relâchement",
+   "en": "Relaxation"
+  }
  }
 ]

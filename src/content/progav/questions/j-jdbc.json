@@ -1,0 +1,316 @@
+[
+ {
+  "id": "jv-90",
+  "module": "progav",
+  "chapter": "j-jdbc",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Les étapes JDBC :",
+   "dar": "Étapes dyal JDBC :",
+   "en": "The JDBC steps:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Ajouter le driver au projet",
+     "dar": "Zid driver",
+     "en": "Add the driver to the project"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "DriverManager.getConnection(url, user, mdp)",
+     "dar": "getConnection(url, user, mdp)",
+     "en": "DriverManager.getConnection(url, user, pwd)"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "prepareStatement(sql)",
+     "dar": "prepareStatement(sql)",
+     "en": "prepareStatement(sql)"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Remplir les ?",
+     "dar": "3emmer les ?",
+     "en": "Fill in the ?"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "executeQuery ou executeUpdate",
+     "dar": "executeQuery wla executeUpdate",
+     "en": "executeQuery or executeUpdate"
+    }
+   },
+   {
+    "id": "f",
+    "text": {
+     "fr": "Lire le ResultSet",
+     "dar": "9ra ResultSet",
+     "en": "Read the ResultSet"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "explanation": {
+   "fr": "Tout est fermé par `try (…)`, dans l'ordre inverse.",
+   "dar": "`try (…)` kaysedd kolchi.",
+   "en": "`try (…)` closes everything in reverse order."
+  },
+  "tags": [
+   "jdbc"
+  ]
+ },
+ {
+  "id": "jv-91",
+  "module": "progav",
+  "chapter": "j-jdbc",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quelle méthode pour un INSERT ?",
+   "dar": "Chmen méthode l INSERT ?",
+   "en": "Which method for an INSERT?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "executeUpdate()",
+     "dar": "executeUpdate()",
+     "en": "executeUpdate()"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "executeQuery()",
+     "dar": "executeQuery()",
+     "en": "executeQuery()"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "next()",
+     "dar": "next()",
+     "en": "next()"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Elle renvoie le **nombre de lignes** touchées. `executeQuery` sert au SELECT.",
+   "dar": "Kat3ti **ch7al ster**. `executeQuery` l SELECT.",
+   "en": "It returns the **number of rows**. `executeQuery` is for SELECT."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Pour SELECT.",
+    "dar": "L SELECT.",
+    "en": "For SELECT."
+   },
+   "c": {
+    "fr": "Avance dans le ResultSet.",
+    "dar": "Katzid f ResultSet.",
+    "en": "Moves through a ResultSet."
+   }
+  },
+  "tags": [
+   "jdbc"
+  ]
+ },
+ {
+  "id": "jv-92",
+  "module": "progav",
+  "chapter": "j-jdbc",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Comment empêcher l'injection SQL ?",
+   "dar": "Kifach t7bes injection SQL ?",
+   "en": "How do you prevent SQL injection?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "PreparedStatement avec des ?",
+     "dar": "PreparedStatement b ?",
+     "en": "PreparedStatement with ?"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "mettre le mot de passe en majuscules",
+     "dar": "mdp b majuscules",
+     "en": "uppercase the password"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "concaténer avec des guillemets",
+     "dar": "concaténation b guillemets",
+     "en": "concatenate with quotes"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Le `?` envoie la saisie comme une **donnée**, jamais comme du SQL.",
+   "dar": "`?` kaysift saisie **donnée**, machi SQL.",
+   "en": "The `?` sends input as **data**, never as SQL."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "C'est exactement la faille.",
+    "dar": "Hadi hiya l-faille.",
+    "en": "That is exactly the hole."
+   }
+  },
+  "tags": [
+   "securite"
+  ]
+ },
+ {
+  "id": "jv-93",
+  "module": "progav",
+  "chapter": "j-jdbc",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que fait `rollback()` ?",
+   "dar": "Chno kaydir `rollback()` ?",
+   "en": "What does `rollback()` do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "annule tout depuis le début de la transaction",
+     "dar": "kay-annuler kolchi mn lbda",
+     "en": "cancels everything since the transaction began"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "annule seulement la dernière requête",
+     "dar": "ghir akhir requête",
+     "en": "cancels only the last query"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "ferme la connexion",
+     "dar": "kaysedd connexion",
+     "en": "closes the connection"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Il faut avoir fait `setAutoCommit(false)` avant. Sinon chaque requête est déjà validée.",
+   "dar": "Khass `setAutoCommit(false)` 9bel.",
+   "en": "You need `setAutoCommit(false)` first; otherwise every query is already committed."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "transaction"
+  ]
+ },
+ {
+  "id": "jv-94",
+  "module": "progav",
+  "chapter": "j-jdbc",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`No suitable driver found for jdbc:mysql://…` : que manque-t-il ?",
+   "dar": "`No suitable driver found` : chno na9es ?",
+   "en": "`No suitable driver found for jdbc:mysql://…`: what is missing?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le .jar du driver dans le classpath",
+     "dar": "jar dyal driver",
+     "en": "the driver .jar on the classpath"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "la table",
+     "dar": "table",
+     "en": "the table"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le mot de passe",
+     "dar": "mdp",
+     "en": "the password"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Avec Maven : ajoute la dépendance. Vérifie aussi l'orthographe de l'URL.",
+   "dar": "B Maven : zid dépendance.",
+   "en": "With Maven: add the dependency. Also check the URL spelling."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Ce serait une erreur SQL.",
+    "dar": "Hadik erreur SQL.",
+    "en": "That would be an SQL error."
+   },
+   "c": {
+    "fr": "Ce serait `Access denied`.",
+    "dar": "Hadik `Access denied`.",
+    "en": "That would be `Access denied`."
+   }
+  },
+  "tags": [
+   "jdbc"
+  ]
+ }
+]

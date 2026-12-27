@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x4",
+  "module": "progav",
+  "chapter": "j-exceptions",
+  "difficulty": 2,
+  "title": {
+   "fr": "Saisie sûre",
+   "dar": "Saisie amna",
+   "en": "Safe input"
+  },
+  "statement": {
+   "fr": "Écris `lireNote(String s)` : renvoie le nombre s'il est entre 0 et 20, sinon lance `IllegalArgumentException` avec un message clair.",
+   "dar": "Kteb `lireNote(String s)` : ra9m bin 0 w 20, sinon `IllegalArgumentException` b message wade7.",
+   "en": "Write `lireNote(String s)`: return the number if 0–20, otherwise throw `IllegalArgumentException` with a clear message."
+  },
+  "hints": [
+   {
+    "fr": "`parseDouble` lance déjà NumberFormatException.",
+    "dar": "`parseDouble` kaylanci NumberFormatException.",
+    "en": "`parseDouble` already throws NumberFormatException."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Solution",
+     "dar": "Solution",
+     "en": "Solution"
+    },
+    "body": {
+     "fr": "On garde la cause d'origine en 2e argument.",
+     "dar": "Kankhelliw cause f 2e argument.",
+     "en": "Keep the original cause as 2nd argument."
+    },
+    "code": "static double lireNote(String s) {\n    double n;\n    try {\n        n = Double.parseDouble(s);\n    } catch (NumberFormatException e) {\n        throw new IllegalArgumentException(\"Pas un nombre : \" + s, e);\n    }\n    if (n < 0 || n > 20) throw new IllegalArgumentException(\"Hors limites : \" + n);\n    return n;\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "\"15\" → 15.0 ; \"abc\" et \"25\" → exception claire.",
+   "dar": "\"15\" → 15.0 ; lakhrin exception.",
+   "en": "\"15\" → 15.0; \"abc\" and \"25\" → clear exception."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Renvoyer -1 en cas d'erreur : l'appelant l'oubliera.",
+    "dar": "Trejje3 -1.",
+    "en": "Returning -1 on error: callers forget to check."
+   }
+  ]
+ }
+]

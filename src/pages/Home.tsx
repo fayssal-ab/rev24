@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { MODULES } from '../lib/content';
 import { useAllModules } from '../hooks/useModule';
 import { useStore } from '../store/store';
@@ -12,6 +12,7 @@ import { Announcements } from '../components/Announcements';
 import { UpcomingTests } from '../components/UpcomingTests';
 import { Avatar } from '../components/Avatar';
 import { useAuth } from '../auth/auth';
+import { useSearch } from '../components/GlobalSearch';
 
 /** Section title: poster caps with a short green bar. */
 function Title({ children }: { children: string }) {
@@ -26,7 +27,7 @@ function Title({ children }: { children: string }) {
 export default function Home() {
   const { t } = useT();
   const tl = useL();
-  const navigate = useNavigate();
+  const openSearch = useSearch((s) => s.openWith);
   const [q, setQ] = useState('');
   const content = useAllModules(MODULES.map((m) => m.id));
   const st = useStore();
@@ -40,7 +41,7 @@ export default function Home() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    navigate(q.trim() ? `/supports?q=${encodeURIComponent(q.trim())}` : '/supports');
+    openSearch(q.trim());
   };
 
   return (
@@ -133,7 +134,12 @@ export default function Home() {
                   <Icon name={s.icon} size={19} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-display text-[1.05rem] font-semibold">{tl(s.title)}</span>
+                  <span className="line-clamp-2 font-display text-[1.05rem] font-semibold leading-snug">{tl(s.title)}</span>
+                  {c && (
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {c.chapters.length} {t('home.stat.chapters')} · {c.exercises.length} {t('module.exercises')}
+                    </span>
+                  )}
                   {mastery !== null ? (
                     <span className="mt-1.5 flex items-center gap-2">
                       <span className="block h-1.5 flex-1 overflow-hidden rounded-full bg-surface2" title={`${mastery}%`}>

@@ -380,7 +380,7 @@ export default function GraphArena({ mode: initial = 'kruskal' }: Props) {
                     </div>
                   )}
                   {status === 'won' && (
-                    <div className="mt-1 font-mono text-sm text-accent2">
+                    <div className="mt-1 font-mono text-sm text-code">
                       {tl(RO_GAME.timeBonus)} +{bonus}
                     </div>
                   )}

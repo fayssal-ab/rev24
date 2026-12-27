@@ -1,0 +1,88 @@
+[
+ {
+  "id": "or-x-20",
+  "module": "oracle",
+  "chapter": "o-archive",
+  "difficulty": 3,
+  "title": {
+   "fr": "La base est bloquée un lundi matin",
+   "dar": "Base m7bousa nhar tnin",
+   "en": "The database is stuck on Monday morning"
+  },
+  "statement": {
+   "fr": "Les utilisateurs ont `ORA-00257`. La base est en ARCHIVELOG, zone de récupération de 10 Go. Explique la cause et donne les commandes pour débloquer sans perdre la possibilité de restaurer.",
+   "dar": "Users 3ndhom `ORA-00257`. ARCHIVELOG, zone 10 Go. Chre7 sabab w 3ti commandes bla ma tkhser restauration.",
+   "en": "Users get `ORA-00257`. ARCHIVELOG, 10 GB recovery area. Explain and unblock without losing recoverability."
+  },
+  "hints": [
+   {
+    "fr": "Regarde `v$recovery_file_dest`.",
+    "dar": "Chouf `v$recovery_file_dest`.",
+    "en": "Look at `v$recovery_file_dest`."
+   },
+   {
+    "fr": "Agrandir est immédiat, supprimer demande une sauvegarde.",
+    "dar": "Kebber = direct ; mse7 = khass sauvegarde.",
+    "en": "Enlarging is immediate, deleting needs a backup."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Constater",
+     "dar": "Chouf",
+     "en": "Confirm"
+    },
+    "body": {
+     "fr": "Se connecter `/ as sysdba`, qui reste possible.",
+     "dar": "Dkhol `/ as sysdba`.",
+     "en": "Log in `/ as sysdba`, still allowed."
+    },
+    "code": "SELECT space_limit, space_used FROM v$recovery_file_dest;"
+   },
+   {
+    "title": {
+     "fr": "Débloquer",
+     "dar": "Débloqui",
+     "en": "Unblock"
+    },
+    "body": {
+     "fr": "Paramètre dynamique : effet immédiat. Vérifie d'abord la place réelle du disque.",
+     "dar": "Paramètre dynamique. Chouf espace dyal disque 9bel.",
+     "en": "Dynamic parameter: immediate effect. Check the real disk space first."
+    },
+    "code": "ALTER SYSTEM SET db_recovery_file_dest_size = 20G;"
+   },
+   {
+    "title": {
+     "fr": "Nettoyer proprement",
+     "dar": "Khwi b tari9a mezyana",
+     "en": "Clean up properly"
+    },
+    "body": {
+     "fr": "Sauvegarder vers un **autre** disque, puis supprimer ce qui est sauvegardé.",
+     "dar": "Sauvegarde f disque **akhor**, mn b3d mse7.",
+     "en": "Back up to **another** disk, then delete what is backed up."
+    },
+    "code": "rman target /\nBACKUP ARCHIVELOG ALL FORMAT 'E:\\backup\\%U';\nDELETE ARCHIVELOG ALL BACKED UP 1 TIMES TO DISK;"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Zone pleine → ARCn bloqué → LGWR bloqué. Agrandir, sauvegarder, supprimer via RMAN, puis planifier la sauvegarde.",
+   "dar": "Zone 3amra → ARCn → LGWR. Kebber, sauvegarde, mse7 b RMAN.",
+   "en": "Full area → ARCn stuck → LGWR stuck. Enlarge, back up, delete via RMAN, then schedule backups."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Passer en NOARCHIVELOG pour « régler » le problème.",
+    "dar": "Trje3 NOARCHIVELOG.",
+    "en": "Switching to NOARCHIVELOG to \"fix\" it."
+   },
+   {
+    "fr": "Supprimer les fichiers à la main.",
+    "dar": "Tmse7 b yeddik.",
+    "en": "Deleting files by hand."
+   }
+  ]
+ }
+]

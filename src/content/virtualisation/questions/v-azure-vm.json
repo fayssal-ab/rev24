@@ -1,0 +1,189 @@
+[
+ {
+  "id": "vt-140",
+  "module": "virtualisation",
+  "chapter": "v-azure-vm",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Tu éteins la VM **depuis Linux** (`shutdown`). Es-tu encore facturé pour le calcul ?",
+   "dar": "Tfiti VM **mn Linux** (`shutdown`). Wach mazal katkhelles calcul ?",
+   "en": "You shut the VM down **from inside Linux**. Are you still billed for compute?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "oui : elle est arrêtée mais encore allouée",
+     "dar": "ah : wa9fa walakin mazal allouée",
+     "en": "yes: stopped but still allocated"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "non",
+     "dar": "la",
+     "en": "no"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "seulement la nuit",
+     "dar": "ghir b lil",
+     "en": "only at night"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Il faut l'état **Arrêté (désalloué)** : bouton Arrêter du portail ou `az vm deallocate`. Les disques restent facturés.",
+   "dar": "Khass **Arrêté (désalloué)** : portail wla `az vm deallocate`. Disques dima katkhelleshom.",
+   "en": "You need **Stopped (deallocated)**: the portal Stop button or `az vm deallocate`. Disks are still billed."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le matériel reste réservé pour toi.",
+    "dar": "Matériel mazal m7jouz.",
+    "en": "The hardware is still reserved."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "azure"
+  ]
+ },
+ {
+  "id": "vt-141",
+  "module": "virtualisation",
+  "chapter": "v-azure-vm",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quelle option donne le SLA de 99,99 % ?",
+   "dar": "Chmen option SLA 99,99 % ?",
+   "en": "Which option gives the 99.99% SLA?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "des VMs réparties sur plusieurs zones de disponibilité",
+     "dar": "VMs f bzaf zones",
+     "en": "VMs spread across availability zones"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un groupe à haute disponibilité",
+     "dar": "availability set",
+     "en": "an availability set"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une VM plus grosse",
+     "dar": "VM kbira",
+     "en": "a bigger VM"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Zones = 99,99 % (centres différents). Groupe à haute disponibilité = 99,95 % (baies différentes, même centre). Au moins **2 VMs** dans les deux cas.",
+   "dar": "Zones = 99,99 %. Availability set = 99,95 %. **2 VMs** 3la l-a9ell.",
+   "en": "Zones = 99.99% (different centres). Availability set = 99.95% (different racks). At least **2 VMs** either way."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "99,95 %.",
+    "dar": "99,95 %.",
+    "en": "99.95%."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "azure"
+  ]
+ },
+ {
+  "id": "vt-142",
+  "module": "virtualisation",
+  "chapter": "v-azure-vm",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Créer une VM par la ligne de commande :",
+   "dar": "Sayeb VM b CLI :",
+   "en": "Create a VM from the CLI:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "az login",
+     "dar": "az login",
+     "en": "az login"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "az group create",
+     "dar": "az group create",
+     "en": "az group create"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "az vm create",
+     "dar": "az vm create",
+     "en": "az vm create"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "ssh",
+     "dar": "ssh",
+     "en": "ssh"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "az group delete",
+     "dar": "az group delete",
+     "en": "az group delete"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Supprimer le **groupe de ressources** supprime tout : idéal en fin de TP.",
+   "dar": "Tmse7 **groupe de ressources** = kaytmse7 kolchi.",
+   "en": "Deleting the **resource group** removes everything: ideal after a lab."
+  },
+  "tags": [
+   "azure"
+  ]
+ }
+]

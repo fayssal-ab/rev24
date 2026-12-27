@@ -1,0 +1,368 @@
+{
+ "id": "j-jdbc",
+ "module": "progav",
+ "order": 10,
+ "title": {
+  "fr": "Connexion à une base de données (JDBC)",
+  "dar": "Connexion m3a base de données (JDBC)",
+  "en": "Connecting to a database (JDBC)"
+ },
+ "summary": {
+  "fr": "Driver, URL MySQL / Oracle / PostgreSQL, CRUD complet, injection SQL, transactions.",
+  "dar": "Driver, URL MySQL / Oracle / PostgreSQL, CRUD kaml, injection SQL, transactions.",
+  "en": "Driver, MySQL / Oracle / PostgreSQL URLs, full CRUD, SQL injection, transactions."
+ },
+ "estimatedMinutes": 60,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "JDBC : **connexion** → **requête préparée** → **exécuter** → **lire** → fermer. Le même code marche avec toutes les bases : seuls le **driver** et l'**URL** changent.",
+    "dar": "JDBC : **connexion** → **requête préparée** → **exécuter** → **9ra** → sedd. Nefs code l ga3 les bases : ghir **driver** w **URL**.",
+    "en": "JDBC: **connect** → **prepare** → **execute** → **read** → close. Same code for every database: only the **driver** and **URL** change."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Choisir sa base",
+    "dar": "1. Khtar base",
+    "en": "1. Pick your database"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Base",
+     "dar": "Base",
+     "en": "Database"
+    },
+    {
+     "fr": "URL",
+     "dar": "URL",
+     "en": "URL"
+    },
+    {
+     "fr": "Driver Maven",
+     "dar": "Driver Maven",
+     "en": "Maven driver"
+    }
+   ],
+   "rows": [
+    [
+     "MySQL",
+     {
+      "fr": "`jdbc:mysql://localhost:3306/ecole`",
+      "dar": "`jdbc:mysql://localhost:3306/ecole`",
+      "en": "`jdbc:mysql://localhost:3306/ecole`"
+     },
+     {
+      "fr": "`com.mysql:mysql-connector-j`",
+      "dar": "`com.mysql:mysql-connector-j`",
+      "en": "`com.mysql:mysql-connector-j`"
+     }
+    ],
+    [
+     "Oracle (PDB)",
+     {
+      "fr": "`jdbc:oracle:thin:@//localhost:1521/orclpdb`",
+      "dar": "`jdbc:oracle:thin:@//localhost:1521/orclpdb`",
+      "en": "`jdbc:oracle:thin:@//localhost:1521/orclpdb`"
+     },
+     {
+      "fr": "`com.oracle.database.jdbc:ojdbc11`",
+      "dar": "`com.oracle.database.jdbc:ojdbc11`",
+      "en": "`com.oracle.database.jdbc:ojdbc11`"
+     }
+    ],
+    [
+     "PostgreSQL",
+     {
+      "fr": "`jdbc:postgresql://localhost:5432/ecole`",
+      "dar": "`jdbc:postgresql://localhost:5432/ecole`",
+      "en": "`jdbc:postgresql://localhost:5432/ecole`"
+     },
+     {
+      "fr": "`org.postgresql:postgresql`",
+      "dar": "`org.postgresql:postgresql`",
+      "en": "`org.postgresql:postgresql`"
+     }
+    ],
+    [
+     {
+      "fr": "`H2` (sans installation)",
+      "dar": "`H2` (bla installation)",
+      "en": "`H2` (nothing to install)"
+     },
+     {
+      "fr": "`jdbc:h2:mem:ecole`",
+      "dar": "`jdbc:h2:mem:ecole`",
+      "en": "`jdbc:h2:mem:ecole`"
+     },
+     {
+      "fr": "`com.h2database:h2`",
+      "dar": "`com.h2database:h2`",
+      "en": "`com.h2database:h2`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Préparer le projet",
+    "dar": "Wejjed projet",
+    "en": "Set up the project"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Créer un projet Maven",
+      "dar": "Sayeb projet Maven",
+      "en": "Create a Maven project"
+     },
+     "body": {
+      "fr": "IntelliJ : New Project → Maven, JDK 21.",
+      "dar": "IntelliJ : New Project → Maven, JDK 21.",
+      "en": "IntelliJ: New Project → Maven, JDK 21."
+     }
+    },
+    {
+     "title": {
+      "fr": "Ajouter le driver dans pom.xml",
+      "dar": "Zid driver f pom.xml",
+      "en": "Add the driver to pom.xml"
+     },
+     "body": {
+      "fr": "`H2` pour les exemples ; remplace par MySQL ou Oracle quand tu veux.",
+      "dar": "`H2` l les exemples ; beddlo b MySQL wla Oracle.",
+      "en": "`H2` for the examples; swap in MySQL or Oracle later."
+     },
+     "code": "<dependencies>\n  <dependency>\n    <groupId>com.h2database</groupId>\n    <artifactId>h2</artifactId>\n    <version>2.3.232</version>\n  </dependency>\n</dependencies>"
+    },
+    {
+     "title": {
+      "fr": "Avec MySQL : créer la base et un compte",
+      "dar": "B MySQL : sayeb base w compte",
+      "en": "With MySQL: create the database and an account"
+     },
+     "body": {
+      "fr": "N'utilise pas root dans l'application.",
+      "dar": "Ma tkhdemch b root f application.",
+      "en": "Do not use root in the application."
+     },
+     "code": "CREATE DATABASE ecole;\nCREATE USER 'app'@'localhost' IDENTIFIED BY 'un_mot_de_passe';\nGRANT SELECT, INSERT, UPDATE, DELETE, CREATE ON ecole.* TO 'app'@'localhost';"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. CRUD complet",
+    "dar": "2. CRUD kaml",
+    "en": "2. Full CRUD"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Créer, lire, modifier, supprimer",
+    "dar": "Create, read, update, delete",
+    "en": "Create, read, update, delete"
+   },
+   "code": "import java.sql.*;\n\npublic class Crud {\n    static final String URL = \"jdbc:h2:mem:ecole\";          // base en mémoire, rien à installer\n\n    static void afficher(Connection cn) throws SQLException {\n        String sql = \"SELECT id, nom, note FROM etudiant ORDER BY id\";\n        try (Statement st = cn.createStatement(); ResultSet rs = st.executeQuery(sql)) {\n            while (rs.next())\n                System.out.println(rs.getInt(\"id\") + \" | \" + rs.getString(\"nom\") + \" | \" + rs.getDouble(\"note\"));\n        }\n    }\n\n    public static void main(String[] args) throws SQLException {\n        try (Connection cn = DriverManager.getConnection(URL, \"sa\", \"\")) {\n            try (Statement st = cn.createStatement()) {\n                st.executeUpdate(\"CREATE TABLE etudiant(\"\n                    + \"id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(50) NOT NULL, note DECIMAL(4,2))\");\n            }\n\n            String insert = \"INSERT INTO etudiant(nom, note) VALUES (?, ?)\";\n            try (PreparedStatement ps = cn.prepareStatement(insert, Statement.RETURN_GENERATED_KEYS)) {\n                ps.setString(1, \"Sara\"); ps.setDouble(2, 17);\n                ps.executeUpdate();\n                try (ResultSet k = ps.getGeneratedKeys()) { k.next(); System.out.println(\"id créé : \" + k.getInt(1)); }\n                ps.setString(1, \"Omar\"); ps.setDouble(2, 9.5);\n                ps.executeUpdate();\n            }\n            afficher(cn);\n\n            try (PreparedStatement ps = cn.prepareStatement(\"UPDATE etudiant SET note = ? WHERE nom = ?\")) {\n                ps.setDouble(1, 12); ps.setString(2, \"Omar\");\n                System.out.println(\"modifiés : \" + ps.executeUpdate());\n            }\n            try (PreparedStatement ps = cn.prepareStatement(\"DELETE FROM etudiant WHERE id = ?\")) {\n                ps.setInt(1, 1);\n                System.out.println(\"supprimés : \" + ps.executeUpdate());\n            }\n            afficher(cn);\n        }\n    }\n}",
+   "lang": "java",
+   "output": "id créé : 1\n1 | Sara | 17.0\n2 | Omar | 9.5\nmodifiés : 1\nsupprimés : 1\n2 | Omar | 12.0",
+   "note": {
+    "fr": "`rs.next()` avance d'une ligne et renvoie false à la fin. Au départ, on est **avant** la première.",
+    "dar": "`rs.next()` katzid ster. F lbda, 7na **9bel** lowel.",
+    "en": "`rs.next()` moves one row and returns false at the end. You start **before** the first row."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Injection SQL",
+    "dar": "3. Injection SQL",
+    "en": "3. SQL injection"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "La même saisie, deux résultats",
+    "dar": "Nefs saisie, jouj résultats",
+    "en": "Same input, two results"
+   },
+   "code": "import java.sql.*;\n\npublic class Injection {\n    public static void main(String[] args) throws SQLException {\n        try (Connection cn = DriverManager.getConnection(\"jdbc:h2:mem:demo\", \"sa\", \"\");\n             Statement st = cn.createStatement()) {\n            st.executeUpdate(\"CREATE TABLE utilisateur(login VARCHAR(20), mdp VARCHAR(20))\");\n            st.executeUpdate(\"INSERT INTO utilisateur VALUES ('admin', 'secret')\");\n\n            String saisie = \"' OR '1'='1\";                  // tapé dans le champ mot de passe\n\n            ResultSet r1 = st.executeQuery(\n                \"SELECT * FROM utilisateur WHERE login='admin' AND mdp='\" + saisie + \"'\");\n            System.out.println(\"Concaténation    -> connecté : \" + r1.next());\n\n            PreparedStatement ps = cn.prepareStatement(\n                \"SELECT * FROM utilisateur WHERE login=? AND mdp=?\");\n            ps.setString(1, \"admin\");\n            ps.setString(2, saisie);\n            System.out.println(\"PreparedStatement -> connecté : \" + ps.executeQuery().next());\n        }\n    }\n}",
+   "lang": "java",
+   "output": "Concaténation    -> connecté : true\nPreparedStatement -> connecté : false"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Ne colle **jamais** une saisie dans une requête. Et en vrai, un mot de passe est stocké **haché** (BCrypt), pas en clair comme ici.",
+    "dar": "**3emmrek** ma tlse9 saisie f requête. W mdp dima **haché** (BCrypt).",
+    "en": "**Never** paste input into a query. Real passwords are stored **hashed** (BCrypt), not in clear as here."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Transactions",
+    "dar": "4. Transactions",
+    "en": "4. Transactions"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Tout ou rien",
+    "dar": "Kolchi wla walou",
+    "en": "All or nothing"
+   },
+   "code": "import java.sql.*;\n\npublic class Virement {\n    static void bouger(Connection cn, int id, double montant) throws SQLException {\n        try (PreparedStatement ps = cn.prepareStatement(\"UPDATE compte SET solde = solde + ? WHERE id = ?\")) {\n            ps.setDouble(1, montant);\n            ps.setInt(2, id);\n            if (ps.executeUpdate() == 0) throw new SQLException(\"compte \" + id + \" introuvable\");\n        }\n    }\n\n    static void virer(Connection cn, int de, int vers, double montant) throws SQLException {\n        cn.setAutoCommit(false);                 // début de la transaction\n        try {\n            bouger(cn, de, -montant);\n            bouger(cn, vers, montant);\n            cn.commit();                         // tout\n            System.out.println(\"Virement validé\");\n        } catch (SQLException e) {\n            cn.rollback();                       // ou rien\n            System.out.println(\"Annulé : \" + e.getMessage());\n        } finally {\n            cn.setAutoCommit(true);\n        }\n    }\n\n    static void soldes(Connection cn) throws SQLException {\n        try (ResultSet rs = cn.createStatement().executeQuery(\"SELECT solde FROM compte ORDER BY id\")) {\n            rs.next(); double a = rs.getDouble(1);\n            rs.next(); System.out.println(\"Soldes : \" + a + \" et \" + rs.getDouble(1));\n        }\n    }\n\n    public static void main(String[] args) throws SQLException {\n        try (Connection cn = DriverManager.getConnection(\"jdbc:h2:mem:banque\", \"sa\", \"\")) {\n            cn.createStatement().executeUpdate(\n                \"CREATE TABLE compte(id INT PRIMARY KEY, solde DOUBLE PRECISION CHECK (solde >= 0))\");\n            cn.createStatement().executeUpdate(\"INSERT INTO compte VALUES (1, 1000), (2, 0)\");\n            virer(cn, 1, 2, 300);\n            soldes(cn);\n            virer(cn, 1, 99, 100);               // le compte 99 n'existe pas\n            soldes(cn);\n        }\n    }\n}",
+   "lang": "java",
+   "output": "Virement validé\nSoldes : 700.0 et 300.0\nAnnulé : compte 99 introuvable\nSoldes : 700.0 et 300.0",
+   "note": {
+    "fr": "Les 100 DH avaient déjà quitté le compte 1. Le rollback les a remis.",
+    "dar": "100 DH kano khrjo mn compte 1. Rollback rejje3hom.",
+    "en": "The 100 had already left account 1; the rollback put it back."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Message",
+     "dar": "Message",
+     "en": "Message"
+    },
+    {
+     "fr": "Cause",
+     "dar": "Sabab",
+     "en": "Cause"
+    },
+    {
+     "fr": "Remède",
+     "dar": "7ell",
+     "en": "Fix"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`No suitable driver`",
+      "dar": "`No suitable driver`",
+      "en": "`No suitable driver`"
+     },
+     {
+      "fr": "driver absent ou URL fausse",
+      "dar": "driver na9es wla URL ghalta",
+      "en": "driver missing or bad URL"
+     },
+     {
+      "fr": "dépendance Maven",
+      "dar": "dépendance Maven",
+      "en": "Maven dependency"
+     }
+    ],
+    [
+     {
+      "fr": "`Communications link failure`",
+      "dar": "`Communications link failure`",
+      "en": "`Communications link failure`"
+     },
+     {
+      "fr": "MySQL arrêté ou mauvais port",
+      "dar": "MySQL wa9ef",
+      "en": "MySQL stopped or wrong port"
+     },
+     {
+      "fr": "démarrer le service",
+      "dar": "demarri service",
+      "en": "start the service"
+     }
+    ],
+    [
+     {
+      "fr": "`Access denied for user`",
+      "dar": "`Access denied for user`",
+      "en": "`Access denied for user`"
+     },
+     {
+      "fr": "identifiants ou droits",
+      "dar": "user / mdp / droits",
+      "en": "credentials or grants"
+     },
+     {
+      "fr": "`GRANT`",
+      "dar": "`GRANT`",
+      "en": "`GRANT`"
+     }
+    ],
+    [
+     {
+      "fr": "`ORA-12514`",
+      "dar": "`ORA-12514`",
+      "en": "`ORA-12514`"
+     },
+     {
+      "fr": "nom de service inconnu",
+      "dar": "service ma m3roufch",
+      "en": "unknown service name"
+     },
+     {
+      "fr": "`lsnrctl status`",
+      "dar": "`lsnrctl status`",
+      "en": "`lsnrctl status`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "À savoir écrire sans aide : la connexion dans `try (…)`, un INSERT préparé, une boucle `while (rs.next())`.",
+    "dar": "Khassek tkteb bo7dek : connexion f `try (…)`, INSERT préparé, `while (rs.next())`.",
+    "en": "Be able to write unaided: connection in `try (…)`, a prepared INSERT, a `while (rs.next())` loop."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-90",
+    "jv-91",
+    "jv-92",
+    "jv-93",
+    "jv-94"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Driver + URL changent, le code reste.",
+   "dar": "Driver + URL kaytbeddlo, code kayb9a.",
+   "en": "Driver + URL change, the code stays."
+  },
+  {
+   "fr": "executeQuery = SELECT ; executeUpdate = le reste.",
+   "dar": "executeQuery = SELECT ; executeUpdate = lakhrin.",
+   "en": "executeQuery = SELECT; executeUpdate = the rest."
+  },
+  {
+   "fr": "Toujours PreparedStatement.",
+   "dar": "Dima PreparedStatement.",
+   "en": "Always PreparedStatement."
+  },
+  {
+   "fr": "setAutoCommit(false) → commit ou rollback.",
+   "dar": "setAutoCommit(false) → commit wla rollback.",
+   "en": "setAutoCommit(false) → commit or rollback."
+  }
+ ]
+}

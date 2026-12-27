@@ -1,0 +1,245 @@
+[
+ {
+  "id": "jv-10",
+  "module": "progav",
+  "chapter": "j-poo",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Pourquoi mettre `solde` en `private` ?",
+   "dar": "3lach `solde` `private` ?",
+   "en": "Why make `solde` `private`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "pour que seules les méthodes de la classe le modifient, avec leurs contrôles",
+     "dar": "bach ghir les méthodes dyal classe ybeddloh, b contrôles",
+     "en": "so only the class methods change it, with their checks"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "pour aller plus vite",
+     "dar": "bach yser3",
+     "en": "to run faster"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "pour qu'il soit partagé",
+     "dar": "bach ykoun partagé",
+     "en": "to share it"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "C'est l'**encapsulation** : personne ne peut écrire `c.solde = -500`.",
+   "dar": "**Encapsulation** : 7ta wa7ed ma y9der ydir `c.solde = -500`.",
+   "en": "That is **encapsulation**: nobody can write `c.solde = -500`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Partagé = `static`.",
+    "dar": "Partagé = `static`.",
+    "en": "Shared = `static`."
+   }
+  },
+  "tags": [
+   "encapsulation"
+  ]
+ },
+ {
+  "id": "jv-11",
+  "module": "progav",
+  "chapter": "j-poo",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "`Compte c3 = c1; c3.deposer(1);` Que devient c1 ?",
+   "dar": "`Compte c3 = c1; c3.deposer(1);` chno wqe3 l c1 ?",
+   "en": "`Compte c3 = c1; c3.deposer(1);` What happens to c1?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "son solde augmente aussi : c'est le même objet",
+     "dar": "7ta howa kayzid : nefs objet",
+     "en": "its balance grows too: same object"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "rien, c3 est une copie",
+     "dar": "walou, c3 copie",
+     "en": "nothing, c3 is a copy"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "une erreur de compilation",
+     "dar": "erreur",
+     "en": "a compile error"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une variable objet contient une **référence**. `=` copie la référence, pas l'objet.",
+   "dar": "Variable objet = **référence**. `=` kaycopier référence.",
+   "en": "An object variable holds a **reference**; `=` copies the reference."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Aucun nouvel objet sans `new`.",
+    "dar": "Bla `new` ma kaynch objet jdid.",
+    "en": "No `new`, no new object."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "references"
+  ]
+ },
+ {
+  "id": "jv-12",
+  "module": "progav",
+  "chapter": "j-poo",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Que fournit automatiquement `record Etudiant(int id, String nom) { }` ?",
+   "dar": "Chno kay3ti `record` automatiquement ?",
+   "en": "What does `record Etudiant(int id, String nom) { }` give you?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "constructeur",
+     "dar": "constructeur",
+     "en": "constructor"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "equals et hashCode",
+     "dar": "equals w hashCode",
+     "en": "equals and hashCode"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "toString",
+     "dar": "toString",
+     "en": "toString"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "setNom()",
+     "dar": "setNom()",
+     "en": "setNom()"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Un record est **immuable** : des accesseurs `nom()`, pas de setters.",
+   "dar": "Record **ma kaytbeddelch** : `nom()`, bla setters.",
+   "en": "A record is **immutable**: accessors, no setters."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Ses champs sont final.",
+    "dar": "Champs final.",
+    "en": "Its fields are final."
+   }
+  },
+  "tags": [
+   "record"
+  ]
+ },
+ {
+  "id": "jv-13",
+  "module": "progav",
+  "chapter": "j-poo",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Tu redéfinis `equals` sans `hashCode`. Que se passe-t-il dans un HashSet ?",
+   "dar": "Dert `equals` bla `hashCode`. Chno wqe3 f HashSet ?",
+   "en": "You override `equals` but not `hashCode`. What happens in a HashSet?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "des doublons peuvent rester",
+     "dar": "doublons y9dro yb9aw",
+     "en": "duplicates may remain"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "erreur de compilation",
+     "dar": "erreur compilation",
+     "en": "compile error"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "le HashSet se vide",
+     "dar": "HashSet kaytkhwa",
+     "en": "the HashSet empties"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "HashSet cherche d'abord dans la case donnée par `hashCode` : deux objets égaux doivent avoir le même.",
+   "dar": "HashSet kay9elleb b `hashCode` lowel.",
+   "en": "HashSet looks up by `hashCode` first: equal objects must share it."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Le compilateur ne dit rien.",
+    "dar": "Compilateur ma kaygoul walou.",
+    "en": "The compiler accepts it."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "equals"
+  ]
+ }
+]

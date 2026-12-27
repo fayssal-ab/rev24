@@ -1,0 +1,340 @@
+{
+ "id": "o-control",
+ "module": "oracle",
+ "order": 7,
+ "title": {
+  "fr": "Chap 7 — Fichiers de contrôle",
+  "dar": "Fasl 7 — Fichiers de contrôle",
+  "en": "Ch. 7 — Control files"
+ },
+ "summary": {
+  "fr": "Contenu, rôle au démarrage, multiplexer, sauvegarder, réparer une perte.",
+  "dar": "Contenu, dor f démarrage, multiplexage, sauvegarde, réparation.",
+  "en": "Contents, role at startup, multiplex, back up, repair a loss."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Le fichier de contrôle est la **carte de la base** : sans lui, Oracle ne sait pas où sont les données. On en garde **au moins 2 copies sur 2 disques**.",
+    "dar": "Fichier de contrôle = **carte dyal base**. Khelli **2 copies 3la 2 disques** 3la l-a9ell.",
+    "en": "The control file is the **map of the database**. Keep **at least 2 copies on 2 disks**."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof et la documentation Oracle 19c, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof w documentation Oracle 19c, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan and the Oracle 19c documentation, until the slides are shared."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Contenu et rôle",
+    "dar": "1. Contenu w dor",
+    "en": "1. Contents and role"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Étape",
+     "dar": "Étape",
+     "en": "Stage"
+    },
+    {
+     "fr": "Fichier lu",
+     "dar": "Fichier",
+     "en": "File read"
+    },
+    {
+     "fr": "Erreur s'il manque",
+     "dar": "Erreur ila na9es",
+     "en": "Error if missing"
+    }
+   ],
+   "rows": [
+    [
+     "NOMOUNT",
+     {
+      "fr": "SPFILE ou PFILE",
+      "dar": "SPFILE wla PFILE",
+      "en": "SPFILE or PFILE"
+     },
+     {
+      "fr": "`ORA-01078`",
+      "dar": "`ORA-01078`",
+      "en": "`ORA-01078`"
+     }
+    ],
+    [
+     "MOUNT",
+     {
+      "fr": "**fichier de contrôle**",
+      "dar": "**fichier de contrôle**",
+      "en": "**control file**"
+     },
+     {
+      "fr": "`ORA-00205`",
+      "dar": "`ORA-00205`",
+      "en": "`ORA-00205`"
+     }
+    ],
+    [
+     "OPEN",
+     {
+      "fr": "datafiles et redo logs",
+      "dar": "datafiles w redo logs",
+      "en": "data files and redo logs"
+     },
+     {
+      "fr": "`ORA-01157`",
+      "dar": "`ORA-01157`",
+      "en": "`ORA-01157`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "code",
+   "lang": "sql",
+   "code": "SELECT name FROM v$controlfile;\nSHOW PARAMETER control_files\nSELECT type, records_used, records_total FROM v$controlfile_record_section;"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Il change dès que la **structure** change : nouveau tablespace, datafile, groupe de redo. D'où la règle : **sauvegarde-le après chaque changement de structure**.",
+    "dar": "Kaytbeddel m3a **structure** : tablespace, datafile, redo jdid. Dir sauvegarde mor kol tbdil.",
+    "en": "It changes whenever the **structure** changes: back it up after each structural change."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Multiplexer",
+    "dar": "2. Multiplexage",
+    "en": "2. Multiplex"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": {
+      "fr": "Déclarer les deux chemins",
+      "dar": "Déclari jouj chemins",
+      "en": "Declare both paths"
+     },
+     "body": {
+      "fr": "Paramètre **statique** : `SCOPE=SPFILE` obligatoire. Garde l'ancien chemin en premier.",
+      "dar": "Paramètre **statique** : `SCOPE=SPFILE`.",
+      "en": "**Static** parameter: `SCOPE=SPFILE` is required."
+     },
+     "code": "ALTER SYSTEM SET control_files =\n  'C:\\oracle\\oradata\\ORCL\\CONTROL01.CTL',\n  'D:\\oracle\\oradata\\ORCL\\CONTROL02.CTL' SCOPE=SPFILE;"
+    },
+    {
+     "title": {
+      "fr": "Arrêter",
+      "dar": "We99ef",
+      "en": "Stop"
+     },
+     "body": {
+      "fr": "Arrêt propre.",
+      "dar": "Arrêt propre.",
+      "en": "Clean shutdown."
+     },
+     "code": "SHUTDOWN IMMEDIATE"
+    },
+    {
+     "title": {
+      "fr": "Copier",
+      "dar": "Copier",
+      "en": "Copy"
+     },
+     "body": {
+      "fr": "Dans l'invite Windows (ou `HOST copy …` dans SQL*Plus).",
+      "dar": "F invite Windows.",
+      "en": "In the Windows prompt (or `HOST copy …`)."
+     },
+     "code": "copy C:\\oracle\\oradata\\ORCL\\CONTROL01.CTL D:\\oracle\\oradata\\ORCL\\CONTROL02.CTL"
+    },
+    {
+     "title": {
+      "fr": "Redémarrer et vérifier",
+      "dar": "Demarri w vérifi",
+      "en": "Restart and check"
+     },
+     "body": {
+      "fr": "Deux lignes attendues.",
+      "dar": "Jouj ster.",
+      "en": "Two rows expected."
+     },
+     "code": "STARTUP\nSELECT name FROM v$controlfile;"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Sauvegarder",
+    "dar": "3. Sauvegarde",
+    "en": "3. Back up"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Commande",
+     "dar": "Commande",
+     "en": "Command"
+    },
+    {
+     "fr": "Résultat",
+     "dar": "Résultat",
+     "en": "Result"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`ALTER DATABASE BACKUP CONTROLFILE TO 'E:\\ctl.bkp';`",
+      "dar": "`ALTER DATABASE BACKUP CONTROLFILE TO 'E:\\ctl.bkp';`",
+      "en": "`ALTER DATABASE BACKUP CONTROLFILE TO 'E:\\ctl.bkp';`"
+     },
+     {
+      "fr": "copie binaire, à restaurer telle quelle",
+      "dar": "copie binaire",
+      "en": "binary copy"
+     }
+    ],
+    [
+     {
+      "fr": "`ALTER DATABASE BACKUP CONTROLFILE TO TRACE;`",
+      "dar": "`ALTER DATABASE BACKUP CONTROLFILE TO TRACE;`",
+      "en": "`ALTER DATABASE BACKUP CONTROLFILE TO TRACE;`"
+     },
+     {
+      "fr": "script SQL `CREATE CONTROLFILE`, lisible",
+      "dar": "script SQL `CREATE CONTROLFILE`",
+      "en": "readable `CREATE CONTROLFILE` script"
+     }
+    ],
+    [
+     {
+      "fr": "RMAN : `CONFIGURE CONTROLFILE AUTOBACKUP ON;`",
+      "dar": "RMAN : `CONFIGURE CONTROLFILE AUTOBACKUP ON;`",
+      "en": "RMAN : `CONFIGURE CONTROLFILE AUTOBACKUP ON;`"
+     },
+     {
+      "fr": "automatique, conseillé",
+      "dar": "automatique, a7sen",
+      "en": "automatic, recommended"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Réparer",
+    "dar": "4. Réparation",
+    "en": "4. Repair"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Situation",
+     "dar": "7ala",
+     "en": "Situation"
+    },
+    {
+     "fr": "Action",
+     "dar": "Chno dir",
+     "en": "Action"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "une copie perdue",
+      "dar": "copie wa7da dat",
+      "en": "one copy lost"
+     },
+     {
+      "fr": "arrêter, recopier la bonne copie à la place, `STARTUP`",
+      "dar": "we99ef, copier l-mezyana, `STARTUP`",
+      "en": "stop, copy the good one over, `STARTUP`"
+     }
+    ],
+    [
+     {
+      "fr": "toutes perdues, sauvegarde présente",
+      "dar": "kolchi da3, sauvegarde kayna",
+      "en": "all lost, backup available"
+     },
+     {
+      "fr": "restaurer, `RECOVER DATABASE USING BACKUP CONTROLFILE`, puis `OPEN RESETLOGS`",
+      "dar": "restaurer, `RECOVER … USING BACKUP CONTROLFILE`, `OPEN RESETLOGS`",
+      "en": "restore, `RECOVER DATABASE USING BACKUP CONTROLFILE`, then `OPEN RESETLOGS`"
+     }
+    ],
+    [
+     {
+      "fr": "toutes perdues, sans sauvegarde",
+      "dar": "kolchi da3, bla sauvegarde",
+      "en": "all lost, no backup"
+     },
+     {
+      "fr": "`CREATE CONTROLFILE` en NOMOUNT : il faut connaître tous les fichiers",
+      "dar": "`CREATE CONTROLFILE` f NOMOUNT",
+      "en": "`CREATE CONTROLFILE` in NOMOUNT: you must know every file"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Après `OPEN RESETLOGS`, refais une sauvegarde complète : les numéros de séquence repartent à 1.",
+    "dar": "Mor `OPEN RESETLOGS`, dir sauvegarde kamla : séquence katbda mn 1.",
+    "en": "After `OPEN RESETLOGS`, take a full backup: log sequence restarts at 1."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-220",
+    "or-221",
+    "or-222",
+    "or-223"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Lu en MOUNT ; ORA-00205 s'il manque.",
+   "dar": "Kayt9ra f MOUNT ; ORA-00205.",
+   "en": "Read at MOUNT; ORA-00205 if missing."
+  },
+  {
+   "fr": "Oracle écrit dans toutes les copies, et lit la première.",
+   "dar": "Kaykteb f kolchi, kay9ra lowla.",
+   "en": "Oracle writes to all copies and reads the first."
+  },
+  {
+   "fr": "Sauvegarde après chaque changement de structure.",
+   "dar": "Sauvegarde mor kol tbdil structure.",
+   "en": "Back up after every structural change."
+  }
+ ]
+}

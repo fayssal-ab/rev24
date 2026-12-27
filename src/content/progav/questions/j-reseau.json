@@ -1,0 +1,130 @@
+[
+ {
+  "id": "jv-80",
+  "module": "progav",
+  "chapter": "j-reseau",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Ordre d'un échange TCP :",
+   "dar": "Tertib dyal TCP :",
+   "en": "Order of a TCP exchange:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Le serveur ouvre un ServerSocket",
+     "dar": "Serveur kayfte7 ServerSocket",
+     "en": "Server opens a ServerSocket"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "accept() attend",
+     "dar": "accept() kaytsenna",
+     "en": "accept() waits"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Le client crée un Socket",
+     "dar": "Client kaysayeb Socket",
+     "en": "Client creates a Socket"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Les deux lisent et écrivent",
+     "dar": "Bjouj kay9raw w kayketbo",
+     "en": "Both read and write"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Fermeture",
+     "dar": "Fermeture",
+     "en": "Close"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "Le serveur doit être prêt **avant** le client, sinon `Connection refused`.",
+   "dar": "Serveur **9bel** client.",
+   "en": "The server must be ready **before** the client, or `Connection refused`."
+  },
+  "tags": [
+   "socket"
+  ]
+ },
+ {
+  "id": "jv-81",
+  "module": "progav",
+  "chapter": "j-reseau",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Un serveur doit parler à plusieurs clients en même temps. Il faut…",
+   "dar": "Serveur m3a bzaf clients. Khass…",
+   "en": "A server must talk to several clients at once. It needs…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "une tâche (thread) par client accepté",
+     "dar": "tâche l kol client",
+     "en": "one task (thread) per accepted client"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "un port par client",
+     "dar": "port l kol client",
+     "en": "one port per client"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "un ServerSocket par client",
+     "dar": "ServerSocket l kol client",
+     "en": "one ServerSocket per client"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`while (true) { Socket c = serveur.accept(); pool.submit(() -> servir(c)); }`",
+   "dar": "`accept()` f boucle, w `pool.submit`.",
+   "en": "`while (true) { Socket c = server.accept(); pool.submit(() -> serve(c)); }`"
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "socket"
+  ]
+ }
+]

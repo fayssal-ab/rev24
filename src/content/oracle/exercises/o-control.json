@@ -1,0 +1,65 @@
+[
+ {
+  "id": "or-x-21",
+  "module": "oracle",
+  "chapter": "o-control",
+  "difficulty": 3,
+  "title": {
+   "fr": "ORA-00205 au démarrage",
+   "dar": "ORA-00205 f démarrage",
+   "en": "ORA-00205 at startup"
+  },
+  "statement": {
+   "fr": "`STARTUP` s'arrête avec `ORA-00205`. `control_files` cite CONTROL01 (disque C) et CONTROL02 (disque D). Le disque D est mort. Remets la base en service sans D.",
+   "dar": "`STARTUP` kay3ti `ORA-00205`. Disque D mat. Rejje3 base bla D.",
+   "en": "`STARTUP` stops with `ORA-00205`. Disk D is dead. Bring the database back without D."
+  },
+  "hints": [
+   {
+    "fr": "L'instance est en NOMOUNT : ALTER SYSTEM fonctionne.",
+    "dar": "Instance f NOMOUNT : ALTER SYSTEM kaykhdem.",
+    "en": "The instance is in NOMOUNT: ALTER SYSTEM works."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Retirer la copie morte",
+     "dar": "7eyyed copie li matt",
+     "en": "Remove the dead copy"
+    },
+    "body": {
+     "fr": "On garde le seul fichier valide.",
+     "dar": "Khelli ghir li mezyan.",
+     "en": "Keep only the valid file."
+    },
+    "code": "ALTER SYSTEM SET control_files = 'C:\\oracle\\oradata\\ORCL\\CONTROL01.CTL' SCOPE=SPFILE;"
+   },
+   {
+    "title": {
+     "fr": "Redémarrer",
+     "dar": "Demarri",
+     "en": "Restart"
+    },
+    "body": {
+     "fr": "Le nouveau paramètre est lu au prochain NOMOUNT.",
+     "dar": "Kayt9ra f NOMOUNT jay.",
+     "en": "The new value is read at the next NOMOUNT."
+    },
+    "code": "SHUTDOWN IMMEDIATE\nSTARTUP"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "La base s'ouvre avec une copie. Ajoute vite une 2e copie sur un autre disque.",
+   "dar": "Base katfte7 b copie wa7da. Zid tanya dghya.",
+   "en": "It opens with one copy. Add a second one on another disk quickly."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Recréer le fichier de contrôle alors qu'une copie est saine.",
+    "dar": "CREATE CONTROLFILE w copie kayna.",
+    "en": "Recreating the control file while a good copy exists."
+   }
+  ]
+ }
+]

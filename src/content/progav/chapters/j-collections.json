@@ -1,0 +1,199 @@
+{
+ "id": "j-collections",
+ "module": "progav",
+ "order": 5,
+ "title": {
+  "fr": "Collections et génériques",
+  "dar": "Collections w génériques",
+  "en": "Collections and generics"
+ },
+ "summary": {
+  "fr": "List, Set, Map, Deque, trier avec Comparator, écrire ses classes génériques.",
+  "dar": "List, Set, Map, Deque, Comparator, classes génériques.",
+  "en": "List, Set, Map, Deque, sorting with Comparator, your own generic classes."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**List** = ordre et doublons. **Set** = pas de doublon. **Map** = clé → valeur. `<T>` = « je décide du type plus tard ».",
+    "dar": "**List** = ordre w doublons. **Set** = bla doublon. **Map** = clé → valeur. `<T>` = « type mn b3d ».",
+    "en": "**List** = order, duplicates. **Set** = no duplicates. **Map** = key → value. `<T>` = \"type decided later\"."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Besoin",
+     "dar": "Besoin",
+     "en": "Need"
+    },
+    {
+     "fr": "Classe",
+     "dar": "Classe",
+     "en": "Class"
+    },
+    {
+     "fr": "Accès",
+     "dar": "Accès",
+     "en": "Access"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "liste, accès par position",
+      "dar": "liste, b position",
+      "en": "list, by position"
+     },
+     {
+      "fr": "`ArrayList`",
+      "dar": "`ArrayList`",
+      "en": "`ArrayList`"
+     },
+     {
+      "fr": "rapide par indice",
+      "dar": "ser3a b indice",
+      "en": "fast by index"
+     }
+    ],
+    [
+     {
+      "fr": "sans doublon",
+      "dar": "bla doublon",
+      "en": "no duplicates"
+     },
+     {
+      "fr": "`HashSet`",
+      "dar": "`HashSet`",
+      "en": "`HashSet`"
+     },
+     {
+      "fr": "rapide, sans ordre",
+      "dar": "ser3a, bla ordre",
+      "en": "fast, unordered"
+     }
+    ],
+    [
+     {
+      "fr": "sans doublon et trié",
+      "dar": "bla doublon w mrttb",
+      "en": "no duplicates, sorted"
+     },
+     {
+      "fr": "`TreeSet`",
+      "dar": "`TreeSet`",
+      "en": "`TreeSet`"
+     },
+     {
+      "fr": "trié",
+      "dar": "mrttb",
+      "en": "sorted"
+     }
+    ],
+    [
+     {
+      "fr": "clé → valeur",
+      "dar": "clé → valeur",
+      "en": "key → value"
+     },
+     {
+      "fr": "`HashMap` / `TreeMap`",
+      "dar": "`HashMap` / `TreeMap`",
+      "en": "`HashMap` / `TreeMap`"
+     },
+     {
+      "fr": "rapide / clés triées",
+      "dar": "ser3a / clés mrttbin",
+      "en": "fast / sorted keys"
+     }
+    ],
+    [
+     {
+      "fr": "pile ou file",
+      "dar": "pile wla file",
+      "en": "stack or queue"
+     },
+     {
+      "fr": "`ArrayDeque`",
+      "dar": "`ArrayDeque`",
+      "en": "`ArrayDeque`"
+     },
+     {
+      "fr": "aux deux bouts",
+      "dar": "mn jouj jiha",
+      "en": "both ends"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Les collections en action",
+    "dar": "Collections f l-khedma",
+    "en": "Collections in action"
+   },
+   "code": "import java.util.*;\n\npublic class Collections3 {\n    public static void main(String[] args) {\n        List<String> noms = new ArrayList<>(List.of(\"Sara\", \"Omar\", \"Aya\", \"Omar\"));\n        noms.add(\"Badr\");\n        System.out.println(noms + \" / \" + noms.get(0) + \" / \" + noms.size());\n\n        Set<String> uniques = new TreeSet<>(noms);         // sans doublon, trié\n        System.out.println(uniques);\n\n        Map<String, Integer> compteur = new TreeMap<>();\n        for (String n : noms) compteur.merge(n, 1, Integer::sum);\n        for (Map.Entry<String, Integer> e : compteur.entrySet())\n            System.out.println(e.getKey() + \" = \" + e.getValue());\n        System.out.println(compteur.getOrDefault(\"Ziad\", 0));\n\n        noms.removeIf(n -> n.length() == 3);               // jamais remove() dans un for-each\n        noms.sort(Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder()));\n        System.out.println(noms);\n\n        Deque<String> pile = new ArrayDeque<>();\n        pile.push(\"page 1\"); pile.push(\"page 2\");\n        System.out.println(\"Retour depuis \" + pile.pop() + \" vers \" + pile.peek());\n\n        try {\n            List.of(1, 2).add(3);\n        } catch (UnsupportedOperationException e) {\n            System.out.println(\"List.of est non modifiable\");\n        }\n    }\n}",
+   "lang": "java",
+   "output": "[Sara, Omar, Aya, Omar, Badr] / Sara / 5\n[Aya, Badr, Omar, Sara]\nAya = 1\nBadr = 1\nOmar = 2\nSara = 1\n0\n[Sara, Omar, Omar, Badr]\nRetour depuis page 2 vers page 1\nList.of est non modifiable"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "Génériques",
+    "dar": "Génériques",
+    "en": "Generics"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Classe, méthode et joker",
+    "dar": "Classe, méthode w joker",
+    "en": "Class, method and wildcard"
+   },
+   "code": "import java.util.*;\n\npublic class Generiques {\n    static <T extends Comparable<T>> T max(List<T> liste) {\n        T m = liste.get(0);\n        for (T x : liste) if (x.compareTo(m) > 0) m = x;\n        return m;\n    }\n\n    static double somme(List<? extends Number> l) {        // List<Integer>, List<Double>...\n        double s = 0;\n        for (Number n : l) s += n.doubleValue();\n        return s;\n    }\n\n    public static void main(String[] args) {\n        Boite<String> b = new Boite<>();\n        b.mettre(\"clé USB\");\n        String s = b.prendre();                            // aucun cast\n        System.out.println(s);\n        System.out.println(max(List.of(4, 9, 2)) + \" / \" + max(List.of(\"chat\", \"zèbre\", \"ane\")));\n        System.out.println(somme(List.of(1, 2)) + \" / \" + somme(List.of(1.5, 2.5)));\n    }\n}\n\nclass Boite<T> {\n    private T contenu;\n    void mettre(T x) { contenu = x; }\n    T prendre() { return contenu; }\n}",
+   "lang": "java",
+   "output": "clé USB\n9 / zèbre\n3.0 / 4.0"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Pas de type primitif dans `< >` : `List<Integer>`, pas `List<int>`. Et compare deux `Integer` avec `equals`.",
+    "dar": "Bla primitif f `< >` : `List<Integer>`. W 9aren `Integer` b `equals`.",
+    "en": "No primitives in `< >`: `List<Integer>`. Compare two `Integer` with `equals`."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-40",
+    "jv-41",
+    "jv-42",
+    "jv-43"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Choisis selon le besoin : ordre, unicité ou clé.",
+   "dar": "Khtar 3la 7sab besoin.",
+   "en": "Choose by need: order, uniqueness or key."
+  },
+  {
+   "fr": "merge() pour compter, removeIf() pour supprimer.",
+   "dar": "merge() l 7sab, removeIf() l ms7.",
+   "en": "merge() to count, removeIf() to delete."
+  },
+  {
+   "fr": "Génériques : erreurs vues à la compilation, pas de cast.",
+   "dar": "Génériques : erreurs f compilation.",
+   "en": "Generics: errors at compile time, no casts."
+  }
+ ]
+}

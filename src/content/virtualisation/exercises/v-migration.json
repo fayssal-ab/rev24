@@ -1,0 +1,51 @@
+[
+ {
+  "id": "vt-x-21",
+  "module": "virtualisation",
+  "chapter": "v-migration",
+  "difficulty": 2,
+  "title": {
+   "fr": "Vérifier la règle N+1",
+   "dar": "Vérifi N+1",
+   "en": "Check the N+1 rule"
+  },
+  "statement": {
+   "fr": "4 hôtes de 128 Go. Les VMs utilisent 400 Go au total. Peut-on perdre un hôte ? Quelle charge maximale garder ?",
+   "dar": "4 hôtes b 128 Go. VMs = 400 Go. Wach ymken ymout hôte ?",
+   "en": "4 hosts of 128 GB. VMs use 400 GB. Can one host fail? What is the maximum load?"
+  },
+  "hints": [
+   {
+    "fr": "Compte la capacité restante avec 3 hôtes.",
+    "dar": "7seb 3 hôtes.",
+    "en": "Compute the capacity of 3 hosts."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Calcul",
+     "dar": "7sab",
+     "en": "Compute"
+    },
+    "body": {
+     "fr": "3 × 128 = 384 Go, inférieur à 400.",
+     "dar": "3 × 128 = 384 < 400.",
+     "en": "3 × 128 = 384 GB, below 400."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Non : il manque 16 Go. Il faut rester sous 384 Go, soit 75 % du total, ou ajouter un hôte.",
+   "dar": "La : na9sin 16 Go. B9a ta7t 384 Go (75 %).",
+   "en": "No: 16 GB short. Stay below 384 GB (75%) or add a host."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Raisonner sur 4 hôtes.",
+    "dar": "7seb b 4 hôtes.",
+    "en": "Reasoning with all 4 hosts."
+   }
+  ]
+ }
+]

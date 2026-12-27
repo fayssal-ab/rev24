@@ -141,7 +141,7 @@ export default function ModuleShell() {
           <nav className="no-scrollbar flex min-w-0 gap-1 overflow-x-auto" aria-label={tl(data.module.title)}>
             {tabs.map((x) => (
               <NavLink key={x.to} to={x.to} end={x.end} className={({ isActive }) => `flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${isActive ? 'bg-accent/10 text-accent' : 'text-muted'}`}>
-                <Icon name={x.icon} size={14} /> {t(x.key)}
+                {x.end ? <Icon name={x.icon} size={16} /> : <Icon name={x.icon} size={14} className="hidden sm:block" />} <span className={x.end ? 'sr-only sm:not-sr-only' : ''}>{t(x.key)}</span>
               </NavLink>
             ))}
           </nav>

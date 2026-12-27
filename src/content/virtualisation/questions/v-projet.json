@@ -1,0 +1,189 @@
+[
+ {
+  "id": "vt-120",
+  "module": "virtualisation",
+  "chapter": "v-projet",
+  "difficulty": 1,
+  "kind": "order",
+  "prompt": {
+   "fr": "Phases d'un projet de virtualisation :",
+   "dar": "Phases dyal projet :",
+   "en": "Phases of a virtualisation project:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Inventaire et mesures",
+     "dar": "Inventaire w mesures",
+     "en": "Inventory and measurements"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Conception et dimensionnement",
+     "dar": "Conception",
+     "en": "Design and sizing"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Pilote sur des VMs peu critiques",
+     "dar": "Pilote",
+     "en": "Pilot on non-critical VMs"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Migration par lots",
+     "dar": "Migration b lots",
+     "en": "Migration in batches"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Exploitation et surveillance",
+     "dar": "Exploitation",
+     "en": "Operation and monitoring"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "On ne commence **jamais** par le serveur le plus important.",
+   "dar": "**3emmrek** ma tbda b serveur l-mohim.",
+   "en": "**Never** start with the most critical server."
+  },
+  "tags": [
+   "projet"
+  ]
+ },
+ {
+  "id": "vt-121",
+  "module": "virtualisation",
+  "chapter": "v-projet",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Règle 3-2-1 des sauvegardes ?",
+   "dar": "Règle 3-2-1 ?",
+   "en": "What is the 3-2-1 backup rule?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "3 copies, 2 supports, 1 hors site",
+     "dar": "3 copies, 2 supports, 1 barra",
+     "en": "3 copies, 2 media, 1 off-site"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "3 VMs, 2 hôtes, 1 disque",
+     "dar": "3 VMs, 2 hôtes, 1 disque",
+     "en": "3 VMs, 2 hosts, 1 disk"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "3 jours, 2 semaines, 1 mois",
+     "dar": "3 yam, 2 simanat, 1 chher",
+     "en": "3 days, 2 weeks, 1 month"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Et on **teste** la restauration : une sauvegarde jamais restaurée n'est qu'un espoir.",
+   "dar": "W **testi** restauration.",
+   "en": "And **test** the restore."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "sauvegarde"
+  ]
+ },
+ {
+  "id": "vt-122",
+  "module": "virtualisation",
+  "chapter": "v-projet",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "RPO = 1 h veut dire…",
+   "dar": "RPO = 1 h ma3naha…",
+   "en": "RPO = 1 h means…"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "on accepte de perdre au plus 1 h de données",
+     "dar": "na9blo ndi3o 1 h dyal data max",
+     "en": "losing at most 1 h of data is acceptable"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "on redémarre en 1 h",
+     "dar": "ndemarriw f 1 h",
+     "en": "restart within 1 h"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "la sauvegarde dure 1 h",
+     "dar": "sauvegarde kaddoum 1 h",
+     "en": "the backup lasts 1 h"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "RPO = données **perdues**. RTO = durée de l'**arrêt**.",
+   "dar": "RPO = data **dat**. RTO = ch7al dyal **arrêt**.",
+   "en": "RPO = data **lost**. RTO = **downtime**."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "C'est le RTO.",
+    "dar": "RTO.",
+    "en": "That is the RTO."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "sauvegarde"
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x5",
+  "module": "progav",
+  "chapter": "j-collections",
+  "difficulty": 3,
+  "title": {
+   "fr": "Compter les mots",
+   "dar": "7seb les mots",
+   "en": "Count words"
+  },
+  "statement": {
+   "fr": "Compte chaque mot de `\"le chat et le chien et le lapin\"`, puis affiche du plus fréquent au moins fréquent (ordre alphabétique en cas d'égalité).",
+   "dar": "7seb kol kelma, w affichi mn l-ktar l-a9ell (alphabétique ila t3adlo).",
+   "en": "Count each word, then print from most to least frequent (alphabetical on ties)."
+  },
+  "hints": [
+   {
+    "fr": "TreeMap + merge, puis tri des entrées.",
+    "dar": "TreeMap + merge, w tri.",
+    "en": "TreeMap + merge, then sort the entries."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Solution",
+     "dar": "Solution",
+     "en": "Solution"
+    },
+    "body": {
+     "fr": "`sort` est stable : l'ordre alphabétique du TreeMap est gardé en cas d'égalité.",
+     "dar": "`sort` stable : ordre alphabétique kayb9a.",
+     "en": "`sort` is stable: the TreeMap order is kept on ties."
+    },
+    "code": "Map<String, Integer> m = new TreeMap<>();\nfor (String w : texte.split(\" \")) m.merge(w, 1, Integer::sum);\nvar l = new ArrayList<>(m.entrySet());\nl.sort((a, b) -> b.getValue() - a.getValue());\nSystem.out.println(l);"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "[le=3, et=2, chat=1, chien=1, lapin=1]",
+   "dar": "[le=3, et=2, chat=1, chien=1, lapin=1]",
+   "en": "[le=3, et=2, chat=1, chien=1, lapin=1]"
+  },
+  "commonMistakes": [
+   {
+    "fr": "Utiliser une List et la parcourir pour chaque mot.",
+    "dar": "List w dour kol merra.",
+    "en": "Scanning a List for every word."
+   }
+  ]
+ }
+]

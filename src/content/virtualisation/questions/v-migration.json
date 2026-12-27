@@ -1,0 +1,248 @@
+[
+ {
+  "id": "vt-110",
+  "module": "virtualisation",
+  "chapter": "v-migration",
+  "difficulty": 2,
+  "kind": "order",
+  "prompt": {
+   "fr": "Étapes d'une migration à chaud (pré-copie) :",
+   "dar": "Étapes dyal migration à chaud :",
+   "en": "Live migration (pre-copy) steps:"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "Copier toute la mémoire, la VM tourne",
+     "dar": "Copier RAM kamla, VM khddama",
+     "en": "Copy all memory while the VM runs"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "Recopier les pages modifiées, plusieurs fois",
+     "dar": "3awed pages li tbeddlo",
+     "en": "Recopy modified pages, several rounds"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "Suspendre la VM un court instant",
+     "dar": "We99ef VM chwiya",
+     "en": "Pause the VM briefly"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "Copier le reste et l'état du CPU",
+     "dar": "Copier li b9a w CPU",
+     "en": "Copy the rest and the CPU state"
+    }
+   },
+   {
+    "id": "e",
+    "text": {
+     "fr": "Reprendre sur l'hôte cible",
+     "dar": "Kemmel f hôte jdid",
+     "en": "Resume on the target host"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": {
+   "fr": "La coupure est si courte que les connexions réseau restent ouvertes.",
+   "dar": "Coupure 9sira : connexions kayb9aw.",
+   "en": "The pause is short enough for network connections to survive."
+  },
+  "tags": [
+   "migration"
+  ]
+ },
+ {
+  "id": "vt-111",
+  "module": "virtualisation",
+  "chapter": "v-migration",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Que faut-il pour une migration à chaud classique sans déplacer le disque ?",
+   "dar": "Chno khass l migration à chaud bla ma tn9el disque ?",
+   "en": "What is required for a classic live migration without moving the disk?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "un stockage partagé entre les deux hôtes",
+     "dar": "stockage partagé",
+     "en": "storage shared by both hosts"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le même nombre de VMs",
+     "dar": "nefs nombre dyal VMs",
+     "en": "the same number of VMs"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "éteindre la VM",
+     "dar": "tfi VM",
+     "en": "the VM powered off"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Seule la **mémoire** voyage ; le disque reste sur le stockage partagé. Il faut aussi des CPU compatibles.",
+   "dar": "Ghir **RAM** katssafer. W CPU compatibles.",
+   "en": "Only **memory** travels. CPUs must be compatible too."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Ça, c'est la migration à froid.",
+    "dar": "Migration à froid.",
+    "en": "That is cold migration."
+   }
+  },
+  "tags": [
+   "migration"
+  ]
+ },
+ {
+  "id": "vt-112",
+  "module": "virtualisation",
+  "chapter": "v-migration",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "L'hôte tombe en panne brutalement. Que fait la haute disponibilité (HA) ?",
+   "dar": "Hôte mat. Chno kaydir HA ?",
+   "en": "The host crashes. What does high availability (HA) do?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "elle redémarre les VMs sur un autre hôte",
+     "dar": "kay3awed ydemarri VMs f hôte akhor",
+     "en": "restarts the VMs on another host"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "elle les migre à chaud",
+     "dar": "migration à chaud",
+     "en": "live-migrates them"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "elle répare l'hôte",
+     "dar": "kaysell7 hôte",
+     "en": "repairs the host"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Il y a donc une **courte coupure**, le temps du démarrage. On ne migre pas à chaud depuis un hôte mort.",
+   "dar": "Kayna **coupure 9sira**. Hôte mat ma ymkench migration mnno.",
+   "en": "So there is a **short outage**. You cannot live-migrate from a dead host."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Impossible : l'hôte est déjà mort.",
+    "dar": "Hôte deja mat.",
+    "en": "Impossible: the host is dead."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "ha"
+  ]
+ },
+ {
+  "id": "vt-113",
+  "module": "virtualisation",
+  "chapter": "v-migration",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "À quoi sert un VLAN ?",
+   "dar": "Lach kaysle7 VLAN ?",
+   "en": "What is a VLAN for?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "séparer des réseaux sur le même matériel",
+     "dar": "tfre9 réseaux 3la nefs matériel",
+     "en": "separating networks on the same hardware"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "accélérer le disque",
+     "dar": "yser3 disque",
+     "en": "speeding up disks"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "chiffrer les données",
+     "dar": "chiffrement",
+     "en": "encrypting data"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Une étiquette 802.1Q (1 à 4094) sépare les trafics.",
+   "dar": "Étiquette 802.1Q (1 → 4094).",
+   "en": "An 802.1Q tag (1–4094) separates traffic."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Il sépare, il ne chiffre pas.",
+    "dar": "Kayfre9, ma kaychiffrich.",
+    "en": "It separates, it does not encrypt."
+   }
+  },
+  "tags": [
+   "reseau"
+  ]
+ }
+]

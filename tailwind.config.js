@@ -24,6 +24,7 @@ export default {
         muted: 'rgb(var(--muted) / <alpha-value>)',
         line: 'rgb(var(--line) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
+        code: 'rgb(var(--code) / <alpha-value>)',
         accent2: 'rgb(var(--accent2) / <alpha-value>)',
         brand: 'rgb(var(--brand) / <alpha-value>)',
         navy: 'rgb(var(--navy) / <alpha-value>)',

@@ -1,0 +1,304 @@
+{
+ "id": "m-kmeans",
+ "module": "ml",
+ "order": 11,
+ "title": {
+  "fr": "Chap 3 — Non supervisé : k-means",
+  "dar": "Fasl 3 — Non supervisé : k-means",
+  "en": "Ch. 3 — Unsupervised: k-means"
+ },
+ "summary": {
+  "fr": "Former des groupes sans réponse connue : l'algorithme à la main, choisir K, interpréter les groupes.",
+  "dar": "Dir groupes bla réponse : algorithme b yeddik, khtar K, fhem groupes.",
+  "en": "Form groups without known answers: the algorithm by hand, choosing K, interpreting groups."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "k-means range les points en **K groupes** : chaque point va au centre le plus proche, puis chaque centre se place au milieu de son groupe. On répète.",
+    "dar": "k-means kay9sem points l **K groupes** : kol point l a9reb centre, w centre kaymchi l west. W n3awdo.",
+    "en": "k-means splits points into **K groups**: each point joins its nearest centre, then each centre moves to its group mean. Repeat."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe en attendant les diapos du prof.",
+    "dar": "Fasl mktoub l groupe 7ta yjiw les diapos.",
+    "en": "Written for the group until the professor's slides are shared."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Trois vendeurs de glaces sur une plage. Chaque client va au plus proche. Le soir, chaque vendeur se déplace au milieu de ses clients. Au bout de quelques jours, plus personne ne bouge.",
+    "dar": "3 bya3in dyal glace f la plage. Kol client l a9reb wa7ed. F l3chiya, kol bya3 kaymchi l west dyal clients dyalo. Mor chi yam, 7ta wa7ed ma kayt7errek.",
+    "en": "Three ice-cream sellers on a beach. Customers go to the nearest; each evening sellers move to the middle of their customers. After a few days nobody moves."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. L'algorithme à la main",
+    "dar": "1. Algorithme b yeddik",
+    "en": "1. The algorithm by hand"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Six points, deux groupes",
+    "dar": "6 points, 2 groupes",
+    "en": "Six points, two groups"
+   },
+   "code": "import numpy as np\n\nX = np.array([[1, 1], [2, 1], [1, 2], [8, 8], [9, 8], [8, 9]], dtype=float)\nC = X[[0, 1]]                       # deux centres de départ\nfor tour in range(1, 10):\n    d = np.linalg.norm(X[:, None] - C, axis=2)     # distances point - centre\n    groupe = d.argmin(axis=1)                      # centre le plus proche\n    C2 = np.array([X[groupe == k].mean(axis=0) for k in range(2)])\n    print(tour, groupe, C2.round(2).tolist())\n    if np.allclose(C, C2): break\n    C = C2",
+   "output": "1 [0 1 0 1 1 1] [[1.0, 1.5], [6.75, 6.5]]\n2 [0 0 0 1 1 1] [[1.33, 1.33], [8.33, 8.33]]\n3 [0 0 0 1 1 1] [[1.33, 1.33], [8.33, 8.33]]",
+   "note": {
+    "fr": "Départ maladroit (deux centres voisins), corrigé dès le 2e tour. Au 3e, rien ne bouge : fini.",
+    "dar": "Lbda khayba, tsel7at f tour 2. F tour 3 walou ma t7errek.",
+    "en": "A poor start (two neighbouring centres), fixed at round 2. Round 3 changes nothing: done."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "On minimise l'**inertie** : la somme des distances au carré entre chaque point et son centre.",
+    "dar": "Kan9ello **inertie** : majmou3 distances² bin kol point w centre dyalo.",
+    "en": "We minimise **inertia**: the sum of squared distances from each point to its centre."
+   }
+  },
+  {
+   "type": "formula",
+   "tex": "J = \\sum_{k=1}^{K} \\sum_{x \\in G_k} \\lVert x - \\mu_k \\rVert^2"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Choisir K",
+    "dar": "2. Khtar K",
+    "en": "2. Choosing K"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Les iris, sans regarder les espèces",
+    "dar": "Iris, bla ma nchoufo espèces",
+    "en": "Iris, ignoring the species"
+   },
+   "code": "from sklearn.datasets import load_iris\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\niris = load_iris()\nZ = StandardScaler().fit_transform(iris.data)\nfor k in range(2, 7):\n    km = KMeans(n_clusters=k, n_init=10, random_state=42).fit(Z)\n    print(k, round(km.inertia_, 1), round(silhouette_score(Z, km.labels_), 3))",
+   "output": "2 222.4 0.582\n3 139.8 0.46\n4 114.1 0.387\n5 90.9 0.346\n6 81.5 0.317"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    },
+    {
+     "fr": "Lecture",
+     "dar": "Kifach t9rah",
+     "en": "Reading"
+    },
+    {
+     "fr": "Ici",
+     "dar": "Hna",
+     "en": "Here"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Coude (inertie)",
+      "dar": "Coude (inertie)",
+      "en": "Elbow (inertia)"
+     },
+     {
+      "fr": "là où la baisse ralentit nettement",
+      "dar": "fin l-hboT kaybTa2",
+      "en": "where the drop slows clearly"
+     },
+     "K = 3"
+    ],
+    [
+     {
+      "fr": "Silhouette (−1 à 1)",
+      "dar": "Silhouette (−1 → 1)",
+      "en": "Silhouette (−1 to 1)"
+     },
+     {
+      "fr": "la plus haute = groupes les mieux séparés",
+      "dar": "l-3alya = groupes mfer9in",
+      "en": "highest = best separated"
+     },
+     "K = 2"
+    ],
+    [
+     {
+      "fr": "Métier",
+      "dar": "Métier",
+      "en": "Domain"
+     },
+     {
+      "fr": "combien de groupes sont utiles ?",
+      "dar": "ch7al groupes ynf3ouna ?",
+      "en": "how many groups are useful?"
+     },
+     {
+      "fr": "3 espèces",
+      "dar": "3 espèces",
+      "en": "3 species"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Les deux outils ne sont pas d'accord : c'est normal. Deux espèces d'iris se ressemblent beaucoup. **Justifie** ton choix, il n'y a pas de K « vrai ».",
+    "dar": "Outils ma mttaf9inch : 3adi. **Berrer** l-ikhtiyar dyalek.",
+    "en": "The tools disagree, which is normal: two species look alike. **Justify** your choice."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Interpréter",
+    "dar": "3. Fhem groupes",
+    "en": "3. Interpret"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Les groupes et les vraies espèces",
+    "dar": "Groupes w espèces",
+    "en": "Groups versus true species"
+   },
+   "code": "import pandas as pd\n\nkm = KMeans(n_clusters=3, n_init=10, random_state=42).fit(Z)\nprint(pd.crosstab(iris.target_names[iris.target], km.labels_,\n                  rownames=[\"espece\"], colnames=[\"groupe\"]))",
+   "output": "groupe       0   1   2\nespece                \nsetosa       0  50   0\nversicolor  39   0  11\nvirginica   14   0  36",
+   "note": {
+    "fr": "Setosa est parfaitement isolée. Les deux autres se mélangent. Le numéro du groupe n'a **aucun sens** en lui-même.",
+    "dar": "Setosa bo7dha. Lakhrin mkhelltin. Ra9m dyal groupe **ma 3ndo 7ta ma3na**.",
+    "en": "Setosa is perfectly isolated; the others mix. Group numbers carry **no meaning**."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Limite",
+     "dar": "Limite",
+     "en": "Limit"
+    },
+    {
+     "fr": "Réponse",
+     "dar": "7ell",
+     "en": "Answer"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "dépend du départ",
+      "dar": "m3elleq b lbda",
+      "en": "depends on the start"
+     },
+     {
+      "fr": "`n_init=10` : 10 essais, on garde le meilleur",
+      "dar": "`n_init=10`",
+      "en": "`n_init=10`: 10 tries, keep the best"
+     }
+    ],
+    [
+     {
+      "fr": "groupes ronds seulement",
+      "dar": "ghir groupes mdewwrin",
+      "en": "round groups only"
+     },
+     {
+      "fr": "DBSCAN pour les formes allongées",
+      "dar": "DBSCAN",
+      "en": "DBSCAN for elongated shapes"
+     }
+    ],
+    [
+     {
+      "fr": "sensible aux valeurs extrêmes",
+      "dar": "valeurs extrêmes",
+      "en": "sensitive to outliers"
+     },
+     {
+      "fr": "nettoyer avant",
+      "dar": "nettoyer 9bel",
+      "en": "clean first"
+     }
+    ],
+    [
+     {
+      "fr": "échelles",
+      "dar": "échelles",
+      "en": "scales"
+     },
+     {
+      "fr": "StandardScaler",
+      "dar": "StandardScaler",
+      "en": "StandardScaler"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "K en k-means = nombre de **groupes** (non supervisé). K en KNN = nombre de **voisins** (supervisé). Rien à voir.",
+    "dar": "K f k-means = **groupes**. K f KNN = **voisins**. Walou 3ala9a.",
+    "en": "K in k-means = number of **groups**. K in KNN = number of **neighbours**. Unrelated."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "À la main : tableau des distances, affectation, nouveaux centres, puis « les affectations ne changent plus, donc arrêt ».",
+    "dar": "B yeddik : tableau distances, affectation, centres jdad, « ma tbeddel walou, donc arrêt ».",
+    "en": "By hand: distance table, assignment, new centres, then \"assignments no longer change, so stop\"."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "km-01",
+    "km-02",
+    "km-03",
+    "km-04",
+    "km-05"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Affecter au plus proche, recalculer la moyenne, répéter.",
+   "dar": "Affecter, moyenne, 3awed.",
+   "en": "Assign to nearest, recompute the mean, repeat."
+  },
+  {
+   "fr": "K : coude + silhouette + bon sens.",
+   "dar": "K : coude + silhouette + l-3e9l.",
+   "en": "K: elbow + silhouette + common sense."
+  },
+  {
+   "fr": "Toujours standardiser.",
+   "dar": "Dima standardisi.",
+   "en": "Always standardise."
+  }
+ ]
+}

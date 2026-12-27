@@ -1,0 +1,153 @@
+{
+ "id": "j-fichiers",
+ "module": "progav",
+ "order": 7,
+ "title": {
+  "fr": "Fichiers et dates",
+  "dar": "Fichiers w dates",
+  "en": "Files and dates"
+ },
+ "summary": {
+  "fr": "Lire et écrire avec Path et Files, traiter un CSV avec des lignes fausses, LocalDate.",
+  "dar": "9raya w ktaba b Path w Files, CSV fih ghalat, LocalDate.",
+  "en": "Read and write with Path and Files, handle a CSV with bad lines, LocalDate."
+ },
+ "estimatedMinutes": 30,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "`Path` = le chemin, `Files` = les actions. Petit fichier : `readAllLines`. Gros fichier : `BufferedReader`, ligne par ligne.",
+    "dar": "`Path` = chemin, `Files` = actions. Sghir : `readAllLines`. Kbir : `BufferedReader`.",
+    "en": "`Path` = where, `Files` = actions. Small: `readAllLines`. Large: `BufferedReader`, line by line."
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Un CSV avec une ligne fausse",
+    "dar": "CSV fih ster ghalet",
+    "en": "A CSV with a bad line"
+   },
+   "code": "import java.io.*;\nimport java.nio.file.*;\nimport java.time.*;\nimport java.time.format.DateTimeFormatter;\nimport java.util.*;\n\npublic class Fichiers {\n    record Note(String nom, double valeur) { }\n\n    public static void main(String[] args) throws IOException {\n        Path f = Files.createTempFile(\"notes\", \".csv\");\n        Files.write(f, List.of(\"nom;note\", \"Sara;17\", \"Omar;abc\", \"Aya;14\"));\n\n        List<Note> notes = new ArrayList<>();\n        try (BufferedReader r = Files.newBufferedReader(f)) {\n            r.readLine();                                  // saute l'en-tête\n            String ligne;\n            while ((ligne = r.readLine()) != null) {\n                String[] c = ligne.split(\";\");\n                try {\n                    notes.add(new Note(c[0], Double.parseDouble(c[1])));\n                } catch (NumberFormatException e) {\n                    System.out.println(\"Ligne ignorée : \" + ligne);\n                }\n            }\n        }\n        System.out.println(notes);\n\n        Files.writeString(f, \"Badr;12\\n\", StandardOpenOption.APPEND);\n        System.out.println(Files.readAllLines(f).size() + \" lignes\");\n        Files.delete(f);\n        System.out.println(\"Existe encore : \" + Files.exists(f));\n\n        LocalDate d = LocalDate.of(2026, 1, 30);\n        System.out.println(d.plusMonths(1) + \" / \" + d.getDayOfWeek());\n        System.out.println(d.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\")));\n        System.out.println(Duration.ofMinutes(135).toHours() + \" h\");\n    }\n}",
+   "lang": "java",
+   "output": "Ligne ignorée : Omar;abc\n[Note[nom=Sara, valeur=17.0], Note[nom=Aya, valeur=14.0]]\n5 lignes\nExiste encore : false\n2026-02-28 / FRIDAY\n30/01/2026\n2 h",
+   "note": {
+    "fr": "Le programme crée un fichier temporaire puis le supprime : rien ne reste sur ton PC.",
+    "dar": "Kaysayeb fichier temporaire w kaymse7o.",
+    "en": "The program creates a temporary file and deletes it."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Je veux",
+     "dar": "Bghit",
+     "en": "I want to"
+    },
+    {
+     "fr": "Méthode",
+     "dar": "Méthode",
+     "en": "Method"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "tout lire",
+      "dar": "n9ra kolchi",
+      "en": "read everything"
+     },
+     {
+      "fr": "`Files.readAllLines(p)`",
+      "dar": "`Files.readAllLines(p)`",
+      "en": "`Files.readAllLines(p)`"
+     }
+    ],
+    [
+     {
+      "fr": "écrire un texte",
+      "dar": "nkteb texte",
+      "en": "write text"
+     },
+     {
+      "fr": "`Files.writeString(p, s)`",
+      "dar": "`Files.writeString(p, s)`",
+      "en": "`Files.writeString(p, s)`"
+     }
+    ],
+    [
+     {
+      "fr": "ajouter à la fin",
+      "dar": "nzid f lekher",
+      "en": "append"
+     },
+     {
+      "fr": "`StandardOpenOption.APPEND`",
+      "dar": "`StandardOpenOption.APPEND`",
+      "en": "`StandardOpenOption.APPEND`"
+     }
+    ],
+    [
+     {
+      "fr": "lister un dossier",
+      "dar": "nlister dossier",
+      "en": "list a folder"
+     },
+     {
+      "fr": "`Files.list(p)`",
+      "dar": "`Files.list(p)`",
+      "en": "`Files.list(p)`"
+     }
+    ],
+    [
+     {
+      "fr": "créer les dossiers",
+      "dar": "nsayeb dossiers",
+      "en": "create folders"
+     },
+     {
+      "fr": "`Files.createDirectories(p)`",
+      "dar": "`Files.createDirectories(p)`",
+      "en": "`Files.createDirectories(p)`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "`new FileWriter(\"notes.csv\")` et `writeString` **effacent** le contenu existant. Pour ajouter : `APPEND`.",
+    "dar": "`writeString` **kaymse7** li kan. Bach tzid : `APPEND`.",
+    "en": "`writeString` **overwrites**. Use `APPEND` to add."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-60",
+    "jv-61"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "try(…) ferme toujours le fichier.",
+   "dar": "try(…) dima kaysedd.",
+   "en": "try(…) always closes the file."
+  },
+  {
+   "fr": "Une ligne fausse ne doit pas tuer le programme.",
+   "dar": "Ster ghalet ma y9telch programme.",
+   "en": "One bad line must not kill the program."
+  },
+  {
+   "fr": "LocalDate / DateTimeFormatter, pas java.util.Date.",
+   "dar": "LocalDate, machi java.util.Date.",
+   "en": "LocalDate / DateTimeFormatter, not java.util.Date."
+  }
+ ]
+}

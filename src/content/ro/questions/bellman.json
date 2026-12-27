@@ -1,0 +1,143 @@
+[
+ {
+  "id": "rp-01",
+  "module": "ro",
+  "chapter": "bellman",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Quand faut-il Bellman-Ford au lieu de Dijkstra ?",
+   "dar": "Imta Bellman-Ford f blast Dijkstra ?",
+   "en": "When do you need Bellman-Ford instead of Dijkstra?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "quand un poids est négatif",
+     "dar": "mlli kayn poids négatif",
+     "en": "when a weight is negative"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "quand le graphe est grand",
+     "dar": "graphe kbir",
+     "en": "when the graph is large"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "quand le graphe est complet",
+     "dar": "complet",
+     "en": "when the graph is complete"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Dijkstra fixe un sommet pour toujours ; un poids négatif peut l'améliorer plus tard.",
+   "dar": "Dijkstra kayfixi sommet ; poids négatif y9der ya7sen mn b3d.",
+   "en": "Dijkstra fixes a vertex for good; a negative arc could still improve it."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Dijkstra est plus rapide.",
+    "dar": "Dijkstra ser3 ktar.",
+    "en": "Dijkstra is faster."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "bellman"
+  ]
+ },
+ {
+  "id": "rp-02",
+  "module": "ro",
+  "chapter": "bellman",
+  "difficulty": 1,
+  "kind": "numeric",
+  "prompt": {
+   "fr": "Graphe de 6 sommets : combien de tours au maximum ?",
+   "dar": "6 sommets : ch7al tours max ?",
+   "en": "A 6-vertex graph: how many rounds at most?"
+  },
+  "answer": 5,
+  "tolerance": 0,
+  "explanation": {
+   "fr": "n − 1 = **5** : un plus court chemin a au plus n − 1 arcs.",
+   "dar": "n − 1 = **5**.",
+   "en": "n − 1 = **5**: a shortest path has at most n − 1 arcs."
+  },
+  "wrongExplanations": {},
+  "tags": [
+   "bellman"
+  ]
+ },
+ {
+  "id": "rp-03",
+  "module": "ro",
+  "chapter": "bellman",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Au tour n, une valeur baisse encore. Conclusion ?",
+   "dar": "F tour n, valeur mazal katn9es ?",
+   "en": "A value still decreases at round n. Conclusion?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "il existe un circuit de poids négatif",
+     "dar": "kayn circuit négatif",
+     "en": "there is a negative cycle"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "il faut continuer",
+     "dar": "kemmel",
+     "en": "keep going"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "erreur de calcul forcément",
+     "dar": "ghalta",
+     "en": "necessarily a mistake"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Circuit **absorbant** : en tournant dedans, le coût descend sans fin. Aucun plus court chemin.",
+   "dar": "Circuit **absorbant** : coût kayhbet bla nihaya.",
+   "en": "A **negative cycle**: looping lowers the cost forever, so no shortest path exists."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "bellman"
+  ]
+ }
+]

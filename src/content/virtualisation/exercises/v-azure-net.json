@@ -1,0 +1,63 @@
+[
+ {
+  "id": "vt-x-23",
+  "module": "virtualisation",
+  "chapter": "v-azure-net",
+  "difficulty": 3,
+  "title": {
+   "fr": "Plan d'adressage",
+   "dar": "Plan d'adressage",
+   "en": "Address plan"
+  },
+  "statement": {
+   "fr": "VNet `10.1.0.0/22`. Il faut 3 sous-réseaux : web (200 VMs), application (100), base (20). Propose les plus petits blocs qui conviennent, réservation Azure comprise.",
+   "dar": "VNet `10.1.0.0/22`. 3 sous-réseaux : web 200, application 100, base 20. A9ell blocs, b réservation Azure.",
+   "en": "VNet `10.1.0.0/22`. Three subnets: web (200 VMs), app (100), database (20). Give the smallest suitable blocks, including the Azure reservation."
+  },
+  "hints": [
+   {
+    "fr": "Adresses utiles = taille − 5.",
+    "dar": "Taille − 5.",
+    "en": "Usable = size − 5."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Tailles",
+     "dar": "Tailles",
+     "en": "Sizes"
+    },
+    "body": {
+     "fr": "200 + 5 = 205 → /24 (256). 100 + 5 = 105 → /25 (128). 20 + 5 = 25 → /27 (32).",
+     "dar": "205 → /24. 105 → /25. 25 → /27.",
+     "en": "205 → /24, 105 → /25, 25 → /27."
+    }
+   },
+   {
+    "title": {
+     "fr": "Placement",
+     "dar": "Placement",
+     "en": "Placement"
+    },
+    "body": {
+     "fr": "web `10.1.0.0/24`, application `10.1.1.0/25`, base `10.1.1.128/27`.",
+     "dar": "web `10.1.0.0/24`, application `10.1.1.0/25`, base `10.1.1.128/27`.",
+     "en": "web `10.1.0.0/24`, app `10.1.1.0/25`, database `10.1.1.128/27`."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "/24, /25 et /27 : il reste 10.1.1.160 à 10.1.3.255 pour grandir.",
+   "dar": "/24, /25, /27 : baqi 10.1.1.160 → 10.1.3.255.",
+   "en": "/24, /25 and /27; 10.1.1.160 to 10.1.3.255 stays free."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Prendre /28 pour la base : 16 − 5 = 11 adresses seulement.",
+    "dar": "/28 = 11 ghir.",
+    "en": "Using /28 for the database: only 11 usable."
+   }
+  ]
+ }
+]

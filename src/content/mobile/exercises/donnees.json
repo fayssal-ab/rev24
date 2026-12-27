@@ -1,0 +1,70 @@
+[
+ {
+  "id": "mob-x-30",
+  "module": "mobile",
+  "chapter": "donnees",
+  "difficulty": 3,
+  "title": {
+   "fr": "Garder Ma liste après fermeture",
+   "dar": "Khelli Ma liste mor fermeture",
+   "en": "Keep My list after closing"
+  },
+  "statement": {
+   "fr": "Dans le TP Android, la liste personnelle vit dans `DataManager`. Fais-la survivre à la fermeture avec une table `ma_liste(film_id TEXT PRIMARY KEY, vu INTEGER)`.",
+   "dar": "F TP Android, liste f `DataManager`. Khelliha tb9a b table `ma_liste(film_id TEXT PRIMARY KEY, vu INTEGER)`.",
+   "en": "In the Android lab the personal list lives in `DataManager`. Make it survive with a table `ma_liste(film_id TEXT PRIMARY KEY, vu INTEGER)`."
+  },
+  "hints": [
+   {
+    "fr": "La clé primaire empêche déjà les doublons.",
+    "dar": "Clé primaire katmne3 doublons.",
+    "en": "The primary key already prevents duplicates."
+   },
+   {
+    "fr": "SQLite n'a pas de booléen : 0 ou 1.",
+    "dar": "SQLite bla booléen : 0 / 1.",
+    "en": "SQLite has no boolean: 0 or 1."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Ajouter sans doublon",
+     "dar": "Zid bla doublon",
+     "en": "Add without duplicates"
+    },
+    "body": {
+     "fr": "`CONFLICT_IGNORE` ne fait rien si le film y est déjà.",
+     "dar": "`CONFLICT_IGNORE` : walou ila deja kayn.",
+     "en": "`CONFLICT_IGNORE` does nothing if already there."
+    },
+    "code": "ContentValues v = new ContentValues();\nv.put(\"film_id\", id);\nv.put(\"vu\", 0);\ngetWritableDatabase().insertWithOnConflict(\"ma_liste\", null, v, SQLiteDatabase.CONFLICT_IGNORE);"
+   },
+   {
+    "title": {
+     "fr": "Changer le statut",
+     "dar": "Beddel statut",
+     "en": "Toggle the status"
+    },
+    "body": {
+     "fr": "`1 - vu` inverse 0 et 1.",
+     "dar": "`1 - vu` kay9leb.",
+     "en": "`1 - vu` flips 0 and 1."
+    },
+    "code": "getWritableDatabase().execSQL(\"UPDATE ma_liste SET vu = 1 - vu WHERE film_id = ?\", new Object[] {id});"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "Ferme complètement l'application, rouvre : la liste et les statuts sont là.",
+   "dar": "Sedd application, 7elha : liste kayna.",
+   "en": "Fully close and reopen: list and statuses are still there."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Garder aussi l'ancienne liste en mémoire : deux vérités qui divergent.",
+    "dar": "Tkhelli liste l9dima f RAM.",
+    "en": "Keeping the old in-memory list as well: two diverging truths."
+   }
+  ]
+ }
+]

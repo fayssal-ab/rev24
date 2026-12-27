@@ -1,0 +1,51 @@
+[
+ {
+  "id": "vt-x-22",
+  "module": "virtualisation",
+  "chapter": "v-cloud",
+  "difficulty": 2,
+  "title": {
+   "fr": "Choisir le bon modèle",
+   "dar": "Khtar modèle",
+   "en": "Pick the right model"
+  },
+  "statement": {
+   "fr": "Pour chaque besoin, IaaS, PaaS ou SaaS ? (a) messagerie pour 200 employés, (b) site .NET sans gérer de serveur, (c) vieux logiciel qui exige Windows Server 2016 et un pilote spécial.",
+   "dar": "Kol besoin : IaaS, PaaS wla SaaS ? (a) messagerie 200 employés, (b) site .NET bla serveur, (c) logiciel 9dim khasso Windows Server 2016 w pilote.",
+   "en": "For each need: IaaS, PaaS or SaaS? (a) email for 200 employees, (b) a .NET site without managing servers, (c) legacy software needing Windows Server 2016 and a special driver."
+  },
+  "hints": [
+   {
+    "fr": "Qui doit contrôler l'OS ?",
+    "dar": "Chkoun khasso y7kem f OS ?",
+    "en": "Who must control the OS?"
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Réponse",
+     "dar": "Jawab",
+     "en": "Answer"
+    },
+    "body": {
+     "fr": "(a) SaaS : application prête. (b) PaaS : Azure App Service. (c) IaaS : il faut l'accès à l'OS.",
+     "dar": "(a) SaaS. (b) PaaS : App Service. (c) IaaS : khass OS.",
+     "en": "(a) SaaS: ready application. (b) PaaS: Azure App Service. (c) IaaS: OS access needed."
+    }
+   }
+  ],
+  "finalAnswer": {
+   "fr": "SaaS, PaaS, IaaS.",
+   "dar": "SaaS, PaaS, IaaS.",
+   "en": "SaaS, PaaS, IaaS."
+  },
+  "commonMistakes": [
+   {
+    "fr": "Tout mettre en IaaS « par sécurité » : tu gères alors chaque mise à jour.",
+    "dar": "Kolchi IaaS.",
+    "en": "Putting everything on IaaS: you then patch it all."
+   }
+  ]
+ }
+]

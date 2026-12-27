@@ -1,0 +1,179 @@
+[
+ {
+  "id": "jv-20",
+  "module": "progav",
+  "chapter": "j-heritage",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "`Forme f = new Cercle(1); f.aire();` Quelle méthode s'exécute ?",
+   "dar": "`Forme f = new Cercle(1); f.aire();` chmen méthode ?",
+   "en": "`Forme f = new Cercle(1); f.aire();` Which method runs?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "celle de Cercle",
+     "dar": "dyal Cercle",
+     "en": "Cercle's"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "celle de Forme",
+     "dar": "dyal Forme",
+     "en": "Forme's"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "les deux",
+     "dar": "bjouj",
+     "en": "both"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Polymorphisme** : le type réel de l'objet décide, à l'exécution.",
+   "dar": "**Polymorphisme** : type 7a9i9i dyal objet kay9erer.",
+   "en": "**Polymorphism**: the real type of the object decides at runtime."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Elle est abstraite, sans code.",
+    "dar": "Abstraite, bla code.",
+    "en": "It is abstract."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "polymorphisme"
+  ]
+ },
+ {
+  "id": "jv-21",
+  "module": "progav",
+  "chapter": "j-heritage",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "Combien de classes et d'interfaces une classe peut-elle avoir comme parents ?",
+   "dar": "Ch7al classes w interfaces y9der ykoun 3nd classe ?",
+   "en": "How many classes and interfaces can a class have as parents?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "1 classe, plusieurs interfaces",
+     "dar": "1 classe, bzaf interfaces",
+     "en": "1 class, many interfaces"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "plusieurs classes, 1 interface",
+     "dar": "bzaf classes, 1 interface",
+     "en": "many classes, 1 interface"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "1 et 1",
+     "dar": "1 w 1",
+     "en": "1 and 1"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "`class A extends B implements C, D`.",
+   "dar": "`class A extends B implements C, D`.",
+   "en": "`class A extends B implements C, D`."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Pas d'héritage multiple de classes.",
+    "dar": "Ma kaynch héritage multiple.",
+    "en": "No multiple class inheritance."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "interface"
+  ]
+ },
+ {
+  "id": "jv-22",
+  "module": "progav",
+  "chapter": "j-heritage",
+  "difficulty": 3,
+  "kind": "single",
+  "prompt": {
+   "fr": "Intérêt d'une interface `sealed` avec `switch` ?",
+   "dar": "Fach kaynfe3 `sealed` m3a `switch` ?",
+   "en": "Why combine a `sealed` interface with `switch`?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le compilateur vérifie que tous les cas sont traités",
+     "dar": "compilateur kaychouf ga3 les cas",
+     "en": "the compiler checks every case is handled"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le code est plus rapide",
+     "dar": "ser3a",
+     "en": "faster code"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "on peut hériter partout",
+     "dar": "héritage f kol blassa",
+     "en": "anyone can extend it"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Tu ajoutes un cas et oublies de le traiter → **erreur de compilation**, pas un bug en production.",
+   "dar": "Zedti cas w nsiti → **erreur compilation**.",
+   "en": "Add a case and forget it → **compile error**, not a production bug."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   },
+   "c": {
+    "fr": "C'est l'inverse : `permits` limite.",
+    "dar": "L3eks : `permits` kay7edd.",
+    "en": "The opposite: `permits` restricts."
+   }
+  },
+  "tags": [
+   "sealed"
+  ]
+ }
+]

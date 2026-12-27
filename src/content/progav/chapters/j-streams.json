@@ -1,0 +1,117 @@
+{
+ "id": "j-streams",
+ "module": "progav",
+ "order": 6,
+ "title": {
+  "fr": "Lambdas et streams",
+  "dar": "Lambdas w streams",
+  "en": "Lambdas and streams"
+ },
+ "summary": {
+  "fr": "Passer du code en paramètre, filtrer, transformer, regrouper, Optional.",
+  "dar": "Code f paramètre, filter, map, groupingBy, Optional.",
+  "en": "Pass code as a parameter, filter, transform, group, Optional."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Une lambda est une petite méthode sans nom. Un stream est une **chaîne de montage** : source → étapes → résultat.",
+    "dar": "Lambda = méthode sghira bla smiya. Stream = **chaîne** : source → étapes → résultat.",
+    "en": "A lambda is a small unnamed method. A stream is an **assembly line**: source → steps → result."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Lambdas",
+    "dar": "1. Lambdas",
+    "en": "1. Lambdas"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Interfaces fonctionnelles",
+    "dar": "Interfaces fonctionnelles",
+    "en": "Functional interfaces"
+   },
+   "code": "import java.util.function.*;\n\npublic class Lambdas {\n    @FunctionalInterface\n    interface Operation { double calculer(double a, double b); }\n\n    static double appliquer(double a, double b, Operation op) { return op.calculer(a, b); }\n\n    public static void main(String[] args) {\n        System.out.println(appliquer(6, 3, (a, b) -> a + b));\n        System.out.println(appliquer(6, 3, Math::pow));\n\n        Predicate<Integer> pair = n -> n % 2 == 0;         // teste\n        Function<String, Integer> taille = String::length; // transforme\n        Supplier<String> salut = () -> \"bonjour\";          // fournit\n        Consumer<String> affiche = System.out::println;    // consomme\n\n        affiche.accept(pair.test(4) + \" \" + taille.apply(\"Java\") + \" \" + salut.get());\n        System.out.println(pair.negate().and(n -> n > 10).test(13));\n    }\n}",
+   "lang": "java",
+   "output": "9.0\n216.0\ntrue 4 bonjour\ntrue"
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Streams",
+    "dar": "2. Streams",
+    "en": "2. Streams"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Filtrer, trier, regrouper",
+    "dar": "Filter, tri, regroupement",
+    "en": "Filter, sort, group"
+   },
+   "code": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Flux {\n    record Etudiant(String nom, String groupe, double note) { }\n\n    public static void main(String[] args) {\n        List<Etudiant> l = List.of(\n            new Etudiant(\"Sara\", \"G22\", 17), new Etudiant(\"Omar\", \"G22\", 9),\n            new Etudiant(\"Aya\", \"G21\", 14),  new Etudiant(\"Badr\", \"G21\", 11));\n\n        List<String> admis = l.stream()\n            .filter(e -> e.note() >= 10)\n            .sorted(Comparator.comparingDouble(Etudiant::note).reversed())\n            .map(Etudiant::nom)\n            .toList();\n        System.out.println(admis);\n\n        System.out.println(l.stream().mapToDouble(Etudiant::note).average().orElse(0));\n\n        Map<String, Double> parGroupe = l.stream().collect(\n            Collectors.groupingBy(Etudiant::groupe, TreeMap::new, Collectors.averagingDouble(Etudiant::note)));\n        System.out.println(parGroupe);\n\n        System.out.println(l.stream().map(Etudiant::nom).collect(Collectors.joining(\", \", \"[\", \"]\")));\n        System.out.println(IntStream.rangeClosed(1, 5).reduce(1, (a, b) -> a * b));\n\n        Optional<Etudiant> absent = l.stream().filter(e -> e.note() > 18).findFirst();\n        System.out.println(absent.map(Etudiant::nom).orElse(\"personne\"));\n    }\n}",
+   "lang": "java",
+   "output": "[Sara, Aya, Badr]\n12.75\n{G21=12.5, G22=13.0}\n[Sara, Omar, Aya, Badr]\n120\npersonne"
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "C'est du SQL en Java : `filter` = WHERE, `map` = SELECT, `sorted` = ORDER BY, `groupingBy` = GROUP BY.",
+    "dar": "Hada SQL f Java : `filter` = WHERE, `map` = SELECT, `sorted` = ORDER BY, `groupingBy` = GROUP BY.",
+    "en": "It is SQL in Java: `filter` = WHERE, `map` = SELECT, `sorted` = ORDER BY, `groupingBy` = GROUP BY."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Un stream sert **une seule fois**. Le réutiliser lance `IllegalStateException` : rappelle `liste.stream()`.",
+    "dar": "Stream kaykhdem **merra wa7da**. 3awed `liste.stream()`.",
+    "en": "A stream is used **once**. Call `list.stream()` again."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "`Optional` remplace le `null` : `orElse(valeur)`, `map(…)`, `isPresent()`. Évite `get()` sans vérifier.",
+    "dar": "`Optional` f blast `null` : `orElse(…)`, `map(…)`.",
+    "en": "`Optional` replaces `null`: `orElse(value)`, `map(…)`. Avoid a bare `get()`."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "jv-50",
+    "jv-51",
+    "jv-52"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "filter → map → sorted → toList.",
+   "dar": "filter → map → sorted → toList.",
+   "en": "filter → map → sorted → toList."
+  },
+  {
+   "fr": "Rien ne s'exécute sans opération finale.",
+   "dar": "Bla opération finale, walou.",
+   "en": "No terminal operation, nothing runs."
+  },
+  {
+   "fr": "Optional au lieu de null.",
+   "dar": "Optional f blast null.",
+   "en": "Optional instead of null."
+  }
+ ]
+}

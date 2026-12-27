@@ -1,0 +1,308 @@
+{
+ "id": "o-tbs",
+ "module": "oracle",
+ "order": 8,
+ "title": {
+  "fr": "Chap 8 — Tablespaces",
+  "dar": "Fasl 8 — Tablespaces",
+  "en": "Ch. 8 — Tablespaces"
+ },
+ "summary": {
+  "fr": "Structure logique et physique, créer, agrandir, déplacer, supprimer, quotas et surveillance.",
+  "dar": "Structure logique w physique, sayeb, kebber, 7errek, mse7, quotas w espace.",
+  "en": "Logical and physical structure, create, grow, move, drop, quotas and monitoring."
+ },
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Un **tablespace** est un tiroir logique ; ses **datafiles** sont les vrais fichiers. Une table vit dans **un** tablespace, qui peut avoir **plusieurs** fichiers.",
+    "dar": "**Tablespace** = tiroir logique ; **datafiles** = fichiers b sse7. Table f tablespace **wa7ed**, li y9der ykoun fih **bzaf** fichiers.",
+    "en": "A **tablespace** is a logical drawer; its **data files** are the real files."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof et la documentation Oracle 19c, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof w documentation Oracle 19c, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan and the Oracle 19c documentation, until the slides are shared."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Tablespace = une armoire « VENTES ». Datafiles = ses étagères. Quand elle est pleine, tu ajoutes une étagère : les dossiers ne changent pas de nom.",
+    "dar": "Tablespace = armoire « VENTES ». Datafiles = étagères. Ila 3emrat, zid étagère.",
+    "en": "Tablespace = a \"SALES\" cabinet; data files = its shelves. When full, add a shelf."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Les tablespaces de base",
+    "dar": "1. Tablespaces dyal base",
+    "en": "1. The standard tablespaces"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Nom",
+     "dar": "Smiya",
+     "en": "Name"
+    },
+    {
+     "fr": "Contenu",
+     "dar": "Contenu",
+     "en": "Content"
+    }
+   ],
+   "rows": [
+    [
+     "SYSTEM",
+     {
+      "fr": "dictionnaire de données",
+      "dar": "dictionnaire",
+      "en": "data dictionary"
+     }
+    ],
+    [
+     "SYSAUX",
+     {
+      "fr": "outils et statistiques",
+      "dar": "outils w statistiques",
+      "en": "tools and statistics"
+     }
+    ],
+    [
+     "UNDOTBS1",
+     {
+      "fr": "anciennes valeurs : rollback, lecture cohérente",
+      "dar": "valeurs l9dam",
+      "en": "old values: rollback, consistent reads"
+     }
+    ],
+    [
+     "TEMP",
+     {
+      "fr": "tris et tables temporaires",
+      "dar": "tris",
+      "en": "sorts and temporary tables"
+     }
+    ],
+    [
+     "USERS",
+     {
+      "fr": "données des utilisateurs par défaut",
+      "dar": "data dyal users",
+      "en": "default user data"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Dans une CDB, **chaque PDB a ses propres tablespaces**. Avant de créer : `ALTER SESSION SET CONTAINER = orclpdb;`",
+    "dar": "F CDB, **kol PDB b tablespaces dyalha**. 9bel : `ALTER SESSION SET CONTAINER = orclpdb;`",
+    "en": "In a CDB **each PDB has its own tablespaces**. First: `ALTER SESSION SET CONTAINER = orclpdb;`"
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Créer et utiliser",
+    "dar": "2. Sayeb w kheddem",
+    "en": "2. Create and use"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "sql",
+   "code": "CREATE TABLESPACE ts_ventes\n  DATAFILE 'C:\\oracle\\oradata\\ORCL\\orclpdb\\ventes01.dbf' SIZE 100M\n  AUTOEXTEND ON NEXT 10M MAXSIZE 2G;\n\nCREATE USER vendeur IDENTIFIED BY \"MotDePasse1\"\n  DEFAULT TABLESPACE ts_ventes QUOTA 500M ON ts_ventes;\nGRANT CREATE SESSION, CREATE TABLE TO vendeur;\n\nCREATE TABLE vendeur.vente (id NUMBER PRIMARY KEY, montant NUMBER) TABLESPACE ts_ventes;"
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "`ORA-01950: no privileges on tablespace` = l'utilisateur n'a pas de **quota**.",
+    "dar": "`ORA-01950` = user bla **quota**.",
+    "en": "`ORA-01950: no privileges on tablespace` = the user has no **quota**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Agrandir, déplacer, supprimer",
+    "dar": "3. Kebber, 7errek, mse7",
+    "en": "3. Grow, move, drop"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Je veux",
+     "dar": "Bghit",
+     "en": "I want to"
+    },
+    {
+     "fr": "Commande",
+     "dar": "Commande",
+     "en": "Command"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "agrandir un fichier",
+      "dar": "nkebber fichier",
+      "en": "enlarge a file"
+     },
+     {
+      "fr": "`ALTER DATABASE DATAFILE '…ventes01.dbf' RESIZE 500M;`",
+      "dar": "`ALTER DATABASE DATAFILE '…ventes01.dbf' RESIZE 500M;`",
+      "en": "`ALTER DATABASE DATAFILE '…ventes01.dbf' RESIZE 500M;`"
+     }
+    ],
+    [
+     {
+      "fr": "ajouter un fichier",
+      "dar": "nzid fichier",
+      "en": "add a file"
+     },
+     {
+      "fr": "`ALTER TABLESPACE ts_ventes ADD DATAFILE '…ventes02.dbf' SIZE 100M;`",
+      "dar": "`ALTER TABLESPACE ts_ventes ADD DATAFILE '…ventes02.dbf' SIZE 100M;`",
+      "en": "`ALTER TABLESPACE ts_ventes ADD DATAFILE '…ventes02.dbf' SIZE 100M;`"
+     }
+    ],
+    [
+     {
+      "fr": "croissance automatique",
+      "dar": "automatique",
+      "en": "auto growth"
+     },
+     {
+      "fr": "`ALTER DATABASE DATAFILE '…' AUTOEXTEND ON MAXSIZE 4G;`",
+      "dar": "`ALTER DATABASE DATAFILE '…' AUTOEXTEND ON MAXSIZE 4G;`",
+      "en": "`ALTER DATABASE DATAFILE '…' AUTOEXTEND ON MAXSIZE 4G;`"
+     }
+    ],
+    [
+     {
+      "fr": "déplacer (base ouverte)",
+      "dar": "n7errek (base m7loula)",
+      "en": "move (while open)"
+     },
+     {
+      "fr": "`ALTER DATABASE MOVE DATAFILE '…' TO 'D:\\…';`",
+      "dar": "`ALTER DATABASE MOVE DATAFILE '…' TO 'D:\\…';`",
+      "en": "`ALTER DATABASE MOVE DATAFILE '…' TO 'D:\\…';`"
+     }
+    ],
+    [
+     {
+      "fr": "lecture seule",
+      "dar": "9raya ghir",
+      "en": "read only"
+     },
+     {
+      "fr": "`ALTER TABLESPACE ts_ventes READ ONLY;`",
+      "dar": "`ALTER TABLESPACE ts_ventes READ ONLY;`",
+      "en": "`ALTER TABLESPACE ts_ventes READ ONLY;`"
+     }
+    ],
+    [
+     {
+      "fr": "mettre hors ligne",
+      "dar": "offline",
+      "en": "take offline"
+     },
+     {
+      "fr": "`ALTER TABLESPACE ts_ventes OFFLINE;`",
+      "dar": "`ALTER TABLESPACE ts_ventes OFFLINE;`",
+      "en": "`ALTER TABLESPACE ts_ventes OFFLINE;`"
+     }
+    ],
+    [
+     {
+      "fr": "tout supprimer",
+      "dar": "mse7 kolchi",
+      "en": "drop everything"
+     },
+     {
+      "fr": "`DROP TABLESPACE ts_ventes INCLUDING CONTENTS AND DATAFILES;`",
+      "dar": "`DROP TABLESPACE ts_ventes INCLUDING CONTENTS AND DATAFILES;`",
+      "en": "`DROP TABLESPACE ts_ventes INCLUDING CONTENTS AND DATAFILES;`"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Surveiller l'espace",
+    "dar": "4. Raqeb espace",
+    "en": "4. Monitor space"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "sql",
+   "code": "SELECT d.tablespace_name,\n       ROUND(d.total/1024/1024)              AS total_mo,\n       ROUND(NVL(f.libre, 0)/1024/1024)      AS libre_mo\nFROM  (SELECT tablespace_name, SUM(bytes) total FROM dba_data_files GROUP BY tablespace_name) d\nLEFT JOIN\n      (SELECT tablespace_name, SUM(bytes) libre FROM dba_free_space GROUP BY tablespace_name) f\n  ON f.tablespace_name = d.tablespace_name;",
+   "caption": {
+    "fr": "Le LEFT JOIN garde un tablespace plein à 100 %, absent de dba_free_space.",
+    "dar": "LEFT JOIN kaykhelli tablespace 3amer 100 %.",
+    "en": "The LEFT JOIN keeps a 100% full tablespace, absent from dba_free_space."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "exam",
+   "body": {
+    "fr": "Sache dessiner : base → tablespaces → segments → extents → blocs (logique) et tablespace → datafiles (physique).",
+    "dar": "3ref tresem : base → tablespaces → segments → extents → blocs, w tablespace → datafiles.",
+    "en": "Be able to draw both hierarchies: logical down to blocks, and tablespace → data files."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "or-230",
+    "or-231",
+    "or-232",
+    "or-233",
+    "or-234"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Tablespace (logique) → datafiles (physique).",
+   "dar": "Tablespace (logique) → datafiles (physique).",
+   "en": "Tablespace (logical) → data files (physical)."
+  },
+  {
+   "fr": "Segment → extents → blocs.",
+   "dar": "Segment → extents → blocs.",
+   "en": "Segment → extents → blocks."
+  },
+  {
+   "fr": "Plein : RESIZE, AUTOEXTEND ou ADD DATAFILE.",
+   "dar": "3amer : RESIZE, AUTOEXTEND, ADD DATAFILE.",
+   "en": "Full: RESIZE, AUTOEXTEND or ADD DATAFILE."
+  },
+  {
+   "fr": "Pas de quota = ORA-01950.",
+   "dar": "Bla quota = ORA-01950.",
+   "en": "No quota = ORA-01950."
+  }
+ ]
+}

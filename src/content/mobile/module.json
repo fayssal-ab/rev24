@@ -22,19 +22,10 @@
   "listes",
   "traces",
   "flutter",
-  "films"
+  "films",
+  "donnees"
  ],
- "upcoming": [
-  {
-   "id": "mob-prep-suite",
-   "order": 10,
-   "title": {
-    "fr": "Suite de la préparation (diapos restantes)",
-    "dar": "Tkmila dyal préparation (diapos li ba9in)",
-    "en": "Rest of the preparation (remaining slides)"
-   }
-  }
- ],
+ "upcoming": [],
  "annales": [],
  "weights": {
   "cycle": 5,
@@ -45,6 +36,7 @@
   "ecran": 4,
   "dimensions": 4,
   "flutter": 5,
-  "films": 5
+  "films": 5,
+  "donnees": 3
  }
 }

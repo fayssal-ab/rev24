@@ -1,0 +1,413 @@
+{
+ "id": "v-ressources",
+ "module": "virtualisation",
+ "order": 7,
+ "title": {
+  "fr": "Chap 3 — Gestion des ressources et stockage",
+  "dar": "Fasl 3 — Ressources w stockage",
+  "en": "Ch. 3 — Resources and storage"
+ },
+ "summary": {
+  "fr": "Partager CPU et mémoire, sur-allocation, réservation et limite, disques thin/thick, SAN/NAS, snapshots.",
+  "dar": "9sem CPU w RAM, sur-allocation, réservation w limite, thin/thick, SAN/NAS, snapshots.",
+  "en": "Share CPU and memory, overcommit, reservations and limits, thin/thick disks, SAN/NAS, snapshots."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "L'hyperviseur **partage** 4 ressources : CPU, mémoire, disque, réseau. On peut promettre plus que ce qu'on a, à condition de **surveiller**.",
+    "dar": "Hyperviseur kay**9sem** 4 ressources : CPU, RAM, disque, réseau. Ymken twa3ed ktar mn li 3ndek, b chart **traqeb**.",
+    "en": "The hypervisor **shares** 4 resources: CPU, memory, disk, network. You may promise more than you have, if you **monitor**."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Chapitre rédigé pour le groupe d'après le plan du prof, en attendant ses diapos.",
+    "dar": "Had l-fasl mktoub l groupe 3la 7sab plan dyal prof, 7ta yjiw les diapos.",
+    "en": "Written for the group from the professor's plan, until the slides are shared."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. CPU",
+    "dar": "1. CPU",
+    "en": "1. CPU"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Un **vCPU** est du temps sur un cœur physique. Avec plus de vCPU que de cœurs, les VMs attendent leur tour (*CPU ready*).",
+    "dar": "**vCPU** = lwe9t 3la cœur physique. Ila vCPU ktar mn cœurs, VMs kaytsennaw nouba (*CPU ready*).",
+    "en": "A **vCPU** is time on a physical core. With more vCPUs than cores, VMs queue (*CPU ready*)."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Donner 8 vCPU à une petite VM ne l'accélère pas : elle attend plus longtemps que ses cœurs se libèrent. Commence à 1 ou 2.",
+    "dar": "8 vCPU l VM sghira ma kayser3hach. Bda b 1 wla 2.",
+    "en": "Giving 8 vCPUs to a small VM does not speed it up. Start with 1 or 2."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Mémoire",
+    "dar": "2. RAM",
+    "en": "2. Memory"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Technique",
+     "dar": "Technique",
+     "en": "Technique"
+    },
+    {
+     "fr": "Idée",
+     "dar": "Fikra",
+     "en": "Idea"
+    },
+    {
+     "fr": "Effet",
+     "dar": "Effet",
+     "en": "Effect"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Partage de pages",
+      "dar": "Partage de pages",
+      "en": "Page sharing"
+     },
+     {
+      "fr": "deux pages identiques = une seule en mémoire",
+      "dar": "jouj pages b7al b7al = wa7da",
+      "en": "identical pages stored once"
+     },
+     {
+      "fr": "presque nul",
+      "dar": "ta9riban walou",
+      "en": "negligible"
+     }
+    ],
+    [
+     "Ballooning",
+     {
+      "fr": "un pilote dans l'invité rend la mémoire inutile",
+      "dar": "pilote f invité kayrejje3 RAM",
+      "en": "a guest driver gives memory back"
+     },
+     {
+      "fr": "léger",
+      "dar": "khfif",
+      "en": "light"
+     }
+    ],
+    [
+     {
+      "fr": "Compression",
+      "dar": "Compression",
+      "en": "Compression"
+     },
+     {
+      "fr": "pages compressées en RAM",
+      "dar": "pages compressées",
+      "en": "pages compressed in RAM"
+     },
+     {
+      "fr": "moyen",
+      "dar": "moyen",
+      "en": "medium"
+     }
+    ],
+    [
+     "Swap",
+     {
+      "fr": "pages écrites sur disque",
+      "dar": "pages f disque",
+      "en": "pages written to disk"
+     },
+     {
+      "fr": "**très lent**",
+      "dar": "**b9el bzaf**",
+      "en": "**very slow**"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Réservation, limite, parts",
+    "dar": "3. Réservation, limite, parts",
+    "en": "3. Reservation, limit, shares"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Réglage",
+     "dar": "Réglage",
+     "en": "Setting"
+    },
+    {
+     "fr": "Sens",
+     "dar": "Ma3na",
+     "en": "Meaning"
+    },
+    {
+     "fr": "Exemple",
+     "dar": "Mital",
+     "en": "Example"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "Réservation",
+      "dar": "Réservation",
+      "en": "Reservation"
+     },
+     {
+      "fr": "minimum garanti",
+      "dar": "minimum mdmoun",
+      "en": "guaranteed minimum"
+     },
+     {
+      "fr": "4 Go pour la base de données",
+      "dar": "4 Go l base",
+      "en": "4 GB for the database"
+     }
+    ],
+    [
+     {
+      "fr": "Limite",
+      "dar": "Limite",
+      "en": "Limit"
+     },
+     {
+      "fr": "maximum, même si l'hôte est libre",
+      "dar": "maximum",
+      "en": "maximum, even on an idle host"
+     },
+     {
+      "fr": "2 Go pour une VM de test",
+      "dar": "2 Go l VM test",
+      "en": "2 GB for a test VM"
+     }
+    ],
+    [
+     {
+      "fr": "Parts (shares)",
+      "dar": "Parts (shares)",
+      "en": "Shares"
+     },
+     {
+      "fr": "priorité **en cas de manque**",
+      "dar": "priorité **mlli tna9es**",
+      "en": "priority **under contention**"
+     },
+     {
+      "fr": "production = 2 × test",
+      "dar": "production = 2 × test",
+      "en": "production = 2 × test"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Un restaurant : **réservation** = ta table est gardée. **Limite** = 2 plats maximum. **Parts** = quand c'est plein, les abonnés passent d'abord.",
+    "dar": "Restaurant : **réservation** = tabla m7jouza. **Limite** = 2 plats max. **Parts** = mlli y3mer, abonnés lowlin.",
+    "en": "A restaurant: **reservation** = your table is held; **limit** = two dishes max; **shares** = members first when full."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "4. Stockage",
+    "dar": "4. Stockage",
+    "en": "4. Storage"
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Type",
+     "dar": "Type",
+     "en": "Type"
+    },
+    {
+     "fr": "Accès",
+     "dar": "Accès",
+     "en": "Access"
+    },
+    {
+     "fr": "Pour",
+     "dar": "L",
+     "en": "For"
+    }
+   ],
+   "rows": [
+    [
+     "DAS",
+     {
+      "fr": "disque dans le serveur",
+      "dar": "disque f serveur",
+      "en": "disk in the server"
+     },
+     {
+      "fr": "labo, un seul hôte",
+      "dar": "labo",
+      "en": "lab, single host"
+     }
+    ],
+    [
+     "NAS",
+     {
+      "fr": "fichiers : NFS, SMB",
+      "dar": "fichiers : NFS, SMB",
+      "en": "files: NFS, SMB"
+     },
+     {
+      "fr": "simple à partager",
+      "dar": "sahel",
+      "en": "easy sharing"
+     }
+    ],
+    [
+     "SAN",
+     {
+      "fr": "blocs : iSCSI, Fibre Channel",
+      "dar": "blocs : iSCSI, FC",
+      "en": "blocks: iSCSI, Fibre Channel"
+     },
+     {
+      "fr": "production, plusieurs hôtes",
+      "dar": "production",
+      "en": "production, many hosts"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Disque virtuel",
+     "dar": "Disque virtuel",
+     "en": "Virtual disk"
+    },
+    {
+     "fr": "Avantage",
+     "dar": "Mzyan",
+     "en": "Pro"
+    },
+    {
+     "fr": "Risque",
+     "dar": "Khatar",
+     "en": "Risk"
+    }
+   ],
+   "rows": [
+    [
+     "Thin",
+     {
+      "fr": "économise la place",
+      "dar": "kaywefer espace",
+      "en": "saves space"
+     },
+     {
+      "fr": "datastore plein par surprise",
+      "dar": "datastore y3mer 3la ghafla",
+      "en": "datastore fills up unexpectedly"
+     }
+    ],
+    [
+     "Thick",
+     {
+      "fr": "place garantie",
+      "dar": "espace mdmoun",
+      "en": "space guaranteed"
+     },
+     {
+      "fr": "place réservée même vide",
+      "dar": "espace di3",
+      "en": "space reserved even if empty"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "5. Snapshots",
+    "dar": "5. Snapshots",
+    "en": "5. Snapshots"
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Au snapshot, le disque d'origine passe en lecture seule et les écritures vont dans un **disque delta**. Revenir en arrière = jeter le delta. Supprimer le snapshot = fusionner le delta.",
+    "dar": "Snapshot : disque l-asli lecture seule, l-ktaba f **disque delta**. Trje3 = tms7 delta. Tmse7 snapshot = tfusionner.",
+    "en": "At snapshot time the original disk becomes read-only and writes go to a **delta disk**. Reverting discards it; deleting the snapshot merges it."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Un snapshot oublié grossit jusqu'à remplir le datastore, et **toutes** les VMs dessus s'arrêtent.",
+    "dar": "Snapshot mnsi kaykber 7ta y3mer datastore, w **ga3** VMs kaywe9fo.",
+    "en": "A forgotten snapshot grows until the datastore fills and **every** VM on it stops."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "vt-100",
+    "vt-101",
+    "vt-102",
+    "vt-103"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Peu de vCPU par VM, puis augmenter si besoin.",
+   "dar": "9lil vCPU, mn b3d zid.",
+   "en": "Few vCPUs per VM, then grow."
+  },
+  {
+   "fr": "Réservation = min, limite = max, parts = priorité.",
+   "dar": "Réservation = min, limite = max, parts = priorité.",
+   "en": "Reservation = min, limit = max, shares = priority."
+  },
+  {
+   "fr": "SAN = blocs, NAS = fichiers.",
+   "dar": "SAN = blocs, NAS = fichiers.",
+   "en": "SAN = blocks, NAS = files."
+  },
+  {
+   "fr": "Snapshot ≠ sauvegarde.",
+   "dar": "Snapshot ≠ sauvegarde.",
+   "en": "Snapshot ≠ backup."
+  }
+ ]
+}

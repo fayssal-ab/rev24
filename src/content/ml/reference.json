@@ -168,5 +168,25 @@
    "dar": "9ra matrice",
    "en": "Unpack the confusion matrix"
   }
+ },
+ {
+  "id": "r-km-1",
+  "chapter": "m-kmeans",
+  "syntax": "KMeans(n_clusters=3, n_init=10, random_state=42).fit(Z)",
+  "desc": {
+   "fr": "k-means",
+   "dar": "k-means",
+   "en": "k-means"
+  }
+ },
+ {
+  "id": "r-km-2",
+  "chapter": "m-kmeans",
+  "syntax": "silhouette_score(Z, km.labels_)",
+  "desc": {
+   "fr": "Qualité des groupes",
+   "dar": "Qualité",
+   "en": "Cluster quality"
+  }
  }
 ]

@@ -3,6 +3,7 @@ import type { Module, Chapter, Question, Exercise, RefEntry } from '../../src/li
 import { serieChapter, serieQuestions, serieExercises, serieFlashcards, serieReference, extraSections } from './serie';
 import { classifChapters, classifQuestions, classifExercises, classifReference } from './classification';
 import { pyChapter, pyQuestions, pyExercises, pyReference } from './python';
+import { kmChapter, kmQuestions, kmExercises, kmReference } from './kmeans';
 import complements from './complements.json';
 
 /**
@@ -272,12 +273,10 @@ export const module: Module = {
   color: '#1f6f5c',
   icon: 'sparkles',
   theme: 'amber',
-  chapters: ['m-intro', 'm-simple', 'm-r2-bic', 'm-tp-regression', 'm-knn', 'm-serie', 'm-classification', 'm-arbres', 'm-svm', 'm-python'],
-  upcoming: [
-    { id: 'm-kmeans', order: 11, title: L(['Chap 3 — Non supervisé : k-means', 'Fasl 3 — k-means', 'Ch. 3 — k-means']) }
-  ],
+  chapters: ['m-intro', 'm-simple', 'm-r2-bic', 'm-tp-regression', 'm-knn', 'm-serie', 'm-classification', 'm-arbres', 'm-svm', 'm-python', 'm-kmeans'],
+  upcoming: [],
   annales: [],
-  weights: { 'm-intro': 3, 'm-simple': 5, 'm-r2-bic': 5, 'm-tp-regression': 4, 'm-knn': 3, 'm-serie': 5, 'm-classification': 5, 'm-arbres': 5, 'm-svm': 5, 'm-python': 5 }
+  weights: { 'm-intro': 3, 'm-simple': 5, 'm-r2-bic': 5, 'm-tp-regression': 4, 'm-knn': 3, 'm-serie': 5, 'm-classification': 5, 'm-arbres': 5, 'm-svm': 5, 'm-python': 5, 'm-kmeans': 4 }
 };
 for (const c of [c1, c2, c3, c4, c5]) c.sections.push(...(extraSections[c.id] ?? []));
 /** additions of 13/12 (annexe, résultats réels des TP) : positions in the final chapter, applied after extraSections */
@@ -292,9 +291,9 @@ for (const c of [c1, c2, c3, c4, c5, serieChapter]) {
   c.sections = patch(c.sections, (complements.sections as Patch)[c.id]);
   c.keyPoints = patch(c.keyPoints, (complements.keyPoints as Patch)[c.id]);
 }
-export const chapters = [c1, c2, c3, c4, c5, serieChapter, ...classifChapters, pyChapter];
-export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...serieQuestions, ...(complements.questions as unknown as Question[]), ...classifQuestions, ...pyQuestions];
-export const exercises = [...e2, ...e4, ...serieExercises, ...(complements.exercises as unknown as Exercise[]), ...classifExercises, ...pyExercises];
+export const chapters = [c1, c2, c3, c4, c5, serieChapter, ...classifChapters, pyChapter, kmChapter];
+export const questions = [...q1, ...q2, ...q3, ...q4, ...q5, ...serieQuestions, ...(complements.questions as unknown as Question[]), ...classifQuestions, ...pyQuestions, ...kmQuestions];
+export const exercises = [...e2, ...e4, ...serieExercises, ...(complements.exercises as unknown as Exercise[]), ...classifExercises, ...pyExercises, ...kmExercises];
 export const flashcards = [...serieFlashcards];
 setCtx('ml', 'm-simple');
 const r1 = [ref('r-mq-1', 'MSE = (1/n) Σ (yᵢ − ŷᵢ)² · J = MSE/2 · A ← A − α ∂J/∂A', ['Coût et gradient', 'Coût, gradient', 'Cost and gradient'])];
@@ -302,5 +301,5 @@ setCtx('ml', 'm-r2-bic');
 const r2 = [ref('r-mq-2', 'R² = 1 − SSres/SStot · BIC = n ln(MSE) + K ln(n)', ['R² et BIC', 'R², BIC', 'R² and BIC'])];
 setCtx('ml', 'm-tp-regression');
 const r3 = [ref('r-mq-3', 'train_test_split(X, y, test_size=0.2, random_state=42) · LinearRegression().fit(X_train, y_train)', ['scikit-learn', 'sklearn', 'scikit-learn'])];
-export const reference: RefEntry[] = [...r1, ...r2, ...r3, ...serieReference, ...classifReference, ...pyReference];
+export const reference: RefEntry[] = [...r1, ...r2, ...r3, ...serieReference, ...classifReference, ...pyReference, ...kmReference];
 export const missions = [];

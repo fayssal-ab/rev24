@@ -1,0 +1,186 @@
+[
+ {
+  "id": "vt-130",
+  "module": "virtualisation",
+  "chapter": "v-cloud",
+  "difficulty": 1,
+  "kind": "single",
+  "prompt": {
+   "fr": "Tu loues une VM Azure et tu installes MySQL toi-même. Quel modèle ?",
+   "dar": "Kriti VM Azure w installiti MySQL. Chmen modèle ?",
+   "en": "You rent an Azure VM and install MySQL yourself. Which model?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "IaaS",
+     "dar": "IaaS",
+     "en": "IaaS"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "PaaS",
+     "dar": "PaaS",
+     "en": "PaaS"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "SaaS",
+     "dar": "SaaS",
+     "en": "SaaS"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "Tu gères l'OS et le logiciel. En **PaaS**, tu utiliserais Azure Database for MySQL.",
+   "dar": "Nta katgéri OS w logiciel. **PaaS** = Azure Database for MySQL.",
+   "en": "You manage the OS and software. **PaaS** would be Azure Database for MySQL."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "L'OS serait géré par Azure.",
+    "dar": "OS dyal Azure.",
+    "en": "Azure would manage the OS."
+   },
+   "c": {
+    "fr": "Le SaaS est une application prête, comme Gmail.",
+    "dar": "SaaS = application wajda (Gmail).",
+    "en": "SaaS is a ready application, like Gmail."
+   }
+  },
+  "tags": [
+   "cloud"
+  ]
+ },
+ {
+  "id": "vt-131",
+  "module": "virtualisation",
+  "chapter": "v-cloud",
+  "difficulty": 2,
+  "kind": "multi",
+  "prompt": {
+   "fr": "Quelles sont des caractéristiques du cloud selon le NIST ?",
+   "dar": "Chmen caractéristiques cloud 3la 7sab NIST ?",
+   "en": "Which are cloud characteristics per NIST?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "libre-service à la demande",
+     "dar": "libre-service",
+     "en": "on-demand self-service"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "élasticité rapide",
+     "dar": "élasticité",
+     "en": "rapid elasticity"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "service mesuré",
+     "dar": "service mesuré",
+     "en": "measured service"
+    }
+   },
+   {
+    "id": "d",
+    "text": {
+     "fr": "serveur dédié obligatoire",
+     "dar": "serveur dédié obligatoire",
+     "en": "mandatory dedicated server"
+    }
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": {
+   "fr": "Les 5 : libre-service, accès réseau large, mise en commun, élasticité, service mesuré.",
+   "dar": "5 : libre-service, accès réseau, mise en commun, élasticité, mesure.",
+   "en": "All 5: self-service, broad network access, pooling, elasticity, measured service."
+  },
+  "wrongExplanations": {
+   "d": {
+    "fr": "Au contraire, les ressources sont mutualisées.",
+    "dar": "L3eks : mutualisées.",
+    "en": "On the contrary, resources are pooled."
+   }
+  },
+  "tags": [
+   "cloud"
+  ]
+ },
+ {
+  "id": "vt-132",
+  "module": "virtualisation",
+  "chapter": "v-cloud",
+  "difficulty": 2,
+  "kind": "single",
+  "prompt": {
+   "fr": "En IaaS, une VM est piratée car l'OS n'était pas à jour. Responsable ?",
+   "dar": "IaaS, VM t-pirata 7it OS ma mise à jour. Chkoun ?",
+   "en": "In IaaS a VM is hacked because its OS was outdated. Who is responsible?"
+  },
+  "options": [
+   {
+    "id": "a",
+    "text": {
+     "fr": "le client",
+     "dar": "client",
+     "en": "the customer"
+    }
+   },
+   {
+    "id": "b",
+    "text": {
+     "fr": "le fournisseur",
+     "dar": "fournisseur",
+     "en": "the provider"
+    }
+   },
+   {
+    "id": "c",
+    "text": {
+     "fr": "personne",
+     "dar": "7ta wa7ed",
+     "en": "nobody"
+    }
+   }
+  ],
+  "answer": "a",
+  "explanation": {
+   "fr": "**Responsabilité partagée** : le fournisseur protège le matériel et l'hyperviseur, toi l'OS, les comptes et les données.",
+   "dar": "**Responsabilité partagée** : fournisseur = matériel w hyperviseur ; nta = OS, comptes, data.",
+   "en": "**Shared responsibility**: provider = hardware and hypervisor; you = OS, accounts, data."
+  },
+  "wrongExplanations": {
+   "b": {
+    "fr": "Il l'est en PaaS pour l'OS.",
+    "dar": "F PaaS ah.",
+    "en": "For the OS, in PaaS yes."
+   },
+   "c": {
+    "fr": "Non.",
+    "dar": "La.",
+    "en": "No."
+   }
+  },
+  "tags": [
+   "cloud"
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x8",
+  "module": "progav",
+  "chapter": "j-threads",
+  "difficulty": 3,
+  "title": {
+   "fr": "Somme en parallèle",
+   "dar": "Somme en parallèle",
+   "en": "Parallel sum"
+  },
+  "statement": {
+   "fr": "Calcule la somme de 1 à 1 000 000 avec 4 tâches dans un pool.",
+   "dar": "7seb somme 1 → 1 000 000 b 4 tâches.",
+   "en": "Compute the sum from 1 to 1,000,000 with 4 pool tasks."
+  },
+  "hints": [
+   {
+    "fr": "Chaque tâche a sa somme **locale** : rien à partager.",
+    "dar": "Kol tâche 3ndha somme **locale**.",
+    "en": "Each task keeps a **local** sum: nothing shared."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Solution",
+     "dar": "Solution",
+     "en": "Solution"
+    },
+    "body": {
+     "fr": "Attention : `long`, car le total dépasse `int`.",
+     "dar": "`long`, 7it kbir 3la `int`.",
+     "en": "Use `long`: the total exceeds `int`."
+    },
+    "code": "try (var pool = Executors.newFixedThreadPool(4)) {\n    List<Future<Long>> l = new ArrayList<>();\n    for (int k = 0; k < 4; k++) {\n        int de = k * 250_000 + 1, a = (k + 1) * 250_000;\n        l.add(pool.submit(() -> LongStream.rangeClosed(de, a).sum()));\n    }\n    long total = 0;\n    for (var f : l) total += f.get();\n    System.out.println(total);\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "500000500000",
+   "dar": "500000500000",
+   "en": "500000500000"
+  },
+  "commonMistakes": [
+   {
+    "fr": "Une variable `total` partagée par les 4 tâches.",
+    "dar": "`total` partagée.",
+    "en": "One `total` shared by the 4 tasks."
+   }
+  ]
+ }
+]

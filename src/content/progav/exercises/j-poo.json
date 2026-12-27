@@ -1,0 +1,52 @@
+[
+ {
+  "id": "jv-x2",
+  "module": "progav",
+  "chapter": "j-poo",
+  "difficulty": 2,
+  "title": {
+   "fr": "Classe Produit",
+   "dar": "Classe Produit",
+   "en": "Product class"
+  },
+  "statement": {
+   "fr": "Crée `Produit` (nom, prix, stock) avec `vendre(int q)` qui refuse si le stock est insuffisant.",
+   "dar": "Dir `Produit` (nom, prix, stock) b `vendre(int q)` li katrfed ila stock na9es.",
+   "en": "Create `Produit` (name, price, stock) with `vendre(int q)` refusing when stock is too low."
+  },
+  "hints": [
+   {
+    "fr": "Même modèle que `retirer`.",
+    "dar": "B7al `retirer`.",
+    "en": "Same pattern as `retirer`."
+   }
+  ],
+  "solutionSteps": [
+   {
+    "title": {
+     "fr": "Classe",
+     "dar": "Classe",
+     "en": "Class"
+    },
+    "body": {
+     "fr": "Le contrôle est dans la classe, pas chez l'appelant.",
+     "dar": "Contrôle f classe.",
+     "en": "The check lives in the class."
+    },
+    "code": "class Produit {\n    private final String nom;\n    private final double prix;\n    private int stock;\n    Produit(String nom, double prix, int stock) {\n        this.nom = nom; this.prix = prix; this.stock = stock;\n    }\n    double vendre(int q) {\n        if (q <= 0 || q > stock) throw new IllegalArgumentException(\"Stock insuffisant\");\n        stock -= q;\n        return q * prix;\n    }\n}"
+   }
+  ],
+  "finalAnswer": {
+   "fr": "`new Produit(\"Souris\", 80, 5).vendre(2)` renvoie 160.0",
+   "dar": "Kat3ti 160.0",
+   "en": "Returns 160.0"
+  },
+  "commonMistakes": [
+   {
+    "fr": "Laisser `stock` public.",
+    "dar": "`stock` public.",
+    "en": "Leaving `stock` public."
+   }
+  ]
+ }
+]

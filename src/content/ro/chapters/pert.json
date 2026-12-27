@@ -1,0 +1,210 @@
+{
+ "id": "pert",
+ "module": "ro",
+ "order": 9,
+ "title": {
+  "fr": "Complément — Ordonnancement : dates, marges, chemin critique",
+  "dar": "Complément — Ordonnancement : dates, marges, chemin critique",
+  "en": "Extra — Scheduling: dates, slack, critical path"
+ },
+ "summary": {
+  "fr": "Planifier un projet : dates au plus tôt, au plus tard, marges, et les tâches qui ne doivent jamais glisser.",
+  "dar": "Planifi projet : au plus tôt, au plus tard, marges, tâches critiques.",
+  "en": "Plan a project: earliest and latest dates, slack, and the tasks that must never slip."
+ },
+ "estimatedMinutes": 25,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "**Au plus tôt** : de gauche à droite, on prend le **max**. **Au plus tard** : de droite à gauche, on prend le **min**. Marge = différence. Marge 0 = **critique**.",
+    "dar": "**Au plus tôt** : mn liser l limen, **max**. **Au plus tard** : l3eks, **min**. Marge 0 = **critique**.",
+    "en": "**Earliest**: left to right, take the **max**. **Latest**: right to left, take the **min**. Slack = difference. Slack 0 = **critical**."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Complément rédigé pour le groupe : ce chapitre n'est pas dans les supports partagés. Vérifie avec le prof s'il est au programme.",
+    "dar": "Complément mktoub l groupe : ma kaynch f supports. Swwel prof wach f programme.",
+    "en": "Complement written for the group: not in the shared files. Check with the professor whether it is on the programme."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Tâche",
+     "dar": "Tâche",
+     "en": "Task"
+    },
+    {
+     "fr": "Durée",
+     "dar": "Durée",
+     "en": "Duration"
+    },
+    {
+     "fr": "Après",
+     "dar": "Mor",
+     "en": "After"
+    },
+    {
+     "fr": "Au plus tôt",
+     "dar": "Au plus tôt",
+     "en": "Earliest"
+    },
+    {
+     "fr": "Au plus tard",
+     "dar": "Au plus tard",
+     "en": "Latest"
+    },
+    {
+     "fr": "Marge",
+     "dar": "Marge",
+     "en": "Slack"
+    }
+   ],
+   "rows": [
+    [
+     "A",
+     "3",
+     "—",
+     "0",
+     "0",
+     {
+      "fr": "**0**",
+      "dar": "**0**",
+      "en": "**0**"
+     }
+    ],
+    [
+     "B",
+     "2",
+     "A",
+     "3",
+     "6",
+     "3"
+    ],
+    [
+     "C",
+     "4",
+     "A",
+     "3",
+     "3",
+     {
+      "fr": "**0**",
+      "dar": "**0**",
+      "en": "**0**"
+     }
+    ],
+    [
+     "D",
+     "2",
+     "B, C",
+     "7",
+     "8",
+     "1"
+    ],
+    [
+     "E",
+     "3",
+     "C",
+     "7",
+     "7",
+     {
+      "fr": "**0**",
+      "dar": "**0**",
+      "en": "**0**"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "Remplir le tableau",
+    "dar": "3emmer tableau",
+    "en": "Fill in the table"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Au plus tôt",
+      "dar": "Au plus tôt",
+      "en": "Earliest"
+     },
+     "body": {
+      "fr": "A = 0 ; B = C = 0 + 3 = 3 ; D = max(3 + 2, 3 + 4) = 7 ; E = 3 + 4 = 7.",
+      "dar": "A = 0 ; B = C = 3 ; D = max(5, 7) = 7 ; E = 7.",
+      "en": "A = 0; B = C = 3; D = max(5, 7) = 7; E = 7."
+     }
+    },
+    {
+     "title": {
+      "fr": "Durée du projet",
+      "dar": "Durée projet",
+      "en": "Project duration"
+     },
+     "body": {
+      "fr": "max(7 + 2, 7 + 3) = **10**.",
+      "dar": "max(9, 10) = **10**.",
+      "en": "max(9, 10) = **10**."
+     }
+    },
+    {
+     "title": {
+      "fr": "Au plus tard",
+      "dar": "Au plus tard",
+      "en": "Latest"
+     },
+     "body": {
+      "fr": "E = 10 − 3 = 7 ; D = 10 − 2 = 8 ; C = min(8, 7) − 4 = 3 ; B = 8 − 2 = 6 ; A = min(6, 3) − 3 = 0.",
+      "dar": "E = 7 ; D = 8 ; C = min(8, 7) − 4 = 3 ; B = 6 ; A = 0.",
+      "en": "E = 7; D = 8; C = min(8, 7) − 4 = 3; B = 6; A = 0."
+     }
+    },
+    {
+     "title": {
+      "fr": "Chemin critique",
+      "dar": "Chemin critique",
+      "en": "Critical path"
+     },
+     "body": {
+      "fr": "A → C → E : 3 + 4 + 3 = 10. La somme doit redonner la durée.",
+      "dar": "A → C → E = 10.",
+      "en": "A → C → E: 3 + 4 + 3 = 10. The sum must match the duration."
+     }
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Accélérer B ne sert à rien : elle a 3 jours de marge. Pour finir plus tôt, agis sur A, C ou E.",
+    "dar": "Tser3 B ma kaynfe3ch : 3ndha marge 3. Khdem 3la A, C wla E.",
+    "en": "Speeding up B is useless: it has 3 days of slack. Act on A, C or E."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "rp-20",
+    "rp-21"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Tôt = max, tard = min.",
+   "dar": "Tôt = max, tard = min.",
+   "en": "Earliest = max, latest = min."
+  },
+  {
+   "fr": "Marge 0 = critique.",
+   "dar": "Marge 0 = critique.",
+   "en": "Slack 0 = critical."
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "id": "d-explo",
+ "module": "data",
+ "order": 4.5,
+ "title": {
+  "fr": "Chap 3 — Analyse exploratoire (résumer, regrouper, corréler)",
+  "dar": "Fasl 3 — Analyse exploratoire (résumé, groupes, corrélation)",
+  "en": "Ch. 3 — Exploratory analysis (summarise, group, correlate)"
+ },
+ "summary": {
+  "fr": "Entre le nettoyage et la visualisation : comprendre un tableau avec describe, groupby, crosstab et corr.",
+  "dar": "Bin nettoyage w visualisation : fhem tableau b describe, groupby, crosstab, corr.",
+  "en": "Between cleaning and plotting: understand a table with describe, groupby, crosstab and corr."
+ },
+ "estimatedMinutes": 35,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Explorer = 3 questions dans l'ordre : **une** variable (comment est-elle ?), **deux** variables (sont-elles liées ?), des **groupes** (sont-ils différents ?).",
+    "dar": "Exploration = 3 as2ila : variable **wa7da**, **jouj** variables, **groupes**.",
+    "en": "Exploring = 3 questions in order: **one** variable, **two** variables, **groups**."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Le chapitre 3 du prof n'est pas sur le Drive et son titre n'est pas connu. Celui-ci est une proposition du groupe ; il sera remplacé par le vrai cours.",
+    "dar": "Fasl 3 dyal prof ma kaynch f Drive w ma 3refnach smiyto. Hada iqtira7 dyal groupe, w ghadi ytbeddel b l-cours l-7a9i9i.",
+    "en": "The professor's chapter 3 is not on the Drive and its title is unknown. This is the group's proposal, to be replaced by the real course."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. Une variable à la fois",
+    "dar": "1. Variable b variable",
+    "en": "1. One variable at a time"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Résumer",
+    "dar": "Résumé",
+    "en": "Summarise"
+   },
+   "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"groupe\":  [\"G21\",\"G21\",\"G21\",\"G22\",\"G22\",\"G22\",\"G22\",\"G21\"],\n    \"heures\":  [2, 5, 8, 3, 6, 9, 1, 4],\n    \"absences\":[6, 3, 0, 5, 2, 1, 8, 4],\n    \"note\":    [8, 12, 17, 9, 14, 18, 5, 11]})\nprint(df.describe().round(2))",
+   "output": "       heures  absences   note\ncount    8.00      8.00   8.00\nmean     4.75      3.62  11.75\nstd      2.82      2.67   4.46\nmin      1.00      0.00   5.00\n25%      2.75      1.75   8.75\n50%      4.50      3.50  11.50\n75%      6.50      5.25  14.75\nmax      9.00      8.00  18.00"
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Je regarde",
+     "dar": "Kanchouf",
+     "en": "I look at"
+    },
+    {
+     "fr": "Pour savoir",
+     "dar": "Bach n3ref",
+     "en": "To know"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "`count`",
+      "dar": "`count`",
+      "en": "`count`"
+     },
+     {
+      "fr": "s'il manque des valeurs",
+      "dar": "wach na9sin valeurs",
+      "en": "if values are missing"
+     }
+    ],
+    [
+     {
+      "fr": "`mean` et `50%`",
+      "dar": "`mean` w `50%`",
+      "en": "`mean` and `50%`"
+     },
+     {
+      "fr": "si c'est symétrique",
+      "dar": "wach symétrique",
+      "en": "if it is symmetric"
+     }
+    ],
+    [
+     {
+      "fr": "`std`",
+      "dar": "`std`",
+      "en": "`std`"
+     },
+     {
+      "fr": "si les valeurs sont dispersées",
+      "dar": "wach mferr9in",
+      "en": "how spread out it is"
+     }
+    ],
+    [
+     {
+      "fr": "`min` et `max`",
+      "dar": "`min` w `max`",
+      "en": "`min` and `max`"
+     },
+     {
+      "fr": "une erreur de saisie (note = 170 ?)",
+      "dar": "ghalta saisie (note = 170 ?)",
+      "en": "a typing error (grade = 170?)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Pour une variable en catégories : `df[\"groupe\"].value_counts()`, avec `normalize=True` pour les proportions.",
+    "dar": "Catégories : `value_counts()`, `normalize=True` l proportions.",
+    "en": "For categories: `df[\"groupe\"].value_counts()`, with `normalize=True` for proportions."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. Comparer des groupes",
+    "dar": "2. 9aren groupes",
+    "en": "2. Compare groups"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "groupby et agg",
+    "dar": "groupby w agg",
+    "en": "groupby and agg"
+   },
+   "code": "print(df.groupby(\"groupe\").agg(\n    effectif=(\"note\", \"size\"), moyenne=(\"note\", \"mean\"), maxi=(\"note\", \"max\")).round(2))",
+   "output": "        effectif  moyenne  maxi\ngroupe                         \nG21            4     12.0    17\nG22            4     11.5    18",
+   "note": {
+    "fr": "Un écart de 0,5 sur 4 étudiants ne prouve rien : c'est le travail du chapitre 5 (tests).",
+    "dar": "Far9 0,5 3la 4 tollab ma kaybet walou : fasl 5 (tests).",
+    "en": "A 0.5 gap over 4 students proves nothing: that is chapter 5 (tests)."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "groupby = trier le linge par couleur, laver chaque tas, puis ranger un résultat par tas : **séparer, calculer, réunir**.",
+    "dar": "groupby = kat9sem 7wayej b lloun, katghsel kol tas : **9sem, 7seb, jme3**.",
+    "en": "groupby = sort laundry by colour, wash each pile: **split, apply, combine**."
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Découper en classes et croiser",
+    "dar": "Classes w tableau croisé",
+    "en": "Bin and cross-tabulate"
+   },
+   "code": "df[\"mention\"] = pd.cut(df[\"note\"], [0, 10, 14, 20], right=False,\n                       labels=[\"non\", \"passable\", \"bien\"])\nprint(pd.crosstab(df[\"groupe\"], df[\"mention\"]))",
+   "output": "mention  non  passable  bien\ngroupe                      \nG21        1         2     1\nG22        2         0     2",
+   "note": {
+    "fr": "`right=False` : 10 compte dans [10, 14). G22 est coupé en deux, sa moyenne le cachait. Attention, une note de 20 serait exclue : mets 20.1 comme dernière borne.",
+    "dar": "`right=False` : 10 f [10, 14). G22 m9soum 3la jouj, moyenne kante mkhebbyah. Note 20 ghadi tkhrej : dir 20.1.",
+    "en": "`right=False`: 10 falls in [10, 14). G22 is split in two, which its mean hid. A grade of 20 would be excluded: use 20.1 as the last edge."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Relier deux variables",
+    "dar": "3. Rbet jouj variables",
+    "en": "3. Relate two variables"
+   }
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Matrice de corrélation",
+    "dar": "Matrice de corrélation",
+    "en": "Correlation matrix"
+   },
+   "code": "print(df[[\"heures\", \"absences\", \"note\"]].corr().round(2))",
+   "output": "          heures  absences  note\nheures      1.00     -0.96  0.99\nabsences   -0.96      1.00 -0.98\nnote        0.99     -0.98  1.00"
+  },
+  {
+   "type": "demo",
+   "title": {
+    "fr": "Pearson ou Spearman ?",
+    "dar": "Pearson wla Spearman ?",
+    "en": "Pearson or Spearman?"
+   },
+   "code": "x = pd.Series([1, 2, 3, 4, 5, 6])\nprint(x.corr(x**3).round(3), x.corr(x**3, method=\"spearman\").round(3))",
+   "output": "0.938 1.0",
+   "note": {
+    "fr": "La relation est parfaite mais courbe : seul Spearman le voit.",
+    "dar": "Relation kamla walakin courbe : ghir Spearman kaychoufha.",
+    "en": "The relation is perfect but curved: only Spearman sees it."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Variables",
+     "dar": "Variables",
+     "en": "Variables"
+    },
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "nombre × nombre",
+      "dar": "ra9m × ra9m",
+      "en": "number × number"
+     },
+     {
+      "fr": "corrélation, nuage de points",
+      "dar": "corrélation, nuage",
+      "en": "correlation, scatter plot"
+     }
+    ],
+    [
+     {
+      "fr": "catégorie × nombre",
+      "dar": "catégorie × ra9m",
+      "en": "category × number"
+     },
+     {
+      "fr": "groupby, boîtes à moustaches",
+      "dar": "groupby, boxplot",
+      "en": "groupby, box plots"
+     }
+    ],
+    [
+     {
+      "fr": "catégorie × catégorie",
+      "dar": "catégorie × catégorie",
+      "en": "category × category"
+     },
+     {
+      "fr": "crosstab, test du χ²",
+      "dar": "crosstab, χ²",
+      "en": "crosstab, χ² test"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Corrélation nulle ne veut pas dire « aucun lien » : une relation en U donne 0. **Trace toujours** le nuage (chapitre 4).",
+    "dar": "Corrélation 0 machi « bla 3ala9a » : forme U = 0. **Dima rsem** nuage.",
+    "en": "Zero correlation does not mean \"no link\": a U shape gives 0. **Always plot** it."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "dx-01",
+    "dx-02",
+    "dx-03",
+    "dx-04"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "describe, puis groupby, puis corr.",
+   "dar": "describe, groupby, corr.",
+   "en": "describe, then groupby, then corr."
+  },
+  {
+   "fr": "Une moyenne peut cacher deux groupes.",
+   "dar": "Moyenne t9der tkhebbi jouj groupes.",
+   "en": "A mean can hide two groups."
+  },
+  {
+   "fr": "Corrélation ≠ cause.",
+   "dar": "Corrélation ≠ sabab.",
+   "en": "Correlation ≠ cause."
+  }
+ ]
+}

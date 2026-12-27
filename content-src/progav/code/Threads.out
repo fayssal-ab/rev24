@@ -1,0 +1,3 @@
+synchronized : 200000
+AtomicInteger : 200000
+sans protection, au plus 200000 : true

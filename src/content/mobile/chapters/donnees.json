@@ -1,0 +1,260 @@
+{
+ "id": "donnees",
+ "module": "mobile",
+ "order": 10,
+ "title": {
+  "fr": "Android : garder des données et appeler le web",
+  "dar": "Android : khebbi data w 3eyyet l web",
+  "en": "Android: store data and call the web"
+ },
+ "summary": {
+  "fr": "SharedPreferences, SQLite pas à pas, appel HTTP hors du thread principal. La suite logique du TP Ma liste de films.",
+  "dar": "SharedPreferences, SQLite, HTTP barra dyal thread principal. Tkmila dyal TP films.",
+  "en": "SharedPreferences, SQLite step by step, HTTP off the main thread. The natural follow-up to the film list lab."
+ },
+ "estimatedMinutes": 40,
+ "sections": [
+  {
+   "type": "callout",
+   "kind": "key",
+   "body": {
+    "fr": "Une variable meurt avec l'application. Pour garder : **SharedPreferences** (réglages), **SQLite** (listes), **web** (données partagées).",
+    "dar": "Variable katmout m3a application. Bach tkhebbi : **SharedPreferences**, **SQLite**, **web**.",
+    "en": "A variable dies with the app. To keep data: **SharedPreferences** (settings), **SQLite** (lists), **web** (shared data)."
+   }
+  },
+  {
+   "type": "text",
+   "body": {
+    "fr": "Complément rédigé pour le groupe. Dans le TP Ma liste de films, tout disparaît quand on ferme l'application : voici comment le corriger.",
+    "dar": "Complément l groupe. F TP films, kolchi kaymchi mlli katsedd application : hna kifach nsell7oh.",
+    "en": "Complement written for the group. In the film list lab everything disappears on close: here is the fix."
+   }
+  },
+  {
+   "type": "table",
+   "headers": [
+    {
+     "fr": "Besoin",
+     "dar": "Besoin",
+     "en": "Need"
+    },
+    {
+     "fr": "Outil",
+     "dar": "Outil",
+     "en": "Tool"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "fr": "un prénom, un thème",
+      "dar": "smiya, thème",
+      "en": "a name, a theme"
+     },
+     "SharedPreferences"
+    ],
+    [
+     {
+      "fr": "une liste de notes, de films",
+      "dar": "liste notes, films",
+      "en": "a list of notes, films"
+     },
+     {
+      "fr": "SQLite (ou Room, qui l'habille)",
+      "dar": "SQLite (wla Room)",
+      "en": "SQLite (or Room on top)"
+     }
+    ],
+    [
+     {
+      "fr": "une photo",
+      "dar": "tswira",
+      "en": "a photo"
+     },
+     {
+      "fr": "fichier interne",
+      "dar": "fichier interne",
+      "en": "internal file"
+     }
+    ],
+    [
+     {
+      "fr": "partager entre téléphones",
+      "dar": "partager bin tilifounat",
+      "en": "share across phones"
+     },
+     {
+      "fr": "serveur web",
+      "dar": "serveur web",
+      "en": "web server"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "1. SharedPreferences",
+    "dar": "1. SharedPreferences",
+    "en": "1. SharedPreferences"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "SharedPreferences p = getSharedPreferences(\"reglages\", Context.MODE_PRIVATE);\np.edit().putString(\"prenom\", \"Sara\").putBoolean(\"sombre\", true).apply();   // écrire\nString prenom = p.getString(\"prenom\", \"invité\");                            // lire + valeur par défaut"
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Sans `apply()`, rien n'est enregistré, et sans message d'erreur.",
+    "dar": "Bla `apply()`, walou ma kaytsejjel.",
+    "en": "Without `apply()` nothing is saved, and there is no error."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "2. SQLite",
+    "dar": "2. SQLite",
+    "en": "2. SQLite"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "package ma.emsi.notes;\n\nimport android.content.ContentValues;\nimport android.content.Context;\nimport android.database.Cursor;\nimport android.database.sqlite.SQLiteDatabase;\nimport android.database.sqlite.SQLiteOpenHelper;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class NotesDb extends SQLiteOpenHelper {\n    public NotesDb(Context c) { super(c, \"notes.db\", null, 1); }   // 1 = version du schéma\n\n    @Override public void onCreate(SQLiteDatabase db) {\n        db.execSQL(\"CREATE TABLE note(id INTEGER PRIMARY KEY AUTOINCREMENT, texte TEXT NOT NULL)\");\n    }\n    @Override public void onUpgrade(SQLiteDatabase db, int ancienne, int nouvelle) {\n        // if (ancienne < 2) db.execSQL(\"ALTER TABLE note ADD COLUMN date TEXT\");\n    }\n\n    public long ajouter(String texte) {\n        ContentValues v = new ContentValues();\n        v.put(\"texte\", texte);\n        return getWritableDatabase().insert(\"note\", null, v);      // id, ou -1 si erreur\n    }\n    public List<String> toutes() {\n        List<String> l = new ArrayList<>();\n        try (Cursor c = getReadableDatabase().rawQuery(\"SELECT texte FROM note ORDER BY id DESC\", null)) {\n            while (c.moveToNext()) l.add(c.getString(0));\n        }\n        return l;\n    }\n    public int supprimer(long id) {\n        return getWritableDatabase().delete(\"note\", \"id = ?\", new String[] {String.valueOf(id)});\n    }\n}",
+   "caption": {
+    "fr": "NotesDb.java : la base et ses trois opérations",
+    "dar": "NotesDb.java : base w 3 opérations",
+    "en": "NotesDb.java: the database and its three operations"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "fr": "L'utiliser dans une Activity",
+    "dar": "Sta3melha f Activity",
+    "en": "Use it in an Activity"
+   },
+   "items": [
+    {
+     "title": {
+      "fr": "Créer",
+      "dar": "Sayeb",
+      "en": "Create"
+     },
+     "body": {
+      "fr": "Une fois, dans `onCreate`.",
+      "dar": "Merra f `onCreate`.",
+      "en": "Once, in `onCreate`."
+     },
+     "code": "db = new NotesDb(this);"
+    },
+    {
+     "title": {
+      "fr": "Ajouter puis rafraîchir",
+      "dar": "Zid w rafraîchi",
+      "en": "Add then refresh"
+     },
+     "body": {
+      "fr": "Recharge la liste après chaque écriture.",
+      "dar": "Chargi liste mor kol ktaba.",
+      "en": "Reload the list after each write."
+     },
+     "code": "db.ajouter(champ.getText().toString());\nadapter.clear();\nadapter.addAll(db.toutes());"
+    },
+    {
+     "title": {
+      "fr": "Fermer",
+      "dar": "Sedd",
+      "en": "Close"
+     },
+     "body": {
+      "fr": "Dans `onDestroy`.",
+      "dar": "F `onDestroy`.",
+      "en": "In `onDestroy`."
+     },
+     "code": "db.close();"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "tip",
+   "body": {
+    "fr": "Regarde ta base en direct : Android Studio → View → Tool Windows → **App Inspection**.",
+    "dar": "Chouf base direct : Android Studio → **App Inspection**.",
+    "en": "Watch your database live: Android Studio → View → Tool Windows → **App Inspection**."
+   }
+  },
+  {
+   "type": "heading",
+   "body": {
+    "fr": "3. Appeler un service web",
+    "dar": "3. 3eyyet l service web",
+    "en": "3. Call a web service"
+   }
+  },
+  {
+   "type": "code",
+   "lang": "xml",
+   "code": "<!-- AndroidManifest.xml, avant <application> -->\n<uses-permission android:name=\"android.permission.INTERNET\" />"
+  },
+  {
+   "type": "code",
+   "lang": "java",
+   "code": "private final ExecutorService pool = Executors.newSingleThreadExecutor();\n\nvoid charger(String adresse) {\n    pool.execute(() -> {                                   // hors du thread principal\n        String resultat;\n        HttpURLConnection cn = null;\n        try {\n            cn = (HttpURLConnection) new URL(adresse).openConnection();\n            cn.setConnectTimeout(8000);\n            cn.setReadTimeout(8000);\n            try (BufferedReader r = new BufferedReader(\n                    new InputStreamReader(cn.getInputStream(), StandardCharsets.UTF_8))) {\n                StringBuilder sb = new StringBuilder();\n                String ligne;\n                while ((ligne = r.readLine()) != null) sb.append(ligne).append('\\n');\n                resultat = sb.toString();\n            }\n        } catch (IOException e) {\n            resultat = \"Pas de connexion\";\n        } finally {\n            if (cn != null) cn.disconnect();\n        }\n        String texte = resultat;\n        runOnUiThread(() -> afficher(texte));              // retour à l'écran\n    });\n}\n\n@Override protected void onDestroy() {\n    super.onDestroy();\n    pool.shutdownNow();\n}",
+   "caption": {
+    "fr": "Dans l'Activity. `afficher(texte)` est ta méthode qui remplit l'écran.",
+    "dar": "F l'Activity. `afficher(texte)` = méthode dyalek.",
+    "en": "In the Activity. `afficher(texte)` is your method that fills the screen."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "darija",
+   "body": {
+    "fr": "Le thread principal est le serveur du restaurant. S'il va cuisiner lui-même, plus personne ne prend les commandes. Il envoie en cuisine (`pool`) et sert quand c'est prêt (`runOnUiThread`).",
+    "dar": "Thread principal = serveur dyal restaurant. Ila mcha ytiyyeb, 7ta wa7ed ma kayakhod commandes. Kaysift l couzina (`pool`) w kayserbi mlli twjed (`runOnUiThread`).",
+    "en": "The main thread is the waiter: it sends orders to the kitchen (`pool`) and serves when ready (`runOnUiThread`)."
+   }
+  },
+  {
+   "type": "callout",
+   "kind": "trap",
+   "body": {
+    "fr": "Utilise `https://`. Une adresse `http://` est bloquée par défaut depuis Android 9.",
+    "dar": "Dir `https://`. `http://` mbloquia mn Android 9.",
+    "en": "Use `https://`. Plain `http://` is blocked by default since Android 9."
+   }
+  },
+  {
+   "type": "miniQuiz",
+   "questionIds": [
+    "mob-100",
+    "mob-101",
+    "mob-102"
+   ]
+  }
+ ],
+ "keyPoints": [
+  {
+   "fr": "Réglage = SharedPreferences, liste = SQLite.",
+   "dar": "Réglage = SharedPreferences, liste = SQLite.",
+   "en": "Setting = SharedPreferences, list = SQLite."
+  },
+  {
+   "fr": "Changer le schéma = version + onUpgrade.",
+   "dar": "Beddel schéma = version + onUpgrade.",
+   "en": "Schema change = version + onUpgrade."
+  },
+  {
+   "fr": "Réseau hors du thread principal, écran dessus.",
+   "dar": "Réseau barra, écran f thread principal.",
+   "en": "Network off the main thread, screen on it."
+  }
+ ]
+}

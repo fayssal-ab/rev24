@@ -19,7 +19,7 @@ export type Compute = z.infer<typeof ComputeSchema>;
 export const SectionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('text'), body: L10nSchema }),
   z.object({ type: z.literal('heading'), body: L10nSchema }),
-  z.object({ type: z.literal('code'), lang: z.enum(['bash', 'python', 'ini', 'text', 'java', 'xml']), code: z.string(), caption: L10nSchema.optional() }),
+  z.object({ type: z.literal('code'), lang: z.enum(['bash', 'python', 'ini', 'text', 'java', 'xml', 'sql']), code: z.string(), caption: L10nSchema.optional() }),
   z.object({ type: z.literal('formula'), tex: z.string(), caption: L10nSchema.optional() }),
   z.object({ type: z.literal('table'), headers: z.array(L10nSchema), rows: z.array(z.array(z.union([L10nSchema, z.string()]))) }),
   z.object({ type: z.literal('animation'), component: z.string(), props: z.record(z.unknown()).optional() }),
@@ -50,7 +50,7 @@ export const SectionSchema = z.discriminatedUnion('type', [
     title: L10nSchema,
     file: z.object({ name: z.string(), content: z.string() }).optional(),
     code: z.string(),
-    lang: z.enum(['python', 'bash', 'text']).optional(),
+    lang: z.enum(['python', 'bash', 'text', 'java', 'sql']).optional(),
     output: z.string().optional(),
     note: L10nSchema.optional()
   }),

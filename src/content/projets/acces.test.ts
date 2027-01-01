@@ -8,9 +8,9 @@ const ids = (features: string[]) => projectsFor(features).map((p) => p.id);
 
 describe('project pages access', () => {
   it('shows each admin only their own part', () => {
-    expect(ids(f('Fayssal', true, true))).toEqual(['restaurant', 'dentagest', 'ithelp', 'hyperv']);
-    expect(ids(f('EL HARRAK Ilyass'))).toEqual(['restaurant-ilyass', 'ithelp-ilyass', 'dentagest-ilyass', 'hyperv']);
-    expect(ids(f('aymane rabi'))).toEqual(['restaurant-aymane', 'ithelp-aymane', 'hyperv']);
+    expect(ids(f('Fayssal', true, true))).toEqual(['restaurant', 'dentagest', 'ithelp']);
+    expect(ids(f('EL HARRAK Ilyass'))).toEqual(['restaurant-ilyass', 'ithelp-ilyass', 'dentagest-ilyass']);
+    expect(ids(f('aymane rabi'))).toEqual(['restaurant-aymane', 'ithelp-aymane']);
   });
   it('gives nothing to members, unknown admins or partial names', () => {
     expect(f('EL HARRAK Ilyass', false)).toEqual([]);
@@ -19,10 +19,10 @@ describe('project pages access', () => {
   });
   it('blocks the pages of the others by address', () => {
     const ilyass = f('EL HARRAK Ilyass');
-    for (const id of ['restaurant', 'dentagest', 'oracle-tp', 'ithelp-aymane', 'ithelp', 'ml-tp']) expect(canOpenProject(ilyass, id)).toBe(false);
+    for (const id of ['restaurant', 'dentagest', 'oracle-tp', 'ithelp-aymane', 'ithelp', 'hyperv', 'ml-tp']) expect(canOpenProject(ilyass, id)).toBe(false);
     expect(canOpenProject(f('aymane rabi'), 'dentagest-ilyass')).toBe(false);
     expect(canOpenProject(['projects'], 'ithelp-aymane')).toBe(true);
-    expect(canOpenProject([], 'hyperv')).toBe(false);
+    expect(canOpenProject([], 'restaurant')).toBe(false);
   });
   it('has a page for every project', () => {
     for (const p of PROJETS) expect(existsSync(new URL(`./${p.id}.html`, import.meta.url)), p.id).toBe(true);

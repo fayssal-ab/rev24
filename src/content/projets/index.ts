@@ -12,9 +12,8 @@ export const PROJETS: Projet[] = [
   { id: 'restaurant-ilyass', title: '.NET — Restaurant, réservations et tables', icon: 'food', for: [ILYASS] },
   { id: 'ithelp-ilyass', title: 'NoSQL — IT Help, problèmes et recherche', icon: 'layers', for: [ILYASS] },
   { id: 'dentagest-ilyass', title: 'Java — DentaGest, utilisateurs et accueil', icon: 'file', for: [ILYASS] },
-  { id: 'restaurant-aymane', title: '.NET — Restaurant, ma partie', icon: 'food', for: [AYMANE] },
-  { id: 'ithelp-aymane', title: 'NoSQL — IT Help, réponses et administration', icon: 'layers', for: [AYMANE] },
-  { id: 'hyperv', title: 'Virtualisation — Hyper-V et KVM', icon: 'layers', for: [FAYSSAL, ILYASS, AYMANE] }
+  { id: 'restaurant-aymane', title: '.NET — Restaurant, ventes et planning', icon: 'food', for: [AYMANE] },
+  { id: 'ithelp-aymane', title: 'NoSQL — IT Help, réponses et administration', icon: 'layers', for: [AYMANE] }
 ];
 
 /** Menu of a signed-in account. */
